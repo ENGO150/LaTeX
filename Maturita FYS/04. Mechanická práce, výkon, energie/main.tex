@@ -1,0 +1,87 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+
+\begin{document}
+
+\section*{04. Mechanická práce, výkon, energie}
+
+Jedna z forem energie je energie mechanická, jiné formy jsou např. energie elektrická, tepelná, světelná, magnetická, akustická, jaderná... Jednotkou všech forem energie je Joule, velká část fyziky je vlastně o tom, jak se jednotlivé formy energie mezi sebou vzájemně přeměňují v různých fyzikálních procesech. Energie je veličinou skalární.
+
+Mechanickou energii lze dodat tělesu pomocí mechanické práce.
+
+\subsection*{Mechanická práce}
+
+Vzniká působením síly po určité dráze. Pokud je posunutí tělesa ve stejném směru jako působící síla, platí známý vztah $W=F\cdot s$. Pakliže není, je nutné uvažovat součin jako skalární součin vektorů, tedy pak: $W=F\cdot s\cdot\cos{\alpha}$, kde $\alpha$ je úhel sevřený vektorem síly a posunutím tělesa. V tomto případě totiž posunutí tělesa po podložce způsobuje jen cosinová složka síly $F$, tedy složka označená jako $F_1$. Složka $F_2$ jen nadlehčuje těleso na podložce a není-li větší než síla tíhová, nemá žádný viditelný efekt.
+
+\begin{center}
+    \includegraphics[scale=0.85]{Foto/mech_pr.png}
+\end{center}
+
+\textbf{A) kinetická energie}
+
+Kinetická energie je dána pohybem. Vzniká tedy v důsledku působící síly, která urychluje těleso, tedy $F=m\cdot a=m\cdot\frac{\Delta v}{\Delta t}$.
+
+Tato síla působí po dráze $s$, která je při zrychleném pohybu z nuly na konečnou hodnotu rychlosti v dána ne vztahem $s=v\cdot t$ (nejde o rovnoměrný pohyb), ale vztahem $s=v_p\cdot t$, kde průměrná rychlost je $v_p=v/2$ (průměr z nuly na začátku a $v$ na konci).
+
+Pak je $W=F\cdot s=\left(m\cdot\frac{\Delta v}{\Delta t}\right)\cdot\left(\frac{v}{2}\cdot t\right)$. To sice vypadá divně, ale stačí si uvědomit, že zde je změna rychlosti  $\Delta v=v$ (z nuly na $v$) a obdobně $\Delta t=t$, takže $t$ se dá zkrátit a platí známý vztah:
+
+\[W=E_k=\frac{1}{2}\cdot m\cdot v^2\]
+
+\textbf{B) potenciální energie (homogenního gravitačního pole)}
+
+Je dána polohou tělesa v gravitačním poli. Vzniká tedy překonáním gravitační síly. Její velikost je jednoduše:
+
+\[W=E_p=F_g\cdot h=m\cdot g\cdot h\]
+
+Potenciální energie existuje i v jiných silových polích. Příští seminář se seznámíme s radiálním gravitačním polem, kde bude mít potenciální energie samozřejmě jiné vyjádření (protože zde nejde použití konstantní tíhové zrychlení $g$), existuje ale i potenciální energie v elektrickém a magnetickém poli, či poli silné jaderné interakce.
+
+\subsection*{Celková mechanická energie}
+
+Je dána součtem potenciální a kinetické energie. Zákon zachování mechanické energie říká, že celková mechanická energie zůstává stejná, pokud nedochází přeměnám z/na jiné formy energie. Viz jedna z úloh pracovního listu s popisem volného pádu (kde se mění energie potenciální na kinetickou).
+
+\subsection*{Výkon}
+
+Je práce za čas. Značka je $P$, jednotka Watt. Platí tedy:
+
+\[P=\frac{W}{t}\]
+
+\textit{Pozor, neplést $W$ = Watt jako jednotku výkonu a $W$ jako značku veličiny mechanická práce.}
+
+Speciální případ, je-li rychlost tělesa konstantní (např. při překonávání tření nebo gravitační síly), lze psát:
+
+\[P=\frac{W}{T}=F\cdot\frac{s}{t}=F\cdot v\]
+
+\textit{Pozor ale, tento vztah pro proměnlivou rychlost (zrychlování nebo zpomalování) neplatí!}
+
+\textbf{Příkon}
+
+Je obdoba výkonu, ale jde o \textbf{dodanou} energii za čas. Např. elektrické čerpadlo – příkonem je dodané elektrická energie, výkonem práce na přečerpání vody. Vysavač – příkonem je dodaná elektrická energie, výkonem práce na sání. Spalovací motor – příkonem je teplo vzniklé spalováním paliva, výkonem mechanická práce na pohyb dopravního prostředku.
+
+\textbf{Účinnost}
+
+Jedná se o bezrozměrnou veličinu $\eta$ [éta]. Veličina je definovaná jako poměr výkonu k příkonu, tedy
+
+\[\eta=\frac{P}{P_p}\]
+
+Platí vždy, že $\eta<1$. (Nebo v procentuálním vyjádření, které se pro účinnost také alternativně používá,  $\eta<100\%$.) Výkon je tedy vždy menší než příkon. Zbylá energie se přemění na jiné, neužitečné formy, často na teplo. Pokud by účinnost byla větší než jedna, šlo by o stroj, který umí vyrobit energii z ničeho, tzv. perpetuum mobile. To by odporovalo zákonu zachování energie.
+
+
+
+
+
+
+\end{document}

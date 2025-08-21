@@ -1,0 +1,370 @@
+\documentclass{article}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\usepackage[textwidth=15cm, textheight=25cm]{geometry} %edditing the width of the text
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+\usetikzlibrary{positioning} %when drawing diagrams needed for location positioning
+\usepackage{pgfplots} %drawing graphs
+\pgfplotsset{compat=1.18}
+
+\usepackage{tocloft}
+\usepackage{caption}
+\setlength{\intextsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\textfloatsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\abovecaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a popiskem
+\setlength{\belowcaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a textem
+
+\newcommand{\arccotan}{\operatorname{arccotan}}
+\newcommand{\cotan}{\operatorname{cotan}}
+\newcommand{\cotanh}{\operatorname{cotanh}}
+
+\title{Maturitní otázka: 09. Neurčitý a určitý integrál}
+\author{Rémi Petit}
+
+\begin{document}
+\maketitle
+
+
+\renewcommand{\contentsname}{}
+\tableofcontents
+
+\section{Neurčitý integrál}
+
+
+\color{blue}
+Nechť $f$ je funkce, jejíž definiční obor obsahuje interval $(a;b),$ kde $a,b \in \mathbb{R}$, resp. může být $a=-\infty$ nebo $b=+\infty$. Funkce $F: (a;b) \Rightarrow \mathbb{R}$ se nazývá \textbf{primitivní funkce k funkci $f$ na intervalu $(a;b)$}, právě když platí
+
+$F'(x)=f(x) \ \text{pro všechna} \ x \in (a;b)$
+
+\vspace{4pt}
+\color{black}
+
+Otázku jednoznačnosti primitivní funkce k dané funkci $f$ zodpovídá \textit{věta}:
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[\textbf{V.1.}] Každé dvě primitivní funkce $F,G$ k funkci $f$ na intervalu $(a;b)$ se liší o reálnou konstantu $C$, tj.
+
+    $G(x)=F(x)+C$
+\end{enumerate}
+\vspace{-6pt}
+
+\color{blue}
+Množinu všech primitivních funkcí k funkci $f$ na daném intervalu $(a;b)$ značíme symbolem $\int f(x) \ dx$ zvaným \textbf{neurčitý integrál funkce $f$}; píšeme
+
+$\int f(x) \ dx=F(x)+C$
+
+kde $F$ je určitá primitivní funkce k $f$ a $C$ libovolná reálná konstanta. Nazývá se \textbf{integrační konstanta}.
+
+\vspace{4pt}
+\color{black}
+Ke každé funkci $f$ na daném intervalu $(a;b)$ nemusí ovšem existovat primitivní funkce (neurčitý integrál). Platí však tato \textit{věta}:
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[\textbf{V.2.}] Nechť funkce $f$ je spojitá na intervalu $(a;b)$. Pak k ní na $(a;b)$ existuje primitivní funkce.
+\end{enumerate}
+\vspace{-6pt}
+
+Při výpočtu neurčitých integrálů jsou často užívány následující \textit{věty}:
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[\textbf{V.3.}] Nechť k funkci $f$ existuje neurčitý integrál $int f(x) \ dx$ na $(a;b)$ a nechť $k$ je libovolná reálná konstanta. Pak existuje na $(a;b)$ také neurčitý integrál $\int kf(x) \ dx$ a platí
+
+    $\int kf(x) \ dx=k \int f(x) \ dx$
+
+    \item[\textbf{V.4.}] Nechť k funkcím $f,g$ existují neurčité integrály $\int f(x) \ dx$, $\int g(x) \ dx$ na $(a;b)$. Pak existuje také neurčitý integrál $\int \left[f(x)+g(x)\right] \ dx$ na $(a;b)$ a platí
+
+    $\int \left[f(x)+g(x)\right] \ dx=\int f(x) \ dx + \int g(x) \ dx$
+\end{enumerate}
+\vspace{-6pt}
+
+Stanovení neurčitého integrálu $\int f(x) \ dx$ nazýváme \textbf{integrací} funkce $f$.
+
+Vzorce pro integrace některých elementárních funkcí plynou  na základě definice neurčitého integrálu přímo ze vzorců pro derivace základních elementárních funkcí.
+
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|p{3.5cm}|p{5cm}|p{5.5cm}|}
+        \hline
+        Funkce $f:y=f(x)$ & Vzorec pro neurčitý integrál $\int f(x) \ dx=F(x)+C, C \in \mathbb{R}$ & Podmínky platnosti vzorce $x \in \mathbb{D}(F)$\\
+        \hline
+        $y=0$ & $\int 0 \ dx=C$ & $x \in (-\infty;+\infty)$ \\
+        $y=1$ & $\int dx=x+C$ & $x \in (-\infty;+\infty)$ \\
+        $y=x^n,n \in \mathbb{N}$ & $\int x^n \ dx=\frac{x^{n+1}}{n+1}+C$ & $x \in (-\infty;+\infty)$ \\
+        $y=x^k,k \in \mathbb{Z}, k \neq -1$ & $\int x^k \ dx=\frac{x^{k+1}}{k+1}$ & $\begin{array}{l}
+        x \in (-\infty;+\infty) \quad \forall k > 0, k \in \mathbb{N} \\
+        x \in (-\infty; 0) \cup (0; +\infty) \quad \forall k < 0
+        \end{array}$ \\
+        $y=x^r,r \in \mathbb{R}, r \neq -1$ & $\int x^r \ dx=\frac{x^{r+1}}{r+1}+C$ & $x \in (0;+\infty)$ \\
+        $y=\frac{1}{x}$ & $\int \frac{1}{x} \ dx=\ln{|x|}+C$ & $x \in (-\infty;0) \cup (0;+\infty)$ \\
+        $y=e^x$ & $\int e^x \ dx=e^x+C$ & $x \in (-\infty;+\infty)$ \\
+        $y=a^x,a>0,a \neq 1$ & $\int a^x \ dx=\frac{a^x}{\ln{a}}+C$ & $x \in (-\infty;+\infty)$ \\
+        $y=\sin{x}$ & $\int \sin{x} \ dx=-\cos{x}+C$ & $x \in (-\infty;+\infty)$ \\
+        $y=\cos{x}$ & $\int \cos{x} \ dx=\sin{x}+C$ & $x \in (-\infty;+\infty)$ \\
+        $y=\frac{1}{\cos^2{x}}$ & $\int \frac{1}{\cos^2{x}} \ dx=\tan{x}+C$ & $x \in \bigcup_{k \in \mathbb{Z}} \left(\left(2k-1\right)\frac{\pi}{2};\left(2k+1\right)\frac{\pi}{2}\right)$ \\
+        $y=\frac{1}{\sin^2{x}}$ & $\int \frac{1}{\sin^2{x}} \ dx=-\cotan{x}+C$ & $x \in \bigcup_{k \in \mathbb{Z}} \left(k\pi;\left(k+1\right)\pi\right)$ \\
+        $y=\frac{1}{1+x^2}$ & $\int \frac{1}{1+x^2} \ dx=\arctan{x}+C$ & $x \in (-\infty;+\infty)$ \\
+        $y=-\frac{1}{1+x^2}$ & $\int -\frac{1}{1+x^2} \ dx=\arccotan{x}+C$ & $x \in (-\infty;+\infty)$ \\
+        $y=\frac{1}{\sqrt{1-x^2}}$ & $\int \frac{1}{\sqrt{1-x^2}} \ dx=\arcsin{x}+C$ & $x \in (-1;1)$ \\
+        $y=-\frac{1}{\sqrt{1-x^2}}$ & $\int -\frac{1}{\sqrt{1-x^2}} \ dx=\arccos{x}+C$ & $x \in (-1;1)$ \\
+        $y=\sinh^2{x}$ & $\int \sinh^2{x} \ dx=\cosh{x}+C$ & $x \in (-\infty;+\infty)$ \\
+        $y=\cosh^2{x}$ & $\int \cosh{x} \ dx=\sinh{x}+C$ & $x \in (-\infty;+\infty)$ \\
+        $y=\frac{1}{\cosh^2{x}}$ & $\int \frac{1}{\cosh^2{x}} \ dx=\tanh{x}+C$ & $x \in (-\infty;+\infty)$ \\
+        $y=\frac{1}{\sinh^2{x}}$ & $\int \frac{1}{\sinh^2{x}} \ dx=-\cotanh{x}+C$ & $x \in (-\infty;0) \cup (0;+\infty)$ \\
+        \hline
+    \end{tabular}
+    \caption{Vzorce pro neurčité integrály elementárních funkcí}
+    \label{table:1}
+\end{table}
+
+\textbf{Příklady neurčitých integrálů}
+
+\begin{enumerate}
+    \item $\int \left(x^3-6x^2+5x-4\right) \ dx=\int x^3 \ dx-6 \int x^2+5 \int x \ dx-4 \int \ dx=\frac{x^4}{4}-6 \cdot \frac{x^3}{3}+5 \cdot \frac{x^2}{2}-4x+C=$
+
+    $\frac{x^4}{4}-2x^3+\frac{5x^2}{2}-4x+C; x \in (-\infty;+\infty)$
+
+    \item $\int \left(2-\sqrt{x}\right)^2 \ dx=\int \left(4-4\sqrt{x}+x\right) \ dx=4\int \ dx-4\int x^{\frac{1}{2}}+\int x \ dx=4x-4 \cdot \frac{x^{\frac{3}{2}}}{\frac{3}{2}}+\frac{x^2}{2}+C=$
+
+    $4x-\frac{8}{3}x\sqrt{x}+\frac{1}{2}x^2+C; x \in \left<0;+\infty\right)$
+
+    \item $\int \left(\frac{1}{x^2}-\frac{4}{\sqrt[3]{x^2}}\right) \ dx=\int \left(x^{-2}-4x^{\frac{2}{3}}\right) \ dx=\frac{x^{-1}}{-1}-4 \cdot \frac{x^{\frac{1}{3}}}{\frac{1}{3}}+C=$
+
+    $-\frac{1}{x}-12\sqrt[3]{x}+C; x \in (o;+\infty)$
+\end{enumerate}
+
+\section{Určitý integrál}
+
+Mějme danou funkci $f$ spojitou na intervalu $\left<a;b\right>$.
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item Interval $\left<a;b\right>$ \textit{rozdělíme na n částí takovými dělícími body} $x_i (i=0,1,2,...,n)$, že $a=x_0<x_1<x_2<...<x_{n-1}<x_n=b$. 
+
+    \vspace{-6pt}
+    Získanou množinu dílčích intervalů $\left<x_0;x_1\right>,\left<x_1;x_2\right>,...,\left<x_{n-1};x_n\right>$ nazýváme \textbf{dělením intervalu} $\left<a;b\right>$ a značíme $\mathbf{D}$.
+
+    \vspace{-6pt}
+    \item V každém $i$-tém intervalu dělení $\mathbf{D}$ vezmeme nejmenší funkční hodnotu (globální minimum) funkce $f$, označíme ji $m_i$, a největší funkční hodnotu (globální maximum) funkce $f$, označíme $M_i$.
+
+    \vspace{-6pt}
+    \item Utvoříme tzv. \textbf{dolní integrální součet}
+
+    $s_n(\mathbf{D},f)=m_1(x_1-x_0)+m_2(x_2-x_1)+...+m_n(x_n-x_{n-1})=\sum_{i=1}^{n} m_i(x_i-x_{i-1})$
+    
+    a tzv. \textbf{horní integrální součet}
+
+    $S_n(\mathbf{D},f)=M_1(x_1-x_0)+M_2(x_2-x_1)+...+M_n(x_n-x_{n-1})=\sum_{i=1}^{n} M_i(x_i-x_{i-1})$
+\end{enumerate}
+\vspace{-8pt}
+
+Lze dokázat \textit{větu}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[V.1.] Je-li funkce $f$ spojitá v každém bodě intervalu $\left<a;b\right>$, pak existuje právě jedno číslo $I$ takové, že platí
+
+    $s_n(\mathbf{D},f) \leq I \leq S_n(\mathbf{D},f)$
+
+    pro libovolné dělení $\mathbf{D}$ intervalu $\left<a;b\right>$.
+\end{enumerate}
+\vspace{-8pt}
+
+\begin{tikzpicture}
+    % Dolní integrální součet
+    \begin{scope}[scale=0.65]
+        \draw[->] (-0.5,0) -- (7,0) node[below] {$x$}; % osa x
+        \draw[->] (0,-0.5) -- (0,5) node[left] {$y$}; % osa y
+        
+        % Funkce y = (sin(0.7x + 1))/1.2 + 0.35x + 1.8
+        \draw[black, thick, domain=0:7, samples=100] plot (\x, {sin(deg(0.7 * \x + 1)) / 1.2 + 0.35 * \x + 1.8});
+        
+        % Obdélníky pro dolní součet
+        \foreach \i in {0, 1, 2, 3, 4, 5, 6} {
+            \draw[thick, fill=blue, opacity=0.3] (\i,0) rectangle (\i+1,{sin(deg(0.7 * \i + 1)) / 1.2 + 0.35 * \i + 1.8});
+        }
+
+        \node at (3.5,-1) {Dolní integrální součet};
+    \end{scope}
+    
+    % Horní integrální součet
+    \begin{scope}[xshift=8cm, scale=0.65]
+        \draw[->] (-0.5,0) -- (7,0) node[below] {$x$}; % osa x
+        \draw[->] (0,-0.5) -- (0,5) node[left] {$y$}; % osa y
+        
+        % Funkce y = (sin(0.7x + 1))/1.2 + 0.35x + 1.8
+        \draw[black, thick, domain=0:7, samples=100] plot (\x, {sin(deg(0.7 * \x + 1)) / 1.2 + 0.35 * \x + 1.8});
+        
+        % Obdélníky pro horní součet
+        \foreach \i in {0, 1, 2, 3, 4, 5, 6} {
+            \draw[thick, fill=blue, opacity=0.3] (\i,0) rectangle (\i+1,{sin(deg(0.7 * (\i+1) + 1)) / 1.2 + 0.35 * (\i+1) + 1.8});
+        }
+
+        \node at (3.5,-1) {Horní integrální součet};
+    \end{scope}
+
+\end{tikzpicture}
+
+\color{blue}
+Číslo $I$ z věty V.1 je zřejmě společnou limitou posloupnosti dolních integrálních součtů $\left[s_n(\mathbf{D},f)\right]_{n=1}^{\infty}$ a posloupnosti horních integrálních součtů $\left[S_n(\mathbf{D},f)\right]_{n=1}^{\infty}$:
+
+\[I=\lim_{n \to \infty} s_n(\mathbf{D},f)=\lim_{n \to \infty} S_n(\mathbf{D},f)\]
+
+Nazývá se \textbf{určitý integrál funkce $f$ od $a$ do $b$} a značí se $I=\int_{a}^{b} f(x) \ dx$
+
+\color{black}
+Intervalu $\left<a;b\right>$ se říká \textbf{integrační obor}, číslům $a,b$ po řadě \textbf{dolní a horní mez určitého integrálu}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.7]
+
+      % Axis
+    \draw[->] (0,0) -- (8,0) node[right] {$x$};
+    \draw[->] (0,0) -- (0,6) node[above] {$y$};
+
+      % Plot the funciton
+    \draw[blue, thick, domain=0:7, samples=100] plot (\x, {sin(deg(0.9 * \x + 1)) + 0.35 * \x + 1.8});
+ 
+      % Fill the area under the function
+    \fill[blue, opacity=0.3] (1.8,0.01) -- plot[domain=1.8:6, samples=100] (\x, {sin(deg(0.9 * \x + 1)) + 0.35 * \x + 1.8}) -- (6,0.01) -- cycle;
+
+      % Point a
+    \draw[black, fill=black] (1.8,0) circle (0.5pt) node[below, black] {$a$}; 
+
+     % Line a to f(x)
+    \draw[-] (1.8,0) -- (1.8,2.95);
+
+     % Point b
+    \draw[black, fill=black] (6,0) circle (0.5pt) node[below, black] {$b$};
+  
+     % Line b to f(x)
+    \draw[-] (6,0) -- (6,4);
+
+    \node at (4,-1) {Obsah křivočarého lichoběžníku};
+\end{tikzpicture}
+\end{figure}
+
+\begin{enumerate}
+    \item[V.2.] \textbf{Základní věta integrálního počtu}
+    
+    \vspace{-6pt}
+    Nechť $f$ je funkce spojitá na intervalu $\left<a;b\right>$ a nechť $F$ je funkce k ní primitivní na $\left(a;b\right)$, tj. $F'(x)=f(x)$ pro každé $x \in \left(a;b\right)$, která je spojitá na $\left<a;b\right>$. Pak existuje určitý integrál $\int_{a}^{b} f(x) \ dx$ a platí
+
+    \vspace{-5pt}
+    \[\int_{a}^{b} f(x) \ dx=F(b)-F(a)=\left[F(x)\right]_{a}^{b}\]
+
+    Toto je tzv. \textbf{Newtonův-Leibnizův vzorec}.
+
+    \vspace{-6pt}
+    \item[V.3.] Je-li $f$ funkce spojitý na intervalu $\left<a;b\right>$ a $k$ je libovolné reálné číslo, pak platí
+
+    $\int_{a}^{b} kf(x) \ dx=k\int_{a}^{b} f(x) \ dx$
+
+    \vspace{-6pt}
+    \item[V.4.] Jsou-li $f$ a $g$ funkce spojité na $\left<a;b\right>$, pak platí
+
+    $\int_{a}^{b} \left[f(x)+g(x)\right] \ dx=\int_{a}^{b} f(x) \ dx + \int_{a}^{b} g(x) \ dx$
+\end{enumerate}
+
+\textbf{Příklady určitých integrálů}
+
+\begin{enumerate}
+    \item $\int_{-1}^{3} 3x \ dx=\left[x^3\right]_{-1}^{3}=2^3-(-1)^3=9$
+
+    \item $\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} \cos^2{\frac{x}{2}} \ dx=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} \frac{1}{2}(1+\cos{x}) \ dx=\left[\frac{1}{2}x-\frac{1}{2}\sin{x}\right]_{-\frac{\pi}{2}}^{\frac{\pi}{2}}=\frac{\pi}{4}+\frac{1}{2}\sin{\frac{\pi}{2}}+\frac{\pi}{4}-\frac{1}{2}\sin{-\frac{\pi}{2}}=\frac{\pi}{2}+\frac{1}{2}+\frac{1}{2}=\frac{\pi}{2}+1$
+\end{enumerate}
+
+\textbf{Geometrické aplikace určitého integrálu}
+
+\textit{Obsah rovinného obrazce} složeného z křivočarých lichoběžníků lze určit na základě geometrického významu určitého integrálu nezáporné spojité funkce $f$ na intervalu $\left<a;b\right>$. Podle něho obsah $S$ křivočarého lichoběžníku je $S=\int_{a}^{b} f(x) \ dx$. Obsah v následujícím křivočarém lichoběžníku je $S=\int_{a}^{b} \left|f(x)\right| \ dx=-\int_{a}^{b} f(x) \ dx$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.9]
+    % Definice bodů a a b
+    \def\a{0.5}
+    \def\b{3.5}
+    
+    % Osy
+    \draw[->] (-0.5,0) -- (4,0) node[below] {$x$}; % osa x
+    \draw[->] (0,-3.5) -- (0,1) node[left] {$y$}; % osa y
+    
+    % Funkce y = 0.2x^2 - 3
+    \draw[black, thick, domain=0:3.8, samples=100] plot (\x, {0.2*\x*\x - 3});
+    
+    % Vyplněná oblast pod křivkou od a do b
+    \fill[blue, opacity=0.3] (\a,0) -- plot[domain=\a:\b, samples=100] (\x, {0.2*\x*\x - 3}) -- (\b,0) -- cycle;
+    
+    % Svislé čáry na x=a a x=b
+    \draw[-] (\a,0) -- (\a,{0.2*\a*\a - 3});
+    \draw[-] (\b,0) -- (\b,{0.2*\b*\b - 3});
+    
+    % Popisky a a b na ose x
+    \node at (\a, 0) [above] {$a$};
+    \node at (\b, 0) [above] {$b$};
+\end{tikzpicture}
+\end{figure}
+
+\textbf{Příklad geometrických aplikací určitého integrálu}
+
+Vypočítejte obsah obrazce ohraničeného grafy funkcí: $f:y=2-x^2, \ g:y=x$.
+
+Nejprve určíme $x$-ové souřadnice průsečíků grafů $f,g$ řešením soustavy rovnic
+
+\begin{align*}
+    y&=2-x^2 \\
+    y&=x
+\end{align*}
+
+Dostáváme $x_1=-2, x_2=1$, což jsou po řadě integrační meze $a,b$ při výpočtu určitého integrálu vyjadřujícího obsah hledaného obrazce:
+
+$S=\int_{-2}^{1} \left[\left(2-x^2\right)-x\right] \ dx=\left[2x-\frac{x^3}{3}-\frac{x^2}{2}\right]_{-2}^{1}=\left(2-\frac{1}{3}-\frac{1}{2}\right)-\left(-4+\frac{8}{3}-2\right)=\frac{9}{2}$
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8]
+    % Definice funkcí
+    \def\fx{2 - \x*\x} % Funkce f(x) = 2 - x^2
+    \def\gx{\x}        % Funkce g(x) = x
+    
+    % Nalezení průsečíků (řešíme rovnice 2-x^2 = x)
+    \def\a{-2} % Průsečík vlevo
+    \def\b{1}  % Průsečík vpravo
+    
+    % Osy
+    \draw[->] (-2.5,0) -- (2.5,0) node[below] {$x$}; % osa x
+    \draw[->] (0,-2.5) -- (0,2.5) node[left] {$y$}; % osa y
+    
+    % Funkce f(x) = 2 - x^2
+    \draw[blue, thick, domain=-2.1:2.1, samples=100] plot (\x, {\fx}) node[below right] {$y = 2 - x^2$};
+    
+    % Funkce g(x) = x
+    \draw[blue, thick, domain=-2.2:2, samples=100] plot (\x, {\gx}) node[above right] {$y = x$};
+    
+    % Vyplněná oblast mezi funkcemi
+    \fill[blue, opacity=0.3] plot[domain=\a:\b, samples=100] (\x, {\fx}) -- plot[domain=\b:\a, samples=100] (\x, {\gx}) -- cycle;
+    
+    % Svislé čáry na průsečících
+    \draw[dashed] (\a,0) -- (\a,-2);
+    \draw[dashed] (\b,0) -- (\b,1);
+    
+    % Popisky průsečíků
+    \node at (\a, 0) [above] {$x_1$};
+    \node at (\b, -0.3) {$x_2$};
+
+\end{tikzpicture}
+\end{figure}
+
+\end{document}

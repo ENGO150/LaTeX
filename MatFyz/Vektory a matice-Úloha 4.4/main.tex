@@ -1,0 +1,80 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice-Úloha 4.4
+
+\section*{Výpočet determinantů matic \( A \), \( B \), a \( C \)}
+
+\subsection*{Matice \( A \)}
+
+Matice \( A \) je diagonální matice tvaru:
+
+\[
+A =
+\begin{pmatrix}
+1 & 0 & 0 & 0 & 0 \\
+0 & 7 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 & 0 \\
+0 & 0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 0 & 1
+\end{pmatrix}.
+\]
+
+Determinant diagonální matice je součin prvků na hlavní diagonále. Pro matici \( A \) tedy platí:
+
+\[
+\det(A) = 1 \cdot 7 \cdot 1 \cdot 1 \cdot 1 = 7.
+\]
+
+\subsection*{Matice \( B \)}
+
+Matice \( B \) je horní trojúhelníková matice tvaru:
+
+\[
+B =
+\begin{pmatrix}
+1 & 0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 & 0 \\
+0 & 8 & 0 & 1 & 0 \\
+0 & 0 & 0 & 0 & 1
+\end{pmatrix}.
+\]
+
+Pro horní trojúhelníkové matice platí, že determinant je součin prvků na hlavní diagonále. Pro matici \( B \) tedy platí:
+
+\[
+\det(B) = 1 \cdot 1 \cdot 1 \cdot 1 \cdot 1 = 1.
+\]
+
+\subsection*{Matice \( C \)}
+
+Matice \( C \) je komplikovanější, ale není trojúhelníková ani diagonální. Můžeme použít permutaci řádků (nebo počítat determinant přímo pomocí Laplaceova rozvoje). Matice \( C \) je:
+
+\[
+C =
+\begin{pmatrix}
+1 & 0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 1 \\
+0 & 0 & 0 & 1 & 0 \\
+0 & 0 & 1 & 0 & 0
+\end{pmatrix}.
+\]
+
+Matice \( C \) je permutační matice. Permutační matice mění pořadí řádků nebo sloupců a determinant takové matice je roven \( \pm 1 \) v závislosti na počtu záměn.
+
+Proto pro matici \( C \) platí:
+
+\[
+\det(C) = -1,
+\]
+
+protože matice \( C \) vyžaduje lichý počet výměn (záměn řádků) k dosažení identity.
+
+\end{document}

@@ -1,0 +1,87 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+Vektory a matice - Úloha 1.5
+
+Abychom našli pro vektory $\binom{-7}{4}$ a $\binom{9}{5}$ matici lineární transformace, aby nám vyšel vektor $\binom{5}{-3}$ a $\binom{-4}{2}$ respektive. Můžeme to zapsat jako rovnici $A \cdot \binom{-7}{4}=\binom{5}{-3}$ a $A \cdot \binom{9}{-5}=\binom{-4}{2}$, kdy $A$ je matice o rozměrech $2 \times 2$, se čtyrmi neznámými např. $a,b,c,d$. Dostáváme rovnici $\begin{bmatrix}
+    a & b \\
+    c & d \\
+\end{bmatrix}
+\cdot
+\begin{pmatrix}
+    -7 \\
+    4 \\
+\end{pmatrix}
+=
+\begin{pmatrix}
+    5 \\
+    -3 \\
+\end{pmatrix}$ a $\begin{bmatrix}
+    a & b \\
+    c & d \\
+\end{bmatrix}
+\cdot
+\begin{pmatrix}
+    9 \\
+    -5 \\
+\end{pmatrix}
+=
+\begin{pmatrix}
+    -4 \\
+    2 \\
+\end{pmatrix}
+$ respektive.  Když vynásobíme matici $A$ s původními vektory dostáváme dvě soustavy rovnic:
+
+\vspace{-20pt}
+\begin{align*}
+\centering
+    -7a+4b&=5 \\
+    -7c+4d&=-3 \\
+\end{align*}
+
+\vspace{-40pt}
+\begin{align*}
+\centering
+    9a-5b&=-4 \\
+    9c-5d&=2 \\
+\end{align*}
+\vspace{-30pt}
+
+Nejdříve vyřešíme první soustavu rovnic pro neznámé $a, b$. Máme soustavu rovnic:
+
+\vspace{-20pt}
+\begin{align*}
+\centering
+    -7a+4b&=5 \\
+    9a-5b&=-4 \\
+\end{align*}
+\vspace{-30pt}
+
+Vynásobíme první rovnici pěti a druhou čtyřmi, abychom eliminovali $b$. Dostaneme, že první rovnice bude $-35a+20b=25$ a druhá rovnice bude $36a-20b=-16$. Sečteme obě rovnice a dostaneme, že $-35a+36a=25+(-16) \rightarrow a=9$. Následně dosadíme zpátky do první rovnice za $a=9$ a vyjde nám, že $-7 \cdot (9)=4b=5$ což nám vychází, že $b=17$.
+
+Stejný postup uplatníme pro druhou soustavu rovnic pro neznámé $c,d$. Znovu můžeme vynásobit první rovnici pěti a druhou čtyřmi, abychom eliminovali $d$ a dostaneme:
+
+\vspace{-20pt}
+\begin{align*}
+\centering
+    -35c+20d&=-15 \\
+    36c-20d&=8 \\
+\end{align*}
+\vspace{-30pt}
+
+Znovu sečteme obě rovnice a dostaneme, že $c=-7$, a že $d=-13$. 
+
+Takže výsledná matice $A$ je rovna $\begin{bmatrix}
+    9 & 17 \\
+    -7 & -13 \\
+\end{bmatrix}$.
+
+
+
+
+
+\end{document}

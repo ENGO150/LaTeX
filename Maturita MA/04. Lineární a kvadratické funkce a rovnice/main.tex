@@ -1,0 +1,234 @@
+\documentclass{article}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\usepackage[textwidth=15cm, textheight=25cm]{geometry} %edditing the width of the text
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+\usetikzlibrary{positioning} %when drawing diagrams needed for location positioning
+\usepackage{pgfplots} %drawing graphs
+\pgfplotsset{compat=1.18}
+
+\usepackage{tocloft}
+\usepackage{caption}
+\setlength{\intextsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\textfloatsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\abovecaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a popiskem
+\setlength{\belowcaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a textem
+
+\title{Maturitní otázka: 04. Lineární a kvadratické funkce a rovnice}
+\author{Rémi Petit}
+
+\begin{document}
+\maketitle
+
+
+\renewcommand{\contentsname}{}
+\tableofcontents
+
+\section{Funkce}
+
+\subsection{Lineární funkce}
+
+\color{blue}
+\textbf{Lineární funkcí} nazýváme každou funkci
+
+\vspace{-20pt}
+\begin{align*}
+    f:y=ax+b, \ D(f)=\mathbb{R}
+\end{align*}
+\vspace{-20pt}
+
+Speciálně: Je-li $a\neq0,b=0$, pak se lineární funkce říká \textbf{přímá úměrnost}. Je-li $a=0$, jde o \textbf{konstantní funkci}.
+
+\color{black}
+\textit{Grafem každé lineární funkce je} \textbf{přímka}, která je různoběžná s osou $y$. Je-li $a=0$, je to rovnoběžka s osou $x$; k jejímu určení stačí tedy bod $[0; b]$. Je-li $a \neq 0$, je grafem lineární funkce různoběžka s osou $x$; určena je dvěma různými body $[x_1;ax_1+b], [x_2;ax_2+b]$, kde $x_1$ a $x_2\neq x_1$ volíme libovolně; výhodné je volit $x_1=0$ a $x_2=-\frac{b}{a}$, dostáváme tak průsečíky s osami $y$ a $x$.
+
+\textbf{Vlastnosti lineárních funckí}
+
+\begin{center}
+\begin{tabular}{|p{4.5cm}|p{4.5cm}|p{4.5cm}|}
+
+\hline
+$a = 0$ & $a > 0$ & $a < 0$ \\
+\hline
+
+\centering % Grafy
+\begin{tikzpicture}
+    \draw[->] (-2, 0) -- (2, 0) node[below] {$x$};
+    \draw[->] (0, -2) -- (0, 2) node[left] {$y$};
+    \draw[blue, thick] (-1.8, 1) -- (1.8, 1);
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+    \draw[->] (-2, 0) -- (2, 0) node[below] {$x$};
+    \draw[->] (0, -2) -- (0, 2) node[left] {$y$};
+    \draw[blue, thick] (-2,-0.5) -- (0.5,2);
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+    \draw[->] (-2, 0) -- (2, 0) node[below] {$x$};
+    \draw[->] (0, -2) -- (0, 2) node[left] {$y$};
+    \draw[blue, thick] (-0.5, 2) -- (2, -0.5);
+\end{tikzpicture}
+\\
+
+\hline
+$D(f)=\mathbb{R}, H(f)=\{b\}$ & $D(f)=\mathbb{R}, H(f)=\mathbb{R}$ & $D(f)=\mathbb{R}, H(f)=\mathbb{R}$ \\
+\hline
+
+Je omezená. Je nerostoucí a neklesající, není prostá. V každém $x\in\mathbb{R}$ má maximum a minimum. &
+Není ani shora, ani zdola omezená. Je rostoucí, a tedy prostá. Nemá maximum ani minimum. &
+Není ani shora, ani zdola omezená. Je klesající, a tedy prostá. Nemá maximum ani minimum. \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Kvadratické funkce}
+
+\color{blue}
+\textbf{Kvadratickou funkcí} nazýváme každou funkci
+
+\vspace{-20pt}
+\begin{align*}
+    f:y=ax^2+bx+c, \ a\neq0, \ D(f)=\mathbb{R}.
+\end{align*}
+\vspace{-20pt}
+
+Položíme-li $a=1,b=c=0$, dostáváme nejjednodušší kvadratickou funkci $f:y=x^2$, která se někdy nazývá \textbf{základní kvadratická funkce}.
+
+\color{black}
+\textit{Grafem každé kvadratické funkce} je křivka zvaná \textbf{parabola}, která je souměrná podle osy $o$ rovnoběžné s osou $y$. Průsečíku osy $o$ s parabolou se říká \textbf{vrchol paraboly} a přímce $v\perp o$, jež prochází vrcholem paraboly, říkáme \textbf{vrcholová tečna paraboly}.
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item[a)] Grafem funkce $f_1:y=ax^2$ je parabola s vrcholem v počátku $O$. Je-li $a>0$, leží všechny ostatní body grafu nad osou $x$, je-li $a<0$, leží pod osou $x$.
+    \vspace{-8pt}
+    \item[b)] Grafem funkce $f_2:y=ax^2+c$ je parabola, která vznikne z paraboly, jež je grafem funkce $f_1:y=ax^2$, posunutím převádějícím vrchol $[0;0]$ do vrcholu $[0;c]$ grafu funkce $f_2$.
+    \vspace{-8pt}
+    \item[c)] Grafem funkce $f_3:y=a\left(x-x_0\right)^2$ je parabola, která vznikne z grafu funkce $f_1:y=ax^2$ posunutím převádějícím vrchol $[0;0]$ této paraboly do vrcholu $[x_0;0]$ grafu funkce $f_3$
+    \vspace{-8pt}
+    \item[d)] Grafem funkce $f:y=ax^2+bx+c$ je parabola, kterou lze získat z grafu funkce $f_1$. Nejprve kvadratický trojčlen $ax^2+bx+c$ doplníme na "úplný čtverec":
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{-20pt}
+\begin{align*}
+    ax^2+bx+c=a\left(x^2+\frac{b}{a}x\right)+c=a\left(x+\frac{b}{2a}\right)^2+\left(c-\frac{b^2}{4a}\right)
+\end{align*}
+\vspace{-20pt}
+
+\begin{itemize}
+    \item[] užitím této úpravy lze přepsat funkční předpis funkce $f$ ve tvaru
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{-20pt}
+\begin{align*}
+    y=a\left(x-x_0\right)^2+y_0, \ \text{kde} \ x_0=-\frac{b}{2a}, y_0=c-\frac{b^2}{4a}.
+\end{align*}
+\vspace{-20pt}
+
+\begin{itemize}
+    \item[] Z toho a podle odstavce $b), c)$ plyne, že graf kvadratické funkce $f$ dostaneme, jestliže graf funkce $f_1:ax^2$ posuneme nejprve tak, že počátek $[0;0]$, tj. vrchol grafu funkce $f_1$ přejde do vrcholu $[x_0;0]$ grafu funkce $f_3:y=a\left(x-x_0\right)^2$, a pak tento graf posuneme tak, že jeho vrchol přejde do vrcholu $[x_0;y_0]=\left[-\frac{b}{2a};c-\frac{b^2}{4a}\right]$ grafu funkce $f$. Podle hodnot $a,b,c$ můžeme ležet vrchol v obou příkladech buď pod osou $x$, nebo nad osou $x$, anebo na ose $x$. Průsečík grafu funkce $f$ s osou $y$ je bod $[0;c]$.
+    \vspace{-8pt}
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{|p{6cm}|p{6cm}|}
+
+\hline
+$a > 0$ & $a < 0$ \\
+\hline
+
+\centering % Grafy
+\begin{tikzpicture}
+    \draw[->] (-2, 0) -- (2, 0) node[below] {$x$};
+    \draw[->] (-1, -2) -- (-1, 2) node[left] {$y$};
+    \draw[blue, thick, domain=-1.15:1.15, samples=100] plot (\x, 2*\x*\x-1);
+    \draw[dashed] (0, -1) -- (0, 0) node[above] {$-\frac{b}{2a}$};
+    \draw[dashed] (0, -1) -- (-1, -1) node[left] {$c-\frac{b^2}{4a}$};
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+    \draw[->] (-2, 0) -- (2, 0) node[below] {$x$};
+    \draw[->] (-1, -2) -- (-1, 2) node[left] {$y$};
+    \draw[blue, thick, domain=-1.15:1.15, samples=100] plot (\x, -2*\x*\x+1);
+    \draw[dashed] (0, 0) -- (0, 1) node[above] {$-\frac{b}{2a}$};
+    \draw[dashed] (0, 1) -- (-1, 1) node[left] {$c-\frac{b^2}{4a}$};
+\end{tikzpicture}
+\\
+
+\hline
+$D(f)=\mathbb{R}, H(f)=\left<c-\frac{b^2}{4a};+\infty\right)$ & $D(f)=\mathbb{R}, H(f)=\left(-\infty;c-\frac{b^2}{4a}\right>$ \\
+\hline
+
+Je zdola omezená, není shora omezená. Je rostoucí v $\left<-\frac{b}{2a};+\infty\right)$. Je klesající $\left(-\infty;-\frac{b}{2a}\right>$. V bodě $x_0=-\frac{b}{2a}$ má ostré minimum $y_0=c-\frac{b}{2a}$. &
+Je shora omezená, není zdola omezená. Je rostoucí v $\left(-\infty;-\frac{b}{2a}\right>$. Je klesající v $\left<-\frac{b}{2a};+\infty\right)$. V bodě $x_0=-\frac{b}{2a}$ má ostré maximum $y_0=c-\frac{b^2}{4a}$. \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Rovnice}
+\subsection{Lineární rovnice}
+
+\color{blue}
+\textbf{Lineární rovnicí} s neznámou $x$ nazýváme každou rovnici tvaru
+
+\vspace{-20pt}
+\begin{align*}
+    ax+b=0,
+\end{align*}
+\vspace{-20pt}
+
+kde $a,b$ jsou libovolná reálná nebo komplexní čísla.
+
+\color{black}
+Pro řešení lineární rovnice $ax+b=0$ v oboru $\mathbb{R}$, resp. $\mathbb{C}$ mohou nastat právě tyto tři případy:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item[a)] Je-li $a\neq0$, je ekvivalentní s rovnicí $ax=-b$, takže má \textit{právě jeden kořen} $x=-\frac{b}{a}$.
+    \vspace{-8pt}
+    \item[b)] Je-li $a=b=0$, má \textit{nekonečně mnoho řešení}: jejím kořenem je každé reálné číslo.
+    \vspace{-8pt}
+    \item[c)] Je-li $a=0, b\neq0$, nemá \textit{žádné řešení}.
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Příklady řešení lineárních rovnic}
+
+Řešte rovnici s neznámou $x\in \mathbb{R}$: $5-\frac{x}{3}=2.5-\frac{3x+1}{12}$.
+
+\vspace{-15pt}
+\begin{align*}
+    5-\frac{x}{3}&=2.5-\frac{3x+1}{12} \ / \cdot 12 \\\
+    60-4x&=30-3x-1 \ / \ -60+3x \\
+    -x&=-31 \\
+    x&=31
+\end{align*}
+\vspace{-20pt}
+
+\textbf{Lineární rovnice s parametry}
+
+Řešte rovnici $\frac{x+p}{p}=px-1$ s neznámou $x\in\mathbb{R}$ a s parametrem $p\in\mathbb{R} \backslash \{0\}$.
+
+Pomocí základních úprav dostáváme:
+
+\begin{align*}
+    \frac{x+p}{p}=px-1
+\end{align*}
+
+
+
+
+
+
+
+\end{document}

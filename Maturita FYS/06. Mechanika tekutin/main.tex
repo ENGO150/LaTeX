@@ -1,0 +1,306 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+
+\begin{document}
+
+\section*{06. Mechanika tekutin}
+
+\textbf{Základní pojmy}
+
+\begin{itemize}
+    \item \textbf{Tekutina} – cokoliv, co je schopno přelévání (tedy kapalina nebo plyn). Nemá pevnou polohu části.
+    \item \textbf{Ideální kapalina} – nestlačitelná (má tedy konstantní hustotu), dokonale tekutá (nulová viskozita – když otočím nádobu, ihned vyteče)
+    \item \textbf{Ideální plyn} – dokonale stlačitelný (teoreticky až na nulový objem), dokonale tekutý
+    \item \textbf{Reálné tekutiny}  - např. při obtékání kladou odpor. My se zprvu budeme zabývat těmi ideálními, pak krátce reálnými.
+    \item \textbf{Hydrostatika} – stojící kapalina 
+    \item \textbf{Hydrodynamika} – pohybující se kapalina
+\end{itemize}
+
+\subsection*{Tlak}
+
+Fyzikální veličina, značka $p$, jednotka $Pa$ (Pascal). Pozor, jde o skalární veličinu, nemá tedy směr!
+
+Platí $p=\frac{F}{S}$, kde $F$ je tlaková síla a $S$ plocha, na kterou působí.
+
+\subsection{Pascalův zákon}
+
+Jestliže na kapalinu působí vnější tlaková síla, pak tlak v každém místě kapaliny vzroste o stejnou hodnotu. Tlak se tedy nikde "neztrácí“. Je to dáno nestlačitelností kapalin – částice se vinou tlakové síly rovnoměrně přesunou.
+
+Tlaková síla (ne tlak!) je navíc v každém místě kolmá na stěnu nádoby. Viz obrázek – dolů i šikmo nahoru to teče z děr stejně.
+
+Využití: Hydraulický zvedák, lis.
+
+Platí $p=konst$, tedy $\frac{F_1}{S_1}=\frac{F_2}{S_2}$. Na větší píst působí tedy mnohem větší síla.
+
+Ten píst se ovšem o hodně méně posune, proto pokles pístu 1 (označme si ho např. $h_1$) je o menší než vzestup pístu 2 ($h_2$).
+
+Platí tedy $F_1\cdot h_1 = F_2\cdot h_2$ (de facto jde o práci obou sil – součin síly a dráhy).
+
+\begin{center}
+    \includegraphics[scale=0.8]{Foto/pascal_zak.png}
+\end{center}
+
+\subsection*{Hydrostatická tlaková síla}
+
+Jedná se o sílu, která je dána tíhou kapaliny, nacházející se nad daným bodem. Tíha kapaliny je v homogenním gravitačním poli rovna $m\cdot g=\rho\cdot V\cdot g$ ($\rho$ je hustota kapaliny a $V$ její objem). 
+
+Objem kapaliny nad daným místem je pak obsah podstavy násobený výškou (a je jedno, jestli tam kapalina v celé výšce opravdu fyzicky je nebo není, viz tzv. hydrodynamické paraxodon), tedy $V=S\cdot h$
+
+Vzorec pro tlakovou sílu je tedy $F_h=S\cdot h\cdot\rho\cdot g$. 
+
+Síla působí vždy kolmo na stěnu (podstavu) – je stejně velká ve stejné hloubce (nezávisle na tom, zda to je dolů, do strany nebo dokonce nahoru – vyplývá to z Pascalova zákona)
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/hydro_tlak.png}
+\end{center}
+
+\subsection*{Hydrostatický tlak}
+
+Je tlak ekvivalentní hydrostatické tlakové síle. Platí $p_h=\frac{F_h}{S}$, obsah se tedy zkrátí a je výsledný vzorec: $p_h=h\cdot\rho\cdot g$
+
+\subsection*{Hydrostatické paradoxon}
+
+Tlaková síla nezávisí na tvaru nádoby a tedy na množství kapaliny, které se fyzicky nad danou podstavou nachází, ale jen na ploše dna a výšce.
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/paradoxon.png}
+\end{center}
+
+\subsection*{Atmosférický tlak}
+
+Pro atmosférický tlak neplatí konstantní hustota, takže jej nelze určit jednoduše vynásobením hustoty vzduchu a jeho výšky. Hustota je totiž přímo úměrná tlaku (viz stavová rovnice plynu), tlak se řídí exponenciální barometrickou rovnicí (viz též graf). 
+
+\[p=p_0e^{-\frac{\rho_0g\Delta h}{p_0}}\]
+
+Přičemž $\rho_0$ je hustota vzduchu a $p_0$ je normální atmosférický tlak na hladině moře. Ten odpovídá 101 325 $Pa$ (např. v Prachaticích už je to ale jen kolem 94 000 $Pa$). Na jeden $m^2$ tedy tlačí asi 10 tun vzduchu.
+
+$\Delta h$ je rozdíl nadmořských výšek (oproti hladině moře je to tedy přímo nadmořská výška)
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/atm_tlak.png}
+\end{center}
+
+Kromě Pascalů se pro atmosférický tlak používají ještě další jednotky: 
+
+$mm\ Hg$ (torry), vychází z Torriceliho pokusu, který vedl k objevu atmosférického tlaku.
+
+760 mm Hg = 760 torrů = 101 325 Pa
+
+bar, 1 bar = 105 Pa, tedy jeden milibar (mbar) = 100 Pa
+
+atmosféra, 1 atm = 101 325 Pa, přibližně tedy je 1 atm = 1 bar.
+
+Bary a atmosféry potkáte často v technické praxi (tlak např. v pneumatikách, v Papinově hrnci, v rozvodech plynů a kapalin – ústřední topení, plynovody, horkovody...)
+
+Milibary se dříve používaly v meteorologii. Pak byly nahrazeny stejně velkými hektopascaly (předpona hekto = 100), platí tedy $1\ hPa=1\ mbar=100\ Pa$
+
+\subsection*{Archimédův zákon}
+
+\textbf{Znění zákona}: Těleso ponořené do kapaliny je nadlehčováno odpovídající tíze kapaliny tělesem vytlačené.
+
+\textbf{Zdůvodnění:}
+
+V kapalině je kvádr o výšce $h$ a ploše podstavy $S$ tak, že jeho horní strana se nachází v hloubce $h'$ pod volným povrchem kapaliny a dolní strana v hloubce $h''$ pod povrchem. Hustotu kapaliny označíme jako $\rho_k$. Na těleso působí zespodu hydrostatická tlaková síla $F''=S\cdot h''\cdot\rho_k\cdot g$, shora pak $F'=S\cdot h'\cdot\rho_k\cdot g$. Síly na boční strany se vykompenzují.
+
+Výslednice sil $F_{vz}$ se nazývá vztlaková síla, je vidět, že síla $F''$ je větší než $F'$, takže proto působí vztlaková síla nahoru.
+
+\[F_{vz}=F''-F'=S\cdot h''\cdot\rho_k\cdot g-S\cdot h'\cdot\rho_k\cdot g=S\cdot\left(h''-h'\right)\cdot\rho_k\cdot g=S\cdot h\cdot\rho_k\cdot g=V\cdot\rho_k\cdot g\]
+
+kde $V=S\cdot h$ je objem kvádru
+
+Výsledný vzorec je tedy $F_{vz}=V\cdot\rho_k\cdot g$
+
+\begin{center}
+    \includegraphics[scale=0.7]{Foto/arch_zak.png}
+\end{center}
+
+\subsection*{Plavání těles}
+
+Pro posouzení efektu hydrostatické vztlakové síly je potřeba porovnat sílu vztlakovou (která působí směrem vzhůru a závisí na hustotě kapaliny $F_{vz}=V\cdot\rho_k\cdot g$) a sílu tíhovou (která působí směrem dolů a závisí na hustotě tělesa $F_g=m\cdot g=V\cdot\rho_t\cdot g$)
+
+Je-li $F_{vz}<F_g$, tedy $\rho_k<\rho_t$, hustota tělesa je větší než hustota kapaliny, tíhová síla převládá a těleso klesá ke dnu.
+
+Je-li $F_{vz}=F_g$, tedy $\rho_k=\rho_t$, hustota tělesa je stejná jako hustota kapaliny, celková síla je tedy nulová a těleso se volně vznáší. (Toho využívá např. plankton – volně se vznášející drobné vodní organismy.)
+
+Je-li $F_{vz}>F_g$, tedy  $\rho_k>\rho_t$, hustota tělesa je menší než hustota kapaliny, vztlaková síla převládá a těleso stoupá k hladině. Činí tak do té doby, než se ho část dostane nad hladinu. Na tuto část již vztlaková síla nepůsobí (ale gravitační samozřejmě nadále ano), a tak dojde k rovnováze tak, aby vztlaková síla na ponořenou část byla stejná jako gravitační na celé těleso.
+
+Platí pak tedy, že poměr objemu ponořené části Vp a objemu celého tělesa V je stejný jako poměr hustoty tělesa a hustoty kapaliny.
+
+\[\frac{V_p}{V}=\frac{\rho_t}{\rho_k}\]
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/priklad.png}
+\end{center}
+
+Příklad – má-li těleso hustotu 400 kg/m3 a voda 1.000 kg/m3, bude po ustálení rovnováhy 400 / 1000 = 40 \% tělesa pod vodou a 60 \% nad vodou.
+
+\subsection*{Spojené nádoby}
+
+Na principu Pascalova zákona a hydrostatického tlaku fungují tzv. spojené nádoby. Pokud máte nádoby, které jsou propojené svou spodní částí, vystoupí v obou hladina kapaliny tak vysoko, aby byl stejný hydrostatický tlak. Pokud se jedná o jednu kapalinu, pak je hladina stejně vysoko (obrázek nahoře).
+
+Pokud je ale kapalina \textbf{různé hustoty} (např. nemísitelné kapaliny voda a olej – obrázek uprostřed), vystoupí v různých nádobách do různé výšky tak, aby hydrostatický tlak v těchto nádobách byl stejný.
+
+Platí pak  $h_1\cdot\rho_1\cdot g=h_2\cdot\rho_2\cdot g$
+
+Na principu spojených nádob je založen např. vodovod – vodojem, kam je čerpána voda z vodárny, se nachází vysoko nad vesnicí či městem a odsud teče voda samospádem a vystoupí tak i do nejvyššího patra panelového domu nebo do výše položených nemovitostí, pokud jsou tyto níže než hladina vody ve vodojemu. Stačí jen otočit kohoutkem.
+
+Na tomto principu je založeno i vypouštění vody z akvária. Jeden konec hadice dáte do akvária a v druhém konci vytvoříte (ústy nebo pumpičkou) podtlak, díky kterému se do hadice nasaje voda a ta pak už samovolně vytéká do níže položeného místa, i když musí na začátku téct voda "do kopce“. I zde to bude fungovat do vyrovnání hladin.
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/nadoby.png}
+\end{center}
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/trubka.png}
+\end{center}
+
+
+
+
+\subsection*{Pohyb tekutin}
+
+Pohyb ideální kapaliny popisují dvě základní zákonitosti – rovnice kontinuity a Bernoulliho rovnice.
+
+\subsection*{Rovnice kontinuity}
+
+Jak známo, je ideální kapalina nestlačitelná, takže různými místy musí protéct za určitý časový okamžik vždy stejná nejen hmotnost (to vyplývá ze zákona zachování hmoty), ale i stejný objem. Objem kapaliny proteklý za čas se označuje jako objemový průtok $Q_V$ a jednotkou je $m^3\cdot s^{-1}$ (metr krychlový za sekundu, případně dílčí jednotka $l\cdot s^{-1}$ (litr za sekundu).
+
+Platí pak $Q_V=\frac{\Delta V}{\Delta t}=konst$
+
+Jiná formulace vychází z toho, že objem tělesa se dá vypočítat jako součin obsahu podstavy a délky, za předpokladu, že bereme buď pravidelné těleso (válec, kvádr, hranol), nebo jde o tak malou délku, že se během ní obsah podstavy výrazně nezmění. (Tato úvaha se ve fyzice používá často - jde o tzv. diferenciální počet).
+
+Tedy $\Delta V=S\cdot\Delta h$ a  $Q_V=\frac{\Delta V}{\Delta t}=S\cdot\frac{\Delta h}{\Delta t}=S\cdot v$ 
+
+$\frac{\Delta h}{\Delta t}$ (či diferenciálně zapsáno $\frac{dh}{dt}$) je totiž vlastně dráha za čas, tedy okamžitá rychlost. Alternativní formulace rovnice kontinuity je tedy 
+
+$S\cdot v=konst$, neboli $S_1\cdot v_1=S_2\cdot v_2$
+
+Pokud se zmenší průřez trubice, v níž voda proudí, rychlost se zvýší. Například pokud chcete, aby voda ze zahradní hadice dostříkla dále, pak je potřeba prstem hadici zúžit. Nebo v místech, kde je užší koryto potoka, teče voda rychleji.
+
+\begin{center}
+    \includegraphics[scale=0.8]{Foto/rov_kontin.png}
+\end{center}
+
+\subsection*{Bernoulliho rovnice}
+
+Tato rovnice vychází ze zákona zachování energie pro proudící kapalinu. Mechanická energie může mít tři základní formy. Dvě již znáte:
+
+\textbf{Potenciální energie} - v homogenním poli $E_p=m\cdot g\cdot h$ \textit{(lze předpokládat pro proudící kapalinu, že podmínky homogenního pole budou splněny)}
+
+\textbf{Kinetická energie} - $E_k=\frac{1}{2}\cdot m\cdot v^2$
+
+Třetí (novou) formou je pak \textbf{tlaková energie}. Pokud si uvědomíme, že tlak je síla na plochu, tedy platí $F=p\cdot S$ a práce je pak dána působením síly po určité dráze, tedy $W=F\cdot s$, kombinací těchto vztahů lze zjistit, že $W=p\cdot S\cdot s$. Součinem plochy (zde průřezu trubice) a dráhy (zde délky trubice) je objem, tedy $W=p\cdot V$. A tento vzorec platí i pro tlakovou energii, tedy
+
+\[E_t=p\cdot V\]
+
+\begin{center}
+    \includegraphics[scale=0.4]{Foto/bernou_rov.png}
+\end{center}
+
+Celková mechanická energie je rovna součtem těchto tří, tedy:
+
+\[E=E_p+E_k+E_t=\frac{1}{2}\cdot m\cdot v^2+m\cdot g\cdot h+p\cdot V\]
+
+A je samozřejmě, pokud nedochází k přeměnám na jiné typy energie (nějaké deformace, ohřev apod.) konstantní. Bernoulliho rovnice pak vztahuje tuto energii na jednotkový objem (kapaliny jsou nestlačitelné, tedy objem se nemění), tedy po vydělení $V$ platí:
+
+\[\frac{1}{2}\cdot\rho\cdot v^2+\rho\cdot g\cdot h+p=konst\]
+
+Nebo také $\frac{1}{2}\cdot\rho\cdot v_1^2+\rho\cdot g\cdot h_1+p_1=\frac{1}{2}\cdot\rho\cdot v_2^2+\rho\cdot g\cdot h_2+p_2$
+
+kde parametry s indexem "1“ platí pro jedno místo trubice a s indexem "2“ pro jiné místo.
+
+Jednotlivé členy mají tlakový rozměr (lze zjistit jednoduše z toho třetího, ostatní musí mít stejnou jednotku, jinak by nešly sčítat) a také je podle toho někdy nazýváme.
+
+$\frac{1}{2}\cdot\rho v^2$ - hydrodynamický tlak
+
+$\rho\cdot g\cdot h$ - hydrostatický tlak
+
+$p$ - vnější tlak
+
+Ne vždy se při posuzování Bernoulliho rovnice uplatní všechny tři členy. Je-li trubice vodorovná, není potřeba uvažovat změnu hydrostatického tlaku a pak je:
+
+\[\frac{1}{2}\rho\cdot v^2+p=konst\rightarrow \frac{1}{2}\cdot\rho\cdot v_1^2+p_1=\frac{1}{2}\cdot\rho\cdot v_2^2+p_2\]
+
+Je-li trubice na obou koncích otevřená, pak není potřeba uvažovat vnější tlak (respektive je na obou koncích stejný – roven atmosférickému), pak je:  
+
+\[\frac{1}{2}\rho\cdot v^2+\rho\cdot g\cdot h=konst\rightarrow \frac{1}{2}\cdot\rho\cdot v_1^2+\rho\cdot g\cdot h_1=\frac{1}{2}\cdot\rho\cdot v_2^2+\rho\cdot g\cdot h_2\]
+
+Tímto způsobem lze spočítat např. i rychlost výtoku kapaliny z nádoby.
+
+\subsection*{Obtékání překážky tekutinou}
+
+\textbf{Typy proudění}
+
+Ideální kapalina proudí bez vnitřního tření a ani stěny jí nekladou při proudění žádný odpor, hladce po nich klouže. Taková kapalina má ve všech místech trubice stejnou rychlost. Reálné kapaliny ovšem proudí s větším či menším vnitřním třením a navíc zde hraje přilnavost ke stěnám trubice, proto není rychlost ve všech místech trubice stejná.
+
+Rozlišujeme dva základní typy proudění: laminární a turbulentní
+
+\textbf{Laminární proudění}
+
+Proudnice kloužou jedna po druhé, ale nekříží se, tedy směr pohybu je stále stejný. Vzhledem k přilnavosti kapaliny ke stěnám je nejvyšší rychlost proudění uprostřed trubice.
+
+Typicky takto proudí krev v cévách.
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/laminar_proud.png}
+\end{center}
+
+\textbf{Turbulentní proudění}
+
+Proudnice se kříží, směr pohybu se mění, vytváří se různé zpětné proudy, případně víry. Rychlost proudění v jednotlivých místech je proměnlivá. Vyskytuje se např. u vzdušných proudů, jezů, v místech zúžení trubice (zde na obrázku zúžení krevní cévy).
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/turbul_proud.png}
+\end{center}
+
+\textbf{Odporová síla při obtékání překážek}
+
+Z hlediska relativity pohybu je jedno, jestli se pohybuje překážka a tekutina stojí (např. jízda automobilu za bezvětří), nebo jestli se pohybuje tekutina a překážka stojí (např. kámen v řečišti nebo vítr kolem stromu), případně se pohybuje obojí (např. cyklista jedoucí proti větru). Rychlost je v tomto případě prostě vzájemná rychlost překážky a tekutiny. 
+
+Při nižší rychlosti je obtékání laminární (obrázek vlevo) a pro odporovou sílu platí Stokesův vztah, kdy síla závisí na první mocnině rychlosti. Při vyšší rychlosti je obtékání turbulentní (obrázek vpravo) a pro odporovou sílu platí Newtonův vztah, kdy síla závisí na druhé mocnině rychlosti.
+
+\begin{center}
+    \includegraphics[scale=0.7]{Foto/obtekani.png}
+\end{center}
+
+Stokesův vztah: $F_o=6\pi\eta r v$
+
+Newtonův vztah: $F_o=\frac{1}{2}\cdot C\cdot S\cdot\rho\cdot v^2$
+
+Vysvětlení veličin:
+
+$\eta$ – dynamická viskozita, jednotka $Pa\cdot s$. Určuje, jak moc působí vnitřní tření, třeba malou viskozitu má vodu, větší olej, ještě větší glycerol a největší med
+
+$r$ – efektivní poloměr překážky (pro kouli je to poloměr koule, pro jiné těleso na to existují přepočty)
+
+$v$ – vzájemná rychlost překážky a tekutiny
+
+$C$ – součinitel odporu – podle tvaru překážky (bezrozměrné číslo, viz příklady na obrázku)
+
+$S$ – čelní průřez překážky
+
+$\rho$ – hustota tekutiny
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/odpor_tek.png}
+\end{center}
+
+Jestli je proudění za daných podmínek laminární, nebo turbulentní, se dá usoudit z tzv. Reynoldsova čísla $R_e$.
+
+Je-li hodnota Reynoldsova čísla nižší než cca 1 000, je proudění laminární, je-li vyšší než cca 4 000, pak je turbulentní, hodnoty mezi jsou přechodné.
+
+\end{document}

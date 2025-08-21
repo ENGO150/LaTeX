@@ -1,0 +1,255 @@
+\documentclass{article}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage{pgfplots} %drawing graphs
+\pgfplotsset{compat=1.18}
+\usepackage[rightcaption]{sidecap}
+
+\usepackage{biblatex} %references
+\addbibresource{reference.bib}
+\usepackage{hyperref}
+
+\usepackage{multicol} % for MULTICOLUMNS
+\usepackage[many]{tcolorbox} 
+\setlength\parindent{0pt}   % killing indentation for all the text
+\setstretch{1.3}            % setting line spacing to 1.3
+\setlength\columnsep{0.25in} % setting length of column separator
+\pagestyle{empty}           % setting pagestyle to be empty
+\definecolor{main}{HTML}{83908d}    % setting main color to be used
+\definecolor{sub}{HTML}{cad6d4}     % setting sub color to be used
+\tcbset{
+    sharp corners,
+    colback = white,
+    before skip = 0.2cm,    % add extra space before the box
+    after skip = 0.5cm      % add extra space after the box
+}                           % setting global options for tcolorbox
+\newtcolorbox{fancybox}{
+    colback = sub, 
+    colframe = main, 
+    boxrule = 0pt, 
+    leftrule = 6pt % left rule weight
+}
+
+
+
+\pagestyle{fancy}
+\rhead{Rémi Petit}
+\lhead{Vytvoření vlastní hry v Pythonu}
+\rfoot{\thepage}
+\cfoot{}
+
+\onehalfspacing
+
+\begin{document}
+
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        \vspace*{1cm}
+        
+        \Huge
+        \textbf{Vytvoření vlastní hry v Pythonu}
+
+        \vspace{0.5cm}
+        \LARGE
+        
+        \vspace{1.5cm}
+        
+        \textbf{Rémi Petit} \\
+
+        \includegraphics[scale=0.5]{foto/logo.png}
+
+        \vfill
+        
+        Seminární práce
+        
+        \vspace{0.8cm}
+        
+        \Large
+        Gymnázium Prachatice
+                
+        2024
+        
+    \end{center}
+\end{titlepage}
+
+\newpage
+
+\textbf{Prohlášení}
+
+Prohlašuji, že jsem tuto seminární práci vypracoval/a samostatně pouze s použitím uvedených pramenů.
+
+\newpage
+
+\renewcommand{\contentsname}{Obsah}
+
+\tableofcontents %obsah
+
+\newpage
+
+\section{Úvod}
+
+Tento projekt byl inspirován populární hrou TheoTown a byl vytvořen za účelem vývoje základní simulace městského managementu, ve které si hráč může vyzkoušet řídit vlastní město. Cílem hry je vytvářet a rozšiřovat město umisťo\-váním různých typů tón, jako jsou rezidenční, průmyslové, energetické a vodní zóny, a zároveň spravovat ekonomické aspekty, jako jsou příjmy, výdaje a půjčky.
+
+\subsection{Použité nástroje, technologie a zdroje informací}
+
+Projekt byl vyvíjen v prostředí Visual Studio Code (VSCode) s použitím knihovny PyGame pro tvorbu grafického rozhraní a herní logiky. Hra je kompletně napsána v programovacím jazyce Python.
+
+Důležitými zdroji pro naučení se s Pythonem a PyGame byly subreddity r/Python a r/PyGame. Řešení různých problémů byly využity platformy Stack Overflow a Stack Exchang a Quora.
+
+Další inspirací byly už hotové projekty na GitHubu, které poskytovaly základy pro strukturu mého projektu.
+
+Při implementaci složitějších funkcí (průhlednost mapy a Deque) byl použit nástroj ChatGPT, který pomáhal s debugováním a kontrolou kódu.
+
+Program je možné najít na GitHubu pod tímto odkazem: \url{https://github.com/loloremi8/city_simulator}. Kde je popsáno jak hra funguje.
+
+\newpage
+
+\section{Popis projektu}
+
+Projekt simulátoru stavění města je složen z několika klíčových komponentů, které jsou propojeny, aby nakonec společně vytvořily funkční a hratelné prostředí. Zde jsou uvedeny hlavní části programu a jejich role:
+
+\subsection{Zóny}
+
+\textbf{Rezidenční zóny}: Slouží jako prostor pro obyvatele města. Každá úroveň rezidenční zóny zvyšuje generování příjmu, ale i požadavků pro správné fungování.
+
+\textbf{Průmyslové zóny}: Hlavní funkcí průmyslové zóny je vyšší generování příjmu oproti rezidenčním zónám. Ale spotře\-bovávají více energie a vody, což zvyšuje nároky na správu infrastruktury.
+
+\textbf{Energetické zóny}: Zajišťují elektrickou energii pro město. Existují tři úrovně, přičemž vyšší úroveň znamená vyšší produkce energie i vyšší náklady na údržbu infrastruktury.
+
+\textbf{Vodní zóny}: Zajišťují produkci vody pro město. Podobně jako energetické zóny, mají tři úrovně pro různé produkční hodnoty a nákladní hodnoty.
+
+\subsection{Ekonomika}
+
+\textbf{Příjem}: Každá zóna přispívá k příjmům na základě svého typu a úrovně. Příjmy se generují v pravidelných intervalech, což umožňuje stabilní růst.
+
+\textbf{Výdaje a údržba}: Některé zóny, jako jsou energetické a vodní, mají provozní náklady, které se odečítají od příjmů města. Hráč tak musí zajistit, aby příjmy pokrývaly nejen náklady na nové zóny, ale i provozní náklady stávajících zón.
+
+\textbf{Půjčky}: Pro případ nedostatku financí je hráči k dispozici systém půjček s různými úroky a délkou splácení. Systém je navržen tak, aby motivoval k odpovědnému hospodaření.
+
+\subsection{Potřeby energie a vody}
+
+Každá zóna spotřebovává určitý objem energie a vody na základě své úrovně. Hráč musí zajistit dostatečnou výrobu těchto zdrojů, aby uspokojil potřeby města.
+
+\subsection{Interakce s hráčem a uživatelské rozhraní }
+
+\textbf{Hlavní menu a statistiky}: Hráč má přístup k přehledu financí, statistikám zón a informacím o dostupných půjčkách.
+
+\textbf{Bankovní menu}: Nabízí možnosti půjček, zobrazuje aktuální stav dluhu a splátky.
+
+\textbf{Notifikační systém}: Zobrazuje upozornění na nedostatek zdrojů, jako je voda nebo energie, což hráče informuje o nutnosti zvýšit produkční kapacitu pro město.
+
+\newpage
+
+\section{Popis celého programu}
+
+Projekt městského simulátoru je rozdělen do několika klíčových modulů, přičemž každý modul má specifickou roli. Program hry se skládá ze sedmi hlavních souborů a čtyřech vedlejších, které mají vlastní funkci:
+
+\subsection{Main.py}
+
+Hlavním souborem hry je main.py, kde se nachází hlavní smyčka hry. Jsou zde vyvolávány funkce, které zajišťují správné fungování hry. Následně je zde zavedený systém, který sleduje pohyb myši a následně ho správně převádí na pohyb s mapou, jsou zde definované funkce pro ukládání a načítání hry.
+
+\subsection{Grid.py}
+
+V grid.py je definovaná herní mapa, která se skládá ze dvou vrstev. První, hlavní, vrstva je tzv. povrchová vrstva ($\textit{above-ground-level}$), kam je možno pokládat všechny rezidenční, industriální a energetické zóny. Poté je druhá vrstva, tzv. podzemní ($\textit{underground-level}$), která slouží pro stavbu potrubní a energetické sítě města.
+
+Další funkcí je funkce $\textit{place-zone}$, která porovnává pozici myši a zajišťuje správné pokládání zón na povrchovou vrstvu mapy, s kontrolou zda-li hráč má dostatek peněz a materiálů na výstavbu zóny.
+
+Podobná funkce funkci $\textit{place-zone}$, je $\textit{place-infrastructure}$, která funguje stejně, až na to, že místo toho, aby pokládala zóny na povrchovou vrstvu mapy, pokládá je do podzemní vrstvy.
+
+Následně jsou zde definované dva druhy barev ($\textit{colours}$ a $\textit{coulours-transparent}$). Funkce $\textit{colours}$ určuje barvy jednotlivých zón pro všechny jejich úrovně a funkce $\textit{colours-transparent}$ určuje barvy jednotlivých zón, ale místo normální RGB (Red, Green, Blue) zápisu je použit RGBA (Red, Green, Blue, Alpha). Tato funkce je použita, aby když se přepne pohled do podzemní vrstvy, tak ať je na poloviční průhlednost zobrazena povrchová vrstva.
+
+Poslední dvě funkce jsou $\textit{draw-grid}$ a $\textit{draw-infrastructure}$, které slouží k vykreslení jednotlivých vrstev mapy.
+
+\subsection{Economy.py}
+
+V economy.py se definují hráčovo peníze a materiály. Ve funkci \textit{zone-costs} jsou definované ceny všech zón, až na elektrickou síť a potrubí, ty jsou definované v \textit{infrastructure-costs}. Následně je definovaná funkce \textit{zone-income}, která říká jaká zóna, při dané úrovni má jaký příjem peněz a materiálů.
+
+Další důležitou funkcí je \textit{zone-placed}, která s pomocí dalších tří funkcí, \textit{inflation-rate}, \textit{get-dynamic-zone-cost} a \textit{get-dynamic-zone-price}, sledují kolik hráč má položených zón a postupně zvyšuje ceny zón o 5\%.
+
+Funkce \textit{can-afford-zone}, kontroluje zad-li hráč si může dovolit postavit zvolenou zónu. Funkce \textit{paz-for-zone} strhává peníze a materiály, za každou položenou zónu.
+
+Funkce \textit{generate-income}, \textit{get-money-income} a \textit{get-resource-income} slouží ke generování příjmu peněz a materiálů.
+
+Poslední funkce \textit{format-number} slouží k lepšímu, stručnějšímu zobrazení čísla v deseti tisících a milionech.
+
+\subsection{Needs.py}
+
+V needs.py je definovaná generace energie a vody, pomocí funkcí \textit{power-generation} a \textit{water-generation}. Následně jsou definované požadavky rezidenčních a industriálních zón v \textit{zone-power-water-needs}. A ceny údržby energetických a vodních zón v \textit{power-operating-costs} a \textit{water-operationg-costs}.
+
+Další funkce jsou \textit{get-total-power-generation} a \textit{get-total-water-generation}, které nám udávájí celkouvou generaci energie a vody. Funkce \textit{get-total-power-needs} a \textit{get-total-water-needs}, nám zjišťují kolik energie a vody je potřeba. 
+
+\subsection{Connectivity.py}
+
+V connectivity.py je vytvořený systém, který kontroluje, zda-li jsou správně propojené zóny s vodou pomocí potrubí. K tomuto se použil algoritmus, z knihovny \textit{collections}, \textit{deque}.
+
+Algoritmus ve funkci \textit{find-connected-pipes} a \textit{is-zone-within-range-of-pipes} hledá sousední potrubí a zjišťuje, jestli je poslední položené potrubí v rádiu 4 bloků požadovaná zóna, pokud se zóna nenachází v požadovaném rádiu, algoritmus vyhodnotí, že daná zóna není připojená potrubím.
+
+Funkce \textit{is-power-connected}, kontroluje zda-li jsou elektrické sítě, pouze, v rádiu 4 bloků vedle sebe, jelikož u nich není zapotřebí, aby byly položený přímo vedle sebe. Funkce \textit{is-water-connected} nám vyhodnocuje, zda-li je propojení potrubí funkční. Poslední funkce \textit{is-zone-connected}, kontroluje zda-li je daná zóna propojená.
+
+\subsection{bank.py}
+
+V bank.py je definovaná celá logika půjček. Funkce \textit{loans} nám říkají, jaké jsou možné půjčky. Funkce \textit{current-loan} nám dává stav půjčky, jak velká půjčka je, za jak dlouho se splatí.
+
+Funkce \textit{take-loan(loan-type)} a \textit{repay-loan()} nám umožňují půjčovat si a splácet půjčky. Následně \textit{reset-loan()}, se stará o to, že po splacení půjčky, nám zpátky nastaví stav, že hráč nemá žádnou půjčku. Funkce \textit{has-active-loan()}, kontroluje zda-li hráč má nějakou aktivní půjčku.
+
+Poslední funkce \textit{get-loan-status()} nám slouží poté k zobrazení stavu půjčky.
+
+\subsection{Ui.py}
+
+V ui.py se nám definují funkce \textit{draw-icon}, \textit{draw-ui}, \textit{draw-statistics-ui} a \textit{draw-bank-menu}, které slouží k zobrazení všech informací.
+
+\textit{Draw-icon} nám ze složky \textit{icons}, bere ikony které pomocí \textit{pygame.transform.scale(icon, (30, 30))} převede na rozlišení 30x30.
+
+V \textit{draw-ui} jsou definované ikony, jako peníze, materiály, rezidenční zóny a další, které mají stanovenou pozici na obrazovce. Vedle dvou prvních ikon, peníze a materiály, jsou ještě zobrazeny peníze a materiály hráče a jejich dané příjmy. Když hráč zvolí danou zónu, tak se "T" s danou úrovní zabarví do stanovené barvy. Následně také v této funkci probíhá kontrola, zda-li hráč produkuje dostatečně energie a vody, pokud tato podmínka není splněna, zobrazí se varovné oznámení vedle daného požadavku.
+
+V \textit{draw-statistics-ui} se zobrazují všechny informace ohledně stavu města: stav půjčky, produkci energie a vod, spotřeba energie a vod, příjem a výdaje.
+
+V \textit{draw-bank.ui} se zobrazuje banka, kde jsou vypsané půjčky a stav hráčovo půjček.
+
+\newpage
+
+\section{Testování}
+
+Během práce na tomto programu, byly implementované různé metody testování, které zajistily správnou funkčnost každé části programu. Zde jsou popsané některé metody:
+
+\textbf{Zone testy}: Byly vytvořeny testy pro základní ekonomické funkce, jako je generování příjmu, odečítání provozních nákladů a dynamická změna cen. Tyto testy zajišťují správné chování jednotlivých funkcí při změnách parametrů, například v případě změn cen zón.
+
+\textbf{Integrace funkcí}: Funkce pro správu zón, ekonomiku a půjčky byly testovány v kontextu celého programu, aby bylo zajištěno, že se vzájemně správně ovlivňují. To zahrnovalo testování scénářů, kde hráč splácí půjčku při nedostatku financí, což vyústilo v automatické odečtení prostředků.
+
+\textbf{Stresové testování}: Aby bylo ověřeno, že program zůstává stabilní i při vyšší zátěži, byl proveden zátěžový test se stovkami zón a infrastruktury. To zahrnovalo kontrolu rychlosti vykreslování, stability paměti a zajištění, že ekonomický systém zvládne vysoký počet transakcí.
+
+\newpage
+
+\section{Závěr}
+
+Dokončený městský simulátor nabízí hráči možnost strategicky rozvíjet své město pomocí efektivního řízení zdrojů, výstavby zón a správy financí. Hlavní ekonomické funkce byly implementovány s ohledem na přirozený růst a inflaci, čímž se hra přibližuje reálným výzvám v městském plánování.
+
+Modulární struktura programu umožňuje snadné rozšíření funkcionalit, ať už v podobě složitějších modelů pro potřeby obyvatel, nebo implementací pokročilých ekonomických principů, jako je tržní dynamika nebo různé úrovně zdanění. Celkově projekt poskytuje základ pro rozšíření simulace a vylepšení uživatelského zážitku.
+
+\newpage
+
+\section{Zdroje}
+
+\nocite{r/Python}
+\nocite{r/Pygame}
+\nocite{Stack_Overflow}
+\nocite{Stack_Exchange}
+\nocite{GitHub}
+\nocite{Quora}
+\nocite{ChatGPT_Python}
+
+\printbibliography[heading=none]
+
+\end{document}

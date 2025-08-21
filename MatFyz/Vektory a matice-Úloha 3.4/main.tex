@@ -1,0 +1,65 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice - Úloha 3.4
+
+Lemma o výměně říká, že pokud máme vektorový prostor $P$ generovaný konečnou množinou vektorů $\{v_1,v_2,...,v_n\}$, a pokud máme nenulový vektor $w\in P$, pak existuje vektor $v_k$ z množiny generátorů, který můžeme nahradit vektorem $w$ tak, že výsledná množina vektorů stále generuje $P$.
+
+\textbf{Důkaz}
+
+Předpoklady:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Množina $G=\{v_1,v_2,...,v_n\}$ generuje $P$, tj. span$(G)=P$.
+    \vspace{-8pt}
+    \item Vektor $w\in P$, tedy $w$ lze vyjádřit jako lineární kombinaci vektorů z $G$.
+    \vspace{-8pt}
+\end{itemize}
+
+Myšlenka důkazu
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Chceme najít jeden vektor $v_k\in G$, který lze nahradit vektorem $w$, aniž bychom změnili generovaný prostor $P$.
+    \vspace{-8pt}
+\end{itemize}
+
+Klíčový argument
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Protože $w$ je lineární kombinací vektorů $v_1,v_2,...,v_n$, je zřejmé, že $w$ nepřináší nový směr do prostoru span$(G)$.
+    \vspace{-8pt}
+    \item Pokud bychom nyní z množiny $G$ odstranily vektor $v_k$, který má nenulový koeficient $c_k$ v této lineární kombinaci, můžeme $v_k$ vyjádřit pomocí ostatních vektorů v $G\cup\{w\}$. Tím pádem výsledná množina $\{v_1,...v_{k-1},w,v_{k+1},...,v_n\}$ stále generuje $P$.
+    \vspace{-8pt}
+\end{itemize}
+
+Důkaz
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Protože $w=c_1v_1,c_2v_2,...,c_nv_n$, je zřejmé, že $c_k\neq0$ pro alespoň jedno $k$, jinak by byl $w=0$, což je v rozporu s předpokladem, že $w\neq0$.
+    \vspace{-8pt}
+    \item Vyjádříme vektor $v_k$ pomocí ostatních vektorů a $w$:
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{-20pt}
+\begin{align*}
+    v_k=\frac{1}{c_k}w-\frac{c_1}{c_k}v_1-...-\frac{c_{k-1}}{c_k}v_{k-1}-\frac{c_k{+1}}{c_k}v_{k+1}-...-\frac{c_n}{c_k}v_n.
+\end{align*}
+\vspace{-15pt}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Nyní množina $\{v_1,...,v_{k-1},w,v_{k+1},...,v_n\}$ stále generuje prostor $P$, protože každý vektor z původní množiny $G$ lze vyjádřit jako lineární kombinaci vektorů z nové množiny.
+    \vspace{-8pt}
+\end{itemize}
+
+\end{document}

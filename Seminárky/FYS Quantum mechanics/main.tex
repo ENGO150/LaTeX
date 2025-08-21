@@ -1,0 +1,1495 @@
+\documentclass{article}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage{pgfplots} %drawing graphs
+\pgfplotsset{compat=1.18}
+\usepackage[rightcaption]{sidecap}
+
+\usepackage{biblatex} %references
+\addbibresource{reference.bib}
+\usepackage{hyperref}
+
+\usepackage{multicol} % for MULTICOLUMNS
+\usepackage[many]{tcolorbox} 
+\setlength\parindent{0pt}   % killing indentation for all the text
+\setstretch{1.3}            % setting line spacing to 1.3
+\setlength\columnsep{0.3in} % setting length of column separator
+\pagestyle{empty}           % setting pagestyle to be empty
+\definecolor{main}{HTML}{83908d}    % setting main color to be used
+\definecolor{sub}{HTML}{cad6d4}     % setting sub color to be used
+\tcbset{
+    sharp corners,
+    colback = white,
+    before skip = 0.2cm,    % add extra space before the box
+    after skip = 0.5cm      % add extra space after the box
+}                           % setting global options for tcolorbox
+\newtcolorbox{fancybox}{
+    colback = sub, 
+    colframe = main, 
+    boxrule = 0pt, 
+    leftrule = 6pt % left rule weight
+}
+
+
+
+\pagestyle{fancy}
+\rhead{Rémi Petit}
+\lhead{Quantum mechanics}
+\rfoot{\thepage}
+\cfoot{}
+
+\onehalfspacing
+
+\begin{document}
+
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        \vspace*{1cm}
+        
+        \Huge
+        \textbf{Quantum mechanics}
+        
+        \vspace{0.5cm}
+        \LARGE
+        
+        \vspace{1.5cm}
+        
+        \textbf{Rémi Petit} \\
+
+        \includegraphics[scale=0.5]{foto/logo.png}
+
+        \vfill
+        
+        Seminární práce
+        
+        \vspace{0.8cm}
+        
+        \Large
+        Gymnázium Prachatice
+                
+        2024/2025
+        
+    \end{center}
+\end{titlepage}
+
+\newpage
+
+\tableofcontents %obsah
+
+\newpage
+
+\section{Introduction}
+
+The advent of quantum mechanics in the early 20th century marked a profound shift in our understanding of the natural world, unveiling phenomena that defy classical intuition. Concepts such as superposition, entanglement, and wave-particle duality have paved the way for groundbreaking technologies, from lasers to semiconductors. Among these advancements, quantum computing stands out as a revolutionary paradigm poised to rephrase computational boundaries.
+
+This paper aims to provide an overview of quantum computing, beginning with the theoretical underpinnings of quantum mechanics and its connection to qubits. Subsequently, it will explore the architecture and capabilities of quantum computers, elucidate key quantum algorithms, and demonstrate their application through practical simulations using Python. Through this exploration, we seek to illustrate the transformative potential of quantum computing while acknowledging its challenges and current limitations.
+
+\newpage
+
+\section{Fundamental of quantum mechanics}
+
+\subsection{Superposition of spins}
+
+One of the most fundamental principles of quantum mechanics is \textit{superpositions}, the idea that a quantum system can exist in multiple states simultaneously until it is measured. In the context of quantum computing, this principle is embodied in qubits, the quantum analogue of classical bits.
+
+A classical bit can only be in two states: 0 or 1. A qubit, however, can be in a state that is a linear combination (or superposition) of $|0\rangle$ and $|1\rangle$.
+
+This principle allows quantum computers to process a combination of states simultaneously, providing a foundation for their extraordinary parallelism. \cite{Quantum_algorithms}
+
+\subsubsection{Bloch sphere representation}
+
+The state of a qubit can also be visualised using the \textbf{Bloch sphere}, a geometric representation that maps the state onto a point on the surface of a unit sphere. On the Bloch sphere, the north pole represents the $|0\rangle$ state, and the south pole represents $|1\rangle$.
+
+\subsection{Measuring superposition}
+
+Measurement in quantum mechanics collapses the superposition state to one of the basis states, $|0\rangle$ or $|1\rangle$, with probabilities $|\alpha|^2$ and $|\beta|^2$, respectively. Mathematically the act of measurement applies a projection operator corresponding to the measured state. For example, measuring $|0\rangle$ involves the operator:
+
+\vspace{-20pt}
+\begin{align*}
+    P_0=|0\rangle\langle0|,
+\end{align*}
+\vspace{-20pt}
+
+which projects $|\psi\rangle$ onto $|0\rangle$. After measurements, the state collapses, and superposition is destroyed. \cite{Quantum_algorithms}
+
+\subsubsection{Example: Equal superposition}
+
+A commonly encountered state in quantum computing is the \textit{equal superposition}, achieved by applying a Hadamard gate to the $|0\rangle$ state. The resulting state is:
+
+\vspace{-20pt}
+\begin{align*}
+    |\psi\rangle=\frac{1}{\sqrt{2}}\left(|0\rangle+|1\rangle\right),
+\end{align*}
+\vspace{-20pt}
+
+where the probabilities of measuring $|0\rangle$ and $|1\rangle$ are both $50\%$.
+
+\vspace{5pt}
+
+\textbf{Practical implications}
+
+The ability to exploit superposition allows quantum computers to encode and process exponentially more information than classical systems for certain problems. However, maintaining superposition is challenging due to decoherence, where interaction with the environment disrupts the quantum state, necessitating error correction mechanisms to preserve computation integrity.
+
+\subsection{Entanglement: The phenomenon and its role in quantum computing}
+
+Quantum entanglement is one of the most counter-intuitive and remarkable features of quantum mechanics. It describes a situation where the quantum states of two or more particles become so interdependent that the state of one particle cannot be described independently of the others, even when the particles are separated by vast distances. \cite{Introduction_to_Quantum_Cryptography}
+
+\subsubsection{The basics of entanglement}
+
+Consider two qubits, $A$ and $B$, in system. If these qubits are entangled, the state of the system cannot be written as a product of individual states $|\psi_A\rangle$ and $|\psi_B\rangle$. Instead, the system is described by a single wave-function, such as:
+
+\vspace{-20pt}
+\begin{align*}
+    |\psi\rangle=\frac{1}{\sqrt{2}}\left(|00\rangle+|11\rangle\right),
+\end{align*}
+\vspace{-20pt}
+
+where $|00\rangle$ and $|11\rangle$ represent the states of both qubits. This state implies that if qubit $A$ is measured as $|0\rangle$, qubit $B$ will also be $|0\rangle$; similarly, if $A$ is $|1\rangle$, $B$ will also be $|1\rangle$.
+
+The correlation between the outcomes of measurements on entangled qubits exists regardless of the physical distance between them, a phenomenon famously referred to by Einstein as "spooky action at a distance." This behaviour is mathematically captured by the violation of Bell's inequalities, which confirm that quantum entanglement cannot be explained by classical theories.
+
+\subsubsection{Entanglement in quantum computing}
+
+Entanglement is a crucial resource in quantum computing, enabling operations and processes that have no classical equivalent. Its importance lies in the following roles: \cite{Quantum_Gates_Quantum_Circuit_and_Quantum_Computation}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textit{Quantum parallelism and speed-up}: Entanglement allows quantum algorithms, such as Grover's and Shor's, to explore multiple computational paths simultaneously, offering a potential speed-up over classical methods.
+    \vspace{-8pt}
+    \item \textit{Error correction}: Quantum error correction protocols rely on entangled states to detect and correct errors without directly measuring the qubits' states. Entanglement preserver coherence within logical qubits composed of multiple physical qubits.
+    \vspace{-8pt}
+    \item \textit{Quantum teleportation}: Entanglement is fundamental to quantum teleportation, a process enabling the transfer of quantum states between qubits without physically transmitting the particle itself. This process is essential for quantum communication and distributed quantum computing.
+    \vspace{-8pt}
+    \item \textit{Quantum cryptography}: Protocols like quantum key distribution (QKD) exploit entanglement to ensure secure communication. If an eavesdropper tries to measure the entangled particles, it disturbs the system, alerting the communicating parties.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Mathematical representation}
+
+Entanglement is often quantified using measures such as \textit{entanglement entropy} or \textit{concurrence}. For a two-qubit  system in a state $|\psi\rangle$ the entanglement entropy $S$ is given by:
+
+\vspace{-20pt}
+\begin{align*}
+    s=-Tr\left(\rho_A \log{\rho_A}\right),
+\end{align*}
+\vspace{-20pt}
+
+where $\rho_A$ is the reduced density matrix for qubit $A$, obtained by tracing out $B$ from the density matrix $\rho=|\psi\rangle\langle\psi|$. High entropy indicates strong entanglement. \cite{Quantum_Cryptography}
+
+\subsubsection{Example: The Bell state}
+
+The Bell states are a set of maximally entangled two-qubits states, commonly used as a resource in quantum computing. One example is:
+
+\vspace{-8pt}
+\begin{align*}
+    |\Phi^{+}\rangle=\frac{1}{\sqrt{2}}\left(|00\rangle+|11\rangle\right).
+\end{align*}
+\vspace{-8pt}
+
+If either qubit is measured, the state of the other qubit is immediately determined, demonstrating the essence of entanglement.
+
+\vspace{5pt}
+
+\textbf{Challenges of entanglement}
+
+Despite its advantages, entanglement is fragile and susceptible to decoherence, where interaction with the environment destroys the correlations. Developing error-resistant quantum systems and robust isolation techniques remains a significant challenge in scaling up quantum technologies.
+
+\newpage
+
+\section{Qubits: The foundation of quantum information}
+
+A \textit{qubit}, or quantum bit, is the fundamental unit of information in quantum computing, analogous to a classical bit in conventional computing. While classical bits are strictly binary, existing in one of two defined states (0 or 1), qubits leverage the principles of quantum mechanics to exist in a much richer state space. \cite{Introduction_to_quantum_mechanics}
+
+\subsection{Differences from classical bits}
+
+The power of qubits comes from their ability to exist in a \textit{superposition} of states. A classical bit can only be $|0\rangle$ (off) or $|1\rangle$ (on), but a qubit can exist in a state described by:
+
+\vspace{-20pt}
+\begin{align*}
+    |\psi\rangle=\alpha|0\rangle+\beta|1\rangle,
+\end{align*}
+\vspace{-20pt}
+
+where $\alpha$ and $\beta$ are complex numbers that represent the probability amplitudes of the qubit being in states $|0\rangle$ and $|1\rangle$, respectively. These amplitudes satisfy the normalization condition:
+
+\vspace{-20pt}
+\begin{align*}
+    |\alpha|^2+|\beta|^2=1,
+\end{align*}
+\vspace{-20pt}
+
+indicating the probabilities must sum to 1. \cite{Lecture_Notes_on_Quantum_Algorithms_for_Scientifc_Computation}
+
+This superposition allows qubits to perform multiple computations simultaneously, contributing to the potential speed-up of quantum algorithms.
+
+Additionally, qubits exhibit properties like \textit{entanglement} and \textit{quantum interference}, enabling operations that classical systems cannot replicate:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textit{Entanglement}: Allows qubits to share information instantaneously, no matter how far apart they are.
+    \vspace{-8pt}
+    \item \textit{Quantum interference}: Amplifies desirable computation paths while cancelling out others.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection{Geometric representation: The Bloch sphere}
+
+To visualise a qubit, consider the \textit{Bloch sphere}, where any point on the sphere corresponds to a possible state of the qubit. The poles represent the classical states $|0\rangle$ and $|1\rangle$, while any other point on the sphere corresponds to a superposition:
+
+\vspace{-20pt}
+\begin{align*}
+    |\psi\rangle=\cos{\frac{\theta}{2}}|0\rangle+e^{i\phi}\sin{\frac{\theta}{2}}|1\rangle,
+\end{align*}
+\vspace{-20pt}
+
+where $\theta$ and $\phi$ are spherical coordinates.
+
+This geometric representation underscores the vast state space available to qubits compared to classical bits. \cite{Lecture_Notes_on_Quantum_Algorithms_for_Scientifc_Computation}
+
+\subsection{Implications for quantum computing}
+
+The ability of qubits to hold and process information in superposed states allow quantum computers to operate on an exponentially larger state than classical computers. For a system with $n$ qubits, the quantum computer can exist in $2^n$ possible states simultaneously, compared to the $n$-bit classical counterpart that can only be in one state at any given moment.
+
+For instance:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item A classical 3-bit system has 8 possible states but can only occupy one at a time.
+    \vspace{-8pt}
+    \item A 3-qubit system can exist in all 8 states simultaneously in superposition.
+    \vspace{-8pt}
+\end{itemize}
+
+This quantum parallelism is the basis for the potential speed-ups in tasks such as cryptographic analysis, optimisation, and simulation of physical systems.
+
+\subsection{Physical realisations of qubits}
+
+Unlike classical bits, which are realised using electronic switches like transistors, qubits are implemented using physical systems that exploit quantum mechanical properties. Over the years, various approaches have been developed to create, manipulate, and maintain qubits. Each physical realisation comes with its own advantages, limitations, and technical challenges. \cite{Quantum_algorithms}
+
+\subsubsection{Trapped ions}
+
+Trapped ion qubits are among the most mature quantum computing technologies. Here, individual ions are confined in electromagnetic traps and manipulated using laser or microwave fields.
+
+\textbf{How it works}: The qubit state correspond to specific energy levels of the ion. For example, a qubit could be defined as $|0\rangle$ for the ion's ground state and $|1\rangle$ for an excited state. \cite{Quantum_Gates_Quantum_Circuit_and_Quantum_Computation}
+
+\textbf{Advantages}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item High fidelity of quantum operations.
+    \vspace{-8pt}
+    \item Long coherence times, allowing for stable quantum states.
+    \vspace{-8pt}
+    \item Scalability through trapping arrays of ions.
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Challenges}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Requires precise control of lasers and electromagnetic fields.
+    \vspace{-8pt}
+    \item Scaling up to thousands of qubits is technically demanding.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Superconducting qubits}
+
+Superconducting qubits are based on tiny circuits made of superconducting materials, where quantum states are defined by the direction of current or the number of Cooper pairs tunnelling through a Josephson junction.
+
+\textbf{How it works}: The qubit states correspond to the oscillatory modes of the circuit. For instance, $|0\rangle$ might represent the ground state and $|1\rangle$ the first excited state of the circuit. \cite{Introduction_to_Quantum_Computers}
+
+\textbf{Advantages}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Operates at nanosecond timescales, enabling fast quantum gates.
+    \vspace{-8pt}
+    \item Can be fabricated using standard semiconductor manufacturing techniques.
+    \vspace{-8pt}
+    \item Easy integration into complex quantum circuits.
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Challenges}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Requires cryogenic temperatures (near absolute zero) for superconductivity.
+    \vspace{-8pt}
+    \item Susceptible to decoherence due to interactions with the environment.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Photonic qubits}
+
+Photonic qubits use the quantum states of photons, such as their polarisation or path to encode information.
+
+\textbf{How it works}: horizontal and vertical polarisations can represent $|0\rangle$ and $|1\rangle$, or different paths through an interferometer can encode the states.
+
+\textbf{Advantages}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Photons travel long distances with minimal loss, making them ideal for quantum communication.
+    \vspace{-8pt}
+    \item Naturally immune to environment decoherence.
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Challenges}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Difficult to achieve photon-photon interactions.
+    \vspace{-8pt}
+    \item Requires high-precision optical components.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Spin qubits in quantum dots}
+
+Spin qubits are realised by confining electrons in quantum dots (tiny semiconductor structures) and manipulating their spin states.
+
+\textbf{How it works}: The electron's spins-up $|0\rangle$ and spin-down $|1\rangle$ states respectively, serve as the qubit. \cite{Introduction_to_quantum_mechanics}
+
+\textbf{Advantages}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Potential for scalability using existing semiconductor technology.
+    \vspace{-8pt}
+    \item Operates at relatively higher temperatures than superconducting qubits.
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Challenges}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Shorter coherence times compared to trapped ions.
+    \vspace{-8pt}
+    \item High sensitivity to imperfections in the material.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Neutral atoms and Rydberg atoms}
+
+Neutral atoms are manipulated using optical tweezers and lasers, while Rydberg atoms (atoms in highly excited states) are used for their strong dipole-dipole interactions.
+
+\textbf{How it works}: Qubit states are defined by hyperfine energy levels or Rydberg energy levels of the atom.
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Arrays of neutral atoms provide a natural platform for large-scale qubit systems.
+    \vspace{-8pt}
+    \item Strong interactions in Rydberg states enable fast gate operations.
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Challenges}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item High precision required for laser control.
+    \vspace{-8pt}
+    \item Cooling to ultracold temperatures for stable trapping.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Other emerging Approaches}
+
+\textbf{Topological qubits}: Utilise anyons, exotic particles in topological materials, to encode information. Promises high robustness against errors but is still in the experimental stage.
+
+\textbf{NV centres in diamond}: Uses defects in diamond structures to manipulate electron spin states. Offer excellent coherence times even at room temperature.
+
+\subsection{Manipulating qubits: Quantum gates and circuits}
+
+To perform computations on qubits, quantum computers use \textit{quantum gates}: Operations that modify the quantum states of qubits according to the rules of quantum mechanics. These gates are the building blocks of \textit{quantum circuits}, the quantum analogue of classical logic circuits. \cite{Quantum_algorithms}
+
+\subsubsection{Quantum gates}
+
+Quantum gates are unitary operations represented by matrices that act on qubits. Unlike classical gates, which deterministically map input bits to output bits, quantum gates transform qubits in ways that preserve quantum properties such as \textit{superposition} and \textit{entanglement}.
+
+\vspace{5pt}
+
+\textbf{Common single-qubit gates} \cite{Quantum_Gates_Quantum_Circuit_and_Quantum_Computation}
+
+\textit{Identity gate} $(I)$: Leaves the qubit unchanged. Matrix:
+
+\vspace{-20pt}
+\begin{align*}
+    I=\begin{pmatrix}
+        1 & 0 \\
+        0 & 1 
+    \end{pmatrix}.
+\end{align*}
+\vspace{-20pt}
+
+\textit{Pauli gates} $(X,Y,Z)$: Perform rotations around the axes of the Bloch sphere.
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $X$: The \textit{NOT gate} in quantum computing flips $|0\rangle$ to $|1\rangle$ and vice versa:
+    \vspace{-10pt}
+    \begin{align*}
+        X=\begin{pmatrix}
+            1 & 0 \\
+            0 & -1
+        \end{pmatrix}.
+    \end{align*}
+    \vspace{-20pt}
+    \vspace{-8pt}
+    \item $Z$: Applies a phase flip, changing the sign of $|1\rangle$:
+    \vspace{-8pt}
+\end{itemize}
+
+\textit{Hadamard gate} $(H)$: Creates superposition by equally weighting $|0\rangle$ and $|1\rangle$:
+
+\vspace{-20pt}
+\begin{align*}
+    H=\frac{1}{\sqrt{2}}\begin{pmatrix}
+        1 & 1 \\
+        1 & -1
+    \end{pmatrix}.
+\end{align*}
+\vspace{-20pt}
+
+\vspace{5pt}
+
+\textbf{Multi-qubit gates} \cite{Quantum_Gates_Quantum_Circuit_and_Quantum_Computation}
+
+\textit{CNOT gate (Controlled-NOT)}: A two-qubit gate that flips the state of the target qubit if the control qubit is $|1\rangle$:
+
+\vspace{-20pt}
+\begin{align*}
+    CNOT=\begin{pmatrix}
+        1 & 0 & 0 & 0 \\
+        0 & 1 & 0 & 0 \\
+        0 & 0 & 0 & 1 \\
+        0 & 0 & 1 & 0 
+    \end{pmatrix}.
+\end{align*}
+\vspace{-20pt}
+
+CNOT is crucial for creating entanglement.
+
+\textit{Toffoli gate}: A three-qubit generalisation of CNOT used in reversible computing
+
+\vspace{5pt}
+
+\textbf{Universal quantum gate sets} \cite {Quantum_Gates_Quantum_Circuit_and_Quantum_Computation}
+
+A set of gates is called \textit{universal} if it can approximate any quantum operation. Common universal sets include:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $H,T$, and CNOT gates.
+    \vspace{-8pt}
+    \item Combinations of $X,Z$, and phase gates.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Quantum circuits}
+
+Quantum circuits combine quantum gates to perform complex operations. These circuits operate on an initial state $|\psi\rangle$, apply a sequence of gate operations, and culminate in a measurement.
+
+\vspace{5pt}
+
+\textbf{Key components of quantum circuits}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textit{Initialisation}: Qubits are prepared in known state, often $|0\rangle$.
+    \vspace{-8pt}
+    \item \textit{Gate operations}: A sequence of quantum gates performs the desired computation.
+    \vspace{-8pt}
+    \item \textit{Measurement}: Converts the quantum states into classical bits, collapsing the superposition.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Example: Quantum teleportation circuit}
+
+Quantum circuits are designed to leverage quantum phenomena. The quantum teleportation protocol transmits a qubit's state using three qubits and pre-shared entanglement: \cite{Quantum_Gates_Quantum_Circuit_and_Quantum_Computation}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Initialise qubits $A,B,$ and $C$ with $A$ in an unknown state.
+    \vspace{-8pt}
+    \item Entangle $B$ and $C$.
+    \vspace{-8pt}
+    \item Apply CNOT and Hadamard gates to $A$ and $B$.
+    \vspace{-8pt}
+    \item Measure $A$ and $B$, sending results classically.
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Depth and complexity}
+
+The \textit{depth} of a quantum circuit refers to the number of layers of gates applied sequentially. Minimising depth reduces the impact of decoherence and noise, making circuit more robust.
+
+\newpage
+
+\section{Quantum computing basics}
+
+Quantum computing represents a revolutionary shift from classical computing paradigms. While classical computers process information as bits (0s and 1s), quantum computers harness quantum mechanical principles such as superposition, entanglement, and quantum interference to process information exponentially faster for certain problems. Quantum computing can solve problems previously deemed computationlly infeasible for classical systems, such as factoring large numbers or simulating quantum systems. \cite{Quantum_Gates_Quantum_Circuit_and_Quantum_Computation}
+
+We will explore the types of quantum computers, the key algorithms that highlight their power, and the current state of quantum computing technology.
+
+\subsection{Types of quantum computers}
+
+Quantum computers are broadly categorised into different architectures based on their operational principles and underlying physical systems. The primary types are \textit{gate-based quantum computers} and \textit{quantum annealers}. \cite{Introduction_to_Quantum_Computers}
+
+\subsubsection{Gate-based quantum computers}
+
+Gate-based quantum computers operate using \textit{quantum circuits} composed of quantum gates that manipulate qubits. These are analogous to classical logic circuits but rely on \textit{unitary transformations} to evolve quantum states. \cite{Quantum_algorithms}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{How they work}: A quantum circuit consists of a series of quantum gates applied sequentially to qubits, starting from an initial state and concluding with a measurement. This approach enables programmable quantum computations for a variety of algorithms.
+    \vspace{-8pt}
+    \item \textbf{Key advantage}: Gate-based systems are universal, meaning they can, in theory, solve any problem that a squnatum computer is capable of solving.
+    \vspace{-8pt}
+    \item \textbf{Example}: IBM Quantum, Google Sycamore, and Rigetti are prominent developers of gate-based quantum computers.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Quantum annealers}
+
+Quantum annealers are a specialised form of quantum computer designed to solve \textit{optimisation problems}. They use quantum properties like \textit{tunnelling} and \textit{superposition} to find the minimum of given cost function. \cite{Introduction_to_Quantum_Computers}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{How they work}: Quantum annealing involves encoding a problem into an energy landscape, where the ground state (lowest energy state) represents the optimal solution. The system evolves naturally to this ground state.
+    \vspace{-8pt}
+    \item \textbf{Key advantage}: Quantum annealers excel at solving combinatorial optimisation problems, such as scheduling, logistic, and machine learning tasks.
+    \vspace{-8pt}
+    \item \textbf{Example}: D-Wave Systems is a leading provider of quantum annealers.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Other emerging architectures}
+
+\textbf{Topological quantum computers}: These use \textit{anyons}: exotic particles with unique braiding statistics, to perform fault-tolerant computations. Microsoft's \textit{StationQ} is researching this approach.
+
+\textbf{Hybrid quantum-classical systems}: These combine quantum processors with classical computing resources to optimise performance for real-world applications.
+
+\subsection{Key algorithms in quantum computing}
+
+Quantum algorithms leverage the unique properties of quantum mechanics such as superposition, entanglement, and quantum parallelism, to achieve exponential or quadratic speed-ups over their counterparts for specific tasks. There're two most significant algorithms in quantum computing: \textit{Grover's algorithm} for speeding up search processes and \textit{Shor's algorithm} for revolutionising cryptography. \cite{Lecture_Notes_on_Quantum_Algorithms_for_Scientifc_Computation}, \cite{Quantum_algorithms}
+
+\subsubsection{Grover's algorithm: Speeding up search processes}
+
+Grover's algorithm, developed by Lov Grover in 1996, is a quantum algorithm designed to search an \textit{unsorted database} or solve combinatorial search problems. It provides a quadratic speed up over classical algorithms. \cite{Lecture_Notes_on_Quantum_Algorithms_for_Scientifc_Computation}
+
+\vspace{5pt}
+
+\textbf{Problem statement}
+
+Given an unsorted list of $N$ items, the goal is o find a specific item $x$ that satisfies a condition $f(x)=1$. A classical search algorithm requires $O(N)$ queries, as it checks each element individually. Grover's algorithm achieves this in $O(\sqrt{N})$ steps.
+
+\textbf{Key steps of Grover's algorithm} \cite{Lecture_Notes_on_Quantum_Algorithms_for_Scientifc_Computation}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Initialisation}: The algorithm begins by placing all qubits into a uniform superposition. For a register of $n$ qubits, where $N=2^n$, the initial state is:
+    \vspace{-10pt}
+    \begin{align*}
+        |\psi\rangle=\frac{1}{\sqrt{N}}\sum_{x=0}^{N-1}|x\rangle.
+    \end{align*}
+    \vspace{-20pt}
+    \vspace{-8pt}
+    \item \textbf{Oracle function}: An oracle $U_f$ identifies the desired solution by flipping the phase of the target state $|x\rangle$ where $f(x)=1$. Mathematically represented:
+    \vspace{-10pt}
+    \begin{align*}
+        U_f|x\rangle=\left(-1\right)^{f(x)}|x\rangle.
+    \end{align*}
+    \vspace{-20pt}
+    \vspace{-8pt}
+    \item \textbf{Amplitude amplification}: The Grover \textit{diffusion operator} amplifies the probability amplitude of the correct solution by reflecting the quantum state about the average amplitude. The diffusion operator $D$ is defined as:
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{-20pt}
+\begin{align*}
+    D=2|\psi\rangle\langle\psi|-I,
+\end{align*}
+\vspace{-20pt}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item[] where $I$ is the identity matrix.
+    \vspace{-8pt}
+    \item \textbf{Iteration}: Grover's algorithm applies the oracle and diffusion operator sequentially $O(\sqrt{N})$ times to amplify the target state.
+    \vspace{-8pt}
+    \item \textbf{Measurement}: Finally, the qubits are measured, collapsing the superposition to the desired solution with high probability.
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Visualisation}
+
+The amplitude amplification process gradually increases the probability of measuring the correct state while reducing the amplitude of incorrect states. This behaviour can be visualised geometrically as successive reflections in Hilbert space.
+
+\textbf{Applications}
+
+Grover's algorithm has broad applications in:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Database search}: Searching unstructured data.
+    \vspace{-8pt}
+    \item \textbf{Optimisation problems}: Finding optimal solutions in combinatorial problems.
+    \vspace{-8pt}
+    \item \textbf{Cryptanalysis}: Attacking symmetric cryptographic systems, such as AES.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Shor's algorithm: Revolutionising cryptography}
+
+Shor's algorithm, developed by Peter Shor in 1994, is one of the most significant breakthroughs in quantum computing. It efficiently factors large integers and solves the \textit{Discrete logarithm problem}, which underpin modern cryptographic protocols. \cite{Introduction_to_Quantum_Computers}
+
+\vspace{5pt}
+
+\textbf{Problem statement}
+
+Given an integer $N$, the goal is to find its prime factors $p$ and $q$ such that:
+
+\vspace{-20pt}
+\begin{align*}
+    N=p\cdot q
+\end{align*}
+\vspace{-20pt}
+
+Classically, integer factorisation requires exponential time $\left(O\left(e^{c\log{N}}\right)\right)$ for large $N$, making it computationally infeasible for RSA encryption. Shor's algorithm achieves this in \textit{polynomial time} $O\left(\left(\log{N}\right)^3\right)$.
+
+\textbf{Key steps of Shor's algorithm}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Quantum period finding}: The core of Shor's algorithm is finding the period $r$ of the modular function:
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{-20pt}
+\begin{align*}
+    f(x)=a^x(\mod \ N).
+\end{align*}
+\vspace{-20pt}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item[] where $a$ is a randomly chosen integer $a<N$. This period is critical for determining the factors of $N$.
+    \vspace{-8pt}
+    \item \textbf{Quantum Fourier transform (QFT}: The algorithm uses QFT to efficiently identify the period $r$. The QFT transforms a quantum state into its frequency domain: \cite{Quantum_algorithms}
+    \vspace{-8pt}
+    \vspace{-5pt}
+    \begin{align*}
+        QFT(|x\rangle)=\frac{1}{\sqrt{N}}\sum_{k=0}^{N-1}e^{\frac{2\pi ixk}{N}}|k\rangle.
+    \end{align*}
+    \vspace{-20pt}
+    \vspace{-8pt}
+    \item \textbf{Classical post-processing}: Once $r$ is determined, classical algorithms compute the greatest common divisor (GCD) to extract the factors:
+    \vspace{-8pt}
+    \vspace{-5pt}
+    \begin{align*}
+        gcd(a^{\frac{r}{2}}\pm 1,N).
+    \end{align*}
+    \vspace{-20pt}
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Applications}
+
+Shor's algorithm has profound implications for:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Cryptography}: It breaks RSA, ECC (Elliptic Curve Cryptography), and other public-key cryptographic systems reliant on the difficulty of factoring or discrete logarithms.
+    \vspace{-8pt}
+    \item \textit{Quantum simulation}: Used to simulate number-theoretic problem efficiently.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection{Current state of quantum computing technology}
+
+The rapid development of quantum computing technology over the last two decades has brought theoretical concepts into practical implementation. While we remain in the \textit{NISQ} (Noisy Intermediate-Scale Quantum) era, significant strides are being made in hardware, software, and real-world applications. \cite{Introduction_to_Quantum_Computers}
+
+\subsubsection{Quantum hardware: Achievements and challenges}
+
+Quantum hardware forms the backbone of quantum computing. Major progress has been seen in building stable qubits, increasing qubit counts, and improving coherence times.
+
+\vspace{5pt}
+
+\textbf{Current implementations}
+
+\textbf{Superconducting qubits}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Technology}: Utilises Josephson junctions to create circuits that act as quantum states.
+    \vspace{-8pt}
+    \item \textbf{Key players}: IBM, Google, Rigetti.
+    \vspace{-8pt}
+    \item \textbf{Advancements}: IBM's Quantum System Two and Google's Sycamore quantum processor, which achieved \textit{quantum supremacy} by solving a problem in minutes that would take classical supercomputers thousands of years.
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Trapped ions} \cite{Introduction_to_quantum_mechanics}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Technology}: Ions trapped using electromagnetic fields are manipulated with lasers.
+    \vspace{-8pt}
+    \item \textbf{Key players}: IonQ, Honeywell.
+    \vspace{-8pt}
+    \item \textbf{Advantages}: Higher coherence times compared to superconducting qubits.
+    \vspace{-8pt}
+    \item \textbf{Challenges}: Scaling up due to complex control requirements.
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Photonic quantum computing} \cite{Quantum_Gates_Quantum_Circuit_and_Quantum_Computation}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Technology}: Uses photons as qubits, manipulated via beam splitters and interferometers.
+    \vspace{-8pt}
+    \item \textbf{Key players}: Xanadu, PsiQuantum.
+    \vspace{-8pt}
+    \item \textbf{Potential}: Room-temperature operation and high connectivity between qubits.
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Neutral atoms}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Technology}: Neutral atoms are held in optical traps and manipulated with lasers.
+    \vspace{-8pt}
+    \item \textbf{Key players}: Atom Computing, Pasqal.
+    \vspace{-8pt}
+    \item \textbf{Advantages}: Natural scalability with high qubit counts.
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Challenges in quantum hardware}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Noise and decoherence}: Qubits are extremely sensitive to environmental interference, leading to errors. Error rates remain a limiting factor.
+    \vspace{-8pt}
+    \item \textbf{Scalability}: While current systems have tens or hundreds of qubits, building fault-tolerant quantum computers requires millions of physical qubits.
+    \vspace{-8pt}
+    \item \textbf{Quantum error correction}: Advanced error correction codes, such as the surface code, are required but demand significant overhead.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Quantum software and algorithms} \cite{Quantum_algorithms}
+
+Quantum software has advanced alongside hardware to implement algorithms and simulate quantum systems effectively.
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Quantum development kits}: Platforms like IBM's \textit{Qiskit}, Google's \textit{Cirq}, and Microsoft's \textit{Q\#} enable researchers to develop quantum algorithms.
+    \vspace{-8pt}
+    \item \textbf{Simulators}: Classical simulators of quantum computers allow small-scale algorithm testing for systems with limited qubit availability.
+    \vspace{-8pt}
+    \item \textbf{Hybrid quantum-classical methods}: Variational Quantum Eigensolvers (VQE) and Quantum Approximate Optimisation Algorithms (QAOA) combine classical optimisers with quantum circuits to solve real-world problems.
+    \vspace{-8pt}
+\end{itemize}
+
+\newpage
+
+\section{Practical demonstration of spins and the qubit state}
+
+The concept of spins is a fundamental element of quantum mechanics and underpins the idea of qubits, the building blocks of quantum mechanics. Understanding spins and superposition is essential to grasp why a qubit can represent more than just classical binary states $|0\rangle$ and $|1\rangle$.
+
+\subsection{Spin as an intrinsic quantum property}
+
+In quantum mechanics, spin is an intrinsic property of particles like electrons, protons, and neutrons. Unlike classical angular momentum, spin does not correspond to physical "spinning" but rather represents a quantised form of angular momentum. \cite{Lecture_Notes_on_Quantum_Algorithms_for_Scientifc_Computation}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Spin values can be half-integer, $\pm\frac{1}{2},\pm\frac{3}{2}$, etc., or integer, 0, 1, 2...
+    \vspace{-8pt}
+    \item For spin-$\frac{1}{2}$ particles like electrons, the two possible states are: \textit{Spin-up} $|0\rangle$ or $|+\rangle$, \textit{Spin-down} $|1\rangle$ or $|-\rangle$.
+    \vspace{-8pt}
+\end{itemize}
+
+These states form a two-dimensional Hilbert space, which serves as the basis for quantum states in qubits.
+
+\subsection{Superposition of spin states}
+
+One of the key principles of quantum mechanics is superposition, where a quantum state can exist as a linear combination of basis states. Mathematically, for a spin-$\frac{1}{2}$ system:
+
+\vspace{-20pt}
+\begin{align*}
+    |\psi\rangle=\alpha|0\rangle+\beta|1\rangle
+\end{align*}
+\vspace{-20pt}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $\alpha$ and $\beta$ are complex numbers.
+    \vspace{-8pt}
+    \item $|\alpha|^2$ and $|\beta|^2$ represent the probabilities of measuring the system in states $|0\rangle$ or $|1\rangle$, respectively.
+    \vspace{-8pt}
+    \item The condition $|\alpha|^2+|\beta|^2=1$ ensures normalisation.
+    \vspace{-8pt}
+\end{itemize}
+
+For example, a common superposition is the equal superposition state:
+
+\vspace{-20pt}
+\begin{align*}
+    |\psi\rangle=\frac{1}{\sqrt{2}}\left(|0\rangle+|1\rangle\right)
+\end{align*}
+\vspace{-20pt}
+
+This state has an equal probability of being measured as $|0\rangle$ or $|1\rangle$.
+
+\subsection{Bloch sphere representation}
+
+The Bloch sphere is a powerful visualisation tool for qubits, representing the quantum state geometrically as a point on the surface of a sphere. \cite{Lecture_Notes_on_Quantum_Algorithms_for_Scientifc_Computation}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item The north pole represents $|0\rangle$, and the south pole represents $|1\rangle$.
+    \vspace{-8pt}
+    \item Any quantum state $|\psi\rangle$ can be written as:
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{-20pt}
+\begin{align*}
+    |\psi\rangle=\cos{\frac{\theta}{2}}|0\rangle+e^{i\phi}\sin{\frac{\theta}{2}}|1\rangle
+\end{align*}
+\vspace{-20pt}
+
+where:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $\theta$ is the polar angle (latitude),
+    \vspace{-8pt}
+    \item $\psi$ is the azimuthal angle (longitude),
+    \vspace{-8pt}
+    \item $e^{i\phi}$ is a phase factor.
+\end{itemize}
+
+The coefficients $\cos{\left(\frac{\theta}{2}\right)}$ and $\sin{\left(\frac{\theta}{2}\right)}$ show how the qubit exists in a superposition of $|0\rangle$ and $|1\rangle$.
+
+\textbf{Key points}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item The Bloch sphere provides a clear visual understanding of superposition and phase.
+    \vspace{-8pt}
+    \item Classical bits exist only at the poles.
+    \vspace{-8pt}
+    \item Qubits can exist anywhere on the sphere, highlighting their continuous range of states.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection{Why qubits can be between 0 and 1}
+
+The reason a qubit can represent values between 0 and 1 lies in the superposition principle. Instead of being confined to discrete values like classical bits, the quantum state spans an entire spectrum of possibilities defined by the complex coefficients $\alpha$ and $\beta$. \cite{Quantum_algorithms}
+
+On the Bloch sphere:
+
+\begin{itemize} 
+    \vspace{-8pt}
+    \item A qubit state's location determines the probabilities of measuring $|0\rangle$ or $|1\rangle$.
+    \vspace{-8pt}
+    \item Different angles $(\theta,\phi)$ correspond to different superpositions and phases.
+    \vspace{-8pt}
+\end{itemize}
+
+For instance:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item At $\theta=0$, the state is $|0\rangle$ (pure state).
+    \vspace{-8pt}
+    \item At $\theta=\pi$, the state is $|1\rangle$.
+    \vspace{-8pt}
+    \item At intermediate $\theta$, the qubit exists in superpositions like $\frac{1}{\sqrt{2}}\left(|0\rangle+|1\rangle\right)$.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection{Visualisation}
+
+\subsubsection{Single qubit superposition}
+
+\begin{wrapfigure}[10]{r}{0.3\textwidth}
+    \vspace{-10pt}
+    \centering
+    \includegraphics[width=0.3\textwidth]{foto/single_state.png}
+    \vspace{-30pt}
+    \caption{State of a single qubit}
+\end{wrapfigure}
+
+The visualisation on the Bloch sphere represents a single qubit's quantum state.
+
+\vspace{5pt}
+
+\textbf{Spin states}: The basic vectors $|0\rangle$ and $|1\rangle$ are aligned along the $Z$-axis.
+
+\vspace{5pt}
+
+\textbf{Superposition}: The state $\psi=\frac{1}{\sqrt{2}}|0\rangle+\frac{1}{\sqrt{2}}|1\rangle$ is a balanced superposition. This state lies on the equator of the Bloch sphere, at a $45^{\circ}$ angle between $|0\rangle$ and $|1\rangle$.
+
+\vspace{5pt}
+
+\textbf{Interpretation}: The coordinates of the state vector on the Bloch sphere encode information about the probabilities of measuring the qubit in the $|0\rangle$ or $|1\rangle$ states. Here, the probabilities are equal (50\% each) due to the balanced superposition.
+
+\subsubsection{Multiple qubit superposition}
+
+\begin{wrapfigure}[10]{r}{0.3\textwidth}
+    \vspace{-10pt}
+    \centering
+    \includegraphics[width=0.3\textwidth]{foto/four_states.png}
+    \vspace{-30pt}
+    \caption{State of four qubits}
+\end{wrapfigure}
+
+The visualisation on the Bloch sphere represents four qubit's quantum states.
+
+\vspace{5pt}
+
+\textbf{Qubit 1 (Green)}: The state $|0\rangle$ is at the North Pole of the Bloch sphere, representing a classical "spin-up" state.
+
+\vspace{5pt}
+
+\textbf{Qubit 2 (Orange)}: The state $|1\rangle$ is at the South Pole, representing a classical "spin-down" state.
+
+\vspace{5pt}
+
+\textbf{Qubit 3 (Blue)}: The balanced superposition state $\frac{|0\rangle+|1\rangle}{\sqrt{2}}$ lies on the equator at a $45^{\circ}$ angle in the positive $X$-axis direction.
+
+\vspace{5pt}
+
+\textbf{Qubit 4 (Blue)}: The anti-balanced superposition state $\frac{|0\rangle-|1\rangle}{\sqrt{2}}$ also lies on the equator but points in the negative $X$-axis direction.
+
+\subsubsection{Three qubits with gates}
+
+We will show three gate operations:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Hadamard gate (H)}: Creates superposition on a single qubit.
+    \vspace{-8pt}
+    \item \textbf{CNOT gate (Controlled-NOT)}: Entangles two qubits.
+    \vspace{-8pt}
+    \item \textbf{Toffoli gate (CCNOT)}: A controlled-controlled-NOT gate that operates on three qubits.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Initial state}: All qubits start in the state $|0\rangle$, represented by a point at the North Pole of the Bloch sphere for each qubit.
+
+\vspace{5pt}
+
+\textbf{Hadamard gate (on qubit 1)}: The Hadamard gate creates a superposition on the first qubit. This lies on the equator of the Bloch sphere, indicating equal superposition between $|0\rangle$ and $|1\rangle$. As seen in figure \ref{ref:hadamard_gate.png}, where the original qubit state is red and the resulting qubit state is green.
+
+\vspace{5pt}
+
+\textbf{CNOT gate (on qubits 1 and 2)}: The CNOT gate entangles qubit 1 (control) and qubit 2 (target). After applying this gate, if qubit 1 is $|1\rangle$, qubit 2 is flipped. This operation creates an entangled state between the two qubits. As seen in figures \ref{ref:cnot_gate_control_qubit.png} and \ref{ref:cnot_gate_target_qubit.png}. In figure \ref{ref:cnot_gate_control_qubit.png} the green qubit state is entangled with the initial red qubit state from figure \ref{ref:cnot_gate_target_qubit.png}. The resulting qubit state is green.
+
+\vspace{5pt}
+
+\textbf{Toffoli gate (on qubits 1, 2, and 3)}: The Toffoli gate is a controlled-controlled-NOT gate. It flips qubit 3 (target) if both qubit 1 and qubit 2 are in state $|1\rangle$. The final state reflects the outcome of this complex three-qubit operation. As seen in figures \ref{ref:toffoli_gate_control_qubit_1.png}, \ref{ref:toffoli_gate_control_qubit_2.png}, and \ref{ref:toffoli_gate_target_qubit.png}. In figures \ref{ref:toffoli_gate_control_qubit_1.png} and \ref{ref:toffoli_gate_control_qubit_2.png} both green qubits state initialise with the same state. And are entangled with the red qubit state from figure \ref{ref:toffoli_gate_target_qubit.png}, the resulting output being the green qubit state.
+
+\begin{figure}[h!]
+    \centering
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{foto/hadamard_gate.png}
+        \caption{Hadamard gate operation}
+        \label{ref:hadamard_gate.png}
+    \end{minipage}
+    \hspace{6pt}
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{foto/cnot_gate_control_qubit.png}
+        \caption{CNOT gate operation - control qubit}
+        \label{ref:cnot_gate_control_qubit.png}
+    \end{minipage}
+    \hspace{6pt}
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{foto/cnot_gate_target_qubit.png}
+        \caption{CNOT gate operation - target qubit}
+        \label{ref:cnot_gate_target_qubit.png}
+    \end{minipage}
+
+    \vspace{10pt}
+
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{foto/toffoli_gate_control_qubit_1.png}
+        \caption{Toffoli gate operation - control qubit 1}
+        \label{ref:toffoli_gate_control_qubit_1.png}
+    \end{minipage}
+    \hspace{6pt}
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{foto/toffoli_gate_control_qubit_2.png}
+        \caption{Toffoli gate operation - control qubit 2}
+        \label{ref:toffoli_gate_control_qubit_2.png}
+    \end{minipage}
+    \hspace{6pt}
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{foto/toffoli_gate_target_qubit.png}
+        \caption{Toffoli gate operation - target qubit}
+        \label{ref:toffoli_gate_target_qubit.png}
+    \end{minipage}
+\end{figure}
+
+\newpage
+
+\section{Practical demonstration of quantum algorithms}
+
+Quantum algorithms are designed to leverage the unique properties of quantum mechanics, \textit{superposition}, \textit{entanglement}, and \textit{quantum interference}, to solve problems more efficiently than classical algorithms. These algorithms are pivotal in demonstrating the computational advantages of quantum systems, enabling breakthroughs in areas like cryptography, optimisation, and machine learning.
+
+\subsection{Quantum Fourier Transform (QFT)}
+
+The Quantum Fourier Transform (QFT) is the quantum analogue of the classical discrete Fourier transform (DFT). It transforms a quantum state in the computational basis into its frequency domain, making it a powerful tool in quantum computing. \cite{Quantum_algorithms}, \cite{Introduction_to_Quantum_Computers} 
+
+\vspace{5pt}
+
+\textbf{Mathematical definition}
+
+For a quantum state $|x\rangle=\sum_{k=0}^{2^n-1}c_k|k\rangle$, the QFT is defined as:
+
+\vspace{-20pt}
+\begin{align*}
+    QFT\left(|x\rangle\right)=\frac{1}{\sqrt{2^n}}\sum_{k=0}^{2^n-1}\left(\sum_{j=0}^{2^n-1}c_je^{\frac{2\pi ikj}{2^n}}\right)|k\rangle
+\end{align*}
+\vspace{-20pt}
+
+This operation applies a unitary transformation, mapping computational basis states into superpositions weighted by complex exponential factors. \cite{Lecture_Notes_on_Quantum_Algorithms_for_Scientifc_Computation}
+
+\vspace{5pt}
+
+\textbf{Circuit design} \cite{Quantum_computation}
+
+The QFT circuit consists of:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Hadamard gate}: To create superposition.
+    \vspace{-8pt}
+    \item \textbf{Controlled phase gates}: To introduce phase factors based on qubit positions.
+    \vspace{-8pt}
+    \item \textbf{Swaps}: To reverse the order of qubits for proper output.
+    \vspace{-8pt}
+\end{itemize}
+
+For an $n$-qubit system:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Apply a Hadamard gate to the first qubit.
+    \vspace{-8pt}
+    \item Apply controlled phase gates between the first qubit and every subsequent qubit with decreasing phase factors.
+    \vspace{-8pt}
+    \item Repeat this process for each qubit, excluding ones already used.
+    \vspace{-8pt}
+    \item Reverse the order of the qubits at the end (optional but conventional).
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Intuition behind QFT}
+
+The QFT "spreads out" the information of the input state into all possible basis states. For instance:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item If the input is $|0\rangle$, the QFT outputs a uniform superposition.
+    \vspace{-8pt}
+    \item If the input is a periodic state, the QFT reveals its frequency in the form of amplitudes.
+    \vspace{-8pt}
+\end{itemize}
+
+This property makes QFT essential for:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Period finding (used in Shor's algorithm).
+    \vspace{-8pt}
+    \item Phase estimation (important for solving linear systems and chemistry simulations).
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Example with 3-qubit QFT}
+
+The QFT for 3 qubits involves:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Input}: A state $|x\rangle=|x_2x_1x_0\rangle$, where $x_i\in{0,1}$.
+    \vspace{-8pt}
+    \item \textbf{Operations}: Apply Hadamard on $x_0$. Controlled $R_k$ rotations (e.g., $R_2,R_3$) on qubits $x_1$ and $x_2$. Repeat for $x_1$ with $R_2$ on $x_2$. Swap $x_0$ and $x_2$.
+    \vspace{-8pt}
+\end{itemize}
+
+This forms the QFT matrix for $2^3=8$ basis states.
+
+\vspace{5pt}
+
+\textbf{Description of the Quantum Fourier Transform circuit}
+
+\textbf{Input state preparation ($X$ gate on $q_0$)}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item The circuit begins by applying an $X$ gate (Pauli-X gate) to qubit $q_0$.
+    \vspace{-8pt}
+    \item This operation flips the state of $q_0$ from $|0\rangle$ to $|1\rangle$, ensuring the input state is $|001\rangle$ (binary representation of 1).
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Hadamard gate ($H$)}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item The Hadamard gate creates a superposition state.
+    \vspace{-8pt}
+    \item When applied to qubit $q_0$, it transforms $|1\rangle$ into $\frac{|0\rangle-|1\rangle}{\sqrt{2}}$.
+    \vspace{-8pt}
+    \item Hadamard gates are applied sequentially to $q_0,q_1$ and $q_2$, distributing the amplitudes across possible states in the QFT process.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Controlled phase gates ($CP$)}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Phase gates introduce relative phase between qubit states to encode frequency components of the input.
+    \vspace{-8pt}
+    \item The controlled phase gate $P(\theta)$ act as follows: $P(\frac{\pi}{2})$ adds a phase of $\frac{\pi}{2}$ radians ($90^{\circ}$) if the control qubit is $|1\rangle$; $P(\frac{\pi}{4})$ adds a phase of $\frac{\pi}{4}$ radians ($45^{\circ}$).
+    \vspace{-8pt}
+    \item The gates entangle the qubits, ensuring the Fourier coefficients are calculated correctly.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Swap operations ($X$ crossings)}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item QFT conventionally outputs the state in reverse order of the input.
+    \vspace{-8pt}
+    \item To correct this, the circuit includes SWAP gates that exchange the positions $q_0$ and $q_2$.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Measurement gates}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item At the end of the circuit, all qubits are measured.
+    \vspace{-8pt}
+    \item The measurement collapses the quantum state into one of the classical states $|000\rangle, |001\rangle, ..., |111\rangle$, based on their probabilities.
+    \vspace{-8pt}
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[scale=0.45]{foto/qft_3_qubits.png}
+    \vspace{-20pt}
+    \caption{QFT for 3 qubits}
+    \label{fig:qft_3_qubits.png}
+\end{figure}
+
+\vspace{-25pt}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[scale=0.45]{foto/qft_3_qubits_results.png}
+    \vspace{-10pt}
+    \caption{QFT for 3 qubits results}
+    \label{fig:qft_3_qubits_results.png}
+\end{figure}
+
+\subsection{Grover's algorithm}
+
+Grover's algorithm is a quantum search algorithm designed to solve unstructured search problems. It provides a quadratic speed-up over classical algorithms, making it an essential quantum algorithm with real-world implications, especially in cryptography and optimisation problems. \cite{Lecture_Notes_on_Quantum_Algorithms_for_Scientifc_Computation}
+
+\textbf{Key problem statement}
+
+Classical, if we have $N$ items in an unsorted database, finding a specific marked item (or solution) takes $O(N)$ operations on average. Grover's algorithm reduces this to $O(\sqrt{N})$ by utilising quantum superposition and interference.
+
+\vspace{5pt}
+
+\textbf{Components of Grover's algorithm}
+
+\textbf{State initialization}
+
+The algorithm begins with a uniform superposition over all possible states. For $n$ qubits, the initial state is:
+
+\vspace{-20pt}
+\begin{align*}
+    |\psi_0\rangle=\frac{1}{\sqrt{2^n}}\sum_{x=0}^{2^n-1}|x\rangle
+\end{align*}
+\vspace{-20pt}
+
+This is achieved using Hadamard gates applied to all qubits.
+
+\textbf{Oracle}
+
+The oracle is a quantum gate that identifies the "marked" state(s) by flipping their phase. For instance, if the marked state is $|x_m\rangle$, the oracle applies the transformation:
+
+\vspace{-20pt}
+\begin{align*}
+    |x\rangle \rightarrow
+    \begin{cases}
+    -|x\rangle \ \ \text{if} \ x=x_m\\
+    |x\rangle \ \ \ \ \text{otherwise}
+    \end{cases}
+\end{align*}
+\vspace{-20pt}
+
+\vspace{-20pt}
+\begin{align*}
+    U_f|x\rangle=\left(-1\right)^{f(x)}|x\rangle
+\end{align*}
+\vspace{-20pt}
+
+Here, $f(x)$ outputs 1 for the marked state and 0 otherwise. \cite{Quantum_Cryptography}
+
+\textbf{Diffusion operator (Amplitude amplification)}
+
+After the oracle flips the phase of the marked state, the diffusion operator amplifies the probability amplitude of the state. It achieves this by reflecting the states about the average amplitude. \cite{Quantum_Cryptography}
+
+\vspace{-20pt}
+\begin{align*}
+    D=2|\psi_0\rangle\langle\psi_0|-I
+\end{align*}
+\vspace{-20pt}
+
+This operator increases the amplitude of the marked state while reducing the amplitude of all other states.
+
+\textbf{Repetition}
+
+The oracle and diffusion operator are applied iteratively, approximately $O(\sqrt{N})$ times, to maximise the amplitude of the marked state(s).
+
+\textbf{Measurement}
+
+Finally, the qubits are measured, collapsing the state into one of the basis states. With high probability, the result will be the marked state.
+
+\vspace{5pt}
+
+\textbf{Description of the Grover's algorithm circuit}
+
+\textbf{Initialization (Hadamard gates)}
+
+Qubits $q_0,q_1,q_2$ are initially in state $|0\rangle$ state.
+
+The first three Hadamard gates are applied to all qubits to put them into an equal superposition of all possible states. This means each qubit is now in a state where it equally represents $|0\rangle$ and $|1\rangle$. For $n$-qubits, the state becomes:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{1}{\sqrt{2}}\sum_{x=0}^{2^n-1}|x\rangle
+\end{align*}
+\vspace{-20pt}
+
+\textbf{Oracle}
+
+The oracle identifies the "marked" state (in this case, $|101\rangle$) and flips its amplitude's sign. \cite{Quantum_Gates_Quantum_Circuit_and_Quantum_Computation}
+
+How it works:
+
+\textbf{X gates}: The circuit first applies X gates to flip any qubits where the target state has $|0\rangle$ (e.g., in $|101\rangle$), the middle qubit is 0, so X is applied to $q_1$.
+
+\textbf{Multi-Controlled Gate (MCX)}: A multi-controlled gate (denoted as a dot-connected line to a circle) checks if all qubits match the target state. When all control conditions are satisfied, the gate flips the amplitude of that specific state.
+
+\textbf{Undo X gates}: The circuit restores the qubits to their original states after the amplitude flip.  \cite{Quantum_Gates_Quantum_Circuit_and_Quantum_Computation}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[scale=0.4]{foto/grover's_alg_3_qubits.png}
+    \vspace{-20pt}
+    \caption{Grover's algorithm for 3 qubits}
+    \label{fig:grover's_alg_3_qubits.png}
+\end{figure}
+
+\vspace{-40pt}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[scale=0.45]{foto/grover's_alg_3_qubits_results.png}
+    \vspace{-8pt}
+    \caption{Grover's algorithm for 3 qubits results}
+    \label{fig:grover's_alg_3_qubits_results.png}
+\end{figure}
+
+\subsubsection{Shor's algorithm and RSA encryption}
+
+\textbf{Background on RSA encryption}
+
+RSA encryption is widely used for secure communication. Its security relies on the computational difficulty of factoring large semiprime numbers, numbers with exactly two prime factors. For instance, given $N=p\cdot q$, where $p$ and $q$ are prime, factoring $N$ using classical methods becomes exponentially harder as $N$ grows. Shor's algorithm, however, exploits the principles of quantum mechanics to factor $N$ efficiently. \cite{Introduction_to_Quantum_Computers}, \cite{Introduction_to_Quantum_Cryptography}
+
+\vspace{5pt}
+
+\textbf{The key idea of Shor's algorithm}
+
+At its core, Shor's algorithm transforms the factoring problem into a problem of finding the \textit{period} of a modular arithmetic function, which can be solved efficiently on a quantum computer. Once the period is determined, classical techniques are used to factor the number.
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Step 1: Given a number $N$, we pick a random number $g$ such that $1<g<N$.
+    \vspace{-8pt}
+    \item Step 2: We use the greatest common divisor (GCD) to check if $g$ already shares a factor with $N$.
+    \vspace{-8pt}
+    \item Step 3: Define the period function $f(x)=g^x \ \mod \ N$. The quantum Fourier transform is used to find the period $r$ of this function.
+    \vspace{-8pt}
+    \item Step 4: Once $r$ is know, we calculate $p$ and $q$ as follows, if $r$ is even, then $g^\frac{r}{2}\pm1$ likely share non-trivial factors with $N$. Compute the GCD of $g^\frac{r}{2}\pm1$ with $N$ to find the factors.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Why Shor's algorithm is revolutionary}
+
+On a quantum computer, Shor's algorithm runs in polynomial time, compared to the best-know classical algorithm that require exponential time. This efficiency makes RSA encryption vulnerable if large-scale quantum computers are built.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{foto/shor's_alg_table_x_to_20.png}
+    \vspace{-20pt}
+    \caption{Shor's algorithm reminder table for $x$ to 20}
+    \label{fig:shor's_alg_table_x_to_20.png}
+\end{figure}
+
+\vspace{-20pt}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{foto/shor's_alg_graph_x_to_35.png}
+    \caption{Shor's algorithm period graph for $x$ to 35}
+    \vspace{-15pt}
+    \label{fig:shor's_alg_graph_x_to_35.png}
+\end{figure}
+
+In figure \ref{fig:shor's_alg_graph_x_to_35.png} the graph visualises the remainder values of $g^x \mod N$, where $N=77, g=8$, and $x$ ranges from 1 to 35. The graph shows key aspects:
+
+\textit{Periodicity}
+
+The graph highlights the cyclic behaviour of the function $g^x \mod N$. For this case, the period is $r=10$. This means that every 10th exponent $x$, the remainder returns to the same value. For instance:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $g^{1} \mod N=8$
+    \vspace{-8pt}
+    \item $g^{11} \mod N=8$
+    \vspace{-8pt}
+    \item $g^{21} \mod N=8$
+    \vspace{-8pt}
+\end{itemize}
+
+\textit{Bar colours}
+
+The colour intensity represents the size of the remainders. Higher remainders are brighter, while smaller remainders are darker.
+
+\vspace{5pt}
+
+Shor's algorithm finds the prime factors of $N$ efficiently by leveraging the periodicity of modular exponentiation. Here's how the graph relates to the algorithm:
+
+\textit{Period finding}
+
+Shor's algorithm identifies the period $r$ of the function $g^x \mod N$. The period $r$ is the smallest integer such that $g^r \mod N=1$. From the graph the repeating pattern is every $r=10$ steps.
+
+\textit{Prime factorisation}
+
+Once the period $r$ is found, the algorithm calculates the prime factors of $N$ using the formula:
+
+\vspace{-20pt}
+\begin{align*}
+    \text{Factors of} \ N=\gcd \left(g^\frac{r}{2}\pm1\right)
+\end{align*}
+\vspace{-20pt}
+
+For $N=77$ and $g=8$:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $r=10$
+    \vspace{-8pt}
+    \item $g^\frac{r}{2}=8^5=32 \ 768$
+    \vspace{-8pt}
+    \item Factors: $\gcd(32 \ 768\pm1,77)$
+    \vspace{-8pt}
+    \item[] $\rightarrow32 \ 769 \mod{77}=44, \ 77 \mod{44}=33, \ 44 \mod{33}=11, \ 33 \mod{11}=0\rightarrow$ The GCD is $11$, which is the first prime number.
+    \vspace{-8pt}
+    \item[] $\rightarrow32 \ 767 \mod{77}=42, \ 77 \mod{42}=35, \ 42 \mod{35}=7, \ 35 \mod{7}=0\rightarrow$ The GCD is $7$, which is the second prime number.
+    \vspace{-8pt}
+\end{itemize}
+
+Thus $N=7\times11$.
+
+\textit{Scaling to larger numbers}
+
+While the current example of $N=77$, the same principles apply to much larger numbers. Classical computers are capable of computing such numbers, but the $N$ that are used in RSA encryption are the multiple of two prime numbers, which are around 313 digits long. If a normal computer would try to factor the product of these big numbers, it would take around 16 million years. But with a large enough quantum computer the hardest part, finding the period, would be much simpler. If the quantum computer has 20 qubits the computer can compute $2^{20}=1 \ 048 \ 576$ different answers. With 300 qubits the computer can represent $\sim10^{90}$ different states, that's more than there are particles in the observable universe. \cite{How_to_factor_2048_bit_RSA_integers_in_8_hours_using_20_million_noisy_qubits}
+
+However that's 300 perfect qubits, at this moment we are not able to produce perfect qubits. Most of the current quantum computers have under 100 qubits, and only a few are under 500 qubits. For compensating error rates and coherence times, we would roughly require 20 million of "reasonably good" qubits. Our current aim is error correction and meaningful scalability. \cite{How_to_factor_2048_bit_RSA_integers_in_8_hours_using_20_million_noisy_qubits}
+
+\newpage
+
+\section{Conclusion}
+
+Quantum computing represents a transformative shift in how we approach computation, harnessing the principles of quantum mechanics to address problems previously deemed infeasible for classical systems. Throughout this paper, we covered the foundational concepts such as superposition, entanglement, and quantum gates, which form the backbone of quantum computation. These principles were then applied to practical demonstrations, highlighting the unique capabilities of quantum algorithms.
+
+\begin{enumerate}
+    \vspace{-8pt}
+    \item \textbf{Foundational understanding}: The theoretical basis of quantum mechanics, specifically the superposition of spins and the Bloch sphere representation, underscores the flexibility and power of qubits compared to classical bits. This understanding is pivotal for grasping the mechanisms of quantum circuits and algorithms.
+    \vspace{-8pt}
+    \item \textbf{Algorithmic breakthroughs}:  Practical demonstrations of the Quantum Fourier Transform and Grover’s Algorithm showcased how quantum systems can achieve exponential or quadratic speed-ups over classical counterparts for specific problems. Shor’s Algorithm demonstrated the vulnerability of widely-used encryption protocols like RSA to large-scale quantum systems.
+    \vspace{-8pt}
+    \item \textbf{Cryptographic implications}: The ability of quantum computers to efficiently solve factorisation and discrete logarithm problems represents both a significant milestone and a critical challenge. The advancements in quantum cryptography and post-quantum algorithms illustrate the dual role of quantum computing as both a threat and an enabler of secure communication.
+    \vspace{-8pt}
+\end{enumerate}
+
+\textbf{Current limitations and future prospects}: Despite these breakthroughs, quantum computing remains in its early stages. The current noisy intermediate-scale quantum (NISQ) devices face challenges related to scalability, decoherence, and error correction. However, continuous advancements in hardware, such as IBM’s and Google’s quantum processors, suggest that practical quantum systems capable of breaking cryptographic protocols or simulating complex quantum phenomena are within reach.
+
+As quantum technologies evolve, they will undoubtedly redefine industries ranging from cryptography and optimisation to material science and artificial intelligence. However, these advancements must be accompanied by ethical considerations and robust security measures to mitigate potential misuse.
+
+\newpage
+
+\section{References}
+
+\nocite{The_foundation_of_quantum_mechanics}
+
+\printbibliography[heading=none]
+
+\end{document}

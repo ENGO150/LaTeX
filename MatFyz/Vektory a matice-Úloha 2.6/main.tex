@@ -1,0 +1,97 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice - Úloha 2.6
+
+Výměna dvou řádků
+
+Mějme matici $P$ velkou $n \times n$, která prohodí dva řádky $i$ a $j$ jednotkové matice $I$. Tato matice $P$ vznikne tak, že:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Vyměníme $i$=tý a $j$-tý řádek jednotkové matice $I$.
+    \vspace{-8pt}
+    \item Ostatní řádky zůstávají neměněné.
+    \vspace{-8pt}
+\end{itemize}
+
+Například pro $n=3$ a výměnu prvního a druhého řádku dostaneme:
+
+\vspace{-20pt}
+\begin{align*}
+    P=\begin{pmatrix}
+        0 & 1 & 0 \\
+        1 & 0 & 0 \\
+        0 & 0 & 1 \\
+    \end{pmatrix}
+\end{align*}
+\vspace{-20pt}
+
+Důkaz regulárnosti:
+
+Matice $P$ je regulární, protože její determinant je $det(P)=-1$, pro každou permutaci řádků je determinant nenulový.
+
+
+Násobení řádků reálným číslem $\alpha, \alpha \neq 0$
+
+Mějme matici $D$ velkou $n \times n$, která vynásobí $i$tý řádek číslem $\alpha$. Tato matice vznikne z jednotkové matice $I$ tak, že:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Prvek na diagonále v pozici $(i,i)$ nahradíme číslem $\alpha$.
+    \vspace{-8pt}
+    \item Ostatní prvky zůstávají nezměněné.
+    \vspace{-8pt}
+\end{itemize}
+
+Například pro $n=3$, pokud $\alpha$ násobí druhý řádek, dostaneme:
+
+\vspace{-20pt}
+\begin{align*}
+    D=\begin{pmatrix}
+        1 & 0 & 0 \\
+        0 & \alpha & 0 \\
+        0 & 0 & 1
+    \end{pmatrix}
+\end{align*}
+\vspace{-20pt}
+
+Důkaz regulárnosti:
+
+Matice $D$ je regulární, protože determinant je $det(D)=\alpha$, což je nenulové, jelikož $\alpha \neq 0$.
+
+
+Přičtení $\alpha$-násobku jednoho řádku k jinému řádku
+
+Mějme matici $E$ velkou $n \times n$, která přičte $\alpha$-násobek $j$-tého řádku k $i$-tému řádku. Tato matice vznikne z jednotkové matice $I$ tak, že:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Na pozici $(i,j)$ vložíme hodnotu $\alpha$,
+    \vspace{-8pt}
+    \item Ostatní prvky zůstávají nezměněné.
+    \vspace{-8pt}
+\end{itemize}
+
+Například pro $n=3$, pokud přičítáme $2$-násobek třetího řádku k prvnímu řádku, dostaneme:
+
+\vspace{-20pt}
+\begin{align*}
+    E=\begin{pmatrix}
+        1 & 0 & 2 \\
+        0 & 1 & 0 \\
+        0 & 0 & 1
+    \end{pmatrix}
+\end{align*}
+\vspace{-20pt}
+
+Důkaz regulárnosti:
+
+Matice $E$ je regulární, protože její determinant je $det(E)=1$, což je nenulové. Přičtení $\alpha$-násobku jednoho řádku nemění determinant.
+
+\end{document}

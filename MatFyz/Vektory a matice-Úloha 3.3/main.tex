@@ -1,0 +1,150 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice - Úloha 3.3
+
+První množinu $M=
+\left\{
+\begin{pmatrix}
+    2 \\
+    -3 \\
+    6 \\
+\end{pmatrix},
+\begin{pmatrix}
+    -1 \\
+    2 \\
+    -4 \\
+\end{pmatrix}
+\right\}, V=\mathbb{R}^3$, chceme rozšířit množinu $M$ o jeden nezávislý vektor, např. 
+$\begin{pmatrix}
+    3 \\
+    1 \\
+    2 \\
+\end{pmatrix}$, který není lineární kombinací vektorů v $M$.
+
+Kontrola lineární nezávislosti:
+
+\vspace{-20pt}
+\begin{align*}
+    c_1\begin{pmatrix}
+        2 \\
+        -3 \\
+        6 \\
+    \end{pmatrix}+
+    c_2\begin{pmatrix}
+        -1 \\
+        2 \\
+        -4 \\
+    \end{pmatrix}+
+    c_3\begin{pmatrix}
+        3 \\
+        1 \\
+        2 \\
+    \end{pmatrix}=
+    \begin{pmatrix}
+        0 \\
+        0 \\
+        0 \\
+    \end{pmatrix}
+\end{align*}
+\vspace{-10pt}
+
+Z této rovnice jsme schopni sestavit matici odpovídající soustavě rovnic, které získáme z úpravy předchozí rovnice:
+
+\vspace{-20pt}
+\begin{align*}
+    A=\begin{bmatrix}
+        2 & -1 & 3 \\
+        -3 & 2 & 1 \\
+        6 & -4 & 2 \\
+    \end{bmatrix}
+\end{align*}
+\vspace{-10pt}
+
+Určíme hodnost matice, abych ověřili, že jsme rozšířili množinu $M$ o lineárně nezávislý vektor na $\mathbb{R}^3$. Znovu přepíšeme do Pythonu a vyjde nám rank = 3.
+
+To znamená, že jsme úspěšně rozšířili množinu $M$ z $\mathbb{R}^2$ na $\mathbb{R}^3$.
+
+
+Druhá množina $M=
+\left\{
+\begin{pmatrix}
+    2 \\
+    4 \\
+    8 \\
+    1 \\
+\end{pmatrix},
+\begin{pmatrix}
+    2 \\
+    2 \\
+    3 \\
+    -10 \\
+\end{pmatrix}
+\right\}, V=\mathbb{R}^4$, chceme rozšířit množinu $M$ o dva nezávislé vektor, např. 
+$\begin{pmatrix}
+    3 \\
+    1 \\
+    2 \\
+    
+\end{pmatrix}$, které nejsou lineární kombinací vektorů v $M$.
+
+Kontrola lineární nezávislosti:
+
+\vspace{-20pt}
+\begin{align*}
+    c_1\begin{pmatrix}
+        2 \\
+        4 \\
+        8 \\
+        1 \\
+    \end{pmatrix}+
+    c_2\begin{pmatrix}
+        2 \\
+        2 \\
+        3 \\
+        -10 \\
+    \end{pmatrix}+
+    c_3\begin{pmatrix}
+        3 \\
+        -1 \\
+        7 \\
+        5 \\
+    \end{pmatrix}+
+    c_4\begin{pmatrix}
+        1 \\
+        -5 \\
+        -4 \\
+        9 \\
+    \end{pmatrix}=
+    \begin{pmatrix}
+        0 \\
+        0 \\
+        0 \\
+        0 \\
+    \end{pmatrix}
+\end{align*}
+\vspace{-10pt}
+
+Z této rovnice jsme schopni sestavit matici odpovídající soustavě rovnic, jako v předchozím případě:
+
+\vspace{-20pt}
+\begin{align*}
+    A=\begin{bmatrix}
+        2 & 2 & 3 & 1 \\
+        4 & 2 & -1 & -5 \\
+        8 & 3 & 7 & -4 \\
+        1 & -10 & 5 & 9 \\
+    \end{bmatrix}
+\end{align*}
+\vspace{-10pt}
+
+Znovu pro usnadnění přepíšeme do Pythonu a zjistíme že rank = 4.
+
+To znamená, že jsme úspěšně rozšířili množinu $M$ z $\mathbb{R}^2$ na $\mathbb{R}^4$.
+
+\end{document}

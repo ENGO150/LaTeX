@@ -1,0 +1,87 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice - Úloha 1.3
+
+Máme zadanou rovnici $
+\begin{bmatrix}
+    1 & 2 \\
+    3 & 4 \\
+\end{bmatrix}
+\cdot
+A
+=
+\begin{bmatrix}
+    5 & 13 \\
+    19 & 25 \\
+\end{bmatrix}
+$ matici $A$ můžeme napsat jako $2x2$ matici se čtyřmi neznámými např. $k,l,m,n$. Nejprve vynásobíme samotnou matici $
+\begin{bmatrix}
+    1 & 2 \\
+    3 & 4 \\
+\end{bmatrix}
+$ s maticí $A$, která vypadá následovně: $
+\begin{bmatrix}
+    k & l \\
+    m & n \\
+\end{bmatrix}
+$. Součin těchto dvou matic je roven $
+\begin{bmatrix}
+    1 & 2 \\
+    3 & 4 \\
+\end{bmatrix}
+\cdot
+\begin{bmatrix}
+    k & l \\
+    m & n \\
+\end{bmatrix}
+=
+\begin{bmatrix}
+    k+2m & l+2n \\
+    3k+4m & 3l+4n \\
+\end{bmatrix}
+$. Z tohoto dostáváme soustavu čtyř rovnic o čtyřech neznámých:
+
+\vspace{-20pt}
+\begin{align*}
+\centering
+k+2m&=5 \\
+l+2n&=13 \\
+3k+4m&=19 \\
+3l+4n&=25 \\
+\end{align*}
+\vspace{-30pt}
+
+Tyto rovnice můžeme uspořádat jakožto dva systémy dvou rovnic, abychom měli neznámé pospolu:
+
+\vspace{-20pt}
+\begin{align*}
+\centering
+k+2m&=5 \\
+3k+4m&=19\\
+\end{align*}
+
+\vspace{-40pt}
+\begin{align*}
+\centering
+l+2n&=13 \\
+3l+4n&=25 \\
+\end{align*}
+\vspace{-30pt}
+
+Pro vyřešení první soustavy rovnic s neznámými $k$ a $m$. Vynásobíme rovnici $k+2m=15/\cdot (-3)$, abychom měli $-3k$ a mohli následně vynulovat neznámou $k$. Vyjde nám následná rovnice $-3k-6m=-15 \ + \ 3k+4m=19$ se rovná $-2m=4$, ze které vidíme, že $m=-2$. Následně dosadíme $m=-2$ do první rovnice $k+2m=15$, abychom vypočítali $k$. Dostaneme $k+2 \cdot (-2)=5$, vyřešíme rovnici a $k=9$.
+
+Následně vypočítáme stejným způsobem druhou soustavu rovnic s neznámými $l$ a $n$. Znovu vynásobíme první rovnici $l+2n=1/\cdot (-3)$, následným součtem obou rovnic a vynulováním neznámé $l$ a úpravou rovnice dostaneme, že $-2n=-14$, z čehož vyplývá $n=7$. Dosadíme $n=7$ do první rovnice $l+2n=1$, dostaneme, že $l=-1$.
+
+Takže výsledná matice $A$ je rovna $
+\begin{bmatrix}
+    9 & -1 \\
+    -2 & 7 \\
+\end{bmatrix}$.
+
+\end{document}

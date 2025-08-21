@@ -1,0 +1,196 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+
+\begin{document}
+
+1. Fotbalový míč o hmotnosti 0,4 kg spadl z výšky 3 m a odrazil se do výšky 1,8 m. Jak se změnila jeho vnitřní energie?
+
+$E_p=mgh$, kde $m=0.4 \ kg$, $g=9.81\ m\cdot s^{-2}$
+
+Před dopadem z výšky $h_1=3\ m$ má míč potenciální energii: $E_p=mgh_1$. Po odrazu má míč potenciální energii: $E_p=mgh_2$, kdy $h_2=1.8 \ m$.
+
+Ztracená mechanická energie: $\Delta E=E_{p1}-E_{p2}=(0.4\cdot9.81\cdot3)-(0.4\cdot9.81\cdot1.8)=4.716\ J$.
+
+\vspace{8pt}
+
+2. Ve vaně je voda o objemu 200 litrů a teplotě 65 °C. Určete množství vody o teplotě 14 °C, které jsme do vany přilili, aby výsledná teplota vody byla 45 °C. Zanedbejte ztráty do okolí.
+
+$Q_{odevz}=Q_{prijat}, \ Q=mc\Delta T, \ m_1c(T_1-T_{vysl})=m_2c(T_{vysl}-T_2)$
+
+$c=4\ 200 \ J\cdot kg^{-1}\cdot K^{-1}, \ m_1=200 \ l, \ T_1=65 \ ^{\circ}C, \ T_2=14 ^{\circ}C, \ T_{vysl}=45 ^{\circ}C$
+
+Množství vody $m_2$: $m_1c(T_1-T_{vysl})=m_2c(T_{vysl}-T_2) \rightarrow m_1(T_1-T_{vysl})=m_2(T_{vysl}-T_2) \rightarrow m_2=m_1\frac{T_1-T_{vysl}}{T_{vysl}-T_2}=200\cdot\frac{65-45}{45-14}=129.03 \ l$
+
+\vspace{8pt}
+
+3. Na vařič o výkonu 529 W dáme hliníkový hrnec o hmotnosti 600 g a měrné tepelné kapacitě 900 J.kg-1.K-1, ve kterém je 800 ml vody o teplotě 10 °C a měrné tepelné kapacitě 4,2 kJ.kg-1.K-1. Teplota dosáhla za 4,5 minuty 50 °C. Určete původní teplotu hrnce – neuvažujte počáteční tepelnou výměnu mezi hrncem a vodou a mezi hrncem, vodou a okolím.
+
+$P=529 \ W, \ m_{hrnec}=0.6 \ kg, \ c_{hrnec}=900 \ J\cdot kg^{-1}\cdot K^{-1}, m_{voda}=0.8 \ kg, T_{voda \ pocat}=10 \ ^{\circ}C, \ c_{voda}=4\ 200 \ J\cdot kg^{-1}\cdot K^{-1}, \ T_{voda \ konec}=50 ^{\circ}C,\ t=4.5 \ min=270 \ s$
+
+$Q=Pt=529\cdot270=142\ 830J$
+
+$Q=Q_{voda}+Q_{hrnec}, \ Q=mc\Delta T$
+
+Pro vodu: $Q_{voda}=m_{voda}c_{voda}(T_{konec}-T_{voda \ pocat})=0.8\cdot4 \ 200\cdot(50-10)=134 \ 400 J$
+
+Pro hrnec: $Q_{hrnec=m_{hrnec}c_{hrnec}(T_{konec}-T_{hrnec \ pocat})}$
+
+Vyjádření počáteční teploty hrnce: $T_{hrnec \ pocat}=T_{konec}-\frac{Q-Q_{voda}}{m_{hrnec}c_{hrnec}}=50-\frac{142\ 830-134\ 400}{0.6\cdot900}=34.39 \ ^{\circ}C$
+
+\vspace{8pt}
+
+4. Vypočítejte, za jaký čas se ohřeje ponorným vařičem o výkonu 600 W 200 cm3 vody o teplotě 15 °C na teplotu 95 °C, účinnost vařiče je 95 \%.
+
+$P=600\ W, \ m=200\ g=0.2 \ kg,\ T_{pocat}=15 \ ^{\circ}C, \ T_{konec}=95 ^{\circ}C, \ \eta=95 \%=0.95, \ c=4\ 200 \ J\cdot kg^{-1}\cdot K^{-1}$
+
+$Q=P_{efekt}\cdot t, \ P_{efekt}=P\cdot \eta$
+
+Čas ohřevu: $t=\frac{Q}{P_efekt}=\frac{mc\Delta T}{P\cdot \eta}=\frac{0.2\cdot4\ 200\cdot(95-15)}{600\cdot0.95}=117.9 \ s$
+
+\vspace{8pt}
+
+5. Voda o hmotnosti 1 kg se ohřála z 0 °C na 100 °C. Kolikrát přijala více tepla než kinetické energie v případě, že by stejné těleso zrychlilo z klidu na 100 m.s-1?
+
+$m=1 \ kg,\ c=4\ 200 \ J\cdot kg^{-1}\cdot K^{-1},\ T_{pocat}=0\ ^{\circ}C,\ T_{konec}=100\ ^{\circ}C\ v=100 \ m\cdot s^{-1}$
+
+Energie ohřátí vody: $Q=mc(T_{konec}-T_{pocat})=1\cdot4\ 200\cdot(100-0)=420 \ 00\ J$
+
+Energie pro zrychlení tělesa: $E_k=\frac{1}{2}mv^2=\frac{1}{2}\cdot1\cdot100^2=5\ 000 \ J$
+
+Násobek: $N=\frac{Q}{E_k}=\frac{420 \ 000}{5\ 000}=84$
+
+\vspace{8pt}
+
+6. V kalorimetru je v tepelné rovnováze 400 g glycerolu o teplotě 45 °C a měrné tepelné kapacitě 2,5 kJ.kg-1.K-1. Vložíme-li do něj hliníkový předmět o teplotě 380 g, měrné tepelné kapacitě 900 J.kg-1.K-1 a teplotě -50 °C, určete výslednou teplotu za předpokladu zanedbání tepelné kapacity kalorimetru 
+
+$Q_{odevzd}=Q_{prijat}, \ Q=mc\Delta T$
+
+$m_g=0.4 \ kg,\ T_g=45 \ ^{\circ}C, \ c_g=2 \ 500 \ J\cdot kg^{-1}\cdot K^{-1}, \ m_h=0.38 \ kg, c_h=900 \ J\cdot kg^{-1}\cdot K^{-1}, \ T_h=-50 \ ^{\circ}C$
+
+Pro glycerol: $m_gc_g(T_g-T)=m_hc_h(T-T_h)$
+
+Výsledná teplota: $T=\frac{m_gc_gT_g+h_hc_hT_h}{m_gc_g+m_hc_h}=\frac{0.4\cdot2\ 500\cdot45+0.38\cdot900\cdot(-50)}{0.4\cdot2\ 500+0.38\cdot900}=20.79 \ ^{\circ}C$
+
+\vspace{8pt}
+
+7. Vyřešte úlohu 6 za předpokladu, že měrná tepelná kapacita kalorimetru je 70 J.K-1.
+
+Výsledná teplota: $T=\frac{m_gc_gT_g+h_hc_hT_h}{m_gc_g+m_hc_h}=\frac{0.4\cdot2\ 500\cdot45+0.38\cdot70\cdot(-50)}{0.4\cdot2\ 500+0.38\cdot70}=42.54 \ ^{\circ}C$
+
+\vspace{8pt}
+
+8. Kolik tepla je potřeba na rozpuštění 200 g ledu o počáteční teplotě -20 °C a jeho ohřátí na 20 °C? Měrná tepelná kapacita ledu je 2,1 kJ.kg-1.K-1, měrné skupenské teplo tání ledu 334 kJ.kg-1.
+
+Ohřev ledu z $-20\ ^{\circ}C$ na $0\ ^{\circ}C$: $Q_1=mc_{led}\Delta T=0.2\cdot2\ 100\cdot(20)=8\ 400 \ J$
+
+Tání ledu při $0\ ^{\circ}C$: $Q_2=mL_{f}=0.2\cdot334\ 000=66\ 800 \ J$
+
+Ohřev vody z $0\ ^{\circ}C$ na $20\ ^{\circ}C$: $Q_3=mc_{voda}\Delta T=0.2\cdot4\ 200\cdot(20)=16\ 800\ J$
+
+Celkové teplo: $Q=Q_1+Q_2+Q_3=8\ 400+66\ 800+16\ 800=92\ 000\ J$
+
+\vspace{8pt}
+
+9. V nádobě je 0,5 kg ledu o teplotě -18 °C. Do nádoby nalejeme vodu o teplotě 60 °C. Led se rozpustí a výsledná teplota směsi je 14 °C. Určete množství přilité vody. Měrná tepelná kapacita ledu je 2,1 kJ.kg-1.K-1, měrné skupenské teplo tání ledu 334 kJ.kg-1.
+
+$Q_{odevzd}=Q_{prijat}$
+
+Teplo přijaté ledem:
+
+Ohřev ledu z $-18\ ^{\circ}C$ na $0\ ^{\circ}C$: $Q_1=m_{led}c_{led}\Delta T=0.5\cdot2\ 100\cdot(18)=18\ 900\ J$
+
+Tání ledu při $0\ ^{\circ}C$: $Q_2=m_{led}L_f=0.5\cdot334\ 000=167\ 000\ J$
+
+Ohřev vody z $0\ ^{\circ}C$ na $14\ ^{\circ}C$: $Q_3=m_{led}c_{voda}\Delta T=0.5\cdot4\ 200\cdot(14)=29\ 400\ J$
+
+Teplo odevzdané vodou:
+
+$Q_{voda}=m_{voda}c_{voda}(T_{pocatek}-T_{konecna})$ 
+
+Hmotnost vody: $m_{voda}=\frac{Q_1+Q_2+Q_3}{c_{voda}(T_{pocatek}-T_{konec})}=\frac{18\ 900+167\ 000+29\ 400}{4\ 200\cdot(60-14)}=\frac{215\ 300}{193\ 200}=1.11\ kg$
+
+\vspace{8pt}
+
+10. Do 300 ml vody o teplotě 80 °C byl vhozen kus ledu o hmotnosti 100 g a teplotě -15 °C. Určete výslednou teplotu směsi. Měrná tepelná kapacita ledu je 2,1 kJ.kg-1.K-1, měrné skupenské teplo tání ledu 334 kJ.kg-1.
+
+$Q_{odevzd}=Q_{prijat}$
+
+Teplo přijaté ledem:
+
+Ohřev ledu z $-15\ ^{\circ}C$ na $0\ ^{\circ}C$: $Q_1=m_{led}c_{led}\Delta T=0.1\cdot2\ 100\cdot(15)=3\ 150\ J$
+
+Tání ledu při $0\ ^{\circ}C$: $Q_2=m_{led}L_f=0.1\cdot334\ 000=33\ 400\ J$
+
+Ohřev vody z $0\ ^{\circ}C$ na konečnou teplotu $T_f$: $Q_3=m_{led}c_{voda}(T_f-0)=0.1\cdot4\ 200\cdot(T_f)=420\cdot T_f$
+
+Teplo odevzdané vodou:
+
+$Q_{voda}=m_{voda}c_{voda}(T_{pocatek}-T_f)=0.3\cdot4\ 200\cdot(80-T_f)=100\ 800-1\ 620\cdot T_f$ 
+
+$Q_{odevzd}=Q_{prijat}$
+
+Výsledná teplota: $3\ 150+33\ 400+420\cdot T_f=100\ 800-1\ 620\cdot T_f\rightarrow100\ 800-36\ 550=1620\cdot T_f+420\cdot T_f\rightarrow 64\ 250=2\ 040\cdot T_f\rightarrow T_f=31.5\ ^{\circ}C$
+
+\vspace{8pt}
+
+11. Do 400 ml vody o teplotě 20 °C byl vložen ponorný vařič o výkonu 500 W. Za jak dlouho se voda kompletně vyvaří? Měrné skupenské teplo varu je 2,26 MJ.kg-1.
+
+Ohřev vody z $20\ ^{\circ}C$ na $100\ ^{\circ}C$: $Q_1=mc_{voda}(100-20)=134\ 400\ J$
+
+Odpaření veškeré vody: $Q_2=mL_v=0.4\cdot2\ 260\ 000=904\ 000\ J$
+
+Celková energie potřebná k vyvaření vody: $Q_{total}=Q_1+Q_2=134\ 400+904\ 000=1\ 038\ 400\ J$
+
+Čas potřebný k ohřevu vody a vyvaření vody: $t=\frac{Q_{total}}{P}=\frac{1\ 038\ 400}{500}=2\ 076.8\ s=34.6\ min$
+
+\vspace{8pt}
+
+12. Ve vodě o hmotnosti 8 kg a teplotě 12 °C zkondenzovala vodní pára a tím se teplota vody zvýšila na 20 °C. Určete hmotnost zkondenzované páry (měrné skupenské teplo varu je 2,26 MJ.kg-1).
+
+$Q_{odevzd \ parou}=Q_{prijate \ vodou}$
+
+Teplo přijaté vodou: $Q_{voda}=m_{voda}c_{voda}\Delta T=8\cdot4\ 200\cdot(20-12)=268\ 800\ J$
+
+Teplo uvolněné kondenzací páry: $Q_{para}=m_{para}L_v$
+
+Hmotnost zkondenzované páry: $m_{para}=\frac{Q_{voda}}{L_v}=\frac{268\ 800}{2\ 260\ 000}=0.12\ kg$
+
+\vspace{8pt}
+
+13.	Na elektrickém vařiči s příkonem 1 kW a účinností 80 \% se ohřívalo 1,8 litru vody z 10 °C na 100 °C a následně se 5 \% hmotnosti vody vyvařilo. Určete, jak dlouho se voda ohřívala.
+
+Ohřev vody z $10\ ^{\circ}C$ na $100\ ^{\circ}C$: $Q_1=mc_{voda}(100-10)=1.8\cdot4\ 200\cdot90=680\ 400\ J$
+
+Odpaření 5\% hmotnosti vody: $Q_2=(0.05\cdot m)L_v=(0.05\cdot1.8)\cdot2\ 260\ 000=203\ 400\ J$
+
+Celková energie potřebná k ohřevu a odpaření části vody: $Q_{total}=Q_1+Q_2=680\ 400+203\ 400=883\ 800\ J$
+
+Efektivní výkon: $P_{ef}=P\cdot\eta=1\ 000\cdot 0.8=800\ W$
+
+Čas potřebný k ohřevu a odpaření vody: $t=\frac{Q_{total}}{P_{ef}}=\frac{883\ 800}{800}=1\ 104.75\ s=18.4\ min$
+
+\vspace{8pt}
+
+14. Ve vlhkém provozu je za teploty 12 °C relativní vlhkost 80 \%. Určete za pomoci psychrometrických tabulek tlaku syté páry, při jaké teplotě by byla při stejném obsahu vlhkosti ve vzduchu relativní vlhkost 60 \%?
+
+Výpočet absolutní vlhkosti vzduchu při $12\ ^{\circ}C$ a 80 \% rel. vlhkosti: $A=0.8\cdot (9.4\cdot1.06^2)=0.8\cdot 10.56=8.45\ g\cdot m^{-3}$
+
+$A=\varphi\cdot A_{max}\rightarrow A_{max}=\frac{A}{\varphi}\frac{8.45}{0.6}=14.08\ g \cdot m^{-3}$
+
+Teplota: $T_x=T_1+\frac{A_x-A_1}{A_2-A_1}\cdot(T_2-T_1)=10+\frac{14.08-9.4}{12.8-9.4}\cdot(15-10)=16.88\ g\cdot m^{-3}$
+
+\end{document}

@@ -1,0 +1,65 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice - Úloha 3.1
+
+Máme vektory $\begin{pmatrix}
+    6 \\
+    -3 \\
+    2 \\
+\end{pmatrix}$, $\begin{pmatrix}
+    -4 \\
+    5 \\
+    -5 \\
+\end{pmatrix}$, $\begin{pmatrix}
+    0 \\
+    -9 \\
+    11 \\
+\end{pmatrix}$, které vytvoří celý prostor $\mathbb{R}^3$, pokud jsou na sobě lineárně nezávislé. Sestavíme matici $A$ z těchto vektorů:
+
+\vspace{-20pt}
+\begin{align*}
+    \begin{bmatrix}
+        6 & -4 & 0 \\
+        -3 & 5 & -9 \\
+        2 & -5 & 11 \\
+    \end{bmatrix}
+\end{align*}
+\vspace{-10pt}
+
+Určením hodnosti matice zjistím zda vektory jsou lineárně nezávislé (hodnost = 3), nebo vytvoří podprostor ($\mathbb{R}^2$ nebo $\mathbb{R}^1$). Výpočet si zjednodušíme pomocí Pythonu a knihovny sympy, kde definujeme matici $A$ a zeptáme se na její "rank", tj. její hodnost. Tímto jsme zjistili, že její hodnost je 2, což znamená že vektory jsou lineárně závislé a generují pouze podprostor o dimenzi $\mathbb{R}^2$, tedy rovinu v prostoru $\mathbb{R}^3$.
+
+Určení roviny zjistíme pomocí skalárního vektoru získaný z výpočtu vektorového součinu dvou nezávislých vektorů, např. prvního a druhého vektoru.
+
+\vspace{-20pt}
+\begin{align*}
+    \begin{pmatrix}
+        6 \\
+        -3 \\
+        2 \\
+    \end{pmatrix} \times \begin{pmatrix}
+        -4 \\
+        5 \\
+        -5 \\
+    \end{pmatrix} = \begin{pmatrix}
+        5 \\
+        22 \\
+        18 \\
+    \end{pmatrix}
+\end{align*}
+\vspace{-10pt}
+
+Tímto jsme zjistili skalární vektor roviny tvořený prvním a druhým vektorem, tímto můžeme popsat rovinu pomocí rovnice:
+
+\vspace{-20pt}
+\begin{align*}
+    5x+22y+18z=0
+\end{align*}
+\vspace{-20pt}
+
+\end{document}

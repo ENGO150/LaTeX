@@ -1,0 +1,102 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+
+\begin{document}
+
+1. Úloha
+
+$r=3.1 \ m$, počet otáček $n=2$
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item[a)] $s=2 \pi r \cdot n=2 \pi \cdot 3.1 \cdot 2=38.95 \ m$.
+    \vspace{-8pt}
+    \item[b)] $\omega = \frac{v}{r}=\frac{s}{t \cdot r}=\frac{38.95}{t \cdot 3.1}=\frac{12.56}{t} \rightarrow t=\frac{12.56}{\omega}$.
+    \vspace{-8pt}
+    \item[c)] $a_d=\frac{v^2}{r}=\frac{s^2}{t^2 \cdot r}=\frac{12.56}{t^2} \ m \cdot s^{-2}$.
+    \vspace{-10pt}
+\end{itemize}
+
+2. Úloha
+
+$v=70 \ km/h=20 \ m/s, \ a_d=8 \ m \cdot s^{-2}, \ r=?, \ t=?$.
+
+Výpočet poloměru zatáčky je $r=\frac{v^2}{a_d}=\frac{20^2}{8}=\frac{400}{8}=50 \ m$. Výpočet pro dobu průjezdu zatáčky; nejdříve určíme délku zatáčky: $s=\frac{2 \pi r}{4}=\frac{2 \pi 50}{4}=78.54 \ m$, teď můžeme vypočítat dobu: $t=\frac{s}{v}=\frac{78.54}{20}=3.92 \ s$.
+
+3. Úloha
+
+$r=149.7$ mil $km=1.497 \cdot 10^{11} \ m, \ t=365.25$ dní $=31 \ 557 \ 600 \ s, \ v=?$.
+
+Výpočet dráhy: $s=2 \pi r=9.406 \cdot 10^{11} \ m$. Výpočet rychlosti: $v=\frac{s}{t}=\frac{9.406 \cdot 10^{11}}{31 \ 557 \ 600}=29 \ 805.82 \ m/s=107 \ 300.95 \ km/h$.
+
+4. Úloha
+
+$m=85 \ kg, \ a=2 \ m \cdot s^{-2}$
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item[a)] $F_g=m \cdot g=85 \cdot 9.81=833.85 \ N$.
+    \vspace{-8pt}
+    \item[b)] $F=F_g+F_a=85 \cdot 9.81 + 85 \cdot 2=1003.85 \ N$.
+    \vspace{-8pt}
+    \item[c)] $F=F_g-F_a=85 \cdot 9.81 - 85 \cdot 2=663.85 \ N$.
+    \vspace{-8pt}
+\end{itemize}
+
+5. Úloha
+
+$m_1=10 \ g=0.01 \ kg, \ v_1=800 \ m \cdot s^{-1}, \ m_2=4 \ kg, \ v=?$.
+
+$P_1=m_1 \cdot v_1=0.01 \cdot 800=8 \ kg \cdot m \cdot s^{-1}$. $P_2=m_2 \cdot v_2=4 \cdot 0=0 \ kg \cdot m \cdot s^{-1}$. $P_2^{'}=8 \ kg \cdot m \cdot s^{-1}$, $v=\frac{P_2^{'}}{m_2}=\frac{8}{4}=2 \ m \cdot s^{-1}$.
+
+6. Úloha
+
+$m_1=2 \ kg, \ v_1=2.5 \ m \cdot s^{-1}, \ m_2=8 \ kg, \ v=1.7 \ m \cdot s^{-1}, \ v_2=?$.
+
+Podle vzorce $m_1 \cdot v_1 + m_2 \cdot v_2=(m_1+m_2) \cdot v$, dosadíme co známe $2 \cdot 2.5 + 8 \cdot v_2=(2+8) \cdot 1.7$, z čehož dostáváme $8v_2=12$, takže $v_2=1.5 \ m \cdot s^{-1}$.
+
+7. Úloha
+
+$m_1=60 \ kg, \ m_2=3 \ kg, \ v_1=0 \ m \cdot s^{-1}, \ v_2=6 \ m \cdot s^{-1}$
+
+$a=\frac{v}{t}=\frac{6}{12}=0.5 \ m \cdot s^{-2}$, $s=\frac{1}{2}at^2+v_0t=\frac{1}{2} \cdot \frac{1}{2} \cdot 12^2+6 \cdot 12=36 \ m$.
+
+8. Úloha
+
+$m_1=250 \ g=0.25 \ kg, \ v_1=0.48 \ m \cdot s^{-1}, \ m_2=125 \ g=0.125 \ kg$.
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item[a)] $P_1=m_1 \cdot v_1=0.12 \ kg \cdot m \cdot s^{-1}$, $P_2=m_2 \cdot v_2=0.125 \cdot 0=0 \ kg \cdot m \cdot s^{-1}$. $P_1^{'}=P_2=0 \ kg \cdot m \cdot s^{-1}, P_2^{'}=P_1=0.12 \ kg \cdot m \cdot s^{-1}$. Dostáváme rychlosti $v_1^{'}=\frac{P_1^{'}}{m_1}=\frac{0}{0.25}=0 \ m \cdot s^{-1}$ a $v_2=\frac{P_2^{'}}{m_2}=\frac{0.12}{0.125}=0.96 \ m \cdot s^{-1}$.
+    \vspace{-8pt}
+    \item[b)] $P'=P_1-P_2=0.12$ a rychlost obou koulí bude $v=\frac{P'}{m_1+m_2}=\frac{0.12}{0.375}=0.32 \ m \cdot s^{-1}$.
+    \vspace{-10pt}
+\end{itemize}
+
+9. Úloha
+
+$m=8kg, \ \alpha=40^{\circ}, \ f=0.4$.
+
+$F_g=m \cdot g=78.48 \ N$, složka rovnoběžná k rovině: $F_{rov}=F_g \cdot \sin{\alpha}=78.48 \cdot \sin{40^{\circ}}=50.45 \ N$. Složka kolmá k rovině: $F_{kol}=F_g \cdot \cos{\alpha}=78.48 \cdot \cos{40^{\circ}}=60.12 \ N$. Třecí síla: $F_t=f \cdot F_{kol}=0.4 \cdot 60.12=24.05 \ N$. Síla udržující: $F_{udr}=F_{rov}-F_t=50.45-24.05=26.4 \ N$. Síla udržující objekt v klidu je normálová/kolmá síla.
+
+10. Úloha
+
+$m=70 \ kg, \ f=0.1$.
+
+$F_g=m \cdot g=70 \cdot 9.81=686.7 \ N$, $F_n=F_g$, normálová síla je stejná jako gravitační, jelikož se sáně pohybují vodorovně. Třecí síla: $F_t=f \cdot F_n=0.1 \cdot 686.7=68.67 \ N$. $F_{vod}=F_t=68.67 \ N$ vodorovná složka je rovna třecí složce.
+
+\end{document}

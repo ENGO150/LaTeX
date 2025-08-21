@@ -1,0 +1,151 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice - Úloha 2.2
+
+Důkaz distributivity maticového násobení matic $A,B,C$: $A \cdot \left(B+C\right)=A \cdot B + A \cdot C$ a $\left(A + B\right) \cdot C=A \cdot C + B \cdot C$.
+
+\vspace{+5pt}
+
+\textbf{Důkaz první identity $A \cdot \left(B+C\right)=A \cdot B + A \cdot C$}
+
+Předpokládejme, že matice $A$ má rozměry $m \times n $, matice $B$ a $C$ mají rozměry $n \times p$. Tím pádem platí:
+
+\begin{itemize}
+    \vspace{-10pt}
+    \item Součet $B + C$ je definován a má také rozměry $n \times p$,
+    \vspace{-8pt}
+    \item Součiny $A \cdot B$ a $A \cdot C$ jsou definovány a mají rozměry $m \times p$.
+    \vspace{-8pt}
+\end{itemize}
+
+Dokážeme že prvek na pozici $(i,j)$ v matici $A \cdot \left(B+C\right)$ je stejný jako jako odpovídající prvek v matici $A \cdot B + A \cdot C$ pro libovolné $i$ a $j$.
+
+\textbf{Výpočet prvku $(i,j)$ v matici $A \cdot \left(B+C\right)$}
+
+Nejprve spočítáme prvek na pozici $(i,j)$ v matici $A \cdot \left(B+C\right)$. Označíme jako $\left(A \cdot \left(B+C\right)\right)_{ij}$:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(A \cdot \left(B+C\right)\right)_{ij}=\sum_{k=1}^{n} A_{ik} \cdot \left(B + C\right)_{kj}
+\end{align*}
+\vspace{-5pt}
+
+Prvek na pozici $(k,j)$ v matici $B + C$ je součtem odpovídajících prvků matic $B$ a $C$, tedy:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(B + C\right)_{kj}=B_{kj} + C_{kj}
+\end{align*}
+\vspace{-5pt}
+
+Dosadíme tento výraz do výrazu pro $\left(A \cdot \left(B+C\right)\right)_{ij}$:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(A \cdot \left(B+C\right)\right)_{ij}=\sum_{k=1}^{n} A_{ik} \cdot \left(B_{kj} + C_{kj}\right)
+\end{align*}
+\vspace{-5pt}
+
+Použitím distributivního zákona pro reálná čísla dostáváme:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(A \cdot \left(B+C\right)\right)_{ij}=\sum_{k=1}^{n} \left(A_{ik} \cdot B_{kj} + A_{ik} \cdot C_{kj}\right)
+\end{align*}
+\vspace{-5pt}
+
+Pomocí vlastnosti součtu matic můžeme rozdělit tento výraz na dva samostatné součty:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(A \cdot \left(B+C\right)\right)_{ij}=\sum_{k=1}^{n} A_{ik} \cdot B_{kj} + \sum_{k=1}^{n} A_{ik} \cdot C_{kj}
+\end{align*}
+\vspace{-5pt}
+
+Tyto dva součty odpovídají prvkům na pozici $(i,j)$ v maticích $A \cdot B$ a $A \cdot C$, respektive:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(A \cdot \left(B+C\right)\right)_{ij}=\left(A \cdot B\right)_{ij} + \left(A \cdot C\right)_{ij}
+\end{align*}
+\vspace{-5pt}
+
+Tedy prvek na pozici $(i,j)$ v matici $A \cdot \left(B + C\right)$ je stejný jako prvek na pozici $(i,j)$ v matici $A \cdot B + A \cdot C$.
+
+Proto platí:
+
+\vspace{-15pt}
+\begin{align*}
+    A \cdot \left(B+C\right)=A \cdot B + A \cdot C
+\end{align*}
+\vspace{-5pt}
+
+\textbf{Důkaz druhé identity $\left(A + B\right) \cdot C=A \cdot C + B \cdot C$}
+
+Podobným způsobem lze dokázat tuto identitu. Předpokládejme, že $A$ a $B$ mají rozměry $m \times n$ a $C$ má rozměry $n \times p$. Potom:
+
+\begin{itemize}
+    \vspace{-10pt}
+    \item Součet $A + C$ je definován a má rozměry $m \times n$,
+    \vspace{-8pt}
+    \item Součiny $A \cdot C$ a $B \cdot C$ jsou definovány a mají rozměry $m \times p$.
+    \vspace{-8pt}
+\end{itemize}
+
+Spočítáme prvek na pozici $(i,j)$ v matici $\left(A + B\right) \cdot C=A \cdot C + B \cdot C$:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(\left(A + B\right) \cdot C=A \cdot C + B \cdot C\right)_{ij}=\sum_{k=1}^{n} \left(A + B\right)_{ik} \cdot C_{kj}
+\end{align*}
+\vspace{-5pt}
+
+Prvek $\left(A + B\right)_{ik}$ je roven součtu odpovídajících prvků z $A$ a $B$, tedy:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(A + B\right)_{ik}=A_{ik} + B_{ik}
+\end{align*}
+\vspace{-5pt}
+
+Dosadíme tento výraz do původní rovnice:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(\left(A + B\right) \cdot C\right)_{ij}=\sum_{k=1}^{n} \left(A_{ik} + B_{ik}\right) \cdot C_{kj}
+\end{align*}
+\vspace{-5pt}
+
+Opět použijeme distributivitu pro reálná čísla:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(\left(A + B\right) \cdot C\right)_{ij}=\sum_{k=1}^{b} A_{ik} \cdot C_{ik} + \sum_{k=1}^{n} B_{ik} \cdot C_{kj}
+\end{align*}
+\vspace{-5pt}
+
+To odpovídá prvkům na pozici $(i,j)$ v maticích $A \cdot C$ a $B \cdot C$, respektive:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(\left(A + B\right) \cdot C\right)_{ij}=\left(A \cdot C\right)_{ij} + \left(B \cdot C\right)
+\end{align*}
+\vspace{-5pt}
+
+Tedy platí:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(A + B\right) \cdot C=A \cdot C + B \cdot C
+\end{align*}
+
+
+
+
+\end{document}

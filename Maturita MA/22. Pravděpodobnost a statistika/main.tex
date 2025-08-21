@@ -1,0 +1,246 @@
+\documentclass{article}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\usepackage[textwidth=15cm, textheight=25cm]{geometry} %edditing the width of the text
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+\usetikzlibrary{positioning} %when drawing diagrams needed for location positioning
+\usepackage{pgfplots} %drawing graphs
+\pgfplotsset{compat=1.18}
+
+\usepackage{tocloft}
+\usepackage{caption}
+\setlength{\intextsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\textfloatsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\abovecaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a popiskem
+\setlength{\belowcaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a textem
+
+\title{Maturitní otázka: 22. Pravděpodobnost a statistika}
+\author{Rémi Petit}
+
+\begin{document}
+\maketitle
+
+
+\renewcommand{\contentsname}{}
+\tableofcontents
+
+\section{Počet pravděpodobnosti}
+
+\subsection{Náhodné pokusy}
+
+\color{blue}
+Každá opakovatelná činnost prováděná za stejných nebo přibližně stejných podmínek, jejíž výsledek je nejistý a závisí na náhodě, se nazývá \textbf{náhodný pokus}.
+
+\color{black}
+\textbf{Příklady náhodných pokusů}
+
+Náhodné hry (rozdávání karet, házení hracími kostkami, házení mincemi, tahání losů z osudí), zkoušky životnosti výrobků, zkoušky účinnosti nových léků.
+
+I v náhodných pokusech se projevují jisté zákonitosti, jejichž matematickým modelováním a využitím se zabývá \textbf{počet pravděpodobnosti}.
+
+\subsection{Náhodné jevy}
+
+Předpokládá se, že u každého náhodného pokusu lze předem stanovit všechny možné \textbf{výsledky náhodného pokusu}, které se \textit{navzájem vylučují}, přičemž \textit{jeden z nich nastane vždy}.
+
+Množina takto stanovených výsledků se nazývá \textbf{množina všech možných výsledků náho\-dného pokusu}. Značí se písmenem $\Omega$, její libovolný prvek je označován $\omega$ a její určité prvky se značí $\omega_i(i=1,2,3,...)$. 
+
+\color{blue}
+\textbf{Náhodnými jevy} nazýváme jakákoliv tvrzení o výsledcích náhodného procesu u nichž lze po realizaci pokusu jednoznačně rozhodnout, zda takové tvrzení je, anebo není pravdivé. Je-li pravdivé, říkáme, že \textbf{jev nastává}, v opačném případě říkáme, že \textbf{jev nenastává}.
+
+\color{black}
+Pro moderní počet pravděpodobnosti je významné \textit{množinové pojetí náhodných jevů}:
+
+\color{blue}
+\textbf{Náhodné jevy} se vyjadřují jako podmnožiny všech možných výsledků náhodného pokus $\Omega$. Značí se $A,B,C (A \subset \Omega, B \subset \Omega, C \subset \Omega)$ apod. Mezi náhodné jevy se zařazuje i \textbf{jistý jev} představovaný celou množinou $\Omega$ a \textbf{nemožný jev} reprezentovaný prázdnou množinu $\emptyset$. \textbf{Pro možný jev $A$ platí $A \subset \Omega, A \neq \emptyset$}.
+
+\color{black}
+\textbf{Příklady náhodných jevů}
+
+Pro náhodný pokus házení kostkou je množina všech možných výsledků $\Omega=\{1,2,3,4,5,6\}$. Celá množina $\Omega$ představuje jistý jev "padne právě jedno z čísel $1,2,3,4,5,6$". Nemožným jevem reprezentovaným prázdnou množinou $\emptyset$ je zde jev "padne číslo větší než $6$ nebo menší než $1$". Možným náhodným jevem je např. jev "padne sudé číslo", který reprezentuje množina výsledků $A=\{2,4,6\} \subset \Omega$.
+
+\subsection{Vztahy a operace s náhodnými jevy}
+
+Pro náhodné jevy jako množiny lze uvažovat množinové vztahy a provádět množinové operace. Dají se charakterizovat takto:
+
+\color{blue}
+Jev $A$ je \textbf{podjevem jevu} $B (A \subset B)$, jestliže jev $B$ nastane vždy, když nastane jev $A$.
+
+Jevy $A,B$ jsou sobě \textbf{rovné jevy} $(A=B)$, právě když $A \subset B$ a zároveň $B \subset A$.
+
+\color{black}
+\textbf{Příklady podjevu a sobě rovných jevů}
+
+Při hodu hrací kostkou elementární jev $A$: "padne číslo $6$" je podjevem jevu $B$: "padne sudé číslo". Jevy $A$: "padne číslo $6$" a $B$: "padne sudé číslo dělitelné třemi" jsou si rovny.
+
+\color{blue}
+\textbf{Sjednocení jevů} $A,B$ je jev $A \cup B$, který nastane právě tehdy, když nastane (při realizaci náhodného pokusu) jev $A$ nebo jev $B$.
+
+\textbf{Průnik jevů} $A,B$ je jev $A \cap B$, který nastane právě tehdy, když nastane (při realizaci náhodného pokusu) jev $A$ a zároveň jev $B$.
+
+\color{black}
+Ke grafickému znázorňování jevů se užívají množinové diagramy. Např. v obrázku $a)$ jsou znázorněny Vennovy diagramy sjednocení a průniku jevu $A,B$.
+
+\begin{tikzpicture}
+  % Ovály
+    \draw[thick, draw=black, fill=blue, opacity=0.30] (0,0) ellipse (2cm and 1.2cm); % Ovály pro množinu A
+    \node at (-2, 1) {$A$};
+
+    \draw[thick] (3,0) ellipse (2cm and 1.2cm); % Ovály pro množinu B
+    \node at (5.5, 1) {$B$};
+
+    % Označení průniku A \cap B
+    \node at (1.5, -0.1) {$A \cap B$};
+
+    % Stínování průniku
+    \begin{scope}
+        \clip (0,0) ellipse (2cm and 1.2cm);
+        \fill[gray, opacity=0.5] (3,0) ellipse (2cm and 1.2cm);
+    \end{scope}
+
+    % Označení sjednocení A \cup B
+    \node at (1.5, -1.4) {$A \cup B$};
+\end{tikzpicture}
+
+\color{blue}
+\textbf{Opačný jev} k jevu $A$ je takový jev $A'$, který nastává právě tehdy, když jev $A$ nenastává.
+
+Jevy $A,B$, pro které platí $A \cap B = \emptyset$, se nazývají \textbf{jevy disjunktní}. O jevech $A,B$ se pak též říká, že \textbf{se navzájem vylučují} (obr. b).
+
+Jestliže pro jevy $A_1,A_2,...,A_m \ (m \in \mathbb{N})$ platí, že pro každé dva různé jevy $A_i,A_j \ (i,j=1,2,...,m)$ platí $A_i \cap A_j= \emptyset$, říkáme, že jsou \textbf{po dvou disjunktní jevy} nebo, že se \textbf{párově vylučují}.
+
+\color{black}
+\subsection{Pravděpodobnost jevu}
+
+\textit{Pravděpodobnost jevu} je mírou očekávání toho, že daný náhodný jev nastane.
+
+\color{blue}
+Platí-li pro určitý výsledek $\omega$ náhodného pokusu pro jev $A$, že $\omega\in A$, říkáme, že jde o \textbf{výsledek příznivý jevu} $A$. V opačném případě říkáme, že jde o \textbf{výsledek nepříznivý jevu} $A$.
+
+\color{black}
+\subsection{Laplaceova definice pravděpodobnosti}
+
+\color{blue}
+Nechť náhodný pokus splňuje předpoklady:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item[a)] všech možných výsledků je konečný počet,
+    \vspace{-8pt}
+    \item[b)] všechny výsledky jsou stejně možné,
+    \vspace{-8pt}
+    \item[c)] všechny výsledky se navzájem vylučují.
+    \vspace{-8pt}
+\end{itemize}
+
+Pak \textbf{pravděpodobnosti jevu} $A$ se nazývá číslo:
+
+\color{black}
+\vspace{-20pt}
+\begin{align*}
+    P(A)=\frac{m(A)}{m},
+\end{align*}
+\vspace{-20pt}
+
+\color{blue}
+kde $m$ je počet všech možných výsledků náhodného pokusu a $m(A)$ je počet výsledků příznivých jevu $A$; $m=|\Omega|, m(A)=|A|$.
+
+\color{black}
+\textbf{Příklady výpočtu pravděpodobnosti jevů náhodných pokusů, u nichž jsou splněny předpoklady užití Laplaceovy definice pravděpodobnosti}
+
+\begin{enumerate}
+    \item Jaká je pravděpodobnost, že při hodu hrací kostkou na jejíchž stěnách je 1 až 6 teček, padnou tyto jejich počty a) "padne číslo 5" (jev $A$), b) "nepadne číslo 5" (jev $B$), c) "padne číslo sudé" (jev $C$), d) "padne číslo dělitelné třemi" (jev $D$).
+
+    \textit{Řešení}
+
+    \vspace{-5pt}
+    Možné výsledky hodů jsou $\omega_i=i, \Omega=\{1,2,...,6\},m=|\Omega|=6$.
+    \begin{itemize}
+        \item[a)] Elementárnímu jevu $A$ je příznivý jediný výsledek $\omega_5=5$, tj. $A=5,m(A)=|A|=1$, a tedy $P(A)=\frac{m(A)}{m}=\frac{1}{6}$.
+        \item[b)] Jevu $B$ jsou příznivé všechny výsledky kromě $\omega_5=5$, tj. $B=\{1,2,3,4,6\},m(B)=|B|=5$, a tedy $P(B)=\frac{m(B)}{m}=\frac{5}{6}$.
+        \item[c)] Jevu $C$ jsou příznivé právě tři výsledky $\omega_2,\omega_4,\omega_6$, tj. $C=\{2,4,6\},m(C)=|C|=3$, a tedy $P(C)=\frac{m(C)}{m}=\frac{3}{6}=\frac{1}{2}$.
+        \item[d)] Jevu $D$ jsou příznivé výsledky $\omega_3=3$ a $\omega_6=6$, tj. $D=\{3,6\}$, a tedy $P(D)=\frac{m(D)}{m}=\frac{2}{6}=\frac{1}{3}$. 
+    \end{itemize}
+
+    \item Jaká je pravděpodobnost, že při hodu dvěma hracími kostkami a) "padne součet 7" (jev $A$), b) "padne součet 8" (jev $B$).
+
+    \textit{Řešení}
+
+    \vspace{-5pt}
+    Výsledky hodů jsou uspořádané dvojice čísel $[i,j]$, kde $i,j=1,2,...,6$. Jejich počet je $m=|\Omega|=6^2=36$.
+    \begin{itemize}
+        \item[a)] Jevu $A$ jsou příznivé výsledky $[1,6],[2,5],[3,4],[4,3],[5,2],[6,1]$. Jejich počet $m(A)=|A|=6$, a tedy $P(A)=\frac{m(A)}{m}=\frac{6}{36}=\frac{1}{6}$.
+        \item[b)] Jevu $B$ jsou příznivé výsledky $[2,6],[3,5],[4,4],[5,3],[6,2]$. Jejich počet $m(B)=|B|=5$, a tedy $P(B)=\frac{m(B)}{m}=\frac{5}{36}$.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Statistický odhad pravděpodobnosti výsledku}
+
+Nejsou-li splněny podmínky pro použití klasické definice pravděpodobnosti nebo chceme-li ověřit splnění podmínky o všech stejně možných výsledcích náhodného pokusu, provedeme jeho hromadné opakování a statistické vyhodnocení.
+
+Uvažujme náhodný pokus s konečnou množinou možných výsledků $\Omega=\{\\omega_1,\omega_2,...,\omega_n\}$. Proveďme tento pokus celkem $N$-krát. Pro každý možný výsledek $\omega_i (i=1,2,...,n)$ zaznamenejme počet pokusů $N(\omega_i)$, které skončily právě tímto výsledkem. Toto číslo $N(\omega_i)$ se nazývá \textbf{četnost výsledku} $\omega_i$, a číslo $v(\omega_i)=\frac{N(\omega_i)}{N}$ se nazývá \textbf{relativní četnost výsledku} $\omega_i$ (v $N$ pokusech). Četnosti $N(\omega_i)$ jsou nezáporná celá čísla, jejichž součet se rovná číslu $N$, a příslušné relativní četnosti jsou nezáporná čísla, jejichž součet je roven číslu 1: $N(\omega_1)+N(\omega_2)+...+N(\omega_n)=N,\ \ v(\omega_1)+v(\omega_2)+...+v(\omega_n)=1$.
+
+\textbf{Příklady statistického odhadu pravděpodobnosti výsledků náhodného pokusu}
+
+\begin{enumerate}
+    \item Při $4 \ 040$ hodech mincí padl rub $2 \ 048$krát, při $12 \ 000$ hodech $6 \ 019$krát, při $24 \ 000$ hodech $12 \ 012$krát. Proveďte na základě toho odhad pravděpodobnosti výsledku $\omega_1$: "padne rub mince"
+
+    \textit{Řešení}
+    
+    Určíme relativní četnost $v(\omega_1)=\frac{N(\omega_i)}{N}$ při rostoucím $N$: pro $N=4 \ 040$ je $v(\omega_1)=\frac{2 \ 048}{4 \ 040}=0.506 \ 9$, pro $N=12 \ 000$ je $v(\omega_1)=\frac{6 \ 019}{12 \ 000}=0.501 \ 6$, pro $N=24 \ 000$ je $v(\omega_1)=\frac{12 \ 012}{24 \ 000}=0.500 \ 5$.
+
+    \item V sérii $4 \ 000$ výrobků vylo 16 výrobků vadných. Určete přibližnou hodnotu pravděpodobnosti $p(\omega)$ výsledku $\omega$: "vyrobení vadného výrobku".
+
+    \textit{Řešení}
+
+    Na základě statistického odhadu pravděpodobnosti jevu je: $p(\omega)\approx\frac{N(\omega)}{N}=\frac{16}{4 \ 000}=0.004$.
+\end{enumerate}
+
+\subsection{Zobecnění klasické definice pravděpodobnosti jevu}
+
+\color{blue}
+Uvažujme náhodný pokus s konečnou množinou možných výsledků $\Omega=\{\omega_1,\omega_2,...,\omega_n\}$. Nechť jsou dány \textbf{pravděpodobnosti výsledků} $p(\omega_i)$, pro něž platí
+
+\vspace{-20pt}
+\begin{align*}
+    0\leq p(\omega_i)\leq1, \ \ i=1,2,...,n. \\
+    p(\omega_1)+p(\omega_2)+..+p(\omega_n)=1.
+\end{align*}
+\vspace{-20pt}
+
+\textbf{Pravděpodobnost jevu} $A$, označovanou $P(A)$, definujeme jako součet pravděpodobností těch výsledků $\omega_i$, které jsou příznivé jevu $A$ čili při kterých nastává jev $A$. Tuto definici lze vyjádřit vzorcem: $P(A)=\sum_{\omega_i\in A}p(\omega_i)$.
+
+\subsection{Věty o pravděpodobnostech}
+
+\subsection{Podmíněná pravděpodobnost}
+
+\subsection{Nezávislé jevy, závislé jevy}
+
+\subsection{Nezávislé pokusy}
+
+
+\section{Statistika}
+
+\subsection{Statistický soubor, statistické jednotky}
+
+\subsection{Statistické znaky}
+
+\subsection{Četnost a relativní četnost, tabulky jejich rozdělení}
+
+\subsection{Skupinové rozdělení četností}
+
+\subsection{Grafická znázornění rozdělení četností}
+
+\subsection{Charakteristiky znaku statistického souboru}
+
+\subsection{Statistická závislost znaků, koeficient korelace}
+
+
+\end{document}

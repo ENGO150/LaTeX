@@ -1,0 +1,230 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+
+\begin{document}
+
+\section*{16. Magnetické pole}
+
+\subsection*{Magnetická síla, magnet}
+
+Magnetická síla vzniká v blízkosti magnetů. Stejně jako elektrická síla klesá s druhou mocninou vzdálenosti a může být přitažlivá i odpudivá.
+
+Magnet má vždy dva póly – severní (obvykle se značí N, z anglického sever = north, často značen červenou barvou) a jižní (obvykle se značí S, z anglického jih = south). Pokud byste magnet rozřízli mezi severním a jižním pólem, obdržíte dva menší magnety opět s jižním a severním  pólem, nejde tyto póly od sebe tedy oddělit a mít něco "severně nabitého" nebo "jižně nabitého", jako je to možné u elektrických nábojů. Magnet je tedy vždy \textbf{magnetickým dipólem}.
+
+\subsection*{Magnetické pole, magnetická indukce}
+
+Magnetické pole je oblast, ve které působí magnetická síla (podobně viz elektrické pole, gravitační pole). Jeho "sílu" popisuje veličina magnetická indukce. Značí se $B$, je to veličina vektorová (směr odpovídá směru magnetické síly). Jednotka je $T$ (Tesla).
+
+Magnetickou indukci znázorňují magnetické indukční čáry. Kolem tyčového magnetu viz obrázek.
+
+Směr indukčních čar je dán tím, kam by ukazovala střelka kompasu v daném místě (tedy od severu k jihu).
+
+Magnetická indukce běžného tyčového magnetu dosahuje 0,1 až 0,5 $T$. Větší hodnoty mají elektromagnety (jednotky tesla, speciální pulzní i desítky tesla). 
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/magnet_pole.jpg}
+\end{center}
+
+\subsection*{Magnetické pole Země}
+
+Země je velkým magnetem, její severní magnetický pól se nachází poblíž jižního zeměpisného (jinak by severní konec střelky kompasu neukazoval k severu), není však totožný a navíc se s časem jeho poloha mění. Magnetické pole je poměrně slabé, jeho indukce dosahuje hodnot jen kolem $4\cdot10^{-5}\ T$, přesto plní důležitou funkci např. při blokování nabitých částic kosmického záření a slunečního větru, což je jedním z faktorů umožňujících život na planetě Zemi. (Absence silného magnetického pole je velkým problémem při pobytu v kosmu, včetně případného osidlování Měsíce a Marsu.)
+
+Interakce magnetického pole Země s nabitými částicemi slunečního větru nastává zejména v blízkosti magnetických pólů, tedy ve vysokých zeměpisných šířkách a její nejviditelnější projev je polární záře. 
+
+Odchylka směru střelky kompasu od skutečného geografického severu se nazývá \textbf{deklinace} ($\delta$ – viz obrázek) a u nás činí cca $4^{\circ}$ (hodnota se mění v čase). Pokud máte speciální mapu např. na orientační běh, jsou její magnetické poledníky orientovány k severu tak, aby buzola (viz obrázky dole – magnetické poledníky jsou ty modré čáry) opravdu směřovala na mapový sever, a tudíž sever na této mapě není přesně skutečným severem.
+
+Kromě toho směřují magnetické čáry dovnitř Země, tedy ne vodorovně (viz obrázek nahoře), a to tím více, čím blíže magnetickému pólu se nacházíte. Tato odchylka se nazývá \textbf{inklinace} a u nás činí přibližně $60^{\circ}$. Na to musí být buzoly uzpůsobeny, a proto buzola správně funguje jen tehdy, je-li položena vodorovně.
+
+Magnetické pole Země a jeho změny jsou měřeny geomagnetickými observatořemi po celé Zemi, nejbližší observatoř se nachází 8 km od Prachatic na okraji vesnice Budkov.
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/mag_pole_zem.jpg}
+\end{center}
+
+\subsection*{Magnetické vlastnosti látek}
+
+Magnetické vlastnosti látek popisuje veličina permeabilita. Značí se $\mu$ a jednotka je $H\cdot m^{-1}$ (Henri na metr). Skládá se z permeability vakua $\mu_0$ a relativní permeability $\mu_r$  (je to podobné jako u permitivity), tedy
+
+\[\mu=\mu_0\cdot\mu_r\]
+
+Permeabilita vakua má hodnotu $\mu_0=4\cdot\pi\cdot10^{-7}\ H\cdot m^{-1}$. Relativní permeabilita je bezrozměrné číslo a vyjadřuje, kolikrát silnější (nebo slabší) je magnetické pole v dané látce.
+
+Podle chování látek v magnetickém poli lze rozlišit následující základní skupiny: 
+
+\textbf{Diamagnetikum}  - látka složená z částic s nulovým výsledným magnetickým momentem. Typicky jde o atomy, které mají zaplněné všechny orbitaly po 2 elektronech (takové ty "chlívečky se šipkami" z chemie). Vložením do vnějšího magnetického pole dochází v látce k mírnému zeslabování vnějšího magnetického pole a těleso vytvořené z této látky je vytlačováno ven z magnetického pole. Relativní permeabilita těchto látek je nepatrně menší než jedna.
+
+\textbf{Paramagnetikum} - látka složená z částic s nenulovým magnetickým momentem, které jsou však orientovány náhodně, takže výsledný magnetický moment tělesa je nulový. Vložením do vnějšího magnetického pole dochází v látce k zesilování vnějšího magnetického pole. Těleso vytvořené z této látky je vtahováno do magnetického pole. Relativní permeabilita těchto látek je nepatrně větší než jedna. Ve vnějším magnetickém poli se paramagnetika slabě zmagnetují, po zrušení vnějšího magnetického pole jsou tyto látky opět nemagnetické.
+
+\textbf{Feromagnetikum} - v látce se tvoří tzv. domény, v nichž jsou magnetické momenty atomů shodně orientovány. Patří sem Fe, Co, Ni a jejich slitiny, jakož i některé další látky (např. neodym). Bez vnějšího magnetického pole jsou domény orientovány náhodně a výsledný magnetický moment tělesa je nulový. Ve slabém vnějším magnetickém poli dochází ke zvětšování domén, v silném poli pak dochází ke skokové změně orientace domén, podobně jako v paramagnetické látce. Po zrušení vnějšího magnetického pole zůstávají tyto látky více či méně magnetické. 
+
+\subsection*{Magnetizace}
+
+Magnetizace je jev, kdy se těleso z feromagnetické látky stane magnetem díky působení vnějšího magnetického pole. Pokud je těleso z tzv. magneticky měkké látky, tak jeho magnetické působení prakticky vymizí, pokud ho vyjmeme z toho vnějšího pole. Pokud je z magneticky tvrdé látky, působení zůstává, a mluvíme o tzv. permanentním magnetu. (I ten jde odmagnetovat, buď střídavým proudem, nebo zahřátím nad určitou, tzv. Curieovu teplotu – u železa je $768\ ^{\circ}C$.)
+
+\begin{center}
+    \includegraphics[scale=1]{Foto/magnetizace.png}
+\end{center}
+
+\subsection*{Magnetická síla působící na vodič s proudem}
+
+Budeme-li nyní uvažovat v homogenním magnetickém poli (tedy v poli, kde vektor indukce má v různých místech stejnou velikost a směr) vodič kolmo k indukčním čarám tohoto pole, zjistíme, že velikost magnetické síly je:
+
+\begin{enumerate}
+    \item přímo úměrná proudu $I$, který prochází vodičem
+    \item přímo úměrná délce $l$ části vodiče, která je v magnetickém poli
+    \item přímo úměrná magnetické indukci $B$ (tedy jakési "síle pole")
+\end{enumerate}
+
+Platí tedy $F_m=B\cdot I\cdot l$
+
+Pokud by byl vodič umístěn do homogenního magnetického pole rovnoběžně s indukčními čarami, silové působení by nenastalo. Velikost magnetické síly závisí tedy na úhlu $\alpha$, který svírá vodič s indukčními čarami magnetického pole:
+
+\[F_m=B\cdot I\cdot l\cdot\sin{\alpha}\]
+
+Magnetická síla $F_m$ je kolmá jak na vodič, tak na magnetickou indukci $B$ (a tedy i na magnetické indukční čáry). K určení jejího směru používáme Flemingovo pravidlo levé ruky (viz obrázek).
+
+Položíme-li otevřenou levou ruku k přímému vodiči tak, aby prsty ukazovaly dohodnutý směr proudu a indukční čáry magnetu vstupovaly do dlaně, ukazuje odtažený palec směr síly, kterou působí magnetické pole na vodič s proudem. 
+
+\begin{center}
+    \includegraphics[scale=0.7]{Foto/pravidlo_leve_ruky.jpg}
+\end{center}
+
+\subsection*{Magnetické pole rovnoběžných vodičů s proudem}
+
+\textbf{Magnetické pole osamoceného vodiče}
+
+Pro zjednodušení předpokládejme, že vodič je dostatečně dlouhý a rovný, nemusíme tak řešit jevy na koncích a v místech ohybu. 
+
+Magnetické indukční čáry tohoto vodiče jsou soustředné kružnice se středem v ose vodiče ležící v rovině kolmé k vodiči. Vektor magnetické indukce $B$ je tečnou této kružnice (viz obrázek).
+
+Pro velikost magnetické indukce v bodě $A$ platí vztah:
+
+\[B=\frac{\mu\cdot I}{2\cdot\pi\cdot d}\]
+
+kde $I$ je proud procházející vodičem
+
+$d$ vzdálenost bodu od vodiče (tj. poloměr magnetické indukční čáry) – opravdu se obvykle značí $d$, nikoliv $r$, což může být matoucí
+
+$\mu=\mu_0\cdot\mu_r$ je permeabilita prostředí (např. jádra cívky)
+
+\begin{center}
+    \includegraphics[scale=0.75]{Foto/mag_pol_sam_vod.png}
+\end{center}
+
+\subsection*{Magnetické pole dvou rovnoběžných vodičů}
+
+Nyní uvažujme situaci, kdy je v magnetickém poli přímého vodiče umístěn rovnoběžně další velmi dlouhý tenký vodič, kterým protéká proud. Vodiče na sebe budou působit magnetickou silou, neboť každý z nich se nachází v magnetickém poli druhého vodiče. Směr magnetické síly, která působí na jeden z rovnoběžných vodičů s proudem, závisí na směru proudu v druhém vodiči (viz obrázek): 
+
+1. proudy ve vodičích mají souhlasný směr - vodiče se přitahují 
+
+2. proudy ve vodičích mají opačný směr - vodiče se odpuzují 
+
+Je tomu tedy "opačně" než u dvou nábojů, resp. dvou magnetů. Určíme nyní velikost magnetické síly, která působí na část jednoho vodiče délky $l$, je-li druhý vodič vzdálen od tohoto vodiče $d$:
+
+$F_m=B_1\cdot I_2\cdot l$ (viz předchozí kapitola), tedy indukce daná polem z prvního vodiče, působící na proud v druhém vodiči. Dosadíme-li za $B_1$ výše zmíněný vztah pro magnetickou indukci, tedy vztah $B_1=\frac{\mu\cdot I_1}{2\cdot\pi\cdot d}$, obdržíme
+
+\[F_m=\frac{\mu\cdot I_1}{2\cdot\pi\cdot d}\cdot I_2\cdot l=\frac{\mu\cdot I_1\cdot I_2\cdot l}{2\cdot\pi\cdot d}\]
+
+Na základě tohoto vztahu se definuje jednotka Ampér patřící mezi základní jednotky soustavy SI. Jelikož jsou vodiče rovnoběžné, nemá smysl do vzorce zahrnovat $\sin{\alpha}$.
+
+\begin{center}
+    \includegraphics[scale=0.75]{Foto/mag_pol_dvou_vod.png}
+\end{center}
+
+\subsection*{Magnetická síla působící na pohybující se náboj}
+
+Magnetická síla nepůsobí jen na vodič s proudem, ale i osamocený pohybující se náboj. On i takový vodič si lze totiž představit jako tok pohybujících se nabitých částic.
+
+Vezmeme-li vzorec pro magnetickou sílu působící na vodič s proudem (viz výše), tedy
+
+\[F_m=B\cdot I\cdot l\cdot\sin{\alpha}\]
+
+lze psát proud jako pohyb nabitých částic, tedy $I=\frac{Q}{t}$. Po dosazení za proud tedy:
+
+Ve vzorci je nyní délka ($l$) za čas ($t$), což je vlastně dráha za čas, a to je rychlost. Lze jej tedy přepsat do definitivní podoby:
+
+\[F_m=B\cdot Q\cdot v\cdot\sin{\alpha}\]
+
+Pokud je pohybující se částice proton nebo elektron, je náboj $Q$ roven elementárnímu náboji, tj. $Q=e=1.602\cdot10^{-19}\ C$.
+
+Směr magnetické síly je opět kolmý na směr pohybu a magnetické indukce pole, viz obrázek pro kladný a záporný náboj. Znamená to, že magnetická síla pohyb náboj neurychluje či nezpomaluje (jako to dělá síla elektrická), ale mění jeho směr, vychyluje ho z jeho dráhy. Tento princip se využívá např. v klasické CRT obrazovce (starší televizory, osciloskopy…), kdy dva páry vychylovacích destiček mění magnetickým polem směr elektronů, který se pak zobrazuje jako světlý bod. Také se to využívá v kruhových urychlovačích částic (např. největší LHC v švýcarském CERNu) a v dalších experimentech částicové fyziky. Zde představuje magnetická síla sílu odstředivou:
+
+\[e\cdot v\cdot B=m\cdot\frac{v^2}{r}\]
+
+Z toho lze určit hmotnost nabitých elementárních částic.
+
+Souhrn elektrické (urychlující) a magnetické (zakřivující) síly se nazývá Lorentzova síla (je nutné ji ovšem sčítat vektorově, ne jen číselně, protože každá má jiný směr!)
+
+\begin{center}
+    \includegraphics[scale=0.85]{Foto/sily_na_naboji.png}
+\end{center}
+
+\subsection*{Nestacionární magnetické pole }
+
+Vzniká pohybem magnetu nebo vodiče s proudem (nebo vodič se nemusí pohybovat, ale mění se v něm periodicky proud).
+
+\subsection*{Magnetický indukční tok}
+
+Jedná se de facto o množství vektorů magnetické indukce, které prochází určitou plochou.
+
+Značka $\Phi$, jednotka $Wb$ (Weber). Jde o skalární veličinu.
+
+\[\Phi=B\cdot S\cdot\cos{\alpha}\]
+
+(de facto skalární součin vektoru magnetické indukce a orientovaného vektoru plochy – ten je kolmý na plochu $S$, má tedy směr jejího normálového vektoru $n$)	
+
+Pro válcovou cívku o $N$ závitech a průřezu $S$ je $\Phi=N\cdot B\cdot S\cdot\cos{\alpha}$
+
+\begin{center}
+    \includegraphics[scale=0.9]{Foto/mag_ind_tok.png}
+\end{center}
+
+\subsection*{Elektromagnetická indukce}
+
+\textbf{Faradayův zákon}: Časová změna magnetického indukčního toku způsobí vznik elektromotorického napětí. 
+
+Lze toho dosáhnout jak pohybem magnetu u stojící cívky, tak pohybem cívky u stojícího magnetu. V obou případech lze na cívce naměřit napětí. Magnet lze nahradit jinou cívkou, ve které se mění hodnota proudu (princip transformátoru!).
+
+Dá se takto vyrobit střídavý proud, pokud budete změnu $\Phi$ periodicky opakovat (viz kapitola střídavý proud)
+
+Platí tedy:
+
+\[U=-\frac{\Delta\Phi}{\Delta t}\ \text{minus z Lenzova zákona}\]
+
+\subsection*{Vlastní indukce cívky}
+
+Cívkou prochází časově proměnný proud $\rightarrow$ mění se magnetické pole cívky $\rightarrow$ mění se magnetický indukční tok v cívce $\rightarrow$ v cívce se indukuje elektromotorické napětí.
+
+$\Phi$ je úměrné $I$, míra úměrnosti se nazývá indukčnost a značí se $L$. Jednotka $H$ (Henri). Jedná se o parametr dané cívky (lze jej ovlivnit počtem závitů a přítomností feromagnetického jádra, uzavřené jádro zvyšuje indukčnost více než otevřené).
+
+Vzorec $\Phi=L\cdot I$
+
+a tedy $U=-L\cdot\frac{\Delta I}{\Delta t}$
+
+\subsection*{Energie magnetického pole cívky a kondenzátoru}
+
+Energie v elektrickém obvodě je součinem $U\cdot I\cdot t$. Pokud dosadíme za $U$ hodnotu indukovaného napětí na cívce (viz předchozí vztah) a vezmeme hodnotu proudu jako lineárně narůstající od 0 do konečné hodnoty $I$ (tedy průměrná hodnota je rovna $\frac{I}{2}$), dostaneme (po vykrácení času) vztah
+
+\[E_m=\frac{1}{2}\cdot L\cdot I^2\]
+
+Obdobně lze odvodit i energii kondenzátoru, kde za I ve vztahu pro energii se dosadí podíl $\frac{Q}{t}$ a z definice kapacity kondenzátoru je $Q=C\cdot U$. Opět bereme hodnotu napětí jako lineárně narůstající od 0 do konečné hodnoty $U$ (tedy průměrná hodnota je rovna $\frac{U}{2}$), a dostaneme (po vykrácení času) vztah
+
+\[E_m=\frac{1}{2}\cdot C\cdot U^2\]
+
+
+
+\end{document}

@@ -1,0 +1,150 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+
+\begin{document}
+
+1. Ideální plyn má objem 30 litrů, tlak 3 MPa a teplotu 27 °C. Nejprve byl izochoricky zvýšen tlak na 5 MPa a pak izotermicky na 7,5 MPa. Určete výsledný objem a teplotu.
+
+$V_1=30 \ l, \ p_1= 3\ MPa, \ T_1=300.15 \ K$
+
+Izochorický děj: $\frac{p_1}{T_1}=\frac{p_2}{T_2}\rightarrow T_2=T_1\cdot\frac{p_2}{p_1}=300.15\cdot\frac{3\ 000\ 000}{5\ 000\ 000}=300.15\cdot\frac{3}{5}=180.09\ K$
+
+Izotermický děj: $p_2V_2=p_3V_3\rightarrow V_3=V_2\cdot\frac{p_2}{p_3}=30\cdot\frac{5\ 000\ 000}{7\ 500\ 000}=30\frac{5}{7.5}=20\ l$
+
+\vspace{8pt}
+
+2. Vodík H2 má teplotu 3 °C, tlak 100 kPa a objem 100 litrů. Adiabatickou expanzí se jeho objem zvýšil na trojnásobek. Určete výsledný tlak a teplotu.  
+
+$T_1=276.15\ K, \ p_1=100\ kPa,\ V_1=100\ l, \kappa=\frac{5}{3}$
+
+Adiabatický děj: $pV^\kappa=konst., \ \frac{pV}{T}=konst.$
+
+Tlak: $pV^\kappa=100\ 000\cdot100^{\frac{5}{3}}=215\ 443\ 469\rightarrow p\cdot300^{\frac{5}{3}}=215\ 443\ 469\rightarrow p=\frac{215\ 443\ 469}{300^{\frac{5}{3}}}=16\ 024.99\ Pa$
+
+Objem: $\frac{pV}{T}=\frac{100\ 000\cdot100}{276.15}=36\ 212.2\rightarrow \frac{16\ 024.99\cdot300}{T}=36\ 212.2\rightarrow T=\frac{16\ 024.99\cdot300}{36\ 212.2}=137.76\ l$
+
+\vspace{8pt}
+
+3. Střední kvadratická rychlost molekul chloru Cl2 je 310 m/s. Určete teplotu chloru. 
+
+$k=1.38\cdot10^{-23}\ J\cdot K^{-1}, \ v=\sqrt{\frac{3kT}{m_0}}, \ M(Cl)=35.5\ g/mol,\ v=310 \ m/s$
+
+$m_0=\frac{M(Cl)\cdot2}{6.022\cdot10^{23}}=\frac{0.0355\cdot2}{6.022\cdot10^{23}}=1.18\cdot10^{-25}$
+
+Teplota: $310=\sqrt{\frac{3\cdot1.38\cdot10^{-23}\cdot T}{1.18\cdot10^{-25}}}\rightarrow \sqrt{T}=\frac{310\cdot\sqrt{1.18\cdot10^{-25}}}{\sqrt{3\cdot1.38\cdot10^{-23}}}=16.55\rightarrow T=273.9 \ K$
+
+\vspace{8pt}
+
+4. V nádobě o vnitřním objemu 8,3 m3 je vodík H2 o hmotnosti 120 g a teplotě 27 °C. Určete jeho tlak.
+
+$V=8.3 \ m^3,\ T=300.15\ K,\ R=8.314\ J\cdot mol^{-1}\cdot K^{-1}, \ M=,\ m_0=1\ g/mol$
+
+Latkové množství: $n=\frac{m_0}{M}=\frac{0.12}{0.002}=60$
+
+Tlak: $pV=nRT\rightarrow p=\frac{nRT}{V}=\frac{60\cdot8.314\cdot300.15}{8.3}=18\ 039.38\ Pa$
+
+\vspace{8pt}
+
+5. Spalovací motor přijme od ohřívače o teplotě 900 °C teplo 10 kJ. Chladiči s teplotou 150 °C z něj předá 70 \%. Určete skutečnou a teoretickou účinnost tohoto motoru.
+
+$T_1=1\ 173.15\ K,\ T_2=423.15\ K$
+
+Skutečná účinnost: $\eta=\frac{Q_u}{Q_p}=\frac{(10\ 000)-(10\ 000 \cdot 0.7)}{10\ 000}=\frac{3\ 000}{10\ 000}=\frac{3}{10}=30\%$
+
+Teoretická účinnost: $\eta=(1-\frac{T_2}{T_1})=(1-\frac{423.15}{1\ 173.15})=(1-0.36)=64\%$
+
+\vspace{8pt}
+
+6. V cisternovém vagóně se nachází při teplotě 0 °C 50 tun nafty o hustotě 940 kg.m-3 a součiniteli objemové teplotní roztažnosti 1.10-3 K-1. Určete objem této nafty při teplotě 25 °C.
+
+$\rho_0=940\ kg\cdot m^{-3},\ t_1=0\ ^{\circ}C,\ t_2=25\ ^{\circ}C,\ \beta=1.1\cdot10^{-3} \ K^{-1}$
+
+Hustota: $\rho=\frac{\rho_0}{(1+\beta\Delta t)}=\frac{940}{(1+0.0275)}=\frac{940}{1.0275}=914.84\ kg\cdot m^{-3}$
+
+\vspace{8pt}
+
+7. V nádobě je líh o objemu 10 litrů a teplotě -10 °C. Jaký bude objem lihu při teplotě 30 °C? Součinitel objemové teplotní roztažnosti je 1,1.10-3 K-1.
+
+$V_0=10\ l, \ t_1=-10\ ^{\circ}C,\ t_2=30\ ^{\circ}C,\ \beta=1.1\cdot10^{-3} \ K^{-1}$
+
+Objem: $V=V_0(1+\beta\Delta t)=10\cdot(1+0.044)=10\cdot1.044=10.44\ l$
+
+\vspace{8pt}
+
+8. Určete vnitřní průměr kapiláry, jestliže ethanol o hustotě 800 kg.m-3 a povrchovém napětí 21,4 mN.m-1 má hodnotu kapilární elevace 8 mm?
+
+$\rho=800\ kg\cdot m^{-3},\ \varsigma_n=21.4\ mN\cdot m^{-1},\ h=8 \ mm$
+
+Průměr: $h=\frac{2\cdot \varsigma_n}{r\cdot\rho\cdot g}\rightarrow r=\frac{2\cdot\varsigma_n}{h\cdot\rho\cdot g}=\frac{2\cdot 0.0214}{0.008\cdot800\cdot9.81}=0.000\ 682\ m\rightarrow d=2r=2\cdot 0.68 \ mm=1.364\ mm$
+
+\vspace{8pt}
+
+9. Vodní kapku o poloměru 3 mm rozprášíme na drobné kapičky o poloměru 3.10-5 m. Kolikrát se změnila celková povrchová energie kapek?
+
+Povrch původní kapky: $S_1=4\pi r_1^2=4\pi\cdot0.003=0.377 \ m^2$
+
+Povrch malých kapek: nejdříve zjistíme počet malých kapek $\rightarrow$ obejmy se musí rovnat: $NV_{male}=V_{velka}\rightarrow N\cdot\frac{4}{3}\pi r_2^3=\frac{4}{3}\pi r_1^3\rightarrow N=\left(\frac{r_1}{r_2}\right)^3=\left(\frac{0.003}{0.00005}\right)^3=216\ 000$. Celkový povrch kapek je: $S_2=N\cdot 4\pi r_2^2=216\ 000\cdot4\pi\cdot0.00005=135.72\ m^2$
+
+Změna energie: $\frac{E_2}{E_1}=\frac{S_2}{S_1}\rightarrow\frac{E_2}{E_1}=\frac{135.72}{0.377}=360$, energie vzrostla 360x
+
+\vspace{8pt}
+
+10.	Zjistěte, zda se přetrhne drát o průměru 1 mm, pokud je napínán silou 1 kN (mez pevnosti drátu je 340 MPa).
+
+Napětí působící na drát: $\varsigma=\frac{F}{S}=\frac{F}{\frac{\pi d^2}{4}}=\frac{1\ 000}{\frac{\pi\cdot0.001^2}{4}}=1\ 273\ 239\ 545\ Pa$
+
+Mez pevnosti je $340\ MPa$ a napětí působící na drát je $1.3\ GPa$, takže drát se přetrhne.
+
+\vspace{8pt}
+
+11.	Struna kytary je dlouhá 65 cm a má průřez 0,325 mm2. Jak velkou silou je napínána, pokud se prodloužila o 3,25 mm? Youngův modul pružnosti v tahu je 220 GPa.
+
+$l=0.65\ m, \ S=0.000000325 \ m^2,\ \Delta l=0.00325\ m,\ E=220\ GPa=220\ 000\ 000\ 000\ Pa$
+
+$\varepsilon=\frac{\Delta l}{l}=\frac{0.00325}{0.65}=0.005\ m$
+
+$\varsigma=\varepsilon\cdot E=0.005\cdot220\ 000\ 000\ 000=1.1\ GPa$
+
+Síla: $1\ 100\ 000\ 000=\frac{F}{0.005}\rightarrow F=1\ 100\ 000\ 000\cdot0.005=5\ 500\ 000\ N=5.5\ MN$
+
+\vspace{8pt}
+
+12.	Jaký musí být poloměr měděného drátu (mez pevnosti 200 MPa), aby se působením síly 500 N nepřetrhl?
+
+$\varsigma=\frac{F}{S}=\frac{F}{\pi\cdot r^2}\leq\varsigma_{mez}$
+
+$r=\sqrt{\frac{F}{\pi\cdot\varepsilon_{mez}}}=\sqrt{\frac{500}{\pi\cdot200\ 000\ 000}}=0.000892\ m=0.892\ mm$
+
+\vspace{8pt}
+
+13.	Měděný drát o délce 3 m a průřezu 2 mm2 byl prodloužen silou 1 000 N. O kolik mm se prodloužil? O kolik stupňů Celsia by bylo potřeba drát zahřát, aby se prodloužil o stejnou délku? Youngův modul pružnosti v tahu u mědi 130 GPa, součinitel teplotní délkové roztažnosti mědi je 1,6.10-5 K-1.
+
+$l=3\ m,\ S=0.000002\ m^2,\ F=1\ 000\ N,\ E=130\ 000\ 000\ 000\ Pa,\ \alpha=1.6\cdot10^{-5}\ K^{-1}$
+
+Prodloužení: $130\ 000\ 000\ 000=\frac{1\ 000}{\varepsilon}\rightarrow\varepsilon=\frac{1\ 000}{130\ 000\ 000\ 000}=0.000\ 000\ 007\ 69\ m=0.000\ 0076\ 9\ mm=7.69\ nm$
+
+Teplota: $l=l_0\cdot(1+\alpha\Delta t)\rightarrow 3\ m+7.69\ nm=3\cdot(1+(1.6\cdot10^{-5})\cdot t)=3+0.000\ 048t\rightarrow 3\ m+7.69\ nm=3+0.000\ 048t\rightarrow 7.69\ nm=0.000\ 048t\rightarrow t=\frac{0.000\ 000\ 007\ 69}{0.000\ 048}=0.000\ 16\ ^{\circ}C$
+
+\vspace{8pt}
+
+14.	Hliníková nádoba má při teplotě 20 °C vnitřní objem 10 litrů. Určete její vnitřní objem při 250 °C, součinitel délkové teplotní roztažnosti hliníku je 2,4.10-5 K-1.
+
+$t_1=20\ ^{\circ}C, V_0=10\ l,\ t_2=250\ ^{\circ}C,\ \beta=2.4\cdot10^{-5} \ K^{-1}$
+
+Objem: $V=V_0\cdot(1+\beta\Delta t)=10\cdot(1+(2.4\cdot10^{-5})\cdot (250-20))=10\cdot(1+0.00552)=10.055\ 2\ l$
+
+\end{document}

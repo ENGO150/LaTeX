@@ -1,0 +1,826 @@
+\documentclass{article}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\usepackage[textwidth=15cm, textheight=25cm]{geometry} %edditing the width of the text
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+\usetikzlibrary{positioning} %when drawing diagrams needed for location positioning
+\usepackage{pgfplots} %drawing graphs
+\pgfplotsset{compat=1.18}
+
+\usepackage{tocloft}
+\usepackage{caption}
+\setlength{\intextsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\textfloatsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\abovecaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a popiskem
+\setlength{\belowcaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a textem
+
+\newcommand{\RE}{\mathrm{Re}}
+\newcommand{\IM}{\mathrm{Im}}
+
+\title{Maturitní otázka: 02. Číselné obory, komplexní čísla}
+\author{Rémi Petit}
+
+\begin{document}
+\maketitle
+
+
+\renewcommand{\contentsname}{}
+\tableofcontents
+
+\section{Číselné obory}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        Název číselného oboru & Označení \\
+        \hline
+        Obor přirozených čísel & $\mathbb{N}$ \\
+        Obor nezáporných čísel & $\mathbb{N}_0$ \\
+        Obor celých čísel & $\mathbb{Z}$ \\
+        Obor racionálních čísel & $\mathbb{Q}$ \\
+        Obor reálných čísel & $\mathbb{R}$ \\
+        Obor komplexních čísel & $\mathbb{C}$ \\
+        \hline
+    \end{tabular}
+    \caption{Číselné obory}
+    \label{table:1}
+\end{table}
+\vspace{-10pt}
+\[\mathbb{N} \subset \mathbb{N}_0 \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}\]
+\vspace{-25pt}
+
+\section{Obor přirozených čísel}
+
+\color{blue}
+Čísla 1, 2, 3,... se nazývají \textbf{přirozená čísla}. \textbf{Obor přirozených čísel} se značí $\mathbb{N}$.
+
+\color{black}
+\textbf{Sčítání dvou přirozených čísel} $m, n$ lze v vyložit takto: Má-li množina \textbf{A} $n$ prvků a s ní disjunktní množina \textbf{B} $m$ prvků, pak \textbf{součet} $n+m$ je roven počtu prvků sjednocení těchto množin $\textbf{A} \cup \textbf{B}$.
+
+\textbf{Násobení dvou přirozených čísel} $m, n$ lze chápat jako opakované $n$-násobné sčítání téhož sčítance $m$: \textbf{Součin} $mn$ je roven součtu $n$ sčítanců vesměs rovných číslu $m$.
+
+\textbf{Dělitelnost v oboru přirozených čísel}
+
+V oboru $\mathbb{N}$ pro libovolnou dvojici přirozených čísel $a, b$ \textit{definujeme}:
+
+\color{blue}
+Číslo $a$ je \textbf{dělitelné} číslem $b$, právě když existuje takové přirozené číslo $k$, že platí $a=kb$, tj. když číslo $a$ je \textbf{násobkem} čísla $b$. Říkáme pak též, že číslo $b$ je \textbf{dělitelem} čísla $a$ nebo že číslo $b$ \textbf{dělí} číslo $a$. Symbolicky to vyjadřujeme zápisem $b \mid a$. Jestliže naopak číslo $b$ nedělí číslo $a$, píšeme $b \nmid a$.
+
+\color{black}
+\vspace{5pt}
+\textbf{Kritéria dělitelnosti přirozených čísel}
+\vspace{-5pt}
+
+\begin{itemize}
+    \item Přirozené číslo je \textit{dělitelné dvěma}, právě když jeho zápis končí některou z číslic 0, 2, 4, 6, 8.
+    \vspace{-8pt}
+    \item Přirozené číslo je \textit{dělitelné třemi}, právě když jeho ciferný součet je dělitelný třemi.
+    \vspace{-8pt}
+    \item Přirozené číslo je \textit{dělitelné čtyřmi}, právě když jeho poslední dvojčíslí je dělitelné čtyřmi.
+    \vspace{-8pt}
+    \item Přirozené číslo je \textit{dělitelné pěti}, právě když jeho zápis končí číslicí 5 nebo 0.
+    \vspace{-8pt}
+    \item Přirozené číslo je \textit{dělitelné šesti}, právě když je dělitelné dvěma a zároveň třemi.
+    \vspace{-8pt}
+    \item Přirozené číslo je \textit{dělitelné osmi}, právě když jeho poslední trojčíslí je dělitelné osmi.
+    \vspace{-8pt}
+    \item Přirozené číslo je \textit{dělitelné devíti}, právě když jeho ciferný součet je dělitelný devíti.
+    \vspace{-8pt}
+    \item Přirozené číslo je \textit{dělitelné desíti}, právě když jeho zápis končí číslicí 0.
+\end{itemize}
+
+\textbf{Prvočísla a čísla složená}
+
+\color{blue}
+Každé přirozené číslo $n>1$, které je dělitelné jen číslem 1 a samo sebou, tj. má právě jen dva dělitele 1 a $n$, se nazývá \textbf{prvočíslo}. Každé přirozené číslo $n>1$, jež není prvočíslem, se nazývá \textbf{složené číslo}. Číslo 1 \textbf{není} ani prvočíslem, ani číslem složeným. 
+
+\color{black}
+Obor přirozených čísel je uzavřený vzhledem k operacím sčítání a násobení.
+
+\section{Obor celých čísel}
+
+\color{blue}
+Čísla ...,-1, 0, 1... se nazývají \textbf{celá čísla}. \textbf{Obor celých čísel} se značí $\mathbb{Z}$.
+
+\color{black}
+\vspace{5pt}
+\textbf{Dělitelnost v oboru celých čísel}
+
+V oboru $\mathbb{Z}$ pro libovolnou dvojici celých čísel $a, b \neq 0$ \textit{definujeme}:
+
+\color{blue}
+Číslo $a$ je \textbf{dělitelné} číslem $b$, právě když existuje takové celé číslo $k$, že platí $a=kb$, tj. když číslo $a$ je \textbf{násobkem} čísla $b$. Obdobně jako v oboru $\mathbb{N}$ pak též říkáme, že číslo $b$ je \textbf{dělitelem} čísla $a$ nebo že číslo $b$ \textbf{dělí} číslo $a$. Píšeme $b \mid a$. A negaci vyjadřujeme zápisem $b \nmid a$.
+
+\color{black}
+Obor celých čísel je uzavřený vzhledem k operacím sčítání, násobení a odčítání. Není však uzavřený vůči operaci dělení.
+
+\section{Obor racionálních čísel}
+
+\color{blue}
+\textbf{Racionální číslo} je každé reálné číslo, které lze zapsat ve tvaru zlomku $\frac{p}{q}$, kde $p$ je celé číslo a $q$ je přirozené číslo.
+
+\color{black}
+Přitom takový zlomek není jediný, neboť ho lze vždy upravit. Úpravě zlomku $\frac{p}{q}=\frac{kp}{kq}$, kde $k \neq 0$ je celé číslo, se říká \textbf{rozšiřování zlomku} celým nenulovým číslem $k$. Obrácená úprava se nazývá \textbf{krácení zlomku} celým nenulovým číslem $k$.
+
+\textbf{Početní operace}
+
+$\frac{p}{q}+\frac{r}{s}=\frac{ps+rq}{qs}, \frac{p}{q}-\frac{r}{s}=\frac{ps-rq}{qs}, \frac{r}{q} \cdot \frac{r}{s}=\frac{pr}{qs}, \frac{p}{q}:\frac{r}{s}=\frac{p}{q} \cdot \frac{r}{s}=\frac{ps}{qr}$
+
+Obor racionálních čísel je uzavřený vzhledem k operačním sčítání, odčítání, násobení a dělení (s  výjimkou dělení nulou).
+
+\section{Obor reálných čísel}
+
+\color{blue}
+\textbf{Reálná čísla} jsou jednak \textbf{racionální čísla}, která se dají vyjádřit ve tvaru zlomku $\frac{p}{q}$ s celočíselným čitatelem $p$ a přirozeným jmenovatelem $q$ a dále \textbf{iracionální čísla}, jež nelze vyjádřit v tomto tvaru.
+
+Obor reálných čísel je uzavřený vzhledem k operačním sčítání, odčítání, násobení a dělení různým od nuly.
+
+\color{black}
+\textbf{Reálná čísla} mají \textit{základní vlastnosti}, jež jsou vyjádřeny následujícími \textit{základními větami}:
+
+\vspace{-8pt}
+
+\begin{itemize}
+    \item Pro každá dvě reálná čísla $a, b$ platí
+    
+    \vspace{-5pt}
+    $a+b=b+a$ komunikativnost sčítání
+
+    \vspace{-5pt}
+    $ab=ba$ komunikativnost násobení
+
+    \vspace{-6pt}
+    \item Pro každá tři reálná čísla $a, b, c$ platí
+
+    \vspace{-5pt}
+    $(a+b)+c=a+(b+c)$ asociativnost sčítání
+
+    \vspace{-5pt}
+    $(ab)c=a(bc)$ asociativnost násobení
+
+    \vspace{-6pt}
+    \item Pro každá tři reálná čísla $a, b, c$ platí
+
+    \vspace{-5pt}
+    $a(b+c)=ab+ac$ distributivnost násobení vzhledem ke sčítání
+
+    \vspace{-6pt}
+    \item V oboru $\mathbb{R}$ existuje právě jedno číslo 0 takové, že pro každé $a \in \mathbb{R}$ platí
+
+    \vspace{-5pt}
+    $a+0=a$
+
+    \vspace{-6pt}
+    \item V oboru $\mathbb{R}$ existuje právě jedno číslo 1 takové, že pro každé $a \in \mathbb{R}$ platí
+
+    \vspace{-5pt}
+    $a \cdot 1=a$
+
+    \vspace{-6pt}
+    \item Ke každému reálnému číslu $a$ existuje v oboru $\mathbb{R}$ právě jedno \textbf{opačné číslo} $-a$ takové, že
+
+    \vspace{-5pt}
+    $a+(-a)=0$
+
+    \vspace{-6pt}
+    \item Ke každému reálnému číslu $a \neq 0$ existuje v oboru $\mathbb{R}$ právě jedno \textbf{převrácené číslo} $\frac{1}{a}$ takové, že
+
+    \vspace{-5pt}
+    $a \cdot \frac{1}{a}=1$
+    
+    \vspace{-6pt}
+    \item Pro každá tři reálná čísla $a, b, c$ platí
+
+    \vspace{-5pt}
+    $a=b \Leftrightarrow a+c=b+c$
+
+    \vspace{-5pt}
+    $a=b \Rightarrow ac=bc$; pro $c \neq 0$ platí, že $ac=bc \Leftrightarrow a=b$
+
+    \vspace{-6pt}
+    \item Pro každé dvě reálná čísla $a, b$ existuje právě jedno reálné číslo $a-b$ (\textbf{rozdíl čísel} $a, b$ v uvedeném pořadí), a je-li $b \neq 0$, existuje právě jedno reálné číslo $\frac{a}{b}$ neboli $a:b$ (\textbf{podíl čísel} $a, b$ v uvedeném pořadí), přičemž platí
+
+    \vspace{-5pt}
+    $a-b=a+(-b), \frac{a}{b}=a \cdot \frac{1}{b} \ (b \neq 0)$ 
+
+    \vspace{-6pt}
+    \item Součin reálných čísel $a, b$ je roven nule, právě když alespoň jedno z nich je rovno nule
+
+    \vspace{-5pt}
+    $ab=0 \Leftrightarrow a=0 \vee b=0$
+
+    \vspace{-6pt}
+    \item Pro každá dvě reálná čísla $a, b$ platí právě jeden ze vztahů
+
+    \vspace{-5pt}
+    $a<b$, $a=b$, $a>b$
+
+    \vspace{-6pt}
+    \item Pro každá tři reálná čísla $a, b, c$ platí
+
+    \vspace{-5pt}
+    $(a<b) \wedge (b<c) \Rightarrow a<c$ tranzitivnost nerovnosti
+
+    \vspace{-5pt}
+    $a<b \Rightarrow a+c<b+c$
+
+    \vspace{-5pt}
+    $(a<b) \wedge (c>0) \Rightarrow ac<bc$
+
+    \vspace{-6pt}
+    \item Pro každá čtyři reálná čísla $a, b, c, d$ platí
+
+    \vspace{-5pt}
+    $(a<b) \wedge (c<0) \Rightarrow ac>bc$
+    
+    \vspace{-5pt}
+    $(a<b) \wedge (c<d) \Rightarrow a+c<b+d$
+
+    \vspace{-5pt}
+    $(0<a<b) \wedge (0<c<d) \Rightarrow ac<bc$
+
+    \vspace{-5pt}
+    $0<a<b \Rightarrow \frac{1}{a}>\frac{1}{b}$
+
+    \vspace{-6pt}
+    \item Součin reálných čísel $a, b$ je kladný, právě když jsou buď obě čísla kladná, nebo obě záporná
+
+    \vspace{-5pt}
+    $ab>0 \Leftrightarrow (a>0 \wedge b>0) \vee (a<0 \wedge b<0)$
+
+    \vspace{-6pt}
+    \item Součin reálných čísel $a, b$ je záporný, právě když jedno z nich je kladné a druhé záporné
+
+    \vspace{-5pt}
+    $ab<0 \Leftrightarrow (a>0 \wedge v<0) \vee (a<0 \wedge b>0)$
+\end{itemize}
+
+\textbf{Absolutní hodnota reálného čísla a její vlastnosti}
+
+\color{blue}
+Důležitým pojmem je \textbf{Absolutní hodnota reálného čísla} $a$, která se značí $|a|$ a je \textit{definována takto}:
+
+\color{black}
+\[
+|a| = \begin{cases} 
+      a, & \text{je-li } a \geq 0 \\
+      -a, & \text{je-li } a < 0 
+   \end{cases}
+\]
+
+\color{blue}
+Absolutní hodnota nezáporného čísla je tedy číslo samo, absolutní hodnota záporného čísla je číslo k němu opačné
+
+\color{black}
+\textbf{Vlastnosti absolutních hodnot reálných čísel}
+
+Pro každé reálné číslo $a$ platí
+
+\vspace{-8pt}
+\begin{enumerate}
+    \item $|a| \geq 0$, přičemž $|a|=0$, právě když $a=0$
+    \vspace{-5pt}
+    \item $|-a|=|a|$
+    \vspace{-5pt}
+    \item \begin{enumerate}
+        \item[a)] $|a|=r>0$, právě když $a=\pm r$
+        \vspace{-5pt}
+        \item[b)] $|a|<r, r>0$, právě když $-r<a<r$
+        \vspace{-5pt}
+        \item[c)] $|a|>r>0$, právě když $a>r$ nebo $a<-r$ 
+    \end{enumerate}
+\end{enumerate}
+
+\vspace{-8pt}
+Pro každá dvě reálná čísla $a, b$ platí
+
+\vspace{-8pt}
+\begin{enumerate}
+    \item $|a \pm b| \leq |a|+|b|$ (trojúhelníková nerovnost)
+    \vspace{-5pt}
+    \item $|a \pm b| \geq \left||a|-|b|\right| \geq |a|-|b|$
+    \vspace{-5pt}
+    \item $|a-b|=|b-a|$
+    \vspace{-5pt}
+    \item $|ab|=|a||b|$
+    \vspace{-5pt}
+    \item $\left|\frac{a}{b}\right|=\frac{|a|}{|b|}$ pro $b \neq 0$
+\end{enumerate}
+
+\textbf{Intervaly}
+
+\color{blue}
+\textbf{Interval} je každá taková množina reálných čísel, jejichž obrazy na číselné ose vyplňují její souvislou podmnožinu
+
+\color{black}
+Jednotlivé druhy intervalů jsou uvedeny v tabulce \ref{table:1}.
+
+Libovolný bod intervalu, který není jeho \textbf{krajním bodem}, se nazývá \textbf{vnitřním bod} intervalu. Pro kterýkoliv z omezených intervalů $\textbf{l}$ s krajními body body $a, b, a<b$ se zavádí pojem \textbf{délka intervalu}, jíž se rozumí číslo $d(l)=b-a$ a \textbf{střed intervalu} $s(l)=\frac{1}{2}(a+b)$. Krajním bodům intervalu se říká též \textbf{meze intervalu (dolní, horní)}.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|p{3.5cm}|p{2cm}|p{3cm}|p{3cm}|}
+        \hline
+        Názvy intervalů & Označení & Definice, množina všech reálných čísel $x$, pro která platí & Grafické znázornění na číselné ose \\
+        \hline
+        \textbf{Intervaly omezené} s krajními body $a, b$ ($a<b$) &  &  &  \\
+        \hline
+        \textbf{Uzavřený interval} & $\left<a; b\right>$ & $a \leq x \leq b$ & \rule{0pt}{0.5em} % vertikálního prostoru
+        \begin{tikzpicture}[scale=0.5]
+            \draw[->] (-1,0) -- (5,0); % číselná osa
+            \draw[thick, blue] (0.5,0) -- (3.5,0); % interval
+            \draw[fill, blue] (0.5,0) circle (4pt) node[black, below] {$a$}; % bod vlevo
+            \draw[fill, blue] (3.5,0) circle (4pt) node[black, below] {$b$}; % bod vpravo
+        \end{tikzpicture} \\
+        \hline
+        \textbf{Otevřený interval} & $\left(a; b\right)$ & $a<x<b$ & \rule{0pt}{0.5em} % vertikálního prostoru
+        \begin{tikzpicture}[scale=0.5]
+            \draw[->] (-1,0) -- (5,0); % číselná osa
+            \draw[thick, blue] (0.5,0) -- (3.5,0); % interval
+            \draw[draw=blue, fill=white] (0.5,0) circle (4pt) node[black, below] {$a$}; % bod vlevo
+            \draw[draw=blue, fill=white] (3.5,0) circle (4pt) node[black, below] {$b$}; % bod vpravo
+        \end{tikzpicture} \\
+        \hline
+        \multirow{2}{2cm}{\textbf{Polouzavřený (polootevřený) intervaly}} & $\left<a; b\right)$ & $a\leq x<b$ & \rule{0pt}{0.5em} % vertikálního prostoru
+        \begin{tikzpicture}[scale=0.5]
+            \draw[->] (-1,0) -- (5,0); % číselná osa
+            \draw[thick, blue] (0.5,0) -- (3.5,0); % interval
+            \draw[fill, blue] (0.5,0) circle (4pt) node[black, below] {$a$}; % bod vlevo
+            \draw[draw=blue, fill=white] (3.5,0) circle (4pt) node[black, below] {$b$}; % bod vpravo
+        \end{tikzpicture} \\
+         & $\left(a; b\right>$ & $a<x \leq b$ & \rule{0pt}{0.5em} % vertikálního prostoru
+        \begin{tikzpicture}[scale=0.5]
+            \draw[->] (-1,0) -- (5,0); % číselná osa
+            \draw[thick, blue] (0.5,0) -- (3.5,0); % interval
+            \draw[draw=blue, fill=white] (0.5,0) circle (4pt) node[black, below] {$a$}; % bod vlevo
+            \draw[fill, blue] (3.5,0) circle (4pt) node[black, below] {$b$}; % bod vpravo
+        \end{tikzpicture} \\
+        \hline
+        \multirow{4}{4cm}{\textbf{Intervaly neomezené} (\textbf{zprava}, resp. \textbf{zleva}) s krajním bodem $a$} & $\left<a; +\infty \right)$ & $x \geq a$ & \rule{0pt}{0.5em} % vertikálního prostoru
+        \begin{tikzpicture}[scale=0.5]
+            \draw[->] (-1,0) -- (5,0); % číselná osa
+            \draw[thick, blue] (2,0) -- (5,0); % interval
+            \draw[fill, blue] (2,0) circle (4pt) node[black, below] {$a$}; % bod vlevo
+        \end{tikzpicture} \\
+         & $\left(a; +\infty \right)$ & $x>a$ & \rule{0pt}{0.5em} % vertikálního prostoru
+        \begin{tikzpicture}[scale=0.5]
+            \draw[->] (-1,0) -- (5,0); % číselná osa
+            \draw[thick, blue] (2,0) -- (5,0); % interval
+            \draw[draw=blue, fill=white] (2,0) circle (4pt) node[black, below] {$a$}; % bod vlevo
+        \end{tikzpicture} \\
+         & $\left(-\infty; a\right>$ & $x \leq a$ & \rule{0pt}{0.5em} % vertikálního prostoru
+        \begin{tikzpicture}[scale=0.5]
+            \draw[->] (-1,0) -- (5,0); % číselná osa
+            \draw[thick, blue] (-1,0) -- (2,0); % interval
+            \draw[fill, blue] (2,0) circle (4pt) node[black, below] {$a$}; % bod vlevo
+        \end{tikzpicture} \\
+         & $\left(-\infty; a\right)$ & $x<a$ & \rule{0pt}{0.5em} % vertikálního prostoru
+        \begin{tikzpicture}[scale=0.5]
+            \draw[->] (-1,0) -- (5,0); % číselná osa
+            \draw[thick, blue] (-1,0) -- (2,0); % interval
+            \draw[draw=blue, fill=white] (2,0) circle (4pt) node[black, below] {$a$}; % bod vlevo
+        \end{tikzpicture} \\
+        \hline
+        \textbf{Interval oboustranně neomezený} & $\left(-\infty; +\infty \right)$ & $x \in \mathbb{R}$ & \rule{0pt}{0.5em} % vertikálního prostoru
+        \begin{tikzpicture}[scale=0.5]
+            \draw[->] (-1,0) -- (5,0); % číselná osa
+            \draw[thick, blue] (-1,0) -- (5,0); % interval
+            \draw(2,0) node[black, below] {$\mathbb{R}$}; % bod vlevo
+        \end{tikzpicture} \\
+        \hline
+    \end{tabular}
+    \caption{Druhy intervalů množiny $\mathbb{R}$}
+    \label{table:2}
+\end{table}
+
+\subsection{Mocniny a odmocniny v oboru reálných čísel}
+
+V oboru $\mathbb{R}$ se definuje \textbf{mocnina} $a^r$ postupně pro $r$ přirozené, nulu, záporné celé a po zavedení odmocniny pro $r$ racionální a iracionální. Početní operace, kterou se číslu $a$ přiřazuje pro dané reálné číslo $r$ mocnina $a^r$, se nazývá \textbf{umocňování} čísla $a$ číslem $r$. Číslu $a$ se také říká \textbf{základ mocniny} a číslu $r$ \textbf{exponent}.
+
+\textbf{Mocniny s celočíselnými mocniteli}
+
+Nejprve se zavádějí mocniny s přirozeným mocnitelem, který označíme $n$.
+
+\color{blue}
+Pro každé přirozená číslo $n$ a pro každé reálné číslo $a$ je $n$\textbf{-tá mocnina} čísla $a$ \textit{definována} takto:
+
+\color{black}
+\[a^1=a, a^n=a^{n-1} \cdot a \ \text{(pro} \ n \in \mathbb{N}, n>1)\]
+
+tj. $a^n$ představuje pro $n \in \mathbb{N}$ součin $n$ sobě rovných činitelů.
+
+\textbf{Vzorce pro počítání s mocninami}
+
+\vspace{-8pt}
+\begin{itemize}
+    \item $a^r \cdot a^s=a^{r+s}$
+    \vspace{-6pt}
+    \item $a^r:a^s=a^{r-s}, r>s, a \neq 0$
+    \vspace{-6pt}
+    \item $\left(a^r\right)^s=a^{rs}$
+    \vspace{-6pt}
+    \item $\left(a \cdot b\right)^r=a^r \cdot b^r$
+    \vspace{-6pt}
+    \item $\left(\frac{a}{b}\right)=\frac{a^r}{b^r}, b \neq 0$
+    \vspace{-6pt}
+    \item Pro všechna přirozená čísla $r_1,r_2,...,r_n,r$ a všechna reálná čísla $a_1,a_2,...,a_n,a$ platí:
+    
+    \vspace{-5pt}
+    $a^{r_1} \cdot a^{r_2} \cdot ... \cdot a^{r_n}=a^{r_1+r_2+...+r_n}$
+    
+    \vspace{-5pt}
+    $\left(a_1 \cdot a_2 \cdot ... \cdot a_n\right)^r=a_1^r \cdot a_2^r \cdot ... \cdot a_n^r$
+
+    \vspace{-6pt}
+    \item \textit{Definuje} se pro každé reálné číslo $a \neq 0$:
+
+    \vspace{-5pt}
+    $a^0=1$
+
+    \vspace{-6pt}
+    \item Pro každé záporné celé číslo $k$ a každé reálné číslo $a \neq 0$ \textit{definujeme}:
+
+    \vspace{-5pt}
+    $a^k=\frac{1}{a^{-k}}$
+\end{itemize}
+
+\textbf{Odmocniny v oboru reálných čísel}
+
+\color{blue}
+Ke každému nezápornému číslu $a$ existuje dané přirozené číslo $n$ pro právě jedno nezáporné číslo $b$ takové, že $b^n=a$. 
+
+\color{black}
+Na základě této věty \textit{definujeme}:
+
+\color{blue}
+Nechť $n$ je libovolné přirozené číslo $a$ nezáporné číslo; pak takové (jediné) nezáporné číslo $b$, pro které platí $b^n=a$, se nazývá $n$\textbf{-tá odmocnina čísla} $a$. Zapisuje se $b=\sqrt[n]{a}$. Číslu $a \geq 0$ se říká \textbf{základ odmocniny} a číslu $n$ \textbf{odmocnitel}.
+
+\color{black}
+Pro každé reálné číslo $a$ platí: $\sqrt{a^2}=|a|$
+
+\textbf{Vzorce pro odmocniny}
+
+Pro všechna přirozená čísla $m, n, p$ a pro všechna nezáporná čísla $a, b$ platí:
+
+\vspace{-8pt}
+\begin{itemize}
+    \item $\sqrt[n]{a} \cdot \sqrt[n]{b}=\sqrt[n]{ab}$
+    \vspace{-6pt}
+    \item $\frac{\sqrt[n]{a}}{\sqrt[n]{b}}=\sqrt[n]{\frac{a}{b}}, b \neq 0$
+    \vspace{-6pt}
+    \item $\left(\sqrt[n]{a}\right)^m=\sqrt[n]{a^m}$
+    \vspace{-6pt}
+    \item $\sqrt[m]{\sqrt[n]{a}}=\sqrt[mn]{a}$
+    \vspace{-6pt}
+    \item $\sqrt[n]{a}=\sqrt[np]{a^p}$
+    \vspace{-6pt}
+    \item Pro každé racionální číslo $r=\frac{m}{n}$, kde $m$ je celé číslo, $n$ přirozené číslo, a pro každé kladné číslo $a$ \textit{definujeme} $a^{\frac{m}{n}}=\sqrt[n]{a^m}$
+\end{itemize}
+
+Pro všechna přirozená čísla $n, p$ a všechna nezáporná čísla $a_1,a_2,...,a_p$ platí: $\sqrt[n]{a_1} \cdot \sqrt[n]{a_2} \cdot ... \cdot \sqrt[n]{a_p}=\sqrt[n]{a_1 \cdot a_2 \cdot ... \cdot a_p}$
+
+Pro libovolné $a>0, b>0, a^2>b$ platí: $\sqrt{a \pm \sqrt{b}}=\sqrt{\frac{a+\sqrt{a^2-b}}{2}} \pm \sqrt{\frac{a-\sqrt{a^2-b}}{2}}$, přičemž zároveň platí buď horní, nebo dolní znaménka.
+
+\subsection{Zlomky}
+
+\color{blue}
+Obecně \textbf{zlomek} $\frac{a}{b}$ vyjadřuje podíl libovolných dvou čísel (reálných nebo komplexních) $a, b$, kde $b \neq 0$; číslu $a$ se říká \textbf{čitatel}, číslu $b$ \textbf{jmenovatel zlomku}. Speciálně je-li $b=10^n, n \in \mathbb{N}$, zlomek se nazývá \textbf{desetinný zlomek}.
+
+\color{black}
+\textbf{Početní operace se zlomky}
+
+Z vlastností podílu plyne účelnost těchto \textit{definic} \textbf{rovnosti} a \textbf{základních operací se zlomky} (za předpokladu, že $b \neq 0, d \neq 0$):
+
+\vspace{-8pt}
+\begin{itemize}
+    \item rovnost zlomků
+    
+    \vspace{-5pt}
+    $\frac{a}{b}=\frac{c}{d} \Leftrightarrow ad=bc$
+
+    \vspace{-6pt}
+    \item rozšiřování zlomku číslem $k \neq 0$
+
+    \vspace{-5pt}
+    $\frac{a}{b}=\frac{ak}{bk}$
+
+    \vspace{-6pt}
+    \item krácení zlomku číslem $k \neq 0$
+
+    \vspace{-5pt}
+    $\frac{ak}{bk}=\frac{a}{b}$
+
+    \vspace{-6pt}
+    \item sčítání zlomků
+
+    \vspace{-5pt}
+    $\frac{a}{b}+\frac{c}{d}=\frac{ad+bc}{bd}$
+
+    \vspace{-6pt}
+    \item násobení zlomků
+
+    \vspace{-5pt}
+    $\frac{a}{b} \cdot \frac{c}{d}=\frac{ac}{bd}$
+
+    \vspace{-6pt}
+    \item odčítání zlomků
+
+    \vspace{-5pt}
+    $\frac{a}{c}-\frac{c}{d}=\frac{a}{b}+\left(-\frac{c}{d}\right)=\frac{ad-bc}{bd}$
+
+    \vspace{-6pt}
+    \item dělení zlomků
+
+    \vspace{-5pt}
+    $\frac{a}{b}:\frac{c}{d}=\frac{a}{b} \cdot \frac{d}{c}=\frac{ad}{bc} \ (\text{pro} \ c \neq 0)$
+\end{itemize}
+
+\textbf{Složené zlomky}
+
+\color{blue}
+Podíl dvou zlomků lze psát ve tvaru zlomku, nazýváme ho \textbf{zlomkem složeným}. Zlomek, který není složený, se pak označuje jako \textbf{zlomek jednoduchý}.
+
+\color{black}
+Za předpokladu, že $b \neq 0, c \neq 0, d \neq 0$ dostáváme: $\frac{\frac{a}{b}}{\frac{c}{d}}=\frac{a}{b}:\frac{c}{d}=\frac{a}{b} \cdot \frac{d}{c}=\frac{ad}{bc}$
+
+\textbf{Usměrňování zlomků}
+
+\color{blue}
+Některé zlomky, které obsahují ve jmenovateli odmocniny, mohou být vhodným rozšiřováním upraveny na zlomky jim rovné, které ve jmenovateli odmocniny nemají, a jsou proto často vhodnější pro numerické výpočty. Těmto úpravám se říká \textbf{usměrňování zlomku}.
+
+\color{black}
+Nejčastější případy usměrňování zlomků ($k \in \mathbb{R} \setminus \{0\}; a>0; n, m \in \mathbb{N}$):
+
+\vspace{-6pt}
+\begin{enumerate}
+    \item[a)] Zlomek typu $\frac{k}{\sqrt[n]{a^m}}$, kde $n>m$, rozšíříme číslem $\sqrt[n]{a^{n-m}}$, čímž ve jmenovateli dostaneme číslo $a$; speciálně zlomek typu $\frac{k}{\sqrt{a}}$ rozšíříme číslem $\sqrt{a}$, abychom ve jmenovateli získali číslo $a$.
+    \vspace{-6pt}
+    \item[b)] Zlomek typu $\frac{k}{a \pm \sqrt{b}}$ rozšíříme dvojčlenem $a \mp \sqrt{b}$, abychom ve jmenovateli dostali číslo $a^2-b$.
+    \vspace{-6pt}
+    \item[c)] Zlomek typu $\frac{k}{\sqrt{a} \pm \sqrt{b}}$ rozšíříme dvojčlenem $\sqrt{a} \mp \sqrt{b}$, čímž ve jmenovateli získáme číslo $a-b$.
+    \vspace{-6pt}
+    \item[d)] Zlomek typu $\frac{k}{a\sqrt{b} \pm c\sqrt{d}}$ rozšíříme dvojčlenem $a\sqrt{b} \mp c\sqrt{d}$, takže ve jmenovateli bude pak číslo $a^2b-c^2d$.
+\end{enumerate}
+
+\section{Obor komplexních čísel}
+
+V $\mathbb{R}$ je definováno umocňování libovolného reálného čísla přirozeným číslem. Avšak inverzní operace odmocňování přirozeným číslem je definována v oboru $\mathbb{R}$ pouze pro nezáporná čísla, což má za následek, že v $\mathbb{R}$ nejsou řešitelné kvadratické rovnice se záporným diskriminantem a mnohé další algebraické rovnice vyšších stupňů. Proto se obor reálných čísel $\mathbb{R}$ rozšiřuje na \textbf{obor komplexních čísel $\mathbb{C}$}, ve kterém se dá definovat odmocnina libovolného záporného čísla a obecně každého čísla.
+
+\textbf{Definice komplexních čísel a základních početních operací s komplexními čísly v algebraickém tvaru}
+
+\color{blue}
+K oboru reálných čísel $\mathbb{R}$ se připojí takové číslo $i$, pro které platí:
+
+\vspace{-10pt}
+\color{black}
+\[i^2=-1\]
+
+\vspace{-4pt}
+\color{blue}
+Toto číslo $i$ se nazývá \textbf{imaginární jednotka}. Každý z výrazů tvaru:
+
+\vspace{-10pt}
+\color{black}
+\[z=x+yi, \ \text{kde} \ x, y \in \mathbb{R}\]
+
+\vspace{-4pt}
+\color{blue}
+se nazývá \textbf{komplexní číslo v algebraickém tvaru} a číslo $x \in \mathbb{R}$ se nazývá \textbf{reálná část (složka) komplexního čísla} $z$, číslo $y \in \mathbb{R}$ se nazývá \textbf{imaginární část (složka) komplexního čísla} $z$. Symbolicky se píše
+
+\vspace{-10pt}
+\color{black}
+\[\RE(z)=x, \ \ \IM(z)=y\]
+
+\textbf{Klasifikace komplexních čísel}
+
+Existují dva druhy komplexních čísel:
+
+\vspace{-8pt}
+\begin{enumerate}
+    \item[a)] Je-li $y=0$, pak $z=x \in \mathbb{R}$ je \textbf{reálné číslo}.
+    \vspace{-6pt}
+    \item[b)] Je-li $y \neq 0$, pak $z=x+yi$ je tzv. \textbf{ryze imaginární číslo}. 
+\end{enumerate}
+
+Rovnost komplexních čísel v algebraickém tvaru se \textit{definuje} takto:
+
+$z_1=z_2 \ \text{čili} \ x_1+y_1i=x2+y_2i, \ \text{právě když platí} \ x_1=x_2 \ \text{a} \ y_1=y_2$.
+
+\vspace{3pt}
+
+Součet a součin komplexních čísel v algebraickém tvaru se \textit{definují} tak, aby se komplexní čísla sčítala a násobila obdobně jako dvojčleny, ale navíc se klade $i^2=-1$:
+
+$z_1+z_2=(x_1+y_1i)+(x_2+y_2i)=(x_1+x_2)+(y_1+y_2)i$
+
+$z_1 \cdot z_2=(x_1+y_1i) \cdot (x_2+y_2i)=(x_1x_2-y_1y_2)+(x_1y_2+x_2y_1)i$
+
+\vspace{-12pt}
+\subsection{Geometrické znázornění komplexních čísel v Gaussově rovině}
+
+Komplexní čísla geometricky znázorňujeme body roviny, ve které je zavedena kartézská soustava souřadnic a jež se nazývá \textbf{rovina komplexních čísel} nebo krátce \textbf{Gaussova rovina}. Každé komplexní číslo $z=[x;y]$ je v ní geometricky znázorněno bodem o souřadnicích $x,y$. Osa $x$ v Gaussově rovině se nazývá \textbf{osa reálných čísel} nebo krátce \textbf{reálná osa}, osa $y$ v této rovině se nazývá \textbf{osa ryze imaginárních čísel} nebo krátce \textbf{imaginární osa}.
+
+\begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{tikzpicture}
+        \draw[->] (-1,0) -- (5,0); % osa
+        \draw(5,0) node[black, below] {$x$};
+        \draw[->] (0,-1) -- (0,4);
+        \draw(0,4) node[black, left] {$y$};
+        \draw[-, thick] (0,0) -- (3,3);
+        \draw(1.5,1.5) node[black, right] {$r=|z|$};
+        \draw(3,3) node[black, above right] {$Z(z)$};
+        \draw(3,3) node[black, below right] {$z=x+yi$};
+        \draw[dotted] (3,0) -- (3,3);
+        \draw(3,0) node[black, below] {$x=\RE \ z$};
+        \draw[dotted] (0,3) -- (3,3);
+        \draw(0,3) node[black, left] {$y=\IM \ z$};
+        \draw[fill, blue] (3,3) circle (2pt);
+        \draw(0,0) node[black, below left] {$O$}; % bod O
+    \end{tikzpicture}
+    \captionof{figure}{Obr. 1}
+\end{minipage}
+\hfill
+\begin{minipage}{0.5\textwidth}
+    \begin{tikzpicture}
+        \draw[->] (-3.5,0) -- (2,0); % osa
+        \draw(2,0) node[black, below] {$x$};
+        \draw[->] (0,-1) -- (0,4);
+        \draw(0,4) node[black, right] {$y$};
+        \draw[->, thick, blue] (0,0) -- (-3,3);
+        \draw(-1.5,1.5) node[black, above right] {$\textbf{r=OZ}$};
+        \draw(-3,3) node[black, above right] {$Z(z)$};
+        \draw[dotted] (-3,0) -- (-3,3);
+        \draw(-3,0) node[black, below] {$x=\RE \ z$};
+        \draw[dotted] (0,3) -- (-3,3);
+        \draw(0,3) node[black, right] {$y=\IM \ z$};
+        \draw[black] (-3,3) circle (2pt);
+        \draw(0,0) node[black, below right] {$O$}; % bod O
+    \end{tikzpicture}
+    \captionof{figure}{Obr. 2}
+\end{minipage}
+
+V Gaussově rovině leží obrazy reálných čísel na reálné ose. Obrazy imaginárních čísel jsou ty body Gaussovo roviny, které neleží na reálné ose. Speciálně obrazy ryze imaginárních čísel leží na imaginární ose.
+
+Geometrické znázornění komplexních čísel body Gaussovy roviny není však jediné možné. Každému bodu $Z$ Gaussovy roviny, a tedy též komplexnímu číslu $z$ jím zobrazenému lze přiřadit \textbf{polohový vektor (rádiusvektor) $r=OZ$}, tj. vázaný vektor s počátečním bodem $O$ a s koncovým bodem $Z$. Komplexní číslo $z=x+yi$ je proto také geometricky znázorněno polohovým vektorem $\textbf{r}$ bodu $Z$ o souřadnicích $x=\RE \ z$, $y=\IM \ z$. Zobrazení mezi komplexními čísly a polohovými vektory bodů Gaussovy roviny je zřejmě opět vzájemně jednoznačné zobrazení. Geometrické znázornění komplexních čísel polohovými vektory je výhodné např. při znázorňování operací s komplexními čísly.
+
+\vspace{-12pt}
+\subsection{Odčítání a dělení komplexních čísel v algebraickém tvaru}
+
+Opačná a převrácená komplexní čísla, komplexně sdružená čísla
+
+\color{blue}
+Komplexní čísla $z=x+yi$, $-z=-x-yi$ se nazývají navzájem \textbf{opačná čísla}. Komplexní čísla $z=x+yi$, $\frac{1}{z}=\frac{1}{x+yi}$, kde $z \neq 0$, se nazývají \textbf{navzájem převrácená (reciproká) čísla}. \textbf{Číslem komplexně sdruženým} k číslu $z=x+yi$ nazýváme komplexní číslo $\overline{z}=x-yi$. Platí $z \cdot \overline{z}=x^2+y^2 \in \mathbb{R}$.
+
+\color{black}
+Algebraický tvar čísla převráceného k číslu $z=x+yi$ dostaneme rozšířením zlomku $\frac{1}{z}$ číslem $\overline{z}=x-yi$ komplexně sdruženým k číslu $z$: $\frac{1}{z}=\frac{\overline{z}}{z \cdot \overline{z}}=\frac{x-yi}{(x+yi)(x-yi)}=\frac{x-yi}{x^2+y^2}=\frac{x}{x^2+y^2}-\frac{y}{x^2+y^2}i$
+
+\textbf{Odčítání a dělení komplexních čísel}
+
+Stejně jako v oboru $\mathbb{R}$ také v oboru $\mathbb{C}$ operace \textbf{odčítání} a \textbf{dělení} představují inverzní operace ke sčítání a násobení.
+
+Proto platí pro \textbf{rozdíl} $z_1-z_2$ a \textbf{podíl} $\frac{z_1}{z_2}$:
+
+$z_1-z_2=z_1+(-z_2) \ \text{pro každé} \ z_1, z_2 \in \mathbb{C}$
+
+$\frac{z_1}{z_2}=z_1 \cdot \frac{1}{z_2} \ \text{pro každé} \ z_1, z_2 \in \mathbb{C}, \ z_2 \neq 0$
+
+Praktický postup odčítání a dělení komplexních čísel v algebraickém tvaru $z_1=x_1+y_1i$, $z_2=x_2+y_2i$ je tento:
+
+$z_1-z_2=z_1+(-z_2)=(x_1-x_2)+(y_1-y_2)i$
+
+$\frac{z_1}{z_2}=\frac{z_1 \cdot \overline{z_1}}{z_2 \cdot \overline{z_2}}=\frac{(x_1+y_1i)(x_2-y_2i)}{(x_2+y_2i)(x_2-y_2i)}=\frac{x_1x_2+y_1y_2}{x_2^2+y_2^2}+\frac{x_2y_1-x_1y_2}{x_2^2+y_2^2}i$
+
+\vspace{-12pt}
+\subsection{Geometrické znázornění operací sčítání a odčítání komplexních čísel v Gaussově rovině}
+
+Nechť libovolným dvěma nenulovým komplexním číslům $z_1=x_1+y_1i$ a $z_2=x_2+y_2i$ jsou po řadě přiřazeny polohové vektory $\mathbf{r_1}$ o souřadnicích $(x_1; y_1)$ a $\mathbf{r_2}$ o souřadnicích $(x_2; y_2)$. Součtu $z_1+z_2=(x_1+x_2)+(y_1+y_2)i$ je přiřazen polohový vektor o souřadnicích $(x_1+x_2; y_1+y_2)$ což je součet polohových vektorů $\mathbf{r_1}+\mathbf{r_2}$. Takto je sestrojen (pro $z_2$, které není reálným násobkem $z_1$) obraz součtu komplexních čísel $z_1+z_2$ jako koncový bod vektoru $\mathbf{r_1}+\mathbf{r_2}$.
+
+\begin{tikzpicture}
+        \draw[->] (-5,0) -- (8,0); % osa
+        \draw(8,0) node[black, below] {$x$};
+        \draw[->] (0,-3) -- (0,6);
+        \draw(0,6) node[black, left] {$y$};
+        \draw(0,0) node[black, below right] {$O$};
+        
+        \draw[->, blue, thick] (0,0) -- (7,6) node[black, near end, right] {$\mathbf{r_1}+\mathbf{r_2}$}; % r_1+r_2
+        \draw(7,6) node[black, right] {$z_1+z_2$};
+        \draw(3.1,3.2) node[black, above] {$|z_1+z_2|$};
+        \draw[->, blue, thick] (0,0) -- (-3,1) node[black, midway, left] {$\mathbf{r_1}-\mathbf{r_2}$}; % r_1-r_2
+        \draw[-, black, thick] (1,3) -- (4,2);
+        \draw(4,2.2) node[black, above] {$|z_1-z_2|$};
+        \draw(-1.1,0.8) node[black] {$|z_1-z_2|$};
+        \draw(-3,1) node[black, left] {$z_1-z_2$};
+        \draw[->, black, thick] (0,0) -- (1,3) node[black, midway, right] {$\mathbf{r_1}$}; % r_1
+        \draw(1,3) node[black, above] {$z_1$};
+        \draw(0.3,2.3) node[black] {$|z_1|$};
+        \draw[->, black, thick] (0,0) -- (4,2); % r_2
+        \draw(2.5,1.3) node[black, left] {$\mathbf{r_2}$};
+        \draw(2.8,1.1) node[black, below left] {$|z_2|$};
+        \draw(4,2) node[black, right] {$z_2$};
+        \draw[->, black, thick] (0,0) -- (-4,-2); % -r_2
+        \draw(-1.6,-0.7) node[black, left] {$\mathbf{-r_2}$};
+        \draw(-1.6,-1.3) node[black, left] {$|z_2|$};
+        \draw(-4,-2) node[black, left] {$-z_2$};
+
+        \draw[dotted, black] (-4,-2) -- (-3,1);
+        \draw[dotted, black] (-3,1) -- (7,6);
+\end{tikzpicture}
+\captionof{figure}{Obr. 3}
+
+Rozdílu $z_1-z_2=z_1+(-z_2)$ je přiřazen polohový vektor rovný $\mathbf{r_1}-\mathbf{r_2}=\mathbf{r_1}+(-\mathbf{r_2})$, kde $-\mathbf{r_2}$ je vektor opačný k polohovému vektoru $\mathbf{r_2}$. Na základě toho je v obr. 3 sestrojen obraz rozdílu komplexních čísel $z_1-z_2$ jako koncový bod vektoru $\mathbf{r_1}-\mathbf{r_2}=\mathbf{r_1}+(-\mathbf{r_2})$.
+
+\textbf{Definice absolutní hodnoty komplexního čísla a její vlastnosti}
+
+\color{blue}
+\textbf{Absolutní hodnota komplexního čísla} $z=x+yi$, označovaná symbolem $|z|$, je reálné číslo \textit{definované} vztahem
+
+\color{black}
+$|z|=\sqrt{x^2+y^2} \ \text{čili} \ |z|=\sqrt{z \cdot \overline{z}}, \ \text{kde} \ \overline{z}=x-yi$
+
+\textit{Geometrický význam absolutní hodnoty komplexního čísla}:
+
+V Gaussově rovině představuje $|z|$ vzdálenost obrazu komplexního čísla $z$ od počátku.
+
+\textit{Věty o vlastnostech absolutních hodnot komplexního čísel}
+
+\vspace{-8pt}
+\begin{enumerate}
+    \item[a)] Pro každé číslo $z \in \mathbb{C}$ 
+
+    \vspace{-6pt}
+    $|z| \geq 0, \ \text{přičemž} \ |z|=0, \ \text{právě když} \ z=0$
+
+    \vspace{-6pt}
+    $|z|=|-z|=|\overline{z}|$
+
+    \vspace{-5pt}
+    \item[b)] Pro každou dvojici čísel $z_1,z_2 \in \mathbb{C}$ platí 
+
+    \vspace{-6pt}
+    $|z_1|-|z_2| \leq |z_1 \pm z_2| \leq |z_1|+|z_2| \ \text{\textbf{trojúhelníková nerovnost}}$
+
+    \vspace{-6pt}
+    $|z_1 \cdot z_2|=|z_1| \cdot |z_2|$
+
+    \vspace{-6pt}
+    $\left|\frac{z_1}{z_2}\right|=\frac{|z_1|}{|z_2|}, \ \text{je-li} \ z_2 \neq 0$
+\end{enumerate}
+
+\vspace{-15pt}
+\subsection{Mocniny v oboru komplexních čísel}
+
+\color{blue}
+$n$\textbf{-tá mocnina komplexního čísla} $z$ pro $n \in \mathbb{N}$ se \textit{definuje stejně jako} $n$-tá mocnina reálného čísla v oboru $\mathbb{R}$.
+
+\color{black}
+$z^n=z_1 \cdot z_2 \cdot ... \cdot z_n \ \text{pro každé komplexní číslo} \ z \ \text{a} \ n \in \mathbb{N}.$
+
+\color{blue}
+Stejně jako v oboru $\mathbb{R}$ se \textit{definuje} i v oboru $\mathbb{C}$:
+
+\color{black}
+$z^0=1 \ \text{pro každé komplexní číslo} \ z \neq 0$
+
+$z^{-n}=\frac{1}{z^n} \ \text{pro každé komplexní číslo} \ z \neq 0 \ \text{a} \ n \in \mathbb{N}$
+
+Obecně pro každé $k \in \mathbb{Z}$ tvaru $k=4m, 4m+1, 4m+2, 4m+3$ platí:
+
+$i^{4m}=\left(i^4\right)^m=1^m=1$
+
+$i^{4m+1}=i^{4m} \cdot i=1 \cdot i=i$
+
+$i^{4m+2}=i^{4m} \cdot i^2=1 \cdot (-1)=-1$
+
+$i^{4m+3}=i^{4m} \cdot i^3=1 \cdot (-i)=-i$
+
+\vspace{-12pt}
+\subsection{Odmocniny v oboru komplexních čísel}
+
+\color{blue}
+Nechť je $n \in \mathbb{N}, n \neq 1$. V oboru $\mathbb{C}$ \textit{definujeme}; $n$\textbf{-tá odmocnina komplexního čísla} $a$ je každé takové komplexní číslo $z$, pro které platí $z^n=a$.
+
+\color{black}
+Pro rozlišení od odmocniny v oboru $\mathbb{R}$ ji značíme $(\sqrt[n]{a})_{\mathbb{C}}$.
+
+Podle této definice platí ekvivalence:
+
+$(\sqrt[n]{a})_{\mathbb{C}}=z \Leftrightarrow a=z^n \ \text{pro každé} \ a,z \in \mathbb{C}, n \in \mathbb{N},$
+
+tj. určení hodnot $n$-té odmocniny komplexního čísla $a$ je ekvivalentní s řešením rovnice $z^n=a$.
+
+Je-li $a=0$, má rovnice  $z^n=0$ právě jedno řešení $z=0$, takže $(\sqrt[n]{0})_{\mathbb{C}}=0$.
+
+Je-li $a \neq 0$, rovnice $z^n=0$ má v oboru $\mathbb{C}$ právě $n$ různých řešení, jež se dají určit pomocí goniometrického tvaru komplexního čísla $a$. Odtud plyne, že $(\sqrt[n]{a})_{\mathbb{C}}$ je pro každé $a \in \mathbb{C} \setminus \{0\}$ $n$\textit{-značná}, tj. nabývá právě $n$ různých komplexních hodnot $z_1, z_2,...,z_n$. Tím se zásadně odlišuje od $\sqrt[n]{a}$ pro $a>0$ v oboru $\mathbb{R}$, která je \textit{jednoznačná}, tj. nabývá právě hodnoty $\sqrt[n]{a}>0$.
+
+V důsledku toho pro odmocniny $\mathbb{C}$ neplatí obecně vzorce platné pro reálné odmocniny z nezáporných čísel.
+
+\end{document}

@@ -1,0 +1,687 @@
+\documentclass{article}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\usepackage[textwidth=15cm, textheight=25cm]{geometry} %edditing the width of the text
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+\usetikzlibrary{positioning} %when drawing diagrams needed for location positioning
+\usepackage{pgfplots} %drawing graphs
+\pgfplotsset{compat=1.18}
+
+\usepackage{tocloft}
+\usepackage{caption}
+\setlength{\intextsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\textfloatsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\abovecaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a popiskem
+\setlength{\belowcaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a textem
+
+\title{Maturitní otázka: 11. Posloupnosti}
+\author{Rémi Petit}
+
+\begin{document}
+\maketitle
+
+
+\renewcommand{\contentsname}{}
+\tableofcontents
+
+\section{Posloupnosti}
+
+\color{blue}
+Funkce, jejímž definičním oborem je množina $\mathbb{N}$ všech přirozených čísel, popř. její nekonečná podmnožina, se nazývá \textbf{posloupnosti} (\textbf{nekonečná číselná posloupnost}). Funkce, jejímž defi\-ničním oborem je množina prvních $n$ přirozených čísel $\{1,2,...,n\}$, se nazývá \textbf{konečná posloupnost} (\textbf{konečná číselná posloupnost}). Funkční hodnoty posloupnosti (nekonečné nebo konečné) se nazývají \textbf{členy posloupnosti}. Funkční hodnoty posloupnosti v bodě $n \in \mathbb{N}$ se nazývá $n$\textbf{-tý člen posloupnosti} a značí se místo $f(n)$ zpravidla $f_n$ anebo častěji $a_n,b_n$ apod.
+
+\color{black}
+Posloupnost (nekonečná) s $n$-tým členem $a_n$ se zapisuje $(a_1,a_2,...,a_n,...)$ nebo $\left[a_n\right]_{n=1}^{\infty}$, stručně též $\left[a_n\right]_{1}^{\infty}$. Konečná posloupnost s $n$-tým členem $a_n$ a s definičním oborem $\{1,2,...,k\}$ se zapisuje $(a_1,a_2,...,a_k)$ nebo $\left[a_n\right]_{n=1}^{k}$, stručně též $\left[a_n\right]_{1}^{k}$.
+
+\textbf{Příklady posloupností}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item Posloupnost všech sudých přirozených čísel $\left[2n\right]_{n=1}^{\infty}$ čili $(2,4,..,2n,...)$. Přiřazuje číslu $n=1$ číslo $a_1=2$, číslu $n=2$ číslo $a_2=4$,..., obecně číslu $n$ číslo $a_n=2n$.
+
+    \vspace{-5pt}
+    \item Posloupnost všech lichých přirozených čísel $\left[2n-1\right]_{n=1}^{\infty}$ čili $(1,3,..,2n-1,...)$. Přiřazuje číslu $n=1$ číslo $a_1=1$, číslu $n=2$ číslo $a_2=3$,..., obecně číslu $n$ číslo $a_n=2n-1$.
+\end{enumerate}
+\vspace{-10pt}
+
+\vspace{-6pt}
+\begin{enumerate}
+    \item[] \textit{Funkční předpis posloupnosti $\left[a_n\right]_{n=1}^{\infty}$ je zpravidla zadán jedním z těchto dvou způsobů}:
+
+    \vspace{-5pt}
+    \item[a)] \textbf{vzorcem pro $n$-tý člen} $a_n$, např. $a_n=2n, a_n=2n-1$ v předchozích příkladech,
+
+    \vspace{-5pt}
+    \item[b)] \textbf{rekurentně} zadáním prvního členu posloupnosti nebo několika prvních členů posloupnosti a vzorcem, podle něhož lze určit postupně další členy, např. je dáno $a_1$ a vzorec vyjadřující člen $a_{n+1}$ pomocí $a_n$ nebo je dáno $a_1$, $a_2$ a vzorec vyjadřující člen $a_{n+1}$ pomocí $a_n$, $a_{n-1}$.
+\end{enumerate}
+
+\textbf{Příklady určení několika prvních členů posloupnosti}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item Určete prvních pět členů posloupností daných vzorem pro $n$-tý člen:
+
+    \begin{enumerate}
+        \item[a)] $a_n=n+2 \rightarrow 3,4,5,6,7$
+
+        \vspace{-5pt}
+        \item[b)] $a_n=\frac{1}{\left(n+2\right)^2} \rightarrow \frac{1}{9},\frac{1}{16},\frac{1}{25},\frac{1}{36},\frac{1}{49}$
+
+        \vspace{-5pt}
+        \item[c)] $a_n=\frac{n}{n+2} \rightarrow \frac{1}{3},\frac{1}{2},\frac{3}{5},\frac{2}{3},\frac{5}{7}$
+
+        \vspace{-5pt}
+        \item[d)] $a_n=\left(-1\right)^n \rightarrow -1,1,-1,1,-1$ 
+    \end{enumerate}
+    \vspace{-10pt}
+
+    \item Pro posloupnosti z příkladu 1 určete člen $a_{n+1}$.
+    \vspace{-5pt}
+
+    Do vzorců pro $a_n$ dosadíme za $n$ číslo $n+1$, dostáváme:
+
+    \begin{enumerate}
+        \item[a)] $a_{n+1}=n+1+2=n+3$
+
+        \vspace{-5pt}
+        \item[b)] $a_{n+1}=\frac{1}{\left(n+1+2\right)^2}=\frac{1}{\left(n+3\right)^2}$
+
+        \vspace{-5pt}
+        \item[c)] $a_{n+1}=\frac{n+1}{n+1+2}=\frac{n+1}{n+3}$
+
+        \vspace{-5pt}
+        \item[d)] $a_{n+1}=\left(-1\right)^{n+1}$
+    \end{enumerate}
+    \vspace{-10pt}
+
+    \item Určete prvních šest členů posloupnosti zadaných rekurentně:
+
+    \begin{enumerate}
+        \item[a)] $a_1=4, \ a_{n+1}=a_n-2, \ n \in \mathbb{N} \rightarrow 4,2,0,-2,-4,-6$
+
+        \vspace{-5pt}
+        \item[b)] $a_1=3, \ a_{n+1}=\frac{1}{a_n}, \ n \in \mathbb{N} \rightarrow 3,\frac{1}{3},3,\frac{1}{3},3,\frac{1}{3}$
+
+        \vspace{-5pt}
+        \item[c)] $a_1=1, \ a_2=2, \ a_{n+1}=a_n+a_{n-1}, \ n>1 \rightarrow 1,2,3,5,8,13$
+
+        \vspace{-5pt}
+        \item[d)] $a_1=1, \ a_2=2, \ a_n=a_{n-2}+a_{n-1}, \ n>2 \rightarrow 1,1,2,3,5,8$
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Grafické znázornění posloupnosti}
+
+Posloupnosti můžeme graficky znázornit nejen v pravoúhlé soustavě souřadnic v rovině, ale též na přímce. \textbf{Grafem posloupnosti} je vždy \textit{množina navzájem izolovaných bodů}.
+
+\textbf{Příklady grafického znázornění posloupnosti}
+
+Znázorněte graficky prvních šest členů posloupnosti daných vzorcem pro $n$-tý člen: a) $a_n=\frac{n}{n+1}$, b) $b_n=-n^2$, c) $c_n=\left(-1\right)^n \cdot \frac{n}{n+1}$.
+
+\begin{tikzpicture}
+
+    % Graf pro posloupnost a_n = n / (n+1)
+    \begin{scope}[shift={(-2,0)}, scale=0.5]        
+        \draw[->] (-0.5, 0) -- (8, 0) node[below] {$n$}; % Osa x
+        \draw[->] (0, -0.5) -- (0, 8) node[above left] {$a_n$}; % Osa y
+
+         % Body posloupnosti
+       \draw[dashed] (1,7*1/2) -- (1,0) node[below] {1};
+        \draw[dashed] (1,7*1/2) -- (0,7*1/2);
+        \draw[fill, blue] (1,7*1/2) circle (2pt) node[right] {$a_1$};
+
+        \draw[dashed] (2,7*2/3) -- (2,0) node[below] {2};
+        \draw[dashed] (2,7*2/3) -- (0,7*2/3);
+        \draw[fill, blue] (2,7*2/3) circle (2pt) node[right] {$a_2$};
+
+        \draw[dashed] (3,7*3/4) -- (3,0) node[below] {3};
+        \draw[dashed] (3,7*3/4) -- (0,7*3/4);
+        \draw[fill, blue] (3,7*3/4) circle (2pt) node[right] {$a_3$};
+
+        \draw[dashed] (4,7*4/5) -- (4,0) node[below] {4};
+        \draw[dashed] (4,7*4/5) -- (0,7*4/5);
+        \draw[fill, blue] (4,7*4/5) circle (2pt) node[right] {$a_4$};
+
+        \draw[dashed] (5,7*5/6) -- (5,0) node[below] {5};
+        \draw[dashed] (5,7*5/6) -- (0,7*5/6);
+        \draw[fill, blue] (5,7*5/6) circle (2pt) node[right] {$a_5$};
+
+        \draw[dashed] (6,7*6/7) -- (6,0) node[below] {6};
+        \draw[dashed] (6,7*6/7) -- (0,7*6/7);
+        \draw[fill, blue] (6,7*6/7) circle (2pt) node[right] {$a_6$};
+
+        % Grafické znázornění asymptoty (pro n -> infinity, an se blíží 1)
+        \draw[dashed] (0,7) -- (7.5,7) node[midway, right] {};
+
+        % Označení specifických hodnot na ose y
+        \foreach \y/\ylabel in {7*0.5/0.5, 7*0.6/0.6, 7*0.7/0.7, 7*0.8/0.8, 7*0.9/0.9, 7*1/1} {
+            \draw (0,\y) -- (-0.2,\y) node[left] {\ylabel};
+        }
+
+        % Rozšíření osy x do 7 a y do 1.1
+        \draw[-|] (0,0) -- (7,0) node[below] {7};
+        \draw[-|] (0,0) -- (0,7*1.1) node[left] {1.1};
+
+    \end{scope}
+
+    % Graf pro posloupnost b_n = -n^2
+    \begin{scope}[shift={(3,4)}, scale=0.5]        
+        \draw[->] (-0.5, 0) -- (8, 0) node[below] {$n$}; % Osa x
+        \draw[->] (0, 0.5) -- (0, -8) node[above left] {$b_n$}; % Osa y
+
+        % Body posloupnosti b_n = -n^2 s upravenou osou y
+        \draw[dashed] (1, -1^2/7) -- (1,0) node[above] {1};
+        \draw[dashed] (1, -1^2/7) -- (0,-1^2/7);
+        \draw[fill, blue] (1, -1^2/7) circle (2pt) node[right] {$b_1$};
+
+        \draw[dashed] (2, -2^2/7) -- (2,0) node[above] {2};
+        \draw[dashed] (2, -2^2/7) -- (0,-2^2/7);
+        \draw[fill, blue] (2, -2^2/7) circle (2pt) node[right] {$b_2$};
+
+        \draw[dashed] (3, -3^2/7) -- (3,0) node[above] {3};
+        \draw[dashed] (3, -3^2/7) -- (0,-3^2/7);
+        \draw[fill, blue] (3, -3^2/7) circle (2pt) node[right] {$b_3$};
+
+        \draw[dashed] (4, -4^2/7) -- (4,0) node[above] {4};
+        \draw[dashed] (4, -4^2/7) -- (0,-4^2/7);
+        \draw[fill, blue] (4, -4^2/7) circle (2pt) node[right] {$b_4$};
+
+        \draw[dashed] (5, -5^2/7) -- (5,0) node[above] {5};
+        \draw[dashed] (5, -5^2/7) -- (0,-5^2/7);
+        \draw[fill, blue] (5, -5^2/7) circle (2pt) node[right] {$b_5$};
+
+        \draw[dashed] (6, -6^2/7) -- (6,0) node[above] {6};
+        \draw[dashed] (6, -6^2/7) -- (0,-6^2/7);
+        \draw[fill, blue] (6, -6^2/7) circle (2pt) node[right] {$b_6$};
+
+        % Rozšíření osy x do 7 a y do -40
+        \draw[-|] (0,0) -- (7,0) node[above] {7};
+        \draw[-|] (0,0) -- (0,-5/7) node[left] {-5};
+        \draw[-|] (0,0) -- (0,-10/7) node[left] {-10};
+        \draw[-|] (0,0) -- (0,-15/7) node[left] {-15};
+        \draw[-|] (0,0) -- (0,-20/7) node[left] {-20};
+        \draw[-|] (0,0) -- (0,-25/7) node[left] {-25};
+        \draw[-|] (0,0) -- (0,-30/7) node[left] {-30};
+        \draw[-|] (0,0) -- (0,-35/7) node[left] {-35};
+        \draw[-|] (0,0) -- (0,-40/7) node[left] {-40};
+
+    \end{scope}
+
+    % Graf pro posloupnost c_n = (-1)^n * n / (n+1)
+    \begin{scope}[shift={(8,2)}, scale=0.45]        
+        \draw[->] (0, 0) -- (7, 0) node[below] {$n$}; % Osa x
+        \draw[->] (0, -5) -- (0, 5) node[left] {$c_n$}; % Osa y
+
+        % Body posloupnosti c_n = (-1)^n * n / (n+1) s upravenou osou y
+        \draw[dashed] (1, {4*(-1)^1*1/2}) -- (1,0) node[below] {1};
+        \draw[dashed] (1, {4*(-1)^1*1/2}) -- (0,{4*(-1)^1*1/2});
+        \draw[fill, blue] (1, {4*(-1)^1*1/2}) circle (2pt) node[right] {$c_1$};
+
+        \draw[dashed] (2, {4*(-1)^2*2/3}) -- (2,0) node[below] {2};
+        \draw[dashed] (2, {4*(-1)^2*2/3}) -- (0,{4*(-1)^2*2/3});
+        \draw[fill, blue] (2, {4*(-1)^2*2/3}) circle (2pt) node[right] {$c_2$};
+
+        \draw[dashed] (3, {4*(-1)^3*3/4}) -- (3,0) node[below] {3};
+        \draw[dashed] (3, {4*(-1)^3*3/4}) -- (0,{4*(-1)^3*3/4});
+        \draw[fill, blue] (3, {4*(-1)^3*3/4}) circle (2pt) node[right] {$c_3$};
+
+        \draw[dashed] (4, {4*(-1)^4*4/5}) -- (4,0) node[below] {4};
+        \draw[dashed] (4, {4*(-1)^4*4/5}) -- (0,{4*(-1)^4*4/5});
+        \draw[fill, blue] (4, {4*(-1)^4*4/5}) circle (2pt) node[right] {$c_4$};
+
+        \draw[dashed] (5, {4*(-1)^5*5/6}) -- (5,0) node[below] {5};
+        \draw[dashed] (5, {4*(-1)^5*5/6}) -- (0,{4*(-1)^5*5/6});
+        \draw[fill, blue] (5, {4*(-1)^5*5/6}) circle (2pt) node[right] {$c_5$};
+
+        \draw[dashed] (6, {4*(-1)^6*6/7}) -- (6,0) node[below] {6};
+        \draw[dashed] (6, {4*(-1)^6*6/7}) -- (0,{4*(-1)^6*6/7});
+        \draw[fill, blue] (6, {4*(-1)^6*6/7}) circle (2pt) node[right] {$c_6$};
+
+        % Označení specifických hodnot na ose y
+        \draw[-|] (0,0) -- (0,4) node[left] {1};
+        \draw[-|] (0,0) -- (0,2) node[left] {$\frac{1}{2}$};
+        \draw[-|] (0,0) -- (0,-2) node[left] {-$\frac{1}{2}$};
+        \draw[-|] (0,0) -- (0,-4) node[left] {-1};
+    \end{scope}
+\end{tikzpicture}
+
+\subsection{Vlastnosti posloupností}
+
+Protože posloupnost s reálnými členy je zvláštním případem reálné funkce reálné proměnné, mů\-žeme také u ní zkoumat obdobné vlastnosti, např. omezenost a monotonii. \textit{Definice} těchto pojmů pro posloupnosti lze formulovat takto
+
+\color{blue}
+
+Posloupnost $\left[a_n\right]_{n=1}^{\infty}$ se nazývá
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[] \textbf{shora omezená posloupnost}, existuje-li takové číslo $h \in \mathbb{R}$, že: $a_n \leq h$ pro každé $n \in \mathbb{N}$,
+
+    \vspace{-6pt}
+    \item[] \textbf{zdola omezená posloupnost}, existuje-li takové číslo $d \in \mathbb{R}$, že $a_n \geq d$ pro každé $n \in \mathbb{N}$,
+
+    \vspace{-6pt}
+    \item[] \textbf{omezená posloupnost}, je-li omezená shora i zdola,
+
+    \vspace{-6pt}
+    \item[] \textbf{rostoucí posloupnost}, je-li $a_{n+1}>a_n$ pro každé $n \in \mathbb{N}$,
+
+    \vspace{-6pt}
+    \item[] \textbf{klesající posloupnost}, je-li $a_{n+1}<a_n$ pro každé $n \in \mathbb{N}$,
+
+    \vspace{-6pt}
+    \item[] \textbf{neklesající posloupnost}, je-li $a_{n+1} \geq a_n$ pro každé $n \in \mathbb{N}$, 
+
+    \vspace{-6pt}
+    \item[] \textbf{nerostoucí posloupnost}, je-li $a_{n+1} \leq a_n$ pro každé $n \in \mathbb{N}$.
+\end{enumerate}
+\vspace{-10pt}
+
+Rostoucí, klesající, neklesající, nerostoucí posloupnosti nazýváme souhrnně \textbf{monotónními posloupnostmi}. Posloupnosti rostoucí a klesající se souhrnně nazývají \textbf{ryze monotónní po\-sloupnosti}.
+
+\color{black}
+\textbf{Příklady vyšetřování vlastností posloupností}
+
+Určete, zda jsou omezené (zdola, shora) a zda jsou monotónní posloupnosti
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[a)] $\left[a_n\right]_{n=1}^{\infty}=\left[\frac{n}{n+1}\right]_{n=1}^{\infty}$. Posloupnost je omezená zdola, neboť $a_n \geq d=a_1=\frac{1}{2}$, i shora, neboť $a_n<h=1$ a je rostoucí, protože pro každé $n \in \mathbb{N}: a_{n+1}-a_n=\frac{n+1}{n+2}-\frac{n}{n+1}=\frac{1}{(n+2)(n+1)}>0 \Rightarrow a_{n+1}>a_n$.
+
+    \vspace{-5pt}
+    \item[b)] $\left[b_n\right]_{n=1}^{\infty}=\left[-n^2\right]_{n=1}^{\infty}$. Posloupnost je omezená shora, neboť $b_n \leq h=b_1=-1$, avšak není omezená zdola a je klesající, protože pro každé $n \in \mathbb{N}: b_{n+1}-b_n=-\left(n+1\right)^2-\left(-n^2\right)=-2n-1=-\left(-2n-1\right)<0 \Rightarrow b_{n+1}<b_n$.
+\end{enumerate}
+
+\subsection{Posloupnost vybraná z posloupnosti $\left[a_n\right]_{n=1}^{\infty}$}
+
+\color{blue}
+Nechť je dána posloupnost $\left[a_n\right]_{n=1}^{\infty}$ a nechť $\left[k_n\right]_{n=1}^{\infty}$ je rostoucí posloupnost přirozených čísel $(k_1<k_2<k_3<...)$. Potom posloupnost $\left[b_n\right]_{n=1}^{\infty}$ taková, že platí $b_n=a_{k_n}$ pro všechna $n \in \mathbb{N}$, se nazývá \textbf{posloupnost vybraná z posloupnosti} $\left[a_n\right]_{n=1}^{\infty}$ nebo také \textbf{podposloupnosti} posloupnosti $\left[a_n\right]_{n=1}^{\infty}$. Zapisujeme ji jako $\left[a_{K_n}\right]_{n=1}^{\infty}$.
+
+\color{black}
+\textbf{Příklad}
+
+Z posloupnosti $\left[\frac{1}{n}\right]_{n=1}^{\infty}$ lze vytvořit vybrané posloupnosti:
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[] $\left[\frac{1}{2n}\right]_{n=1}^{\infty}$ posloupnost vzniklá výběrem členů se sudými indexy $k_n=2n$,
+
+    \vspace{-5pt}
+    \item[] $\left[\frac{1}{2n-1}\right]_{n=1}^{\infty}$ posloupnost vzniklá výběrem členů s lichými indexy $k_n=2n-1$. 
+\end{enumerate}
+
+\subsection{Aritmetická a geometrická posloupnost}
+
+Tyto elementární typy posloupností mají teoretická i praktický význam.
+
+\color{blue}
+\textbf{Aritmetická posloupnost} je každá posloupnost určená rekurentně vztahy: $a_1=a, \ a_{n+1}=a_n+d \ \forall n \in \mathbb{N}$, kde $a,d$ jsou daná čísla. Číslo $d$ se nazývá \textbf{diference aritmetické posloupnosti}.
+
+\color{black}
+\textbf{Příklady aritmetických posloupnosti}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[a)] $\left[2n\right]_{n=1}^{\infty}$ je aritmetická posloupnost s 1. členem $a_1=2$ a s diferencí $d=2$, neboť $a_{n+1}=2(n+1)=2n+2=a_n+2$,
+
+    \vspace{-5pt}
+    \item[b)] $\left[2n-1\right]_{n=1}^{\infty}$ je aritmetická posloupnost s 1. členem $a_1=1$ a s diferencí $d=2$, neboť $a_{n+1}=2(n+1)-1=(2n-1)+2=a_n+2$.
+\end{enumerate}
+\vspace{-10pt}
+
+\color{blue}
+\textbf{Geometrická posloupnost} je každá posloupnost určená rekurentně vztahy: $a_1=a, \ a_{n+1}=a_n \cdot q \ \forall n \in \mathbb{N}$, kde $a,q$ jsou daná čísla. Číslo $q$ se nazývá \textbf{kvocient geometrické posloupnosti}.
+
+\color{black}
+Protože pro $a=0 \vee q=0$ dostáváme posloupnost, jejíž členy jsou samé nuly, budeme v dalším textu předpokládat, že je $a \neq 0 \wedge q \neq 0$.
+
+\textbf{Příklady geometrických posloupností}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[a)] $\left[2^n\right]_{n=1}^{\infty}$ je geometrická posloupnost s 1. členem $a_1=2$ a s kvocientem $q=2$, neboť $a_{n+1}=2^{n+1}=2^n \cdot 2=a_n \cdot 2$,
+
+    \vspace{-5pt}
+    \item[b)] $\left[2^{-n}\right]_{n=1}^{\infty}$ je geometrická posloupnost s 1. členem $a_1=\frac{1}{2}$ a s kvocientem $q=\frac{1}{2}$, neboť $a_{n+1}=2^{-(n+1)}=2^{-n} \cdot \frac{1}{2}=a_n \cdot \frac{1}{2}$.
+\end{enumerate}
+
+Další důležité vlastnosti aritmetických a geometrických posloupností vyjadřují následující \textit{věty}:
+
+\textit{Věty o vlastnostech aritmetických a geometrických posloupností}
+
+Pro každou aritmetickou, resp. geometrickou posloupnost $\left[a_n\right]_{n=1}^{\infty}$ platí:
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{p{5cm}|p{5cm}}
+        $n$-tý člen aritmetické posloupnosti lze vyjádřit vzorcem & $n$-tý člen geometrické posloupnosti lze vyjádřit vzorcem \\
+        $a_n=a_1+(n-1)d$. & $a_n=a_1 \cdot q^{n-1}$. \\
+        Pro libovolné dva členy $a_r,a_s$ aritmetické posloupnosti platí & Pro libovolné dva členy $a_r,a_s$ geometrické posloupnosti platí \\
+        $a_s=a_r+(s-r)d$. & $a_s=a_r \cdot q^{s-r}$. \\
+        Pro součet $s_n$ prvních $n$ členů aritmetické posloupnosti & Pro součet $s_n$ prvních $n$ členů geometrické posloupnosti \\
+        $s_n=\frac{n}{2}(a_1+a_n)$. & $s_n=a_1\frac{q^n-1}{q-1}, \ \text{je-li} \ q \neq 1$, \\
+         & $s_n=na_1, \ \text{je-li} \ q=1$. \\
+    \end{tabular}
+\end{table}
+
+\textbf{Příklady určení všech aritmetických posloupností daných vlastností}
+
+\begin{enumerate}
+    \item Najděte všechny aritmetické posloupnosti, u nichž součet prvních tří členů je 27 a součet mocnin týchž členů je 275.
+
+    \vspace{-5pt}
+    Označíme 2. člen hledaných posloupností $a_2=x$, pak jejich 1. člen bude $a_1=x-d$ a 3. člen bude $a_3=a_2+d$, kde $d$ je diference určovaných aritmetických posloupností. Podle jejich první dané vlastnosti je $a_1+a_2+a_3=27$ čili $(x-d)+x+(x+d)=27$, odkud $3x=27$, a tedy $x=9$. Bude proto $a_1=9-d$, $a_2=9$, $a_3=9+d$. Podle druhé vlastnosti hledaných posloupností platí $a_1^2+a_2^2+a_3^2=275$ čili $(9-d)^2+9^2+(9+d)^2=275$, odkud $d^2=16$, a tedy $d=\pm 4$.
+
+    \vspace{-5pt}
+    \textit{Výsledek} úloze vyhovují právě dvě aritmetické posloupnosti $\left[a_n\right]_{n=1}^{\infty}$, jejichž diference a první členy jsou
+    \vspace{-10pt}
+    \begin{enumerate}
+        \item[a)] $d=4, a_1=9-4=5$, tj. $\left[a_n\right]_{n=1}^{\infty}=(5,9,13,17,...)$
+        
+        \vspace{-5pt}
+        \item[b)] $d=-4, a_2=9+4$, tj. $\left[a_n\right]_{n=1}^{\infty}=(13,9,5,1,...)$
+    \end{enumerate}
+\end{enumerate}
+
+\textbf{Příklady určení všech geometrických posloupností daných vlastností}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item Určete všechny geometrické posloupnosti $\left[a_n\right]_{n=1}^{\infty}$, pro které platí $a_1=2, \ a_p=13 \ 122, \ s_p=19 \ 682, \ p \in \mathbb{N}$.
+
+    \vspace{-5pt}
+    \textit{Řešení}
+
+    \vspace{-5pt}
+    Dosadíme-li do vzorců pro $a_p$ a $s_p$, dostáváme $13 \ 122=2q^{p-1}$ čili $6 \ 561=q^{p-1}$, $19 \ 682=2 \cdot \frac{q^p-1}{q-1}$ čili $9 \ 841=\frac{q^p-1}{q-1}$, odkud vyplývá $6 \ 561q=q^p$, $9 \ 841(q-1)=q^p-1$.
+
+    \vspace{-5pt}
+    Dosadíme-li do rovnice, dostáváme $9 \ 841q-9 \ 841=6 \ 561q-1$ čili $3 \ 280q=9 \ 840$, takže $q=3$.
+
+    \vspace{-5pt}
+    Z dosazení do rovnice poté plyne $3^{p-1}=6 \ 561$ čili $3^{p-1}=3^8$, odkud $p-1=8, \ p=9$.
+
+    \vspace{-5pt}
+    \textit{Výsledek} Daným podmínkám vyhovuje právě jedna geometrická posloupnost s prvním členem $a_1$ a kvocientem $q=3$, tj. posloupnost $(2,6,18,54,162,..)$.
+\end{enumerate}
+
+\section{Limita posloupnosti}
+
+\textit{Motivace}
+
+Sledujeme, co se děje s členy posloupností, které byli graficky znázorněny, jestliže $n$ neomezeně roste:
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[a)] členy posloupnosti $\left[a_n\right]_{n=1}^{\infty}=\left[\frac{n}{n+1}\right]_{n=1}^{\infty}$ se neomezeně blíží k číslu $a=1$,
+
+    \vspace{-5pt}
+    \item[b)] členy posloupnosti $\left[b_n\right]_{n=1}^{\infty}=\left[-n^2\right]_{n=1}^{\infty}$ neomezeně klesají, blíží se k $-\infty$, naproti tomu členy posloupnosti $\left[n^2\right]_{n=1}^{\infty}$ neomezeně rostou, blíží se k $+\infty$,
+
+    \vspace{-5pt}
+    \item[c)] členy posloupnosti $\left[c_n\right]_{n=1}^{\infty}=\left(\left(-1\right)^n \frac{n}{n+1}\right)_{n=1}^{\infty}$  se neblíží ani k žádnému číslu $c \in \mathbb{R}$, ani k $+\infty$ nebo $-\infty$.
+\end{enumerate}
+\vspace{-10pt}
+
+Uvedené tři případy jsou typové, právě jeden t nich nastává pro každou posloupnost $\left[a_n\right]_{n=1}^{\infty}$:
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[a)] Jestliže s rostoucím $n$ se členy posloupnosti $\left[a_n\right]_{n=1}^{\infty}$ neomezeně blíží k určitému reálnému číslu $a$, říkáme o tom čísle, že je \textit{limitou (vlastní limitou) posloupnosti}.
+
+    \vspace{-5pt}
+    \item[b)] Jestliže s rostoucím $n$ se členy posloupnosti $\left[a_n\right]_{n=1}^{\infty}$ blíží k $+\infty$ nebo $-\infty$, říkáme, že \textit{posloupnost má nevlastní limitu} $+\infty$ nebo $-\infty$.
+
+    \vspace{-5pt}
+    \item[c)] Jestliže s rostoucím $n$ se členy posloupnosti $\left[a_n\right]_{n=1}^{\infty}$ neblíží ani k žádnému číslu $a \in \mathbb{R}$, ani k $+\infty$ nebo $-\infty$, pak říkáme, že \textit{posloupnost nemá ani vlastní, ani nevlastní limitu} neboli \textit{je oscilující}.
+\end{enumerate}
+\vspace{-10pt}
+
+\textbf{Definice vlastní (konečné) limity posloupnosti}
+
+\color{blue}
+Říkáme, že reálné číslo $a$ je \textbf{limita posloupnosti} $\left[a_n\right]_{n=1}^{\infty}$ se členy $a_n \in \mathbb{R}$, právě když ke každému (jakkoli malému) číslu $\varepsilon >0$ existuje takové přirozené číslo $n_0$, že pro všechna $n \geq n_0$ je $a_n \in \left(a-\varepsilon;a+\varepsilon\right)$ čili platí nerovnost $\left|a_n-a\right|<\varepsilon$.
+
+\color{black}
+\textit{Geometrický výklad definice limity posloupnosti}: Má-li posloupnost $\left[a_n\right]_{n=1}^{\infty}$ limitu $a \in \mathbb{R}$, pak ke každému (libovolně malému) číslu $\varepsilon >0$ existuje takové číslo $n_0 \in \mathbb{R}$, že pro všechna $n \geq n_0$ obrazy členů $a_n$ v kartézském grafu posloupnosti leží uvnitř pásu, jehož hraniční přímky procházejí body $a-\varepsilon$, $a+\varepsilon$ na ose $y$ a jsou k ní kolmé (v tzv. \textit{$\varepsilon$-ovém pásu bodu $a$ osy $y$}).
+
+\begin{center}
+\begin{tikzpicture}
+    % Nastavení os
+    \draw[->] (-0.5, 0) -- (8, 0) node[below] {$n$}; % Osa x
+    \draw[->] (0, -0.5) -- (0, 4) node[left] {$a_n$}; % Osa y
+
+    % Označení bodů posloupnosti (-1)^n * (1/n)
+    \foreach \n in {1, 2, ..., 7} {
+        \pgfmathsetmacro{\value}{(-1)^(\n) * (1/\n)+2.5}
+        \draw[dashed] (\n, \value) -- (\n, 0) node at (\n,1) [right] {$a_\n$}; % Svislá čára k ose x
+        \draw[fill=blue] (\n, \value) circle (2pt); % Bod posloupnosti
+    }
+
+    % Vykreslení hodnot na ose x a y
+    \foreach \n in {1, 2, ..., 7} {
+        \draw (\n, 0) -- (\n, -0.02) node[below] {\n}; % Hodnoty na ose x
+    }
+
+    % Asymptota k y = 2.5
+    \draw[-] (8,2.5) -- (0,2.5) node[left] {$a$};
+    \draw[-] (8,3) -- (0,3) node[left] {$a+\varepsilon$};
+    \draw[-] (8,2) -- (0,2) node[left] {$a-\varepsilon$};
+
+    % Vymezení oblasti mezi dvěma přímkami a její vyplnění barvou
+    \fill[blue, opacity=0.3] (0,2) rectangle (8,3);
+\end{tikzpicture}
+\end{center}
+
+Skutečnost, že posloupnost $\left[a_n\right]_{n=1}^{\infty}$ má limitu $a \in \mathbb{R}$, se vyjadřuje zápisem $\lim_{n \to \infty} a_n=a$.
+
+\color{blue}
+Posloupnosti, které mají vlastní limitu $(a \in \mathbb{R})$, se nazývají \textbf{konvergentní posloupnosti}. Posloupnosti, jež nejsou konvergentní, se nazývají \textbf{divergentní posloupnosti} (\textit{divergují k $+\infty$ nebo $-\infty$, anebo jsou oscilující}).
+
+\color{black}
+\textbf{Příklad použití definice limity posloupnosti}
+
+Pomocí grafického znázornění odhadněte limitu posloupnosti $\lim_{n \to \infty} \frac{n}{n+1}$ a svou domněnku ověřte podle definice limity.
+
+\textit{Řešení}
+
+Na základě grafického znázornění posloupnosti dospíváme k názoru, že limita dané posloupnosti je rovna jedné. Tuto domněnku ověříme přímým užitím definice limity posloupnosti. Podle ní je třeba dokázat: Ke každému (libovolně malému) $\varepsilon>0$ existuje takové přirozené číslo $n$, že pro všechna $n \geq n_0$ platí $\left|\frac{n}{n+1}-1\right|<\varepsilon$ čili $\frac{n}{n+1}<\varepsilon$, a tedy $n>\frac{1}{\varepsilon}-1$. číslo $n_0$ požadovaných vlastností existuje; je to každé přirozené číslo, pro něž platí $n_0 \geq \frac{1}{\varepsilon}-1$. Např. volíme-li $\varepsilon \in \left(0;0.1\right>$, je minimálně požadované $n_0=\frac{1}{\varepsilon-1}$.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+    \hline
+    $\varepsilon$ & $0.1$ & $0.04$ & $0.01$ & $0.001$ & $0.000 \ 3$ & $0.000 \ 1$ \\
+    \hline
+    $n_0=\frac{1}{\varepsilon}-1$ & $9$ & $24$ & $99$ & $999$ & $3 \ 332$ & $9 \ 999$ \\
+    \hline
+\end{tabular}
+\end{center}
+
+Tím je dokázáno, že skutečně $\lim_{n \to \infty} \frac{n}{n+1}=1$.
+
+Tento způsob určování limit posloupnosti je však obecně obtížný, a proto se zpravidla neužívá, ale pomocí definice limity se odvodí věty o limitách a z těch se pak vychází při praktickém výpočtu limit.
+
+\subsection{Věty o vlastních limitách posloupnosti}
+
+\begin{enumerate}
+    \item[V.1.] Každá posloupnost má nejvýše jednu limitu. (Tedy buď vlastní limitu nemá, anebo má právě jednu.)
+
+    \vspace{-5pt}
+    \item[V.2.] Každá konvergentní posloupnost je omezená.
+
+    \vspace{-5pt} \textit{Obrácená věta k větě V.2 neplatí} (např. posloupnost $\left[\left(-1\right)^n\right]_{n=1}^{\infty}$ není zřejmě konvergentní, přestože je omezená). Platí následující \textit{věta}:
+
+    \vspace{-5pt}
+    \item[V.3.] Je-li omezená posloupnost monotónní, pak je konvergentní.
+
+    \vspace{-5pt}
+    Tato věta v sobě shrnuje dvojici \textit{vět}:
+
+    \vspace{-10pt}
+    \begin{enumerate}
+        \item[a)] Je-li posloupnost neklesající a shora omezená, pak je konvergentní.
+
+        \vspace{-5pt}
+        \item[b)] Je-li posloupnost nerostoucí a zdola omezená, pak je konvergentní.
+    \end{enumerate}
+    \vspace{-10pt}
+
+    \item[V.4.] \textit{Věta o limitě součtu, rozdílu, součinu a podílu posloupnosti}
+
+    \vspace{-5pt}
+    Nechť posloupnost $\left[a_n\right]_{n=1}^{\infty}$, $\left[b_n\right]_{n=1}^{\infty}$ jsou konvergentní a $c$ je libovolné reálné číslo. Pak jsou konvergentní i posloupnosti $\left[a_n+b_n\right]_{n=1}^{\infty}$, $\left[a_n-b_n\right]_{n=1}^{\infty}$, $\left[a_n \cdot b_n\right]_{n=1}^{\infty}$, $\left[c \cdot a_n\right]_{n=1}^{\infty}$, je-li $\lim_{n \to \infty} b_n \neq 0$, je konvergentní také posloupnost $\left[\frac{a_n}{b_n}\right]_{n=1}^{\infty}$ a platí:
+
+    \vspace{-10pt}
+    \begin{enumerate}
+        \item[a)] $\lim_{n \to \infty} (a_n+b_n)=\lim_{n \to \infty} (a_n)+\lim_{n \to \infty} (b_n)$,
+
+        \vspace{-5pt}
+        \item[b)] $\lim_{n \to \infty} (a_n-b_n)=\lim_{n \to \infty} (a_n)-\lim_{n \to \infty} (b_n)$,
+
+        \vspace{-5pt}
+        \item[c)] $\lim_{n \to \infty} (a_n \cdot b_n)=\lim_{n \to \infty} (a_n) \cdot \lim_{n \to \infty} (b_n)$,
+
+        \vspace{-5pt}
+        \item[d)] $\lim_{n \to \infty} c \cdot a_n=c \cdot \lim_{n \to \infty} a_n$,
+
+        \vspace{-5pt}
+        \item[e)] $\lim_{n \to \infty} \frac{a_n}{b_n}=\frac{\lim_{n \to \infty} a_n}{\lim_{n \to \infty} b_n}$.
+    \end{enumerate}
+    \vspace{-8pt}
+
+    Speciálně pro aritmetické a geometrické posloupnosti platí tyto \textit{věty}:
+    
+    \vspace{-5pt}
+    \item[V.5.] \begin{enumerate}
+        \item[a)] Nechť $\left[a_n\right]_{n=1}^{\infty}$ je aromatická posloupnost, jejíž diference je $d=0$, resp. geometrická posloupnost s kvocientem $q=1$, a jejich první člen je $a_1=a$. Pak tato posloupnost s konstantními členy $a$ má limitu $\lim_{n \to \infty} a_n=a$.
+
+        \vspace{-5pt}
+        \item[b)] Žádná aritmetická posloupnost s diferencí $d \neq 0$ nemá vlastní limitu.
+
+        \vspace{-5pt}
+        \item[c)] Každá geometrická posloupnost $\left[a_n\right]_{n=1}^{\infty}$, kde $a_n=q^n$, popř. $a_n=a_1q^{n-1}$, pro jejíž kvocient $q$ platí $|q|<1$, je konvergentní, má limitu rovnou nule. Tedy platí $\lim_{n \to \infty} q^n=0$, $\lim_{n \to \infty}a_1q^{n-1}=0$ pro $|q|<1$.
+
+        \vspace{-5pt}
+        \item[d)] Žádná geometrická posloupnost, pro jejíž kvocient $q$ platí $q=-1$ nebo $|q|>1$, nemá vlastní limitu.
+    \end{enumerate}
+    \vspace{-8pt}
+
+    Pro praktický výpočet limit posloupností je často užitečná \textit{věta}:
+    
+    \vspace{-5pt}
+    \item[V.6] Posloupnosti $\left[\frac{1}{n}\right]_{n=1}^{\infty}$, $\left[-\frac{1}{n}\right]_{n=1}^{\infty}$, $\left[\left(-1\right)^n \cdot \frac{1}{n}\right]_{n=1}^{\infty}$ mají limity $\lim_{n \to \infty} \frac{1}{n}=0$, $\lim_{n \to \infty} \left(-\frac{1}{n}\right)=0$, $\lim_{n \to \infty}\left[\left(-1\right)^n \cdot \frac{1}{n}\right]=0$.
+
+    \vspace{-5pt}
+    \textit{Důsledek}: Pro každé $k \in \mathbb{N}$ posloupnosti $\left[\frac{1}{n^k}\right]_{n=1}^{\infty}$, $\left[\left(-1\right)^n \cdot \frac{1}{n^k}\right]_{n=1}^{\infty}$ mají limity $\lim_{n \to \infty} \frac{1}{n^k}=0$, $\lim_{n \to \infty} \left[\left(-1\right)^n \cdot \frac{1}{n^k}\right]=0$.
+\end{enumerate}
+
+\textbf{Příklady výpočtu limit posloupnosti užitím vět o limitách}
+
+\begin{enumerate}
+    \item Určete $\lim \frac{3n+1}{6n+1}$.
+
+    \vspace{-5pt}
+    \textit{Řešení}
+
+    \vspace{-5pt}
+    Zlomek $\frac{3n+1}{6n+1}$ upravíme tak, že čitatele a jmenovatele dělíme číslem $n$ a pak užijeme pro věty V.4 a V.6: $\lim_{n \to \infty} \frac{3n+1}{6n+1}=\lim_{n \to \infty} \frac{3+\frac{1}{n}}{6+\frac{5}{n}}=\frac{\lim_{n \to \infty}(3n+\frac{1}{n})}{\lim_{n \to \infty} (6+\frac{5}{n})}=\frac{\lim_{n \to \infty}3+\lim_{n \to \infty}\frac{1}{n}}{\lim_{n \to \infty}6+5 \cdot \lim_{n \to \infty}\frac{1}{n}}=\frac{3+0}{6+0}=\frac{1}{2}$.
+
+    \vspace{-5pt}
+    \item Určete $\lim_{n \to \infty} \frac{5n^2+3n+2}{2n^3+n-1}$.
+
+    \vspace{-5pt}
+    \textit{Řešení}
+
+    \vspace{-5pt}
+    Čitatele a jmenovatele zlomku dělíme číslem $n^3$ (nejvyšší mocninou $n$), pak postupujeme jako v předchozích příkladech: $\lim_{n \to \infty} \frac{5n^2+3n+2}{2n^3+n-1}=\lim_{n \to \infty} \frac{\frac{5}{n}+\frac{3}{n^2}+\frac{2}{n^3}}{2+\frac{1}{n^2}-\frac{1}{n^3}}=\frac{0+0+0}{2+0-0}=\frac{0}{2}=0$
+\end{enumerate}
+
+\subsection{Další významné věty o vlastních limitách posloupností}
+
+\textit{Věta o limitě posloupnosti vybrané z konvergentní posloupnosti}
+
+Je-li posloupnost $\left[a_n\right]_{n=1}^{\infty}$ konvergentní a $\lim_{n \to \infty} a_n=a$, pak také posloupnost vybraní z posloupnosti $\left[a_n\right]_{n=1}^{\infty}$ je konvergentní a má touž limitu $a$.
+
+$\lim_{n \to \infty} \frac{1}{n}=0$, a tedy také $\lim_{n \to \infty} \frac{1}{2n}=0$ a $\lim_{n \to \infty} \frac{1}{2n-1}=0$.
+
+\textit{Důsledky} této věty:
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item Každá posloupnost, z níž lze vybrat dvě konvergentní posloupnosti mající různé limity, je divergentní.
+
+    \vspace{-5pt}
+    \item Každá posloupnost, z níž lze vybrat divergentní posloupnost, je též divergentní.
+\end{enumerate}
+\vspace{-10pt}
+
+Při určování vlastních limit posloupností je často užitečná následující \textit{věta}:
+
+\textit{Věta o sevření pro vlastní limity posloupností}
+
+Jestliže posloupnost $\left[a_n\right]_{n=1}^{\infty}$, $\left[b_n\right]_{n=1}^{\infty}$ jsou konvergentní, přičemž mají tutéž limitu $\lim_{n \to \infty}a_n=\lim_{n \to \infty} b_n=a$, a jestliže pro posloupnost $\left[c_n\right]_{n=1}^{\infty}$ platí nerovnosti $a_n \leq c_n \leq b_n; \ \forall n \in \mathbb{N}, n \geq n_0$, pak tato posloupnost  je také konvergentní a má touž limitu $\lim_{n \to \infty} c_n=a$.
+
+Jedním z \textit{důsledků} této věty je \textit{věta}:
+
+\textit{Věta o limitě součinu nulové a omezené posloupnosti}
+
+Jestliže pro posloupnost $\left[a_n\right]_{n=1}^{\infty}$ platí $\lim_{n \to \infty} a_n=0$ a posloupnost $\left[b_n\right]_{n=1}^{\infty}$ je omezená, pak $\lim_{n \to \infty} (a_n b_n)=0$.
+
+S větou o sevření pro vlastní limity posloupností souvisí také následující \textit{věta}:
+
+\textit{Věta o racionálních aproximacích reálných čísel}
+
+Pro každé reálné číslo $a$ existuje neklesající posloupnost racionálních čísel $\left[a_n\right]_{n=1}^{\infty}$ a nerostoucí posloupnost racionálních čísel $\left[a'_n\right]_{n=1}^{\infty}$ tak, že platí $a_n \leq a \leq a'_n; \ \forall n \in \mathbb{N}$ a $\lim_{n \to \infty} a_n=\lim_{n \to \infty} a'_n=a$.
+
+\textbf{Příklad užití věty o racionálních aproximací reálných čísel}
+
+\textit{Definice Eulerova čísla}
+
+Lze dokázat, že posloupnost $\left[a_n\right]_{n=1}^{\infty}$, kde $a_n=\left(1+\frac{1}{n}\right)^n$, je rostoucí a omezená (zdola číslem 2, shora číslem 3), takže je konvergentní. Má tedy vlastní limitu, která se značí $e$ a nazývá se \textbf{Eulerovo číslo}. \textit{Definuje se} tedy: $e=\lim_{n \to \infty}\left(1+\frac{1}{n}\right)^n$.
+
+Lze taktéž dokázat, že posloupnost $\left[a'_n\right]_{n=1}^{\infty}$, kde $a'_n=\left(1+\frac{1}{n}\right)^{n+1}$, je klesající a omezená (zdola číslem 2, shora číslem 3), takže je konvergentní. Má tedy vlastní limitu a ta je také rovna Eulerovu číslu $e$, neboť $\lim_{n \to \infty}\left(1+\frac{1}{n}\right)^{n+1}=\lim_{n \to \infty}\left(1+\frac{1}{n}\right)^n \cdot \lim_{n \to \infty}\left(1+\frac{1}{n}\right)=e \cdot 1=e$.
+
+Přitom platí, že pro každé $n \in \mathbb{N}$ je $\left(1+\frac{1}{n}\right)^n < e < \left(1+\frac{1}{n}\right)^{n+1}$.
+
+Odkud lze určit aproximace čísla $e$ se zvoleným počtem platných desetinných míst. Např. s přesností na počet platných desetinných míst dostáváme $e \approx 2.718 \ 28$.
+
+\subsection{Definice nevlastních limit posloupnosti}
+
+Rozlišujeme dva případy \textbf{nevlastní limity posloupností}. \textit{Definice}:
+
+\color{blue}
+Posloupnost $\left[a_n\right]_{n=1}^{\infty}$ má \textbf{nevlastní limitu $+\infty$}, právě když ke každému reálnému číslu $h$ existuje takové číslo $n_0 \in \mathbb{N}$, že pro všechna přirozená čísla $n \geq n_0$ platí $a_n > h$.
+
+\color{black}
+Zapisujeme $\lim_{n \to \infty}a_n=+\infty$
+
+\color{blue}
+Posloupnost $\left[a_n\right]_{n=1}^{\infty}$ má \textbf{nevlastní limitu $-\infty$}, právě když ke každému reálnému číslu $d$ existuje takové číslo $n_0 \in \mathbb{N}$, že pro všechna přirozená čísla $n \geq n_0$ platí $a_n < d$.
+
+\color{black}
+Zapisujeme $\lim_{n \to \infty}a_n=-\infty$.
+
+\textbf{Příklady nevlastních limit posloupností}
+
+Pro každé $q>1$ je $\lim_{n \to \infty}q^n=+\infty$, $\lim_{n \to \infty}(-q^n)=-\infty$, zatímco $\lim_{n \to \infty}(-q)^n$ neexistuje; $\lim_{n \to \infty}(1+n)=+\infty$, $\lim_{n \to \infty}(1-n)=-\infty$, pro každé $k \in \mathbb{N}: \ \lim_{n \to \infty} n^k=+\infty$.
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

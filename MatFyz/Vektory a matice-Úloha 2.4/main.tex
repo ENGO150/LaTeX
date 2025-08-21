@@ -1,0 +1,41 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice - Úloha 2.4
+
+Důkaz neexistence různosti vektorů $\Vec{x}$ a $\Vec{y}$ pro $A\Vec{x}=A\Vec{y}$.
+
+Zápis rozdílů vektorů
+
+Pokud existují dva různé vektory $\Vec{x}$ a $\Vec{y}$, pak jejich rozdíl $\Vec{d}=\Vec{x}-\Vec{y}$ je nenulový vektor (tj. $\Vec{d}\neq\Vec{0}$).
+
+Aplikace matice $A$
+
+Na základě předpokládáme, že $A\Vec{x}=A\Vec{y}$, můžeme přepsat tento vztah jako:
+
+\vspace{-15pt}
+\begin{align*}
+    A\Vec{x}-A\Vec{y}=0 \Rightarrow A\left(\Vec{x}-\Vec{y}\right)=A\Vec{d}=\Vec{0}
+\end{align*}
+\vspace{-5pt}
+
+Vlastnosti regulární matice
+
+Protože matice $A$ je regulární, má lineárně nezávislé sloupce, což implikuje, že má plnou hodnost rovnou počtu sloupců a řad. To znamená, že matice $A$ obsahuje pouze nulový vektor. Tedy, pokud $A\Vec{d}=\Vec{0}$, musí platit, že:
+
+\vspace{-15pt}
+\begin{align*}
+    \Vec{d}=\Vec{0}
+\end{align*}
+\vspace{-5pt}
+
+Závěr
+
+Z tohoto vyplývá, že $\Vec{x}=\Vec{y}$. Tím jsme dospěli k závěru, že pokud existuje regulární matice $A$, nemohou existovat různé vektory $\Vec{x}$ a $\Vec{y}$, takové že $A\Vec{x}=A\Vec{y}$.
+
+\end{document}

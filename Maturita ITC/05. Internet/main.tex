@@ -1,0 +1,101 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage{xcolor}
+\usepackage{subcaption}
+
+\begin{document}
+
+\section{Internet}
+Internet je celosvětová síť propojující miliardy zařízení, která mezi sebou komunikují pomocí standardizovaných protokolů. Slouží jako základ moderní digitální komunikace a poskytuje přístup k rozsáhlému množství informací a služeb.
+
+\subsection{Historie internetu}
+Internet vznikl jako projekt ARPANET v 60. letech 20. století v rámci výzkumu Ministerstva obrany USA. Původním cílem bylo vytvořit robustní komunikační síť odolnou proti výpadkům. Postupně se ARPANET rozšířil do akademických institucí a později se vyvinul do veřejně dostupného internetu, jak jej známe dnes. Klíčovým milníkem byl rok 1989, kdy Tim Berners-Lee navrhl koncept \textbf{World Wide Web (WWW)}, což umožnilo snadné prohlížení a sdílení informací.
+
+\subsection{Možnosti připojení k internetu}
+Existuje několik způsobů, jak se připojit k internetu:
+\begin{itemize}
+    \item \textbf{DSL a ADSL} – širokopásmové připojení přes telefonní linku.
+    \item \textbf{Optické připojení} – vysokorychlostní internet využívající optická vlákna.
+    \item \textbf{Mobilní sítě (4G, 5G)} – bezdrátové připojení prostřednictvím mobilních operátorů.
+    \item \textbf{Wi-Fi} – lokální bezdrátové připojení.
+    \item \textbf{Satelitní internet} – využívaný v odlehlých oblastech.
+\end{itemize}
+
+\subsection{Základní služby internetu}
+Internet nabízí širokou škálu služeb, mezi hlavní patří:
+\begin{itemize}
+    \item \textbf{WWW (World Wide Web)} – přístup k webovým stránkám a online aplikacím.
+    \item \textbf{E-mail} – elektronická pošta pro komunikaci.
+    \item \textbf{FTP (File Transfer Protocol)} – přenos souborů mezi zařízeními.
+    \item \textbf{Sociální sítě} – platformy pro komunikaci a sdílení obsahu.
+    \item \textbf{Cloudové služby} – ukládání a sdílení dat online.
+\end{itemize}
+
+\subsection{Fungování elektronické pošty}
+Elektronická pošta (e-mail) je základním nástrojem komunikace na internetu. Pracuje na principu odesílání a přijímání zpráv přes servery. Hlavní protokoly používané pro e-mailovou komunikaci jsou:
+\begin{itemize}
+    \item \textbf{SMTP (Simple Mail Transfer Protocol)} – slouží k odesílání e-mailů.
+    \item \textbf{POP3 (Post Office Protocol v3)} – umožňuje stažení e-mailů ze serveru do zařízení.
+    \item \textbf{IMAP (Internet Message Access Protocol)} – umožňuje synchronizaci e-mailů na více zařízeních.
+\end{itemize}
+
+\subsection{Webové prohlížeče}
+Webový prohlížeč je software, který umožňuje uživateli zobrazovat a interagovat s webovými stránkami. Mezi nejznámější prohlížeče patří:
+\begin{itemize}
+    \item \textbf{Google Chrome}
+    \item \textbf{Mozilla Firefox}
+    \item \textbf{Microsoft Edge}
+    \item \textbf{Apple Safari}
+\end{itemize}
+
+\subsection{URL a hypertext}
+\textbf{URL (Uniform Resource Locator)} je jednoznačný identifikátor webové stránky nebo jiného online zdroje. Má typickou strukturu:
+\begin{verbatim}
+    https://www.example.com/page
+\end{verbatim}
+\begin{itemize}
+    \item \textbf{Protokol} – například \texttt{http} nebo \texttt{https}.
+    \item \textbf{Doména} – název webové stránky (např. \texttt{example.com}).
+    \item \textbf{Cesta} – konkrétní stránka nebo soubor (např. \texttt{/page}).
+\end{itemize}
+
+Hypertext je způsob propojení dokumentů na webu pomocí \textbf{hypertextových odkazů}, které umožňují uživatelům přecházet mezi stránkami.
+
+\subsection{IP adresa, DNS a domény}
+\textbf{IP adresa} (Internet Protocol Address) je jedinečný identifikátor zařízení v síti. Existují dva hlavní typy:
+\begin{itemize}
+    \item \textbf{IPv4} – tradiční forma IP adres, např. \texttt{192.168.1.1}.
+    \item \textbf{IPv6} – novější standard s větším adresním prostorem, např. \texttt{2001:db8::ff00:42:8329}.
+\end{itemize}
+
+\textbf{DNS (Domain Name System)} je systém, který překládá doménová jména (např. \texttt{www.google.com}) na odpovídající IP adresy.
+
+\textbf{Doména} je název, který usnadňuje přístup k webovým stránkám. Struktura domén zahrnuje:
+\begin{itemize}
+    \item \textbf{Top-level doména (TLD)} – např. \texttt{.com}, \texttt{.org}, \texttt{.cz}.
+    \item \textbf{Second-level doména} – například \texttt{google} v \texttt{google.com}.
+\end{itemize}
+
+\subsection{WWW (World Wide Web)}
+\textbf{WWW} je služba běžící na internetu, která umožňuje přístup k webovým stránkám prostřednictvím hypertextových dokumentů. Funguje na základě:
+\begin{itemize}
+    \item \textbf{HTTP (HyperText Transfer Protocol)} – základní protokol pro přenos webových stránek.
+    \item \textbf{HTTPS} – zabezpečená verze HTTP, využívající šifrování.
+    \item \textbf{HTML (HyperText Markup Language)} – jazyk pro tvorbu webových stránek.
+\end{itemize}
+
+\textbf{Princip fungování WWW:}
+\begin{enumerate}
+    \item Uživatel zadá URL do prohlížeče.
+    \item Prohlížeč odešle požadavek na DNS server pro překlad domény na IP adresu.
+    \item Po nalezení IP adresy prohlížeč kontaktuje odpovídající webový server.
+    \item Server odpoví a pošle požadovanou webovou stránku v jazyce HTML.
+    \item Prohlížeč stránku vykreslí a zobrazí uživateli.
+\end{enumerate}
+
+\end{document}

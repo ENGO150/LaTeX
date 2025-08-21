@@ -1,0 +1,137 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+
+\begin{document}
+
+\section*{Prohledávací a třídící algoritmy}
+
+\subsection*{Prohledávací algoritmy}
+
+\textbf{Lineární vyhledávání (linear search)}
+
+Prochází prvky pole jeden po druhém a porovnává je s hledanou hodnotou.  
+- Funguje i na neseřazeném poli  
+- Časová složitost: $\mathcal{O}(n)$  
+
+\textbf{Binární vyhledávání (binary search)}
+
+Hledání probíhá půlením intervalu – porovnáním s prostředním prvkem.  
+- Použitelné pouze na seřazená pole  
+- Časová složitost: $\mathcal{O}(\log n)$  
+
+\subsection*{Třídící algoritmy – podrobněji}
+
+\subsubsection*{Select Sort (výběrové třídění)}
+
+Select Sort hledá nejmenší prvek v nesetříděné části seznamu a vyměňuje ho s prvkem na aktuální pozici. Tento proces se opakuje pro každý prvek v seznamu.
+
+\textbf{Jak funguje:}
+
+\begin{enumerate}
+    \item Pro každý index $i$ od začátku seznamu najdeme nejmenší prvek v části od $i$ do konce.
+    \item Tento nejmenší prvek vyměníme s prvkem na pozici $i$.
+    \item Tím se nejmenší prvek posune na správné místo.
+\end{enumerate}
+
+\textbf{Vlastnosti:}
+
+\begin{itemize}
+    \item Snadná implementace.
+    \item Nezáleží na původním uspořádání dat.
+    \item Časová složitost: $\mathcal{O}(n^2)$.
+\end{itemize}
+
+\textbf{Příklad:}
+
+\begin{verbatim}
+def select_sort(arr):
+	for i in range(len(arr)):
+		min_idx = i
+		for j in range(i+1, len(arr)):
+			if arr[j] < arr[min_idx]:
+				min_idx = j
+		arr[i], arr[min_idx] = arr[min_idx], arr[i]
+\end{verbatim}
+
+\subsubsection*{Bubble Sort (bublinkové třídění)}
+
+Bubble Sort opakovaně prochází seznam, porovnává sousední prvky a vyměňuje je, pokud jsou ve špatném pořadí. Tento proces se opakuje, dokud není seznam seřazen.
+
+\textbf{Jak funguje:}
+
+\begin{enumerate}
+    \item Porovnej dvojice sousedních prvků.
+    \item Pokud jsou v nesprávném pořadí, prohoď je.
+    \item Opakuj pro celý seznam, dokud se už nic nemění.
+\end{enumerate}
+
+\textbf{Vlastnosti:}
+
+\begin{itemize}
+    \item Nejjednodušší algoritmus na pochopení.
+    \item Neefektivní pro velké množství dat.
+    \item Časová složitost: $\mathcal{O}(n^2)$.
+\end{itemize}
+
+\textbf{Příklad:}
+
+\begin{verbatim}
+def bubble_sort(arr):
+	n = len(arr)
+	for i in range(n):
+		for j in range(0, n-i-1):
+			if arr[j] > arr[j+1]:
+				arr[j], arr[j+1] = arr[j+1], arr[j]
+\end{verbatim}
+
+\subsubsection*{Shaker sort}
+
+Varianta bubble sortu, která třídí obousměrně – od začátku i od konce.  
+- Mírně efektivnější než klasický bubble sort  
+- Složitost: $\mathcal{O}(n^2)$ 
+
+\subsection*{Třídící algoritmy – stručně}
+
+\textbf{Heap sort}
+
+Využívá binární haldu – efektivní výběr největšího prvku.  
+- Složitost: $\mathcal{O}(n \log n)$  
+- Nepoužívá rekurzi  
+
+\textbf{Quick sort}
+
+Rekurzivní algoritmus s výběrem pivotu a rozdělením seznamu.  
+- Rychlý v průměru: $\mathcal{O}(n \log n)$  
+- Nejhorší případ: $\mathcal{O}(n^2)$  
+- Používá se často v praxi  
+
+\subsection*{Rozdíl mezi \texttt{tuple} a \texttt{list}}
+
+\textbf{List}
+
+- Hranaté závorky: \texttt{[1, 2, 3]}  
+- Mutabilní – lze měnit obsah  
+- Hodí se, když měníme data za běhu  
+
+\textbf{Tuple}
+
+- Kulaté závorky: \texttt{(1, 2, 3)}  
+- Neměnný – po vytvoření se nedá upravovat  
+- Hodí se např. pro konstantní hodnoty  
+
+\textbf{Ukázka:}
+
+\begin{verbatim}
+my_list = [1, 2, 3]
+my_list[0] = 10      # OK
+
+my_tuple = (1, 2, 3)
+my_tuple[0] = 10     # Chyba – tuple je neměnný
+\end{verbatim}
+
+\end{document}

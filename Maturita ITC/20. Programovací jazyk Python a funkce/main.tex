@@ -1,0 +1,125 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+
+\begin{document}
+
+\section{Definice a použití funkcí}
+Funkce v Pythonu se definují pomocí klíčového slova \texttt{def}. Funkce umožňují rozdělit kód na opakovaně použitelné bloky.
+
+\begin{verbatim}
+def nazev_funkce():
+    # tělo funkce
+    pass
+\end{verbatim}
+
+Příklad funkce, která vypíše zprávu:
+
+\begin{verbatim}
+def pozdrav():
+    print("Ahoj, světe!")
+
+pozdrav()
+\end{verbatim}
+
+Tento kód definuje funkci \texttt{pozdrav()} a následně ji zavolá.
+
+\section{Parametry funkcí}
+Funkce mohou přijímat parametry, které umožňují přizpůsobení jejich chování.
+
+\begin{verbatim}
+def secti(a, b):
+    return a + b
+
+vysledek = secti(5, 3)
+print(vysledek)  # 8
+\end{verbatim}
+
+Parametry \texttt{a} a \texttt{b} slouží jako vstupní hodnoty pro funkci.
+
+\subsection{Výchozí hodnoty parametrů}
+Lze také definovat parametry s výchozí hodnotou.
+
+\begin{verbatim}
+def mocnina(x, n=2):
+    return x ** n
+
+print(mocnina(3))    # 9 (3^2)
+print(mocnina(3, 3)) # 27 (3^3)
+\end{verbatim}
+
+Pokud není druhý parametr zadán, použije se výchozí hodnota 2.
+
+\section{Volání funkce}
+Funkce se volá uvedením jejího názvu a případně předáním argumentů.
+
+\begin{verbatim}
+def vypis_jmeno(jmeno):
+    print(f"Ahoj, {jmeno}!")
+
+vypis_jmeno("Jan")
+\end{verbatim}
+
+Tento kód zavolá funkci \texttt{vypis\_jmeno()} s argumentem "Jan".
+
+\section{Matematické funkce}
+
+\subsection{Kontrola pravoúhlého trojúhelníku}
+Tato funkce ověří, zda zadané tři strany tvoří pravoúhlý trojúhelník podle Pythagorovy věty.
+
+\begin{verbatim}
+import math
+
+def je_pravouhly(a, b, c):
+    strany = sorted([a, b, c])
+    return math.isclose(strany[0]**2 + strany[1]**2, strany[2]**2)
+
+# Test funkce
+print(je_pravouhly(3, 4, 5))  # True
+print(je_pravouhly(5, 12, 13)) # True
+print(je_pravouhly(2, 3, 4))   # False
+\end{verbatim}
+
+Funkce seřadí tři hodnoty od nejmenší po největší a ověří, zda platí Pythagorova věta.
+
+\subsection{Rozklad čísla na bankovky a mince}
+Tato funkce rozloží číslo na nominální hodnoty 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000.
+
+\begin{verbatim}
+def rozklad_penez(castka):
+    hodnoty = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1]
+    rozlozeni = {}
+
+    for hodnota in hodnoty:
+        if castka >= hodnota:
+            rozlozeni[hodnota] = castka // hodnota
+            castka %= hodnota
+
+    return rozlozeni
+
+# Test funkce
+print(rozklad_penez(2897)) 
+# {1000: 2, 500: 1, 200: 1, 100: 1, 50: 1, 20: 2, 5: 1, 2: 1}
+\end{verbatim}
+
+Tato funkce postupně odečítá nejvyšší možnou hodnotu, dokud nerozloží celou částku.
+
+\section{Funkce modulu \texttt{math}}
+Python obsahuje modul \texttt{math} s mnoha matematickými funkcemi.
+
+\begin{verbatim}
+import math
+
+print(math.sqrt(16))  # 4.0
+print(math.sin(math.pi / 2))  # 1.0
+print(math.cos(0))  # 1.0
+print(math.log(10))  # Přirozený logaritmus (ln(10))
+print(math.exp(2))  # e^2
+print(math.factorial(5))  # 120 (5!)
+\end{verbatim}
+
+\end{document}

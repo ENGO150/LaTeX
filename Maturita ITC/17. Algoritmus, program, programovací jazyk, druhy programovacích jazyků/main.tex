@@ -1,0 +1,72 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+
+\begin{document}
+
+\section*{Algoritmus, program, programovací jazyk a druhy programovacích jazyků}
+
+\subsection*{Algoritmus}
+Algoritmus je konečný, přesně definovaný postup řešení problému, který vede ke správnému výsledku.
+
+\subsection*{Program}
+Program je implementace algoritmu v konkrétním programovacím jazyce, srozumitelná a vykonatelná počítačem.
+
+\subsection*{Programovací jazyk}
+Programovací jazyk je formální systém zápisu instrukcí, který umožňuje programátorům komunikovat s počítačem.
+
+\subsection*{Druhy programovacích jazyků}
+
+\subsubsection*{Podle úrovně abstrakce}
+\begin{itemize}
+	\item \textbf{Nízkoúrovňové jazyky}
+		\begin{itemize}
+			\item Assembler – symbolický jazyk blízký strojovému kódu, používá se pro přímou práci s hardwarem.
+                \item C, C++
+		\end{itemize}
+	\item \textbf{Vysokoúrovňové jazyky}
+		\begin{itemize}
+			\item Abstraktnější, blíže lidskému jazyku, usnadňují programování.
+			\item Příklady: Java, Python, JavaScript, PHP.
+		\end{itemize}
+\end{itemize}
+
+\subsubsection*{Podle způsobu zpracování}
+\begin{itemize}
+	\item \textbf{Kompilované jazyky}
+		\begin{itemize}
+			\item Zdrojový kód je přeložen kompilátorem do strojového kódu před spuštěním.
+			\item Výkon běhu je vysoký.
+			\item Příklady: C, C++, Rust, Go.
+		\end{itemize}
+	\item \textbf{Interpretované jazyky}
+		\begin{itemize}
+			\item Zdrojový kód je vykonáván přímo interpretem bez předchozí kompilace.
+			\item Vývoj je rychlejší, běh pomalejší.
+			\item Příklady: Python, JavaScript, PHP, Ruby.
+		\end{itemize}
+	\item \textbf{Jazyky s hybridním přístupem}
+		\begin{itemize}
+			\item Kombinují kompilaci a interpretaci (např. Java – bytecode + JVM).
+		\end{itemize}
+\end{itemize}
+
+\subsubsection*{Podle paradigmatu}
+\begin{itemize}
+	\item \textbf{Procedurální jazyky} – zdůrazňují postupné vykonávání příkazů (např. C).
+	\item \textbf{Objektově orientované jazyky} – organizují program pomocí objektů a tříd (např. Java, C++).
+	\item \textbf{Funkcionální jazyky} – založené na matematických funkcích, bez vedlejších efektů (např. Haskell, Lisp).
+	\item \textbf{Logické jazyky} – používají logické výroky a pravidla (např. Prolog).
+\end{itemize}
+
+\subsubsection*{Další rozdělení}
+\begin{itemize}
+	\item \textbf{Skriptovací jazyky} – často interpretované, určené pro automatizaci (např. Bash, Python).
+	\item \textbf{Deklarativní jazyky} – popisují co, ne jak (např. SQL).
+\end{itemize}
+
+\end{document}

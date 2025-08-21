@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice-Úloha 4.1
+
+\section*{Výpočet determinantu původní matice z determinantu její inverzní matice}
+
+Nechť \( A \) je čtvercová matice, která je regulární. Potom její inverzní matice \( A^{-1} \) existuje a platí vztah mezi determinanty:
+
+\[
+\det(A^{-1}) = \frac{1}{\det(A)}
+\]
+
+Tento vztah plyne z následujícího důkazu:
+
+\subsection*{Důkaz}
+Více způsoby lze dokázat, že pro jakoukoli regulární matici \( A \) platí:
+
+\[
+A \cdot A^{-1} = I,
+\]
+
+kde \( I \) je jednotková matice. Aplikujeme determinant na obě strany této rovnosti:
+
+\[
+\det(A \cdot A^{-1}) = \det(I).
+\]
+
+Vlastnost determinantu říká, že determinant součinu matic je součin determinantů:
+
+\[
+\det(A) \cdot \det(A^{-1}) = \det(I).
+\]
+
+Protože determinant jednotkové matice je vždy \( 1 \) (tedy \( \det(I) = 1 \)), dostáváme:
+
+\[
+\det(A) \cdot \det(A^{-1}) = 1.
+\]
+
+Odtud vyjádříme determinant původní matice \( A \):
+
+\[
+\det(A) = \frac{1}{\det(A^{-1})}.
+\]
+
+\subsection*{Závěr}
+Pokud známe determinant inverzní matice \( \det(A^{-1}) \), můžeme snadno spočítat determinant původní matice \( A \) pomocí vzorce:
+
+\[
+\det(A) = \frac{1}{\det(A^{-1})}.
+\]
+
+\end{document}

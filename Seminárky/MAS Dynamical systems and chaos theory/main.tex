@@ -1,0 +1,1997 @@
+\documentclass{article}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage{pgfplots} %drawing graphs
+\pgfplotsset{compat=1.18}
+\usepackage[rightcaption]{sidecap}
+
+\usepackage{biblatex} %references
+\addbibresource{reference.bib}
+\usepackage{hyperref}
+
+\usepackage{multicol} % for MULTICOLUMNS
+\usepackage[many]{tcolorbox} 
+\setlength\parindent{0pt}   % killing indentation for all the text
+\setstretch{1.3}            % setting line spacing to 1.3
+\setlength\columnsep{0.25in} % setting length of column separator
+\pagestyle{empty}           % setting pagestyle to be empty
+\definecolor{main}{HTML}{83908d}    % setting main color to be used
+\definecolor{sub}{HTML}{cad6d4}     % setting sub color to be used
+\tcbset{
+    sharp corners,
+    colback = white,
+    before skip = 0.2cm,    % add extra space before the box
+    after skip = 0.5cm      % add extra space after the box
+}                           % setting global options for tcolorbox
+\newtcolorbox{fancybox}{
+    colback = sub, 
+    colframe = main, 
+    boxrule = 0pt, 
+    leftrule = 6pt % left rule weight
+}
+
+
+
+\pagestyle{fancy}
+\rhead{Rémi Petit}
+\lhead{Dynamical systems and chaos theory}
+\rfoot{\thepage}
+\cfoot{}
+
+\onehalfspacing
+
+\begin{document}
+
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        \vspace*{1cm}
+        
+        \Huge
+        \textbf{Dynamical systems and chaos theory}
+        
+        \vspace{0.5cm}
+        \LARGE
+        
+        \vspace{1.5cm}
+        
+        \textbf{Rémi Petit} \\
+
+        \includegraphics[scale=0.5]{foto/logo.png}
+
+        \vfill
+        
+        Seminární práce
+        
+        \vspace{0.8cm}
+        
+        \Large
+        Gymnázium Prachatice
+                
+        2024/2025
+        
+    \end{center}
+\end{titlepage}
+
+\newpage
+
+\tableofcontents %obsah
+
+\newpage
+
+\listoffigures %obrázky
+
+\newpage
+
+\section{Introduction}
+
+This work explores the fundamental concepts of dynamical systems and chaos theory, focusing on how non-linear systems can lead to complex and unpredictable behaviour. Dynamical systems are mathematical models that describe the evolution of systems over time, while chaos theory delves into the irregular, sensitive dependence on initial conditions that can arise in these systems. Through the study of specific examples, this work will illustrate how even deterministic systems can exhibit chaotic behaviour, where small changes in initial conditions can lead to vastly different outcomes.
+
+This work will cover a range of examples, including the butterfly effect, the logistic map, the Lorenz attractor, and the Rössler attractor, to demonstrate the key principles of chaos theory.
+
+\newpage
+
+\section{Dynamical systems}
+
+A dynamical system is a mathematical framework used to describe the evolution of a system over time. It is defined by three primary elements: a set of possible states (the \textit{state space}), a rule that specifies how the system evolves (the \textit{evolution rule}), and a representation of time, which can be either \textit{continuous} or \textit{discrete}.
+
+The idea of dynamical systems applies to a wide variety of disciplines, from physics and biology to economics and engineering. For instance, the motion of a planet around a star, the growth of a population, or the fluctuation of stock prices can all be described as dynamical system, each with their specific rules and structure. \cite{Introduction_to_dynamical_systems}
+
+\subsection{State space}
+
+The state space represents all possible conditions the system can occupy. In mathematical terms, it is often described as a multi-dimensional space, such as $\mathbb{R}^n$, where each dimension corresponds to a specific variable describing the system.
+
+For example:
+
+In the case of a simple pendulum, the state space might include:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item The angle of the pendulum from the vertical ($\theta$)
+    \vspace{-8pt}
+    \item The angular velocity ($\dot{\theta}$). Together, these variables fully describe the state of the pendulum at any given time.
+    \vspace{-8pt}
+\end{itemize}
+
+For more complex systems, the state space can become multi-dimensional. For instance, in weather modelling, the state space might include temperature, pressure, and wind velocity at numerous locations, resulting in high-dimensional space. \cite{Introduction_to_dynamical_systems}
+
+\subsection{Evolution rule}
+
+The evolution rule specifies how the system transitions from one state to another. This rule can take the different mathematical forms:
+
+For \textit{continuous time} systems, the evolution is described by differential equations:
+
+\vspace{-20pt}
+\begin{align*}
+    \dot{x} = f(x)
+\end{align*}
+\vspace{-20pt}
+
+Here, $\dot{x}$ is the derivative of the state $x$ with respect to time, and $f(x)$ is the function that defines the rate of change.
+
+For \textit{discrete time} systems, the rule is represented by a recurrence relation or an iterative map:
+
+\vspace{-20pt}
+\begin{align*}
+    x_{n+1}=f(x_n)
+\end{align*}
+\vspace{-20pt}
+
+where $x_n$ is the system's state at step $n$, and $f(x_n)$ determines the state at the next step.
+
+For example:
+
+In population dynamics, the growth of a population might be modelled by the logistic map:
+
+\vspace{-20pt}
+\begin{align*}
+    x_{n+1}=rx_n(1-x_n)
+\end{align*}
+\vspace{-20pt}
+
+where $x_n$ represents the population at step $n$, and $r$ is the parameter representing the growth rate. \cite{An_Introduction_to_Dynamical_Systems}
+
+\subsection{Time}
+
+The representation of time in a dynamical system can be either:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textit{Continuous}: Time flows smoothly, as in physical system where processes like motion or heat diffusion occur without interruption.
+    \vspace{-8pt}
+    \item \textit{Discrete}: Time advances in distinct steps, such as in financial models where stock prices are updated in repetitive intervals.
+    \vspace{-8pt}
+\end{itemize}
+
+The choice of time representation depends on the nature of the system being studied. For example, while a pendulum's motion is best described using continuous time, a model of predator-prey populations might use discrete time intervals corresponding to breeding seasons. \cite{A_Modern_Introduction_to_Dynamical_Systems}
+
+\subsection{Linear vs. Non-linear systems}
+
+One of the most important distinctions in the study of dynamical systems is between \textit{linear} and \textit{non-linear systems}. This distinction determines the complexity of the system's behaviour, with non-linear systems being far more difficult to analyse but also much richer in terms of the phenomena they can exhibit, such as chaos. \cite{Introduction_to_dynamical_systems}
+
+\vspace{5pt}
+
+\textbf{Linear systems}
+
+A \textit{linear dynamical system} is one in which the evolution rule can be written as a linear function of the system's state. This means that small changes in the initial conditions lead to proportionally small changes in the system's future state, making their behaviour predictable and often solvable explicitly.
+
+Mathematical form: A typical linear system can be expressed as:
+
+\vspace{-20pt}
+\begin{align*}
+    \dot{x}=Ax
+\end{align*}
+\vspace{-20pt}
+
+where $x$ is the state vector and $A$ is a constant matrix. The evolution of the system depends linearly on $x$, meaning the system's future state is directly proportional to its current state.
+
+Characteristics:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textit{Superposition Principle}: Linear systems obey the principle of superposition, which means that the sum of two solutions to the system is also a solution. This property simplifies analysis.
+    \vspace{-8pt}
+    \item \textit{Predictable behaviour}: The solutions to linear systems are generally stable and predictable. They often involve steady states, periodic behaviour, or exponential growth or decay.
+    \vspace{-8pt}
+    \item Example: A simple harmonic oscillator, such as a mass on a spring, can be described by a linear system. Its motion follows regular, periodic oscillations, and its future behaviour can be precisely predicted from initial conditions.
+\end{itemize}
+
+Stability: The stability of a linear system can be determined by the eigenvalues of the matrix $A$. If all eigenvalues have negative real parts, the system tends toward a stable equilibrium, while positive real parts lead to instability.
+
+\vspace{5pt}
+
+\textbf{Non-linear systems}
+
+A \textit{non-linear dynamical system} is one in which the evolution rule depends non-linearly on the system's state. This nonlinearity can lead to much more complex behaviour, including phenomena that linear systems cannot exhibit, such as bifurcations, attractors, and chaos.
+
+Mathematical form: A non-linear system is typically written as:
+
+\vspace{-20pt}
+\begin{align*}
+    \dot{x}=f(x)
+\end{align*}
+\vspace{-20pt}
+
+where $f(x)$ is a non-linear function of the state $x$. Unlike linear systems, small changes in the initial conditions can result in disproportionately large or complex changes in the system's evolution.
+
+Characteristics:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textit{Complexity}: Non-linear systems can exhibit a wide range of behaviours, including periodic, quasi-periodic, and chaotic behaviour. They do not follow the superposition principle, so the sum of two solutions is not necessarily a solution.
+    \vspace{-8pt}
+    \item \textit{Sensitive dependence on initial conditions}: In many non-linear systems, small variations in the starting state can lead to vastly different outcomes, a hallmark of chaotic behaviour. This sensitivity is central to chaos theory.
+    \vspace{-8pt}
+    \item Example: The Lorentz system, which modes atmospheric convection, is a well-known example of a non-linear system. Despite its simple form, it exhibits chaotic behaviour under certain conditions, making it highly sensitive to initial conditions.
+\end{itemize}
+
+\newpage
+
+\section{Ordinary Differential Equations (ODEs)}
+
+Ordinary differential equations (ODEs) are mathematical equations that relate a function and its derivatives. ODEs describe how a quantity changes with respect to a single independent variable, often time $t$. The function itself, which is the solution of the ODE, represents the dependent variable $y(t)$, whose behaviour we want to understand. \cite{An_Introduction_to_Dynamical_Systems}, \cite{Introduction_to_dynamical_systems}
+
+An ODE takes the general form:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{dy}{dt}=f(t,y)
+\end{align*}
+\vspace{-20pt}
+
+where:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $\frac{dy}{dt}$ is the derivative of $y$ with respect to $t$,
+    \vspace{-8pt}
+    \item $f(t,y)$ is a given function that determines how $y$ changes over time.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection{Classification of ODEs}
+
+\textbf{Order}
+
+The order of an ODE is determined by the highest derivative in the equation. For example:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item First-order: $\frac{dy}{dx}+y=0$
+    \vspace{-8pt}
+    \item Second-order: $\frac{d^2y}{dt^2}+\frac{dy}{dt}+y=0$
+    \vspace{-8pt}
+    \item N-th-order: $\frac{d^ny}{dt^n}+\frac{d^{n-1}y}{dt^{n-1}}+...+\frac{dy}{dt}+y=0$
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Linear vs. Non-linear}
+
+An ODE is \textit{linear} if it can be written as a linear combination of the dependent variable and its derivatives:
+
+\vspace{-20pt}
+\begin{align*}
+    a_n(t)\frac{d^n}{dt^n}+a_{n-1}(t)\frac{d^{n-1}}{dt^{n-1}}+...+a_0(t)y=g(t)
+\end{align*}
+\vspace{-20pt}
+
+Example: $\frac{dy}{dt}+3y=e^t$
+
+It is \textit{non-linear} if it involves powers, products, or other non-linear functions of $y$ or its derivatives:
+
+Example: $\frac{dy}{dt}=y^2-t$
+
+\vspace{5pt}
+
+\textbf{Autonomous vs. Non-autonomous}
+
+An ODE is \textit{autonomous} if the function $f$ depends only on $y$, not explicitly on $t$:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{dy}{dt}=f(y)
+\end{align*}
+\vspace{-20pt}
+
+Example: Population growth $\frac{dy}{dt}=ry(1-y/K)$
+
+It is \textit{non-autonomous} if $f$ depends on both $t$ and $y$:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{dy}{dt}=t^2+\sin(t)
+\end{align*}
+\vspace{-20pt}
+
+\subsection{Solutions to ODEs}
+
+The goal in solving an ODE is to find a function $y(t)$ that satisfies the equation over a specified range $t$. Solutions are classified as:
+
+\vspace{0pt}
+
+\textbf{General solution}
+
+Includes all possible  solutions to the ODE, often containing arbitrary constants determined by initial or boundary conditions.
+
+Example: The general solution to $\frac{dy}{dt}=2y$ is:
+
+\vspace{-20pt}
+\begin{align*}
+    y(t)=ce^{2t}
+\end{align*}
+\vspace{-20pt}
+
+where $c$ is an arbitrary constant.
+
+\vspace{5pt}
+
+\textbf{Particular solution}
+
+A specific solution obtained by applying initial conditions, such as $y(0)=y_0$.
+
+\vspace{5pt}
+
+\textbf{Numerical solution}
+
+For complex ODEs that cannot be solved analytically, numerical methods like Euler's method or the Runge-Kutta method approximate solutions.
+
+\subsection{Common ODEs in dynamical systems}
+
+\textbf{First-order linear ODE}:
+
+General form: $\frac{dy}{dt}+P(t)y=Q(t)$
+
+Solution:
+
+\vspace{-20pt}
+\begin{align*}
+    y(t)=\frac{1}{\mu(t)}\left(\int\mu(t)Q(t) \ dt+c\right)
+\end{align*}
+\vspace{-20pt}
+
+where $\mu(t)=e^{\int P(t) \ dt}$ is the integrating factor.
+
+\vspace{5pt}
+
+\textbf{Exponential growth and decay}
+
+General form: $\frac{dy}{dt}=ky$
+
+Solution:
+
+\vspace{-20pt}
+\begin{align*}
+    y(t)=y_0e^{kt}
+\end{align*}
+\vspace{-20pt}
+
+This is used to model processes like radioactive decay (negative $k$) or population growth (positive $k$).
+
+\vspace{5pt}
+
+\textbf{Logistic equation}
+
+A non-linear ODE modelling population dynamics with a carrying capacity $K$:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{dy}{dt}=ry\left(r-\frac{y}{K}\right)
+\end{align*}
+\vspace{-20pt}
+
+Solution:
+
+\vspace{-20pt}
+\begin{align*}
+    y(t)=\frac{K}{1+\left(\frac{K}{y_0}-1\right)e^{-rt}}
+\end{align*}
+\vspace{-20pt}
+
+\vspace{5pt}
+
+\textbf{Newton's second law}
+
+For a particle under force $F(x)$, motion is modelled as a second-order ODE:
+
+\vspace{-20pt}
+\begin{align*}
+    m\frac{d^2x}{dt^2}=F(x)
+\end{align*}
+\vspace{-20pt}
+
+Example: A simple harmonic oscillator:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{d^2x}{dt^2}+\omega^2x=0
+\end{align*}
+\vspace{-20pt}
+
+Solution: $x(t)=A \cos(\omega t)+ B \sin(\omega t)$.
+
+\subsection{Role of ODEs in dynamical systems}
+
+In the study of dynamical systems:
+
+\begin{enumerate}
+    \vspace{-8pt}
+    \item ODEs provide the \textit{evolution rule} for continuous systems.
+    \vspace{-8pt}
+    \item Stability analysis often involves studying the fixed points of the ODE and determining whether small perturbations grow or decay.
+    \vspace{-8pt}
+    \item Complex phenomena like bifurcations and chaos originate from non-linear ODEs, making their study fundamental for chaos theory.
+\end{enumerate}
+
+\section{Partial differential equations (PDEs)}
+
+Partial differential equations (PDEs) involve partial derivatives of multivariable function. Unlike ordinary differential equations (ODEs), which depend on a single independent variable. PDEs model phenomena with two or more independent variables. This makes PDEs particularly powerful for describing systems that evolve over space and time, such as heat conduction, wave propagation, and fluid dynamics.  \cite{A_Modern_Introduction_to_Dynamical_Systems}, \cite{Lecture_24:_Lyapunov_Exponents}
+
+\vspace{5pt}
+
+\textbf{General form of a PDE}
+
+A PDE has the form:
+
+\vspace{-20pt}
+\begin{align*}
+    F\left(x_1,x_2,...,x_n,u,\frac{\partial u}{\partial x_1},\frac{\partial u}{\partial x_2},...,\frac{\partial^2 u}{\partial x_1 \partial x_2},...\right)=0
+\end{align*}
+\vspace{-20pt}
+
+where:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $u=u(x_1,x_2,...,x_n)$ is the unknown function,
+    \vspace{-8pt}
+    \item $x_1,x_2,...,x_n$ are the independent variables,
+    \vspace{-8pt}
+    \item partial derivatives $\frac{\partial u}{\partial x_i}$ and higher-order derivatives describe changes in $u$ with respect to $x_i$.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection{Classification of PDEs}
+
+\textbf{Order}
+
+The order of a PDE is determined by the highest partial derivative present. For example:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item First-order: $\frac{\partial u}{\partial t}+c\frac{\partial u}{\partial x}=0$
+    \vspace{-8pt}
+    \item Second-order: $\frac{\partial^2 u}{\partial t^2}=c^2\frac{\partial^2 u}{\partial x^2}$
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Linearity}
+
+A PDE is \textit{linear} if $u$ und its derivatives appear linearly:
+
+\vspace{-20pt}
+\begin{align*}
+    a(x)\frac{\partial u}{\partial x}+b(x)u+c(x)=0
+\end{align*}
+\vspace{-20pt}
+
+Otherwise, it is \textit{non-linear}:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{\partial u}{\partial x}=u\frac{\partial u}{\partial x}
+\end{align*}
+\vspace{-20pt}
+
+\vspace{5pt}
+
+\textbf{Types of second order PDEs}
+
+Second-order PDEs on categorized based on the discriminant of their principal part:
+
+\vspace{-20pt}
+\begin{align*}
+    a\frac{\partial^2 u}{\partial x^2}+2b\frac{\partial^2 u }{\partial x \partial y}+c\frac{\partial^2 u}{\partial y^2}=0
+\end{align*}
+\vspace{-20pt}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textit{Elliptic} $(b^2-ac<0)$: Steady-state phenomena, e.g., Laplace's equation:
+
+    \vspace{-20pt}
+    \begin{align*}
+        \nabla^2u=0
+    \end{align*}
+    \vspace{-20pt}
+    
+    \vspace{-8pt}
+    \item \textit{Parabolic} $(b^2-ac=0)$: Diffusive phenomena, e.g., Heat equation:
+
+    \vspace{-20pt}
+    \begin{align*}
+        \frac{\partial u}{\partial t}=\alpha \nabla^2 u
+    \end{align*}
+    \vspace{-20pt}
+
+    \vspace{-8pt}
+    \item \textit{Hyperbolic} $(b^2-ac>0)$: Wave phenomena, e.g., Wave equation:
+
+    \vspace{-20pt}
+    \begin{align*}
+        \frac{\partial^2 u}{\partial t^2}=c^2\nabla^2u
+    \end{align*}
+    \vspace{-20pt}
+\end{itemize}
+
+\subsection{Common PDEs in dynamical systems}
+
+\textbf{Wave equation}
+
+Models wave propagation, such as sound or water waves:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{\partial^2 u}{\partial t^2}=c^2\frac{\partial^2u}{\partial x^2}
+\end{align*}
+\vspace{-20pt}
+
+Solution:
+
+\vspace{-20pt}
+\begin{align*}
+    u(x,t)=f(x-ct)+g(x+ct)
+\end{align*}
+\vspace{-20pt}
+
+where $f$ and $g$ are arbitrary functions representing waves travelling in opposite directions.
+
+\vspace{5pt}
+
+\textbf{Heat equation}
+
+Describes diffusion processes, like heat conduction:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{\partial u}{\partial t}=\alpha \nabla^2 u
+\end{align*}
+\vspace{-20pt}
+
+Physical interpretation:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $u(x,t)$ represents the temperature at position $x$ and time $t$,
+    \vspace{-8pt}
+    \item $\alpha$ is the thermal diffusivity.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Laplace's equation}
+
+Used in steady-state heat conduction and electrostatics:
+
+\vspace{-20pt}
+\begin{align*}
+    \nabla^2u=0
+\end{align*}
+\vspace{-20pt}
+
+Solution:
+
+Harmonic functions satisfying boundary conditions.
+
+\vspace{5pt}
+
+\textbf{Navier-Stokes equations}
+
+Model fluid flow and turbulence:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{\partial \textit{v}}{\partial t}+\left(\textit{v} \cdot \nabla\right)\textit{v}=-\frac{\nabla p}{\rho}+v\nabla^2\textit{v}+f
+\end{align*}
+\vspace{-20pt}
+
+Highly non-linear and foundational in chaos theory when analysing turbulence.
+
+\subsection{Solving PDEs}
+
+\textbf{Analytical methods}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textit{Separation of variables}: Break a PDE into simpler ODEs by assuming $u(x,t)=X(x)T(t)$
+    \vspace{-8pt}
+    \item \textit{Fourier transform}: Decomposes $u(x,t)$ into frequency components.
+    \vspace{-8pt}
+    \item \textit{Green's function}: Used for solving inhomogeneous equations.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Numerical methods}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textit{Finite difference method}: Approximates derivative using grid points.
+    \vspace{-8pt}
+    \item \textit{Finite element method}: Divides the domain into small elements and solves iteratively.
+    \vspace{-8pt}
+    \item \textit{Spectral methods}: Uses basis functions (e.g., Fourier series) for approximation.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection{Importance of PDEs in dynamical systems}
+
+\textbf{Spatial and temporal dynamics}: PDEs capture the interaction between spatial variations and time evolution, essential for modelling real-world phenomena like weather patterns or fluid flow. \cite{Introduction_to_Classical_Chaos}
+
+\textbf{Non-linear dynamics}: Many PDEs, such as the Navier-Stokes exhibit nonlinearity, leading to chaos patterns or fluid flow.
+
+\textbf{Chaos theory}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item PDEs like the Navier-Stokes equations are pivotal in understanding turbulence and other chaotic phenomena.
+    \vspace{-8pt}
+    \item Coupling PDEs with ODEs, such as in the Lorenz model, bridges spatial and temporal complexity.
+\end{itemize}
+
+\newpage
+
+\section{Chaos theory}
+
+Chaos theory is the study of complex systems whose behaviour, though deterministic, is highly sensitive to initial conditions. It emerged as a distinct field in mid-20th century, driven by advances in computational tools and the work of mathematicians like Henri Poincaré and Edward Lorenz. Chaos theory has since provided a framework for understanding seemingly random or unpredictable phenomena in natural and artificial systems.
+
+\vspace{5pt}
+
+\textbf{What is chaos?}
+
+In the context of dynamical systems, chaos refers to a specific type of behaviour characterized by:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textit{Deterministic rules}: The system evolves according to fixed, deterministic laws, with no randomness in the underlying equations.
+    \vspace{-8pt}
+    \item \textit{Aperiodic dynamics}: The system does not repeat its states in a periodic cycle, making its behaviour non-repetitive.
+    \vspace{-8pt}
+    \item \textit{Extreme sensitivity to initial conditions}: Infinitesimally small differences in the starting state of the system can lead to drastically different outcomes over time, a phenomenon often referred to as the "butterfly effect."
+    \vspace{-8pt}
+    \item \textit{Fractal structures}: Many chaotic systems exhibit geometric patterns that are self-similar at different scales, such as strange attractors.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Why study chaos?}
+
+Chaos theory provides insights into systems that appear random or unpredictable but are fundamentally deterministic. It is especially useful in fields where precise prediction is challenging but understanding general patterns or trends is essential:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textit{Weather prediction}: While predicting exact weather conditions beyond a few days is impossible due to chaos, understanding broad patterns like storm formation is feasible.
+    \vspace{-8pt}
+    \item \textit{Ecology}: Chaos theory helps model population dynamics, where small environmental changes can drastically affect predator-prey relationships.
+    \vspace{-8pt}
+    \item \textit{Engineering and robotics}: Chaotic systems are leveraged to design robust algorithms and control mechanisms, particularly in unpredictable environments.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+Chaos theory bridges the gap between order and randomness, offering a lens through which to understand the complexity of the world. As we explore its mathematical foundations and practical examples, the deterministic nature of seemingly random systems will become evident, along with its profound implications for science and engineering. \cite{Lectures_10–11:_Bifurcations_in_Two_Dimensions}
+
+\subsection{Non-linear systems and their complex, unpredictable behaviour}
+
+\subsubsection{Theoretical part}
+
+\textbf{Introduction to nonlinearity}
+
+Non-linear systems differ fundamentally from linear systems because their evolution rule cannot be expressed as simple linear combinations of their variables. This nonlinearity allows for a much richer set of dynamics, including feedback loops, bifurcations, and chaos.
+
+In \textit{linear systems}, the principle of superposition applies, meaning the sum of solutions to the system is also a solution. This property ensures predictable and often straightforward behaviour.
+
+
+In \textit{non-linear systems}, small changes in initial conditions or parameters can lead to disproportionately large and often surprising changes in the system's evolution. Nonlinearity breaks the predictability associated with linear systems, leading to behaviours such as:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Periodic oscillations,
+    \vspace{-8pt}
+    \item Quasi-periodic motions,
+    \vspace{-8pt}
+    \item Chaotic dynamics.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Features of non-linear dynamics}
+
+Bifurcation
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item A small change in system parameters can result in a qualitative shift in behaviour, known as bifurcation.
+    \vspace{-8pt}
+    \item Example: a system moving from a stable fixed point to periodic oscillations or chaotic behaviour as a parameter crosses a critical threshold.
+    \vspace{-8pt}
+\end{itemize}
+
+Attractors
+
+Non-linear systems often settle into specific states called attractors. These can be:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textit{Fixed points}: States where the system stabilizes (e.g., equilibrium).
+    \vspace{-8pt}
+    \item \textit{Limit cycles}: Periodic oscillations.
+    \vspace{-8pt}
+    \item \textit{Strange attractors}: Fractal-like structures associated with chaotic systems.
+    \vspace{-8pt}
+\end{itemize}
+
+Feedback loops
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Positive feedback amplifies changes in the system, while negative feedback stabilizes it.
+    \vspace{-8pt}
+    \item The interplay between these feedbacks often gives rise to nonlinearity.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Emergence of chaos}
+
+Chaos is a from of aperiodic, deterministic behaviour observed in certain non-linear systems. It arises due to a combination of:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textit{Nonlinearity}: Governing equations involve non-linear terms, which can amplify or suppress variations unpredictably.
+    \vspace{-8pt}
+    \item \textit{High sensitivity to initial conditions}: Small differences n starting points diverge exponentially over time, making long-term prediction impossible.
+    \vspace{-8pt}
+    \item \textit{Determinism}: Despite the unpredictability, the system's evolution is governed by deterministic rules with no randomness in the underlying equations.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Examples of complex behaviour in non-linear systems}
+
+\textbf{Logistic map}
+
+The logistic map $x_{n+1}=rx_n\left(1-x_n\right)$ demonstrates how nonlinearity leads to complex dynamics. For certain values of $r$, the system exhibits stable fixed points, periodic oscillations, or chaotic behaviour.
+
+\textbf{Lorenz system}
+
+Edward Lorenz's study of atmospheric convection gave rise to the well-known Lorenz equations:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{dx}{dt}=\sigma(y-x), \ \frac{dy}{dt}=x(\rho-z)-y, \ \frac{dz}{dt}=xy-\beta z
+\end{align*}
+\vspace{-20pt}
+
+For specific parameter values, these equations produce a \textit{strange attractor} and chaotic dynamics.
+
+\textbf{Double pendulum}
+
+A simple mechanical system where two pendulums are attached. Small changes in initial angles lead to wildly different trajectories over time, a hallmark of chaos.
+
+\subsubsection{Practical part}
+
+\textbf{Logistic map}
+
+\textit{Equation and setup}
+
+The logistic map is given by:
+
+\vspace{-20pt}
+\begin{align*}
+    x_{n+1}=rx_n(1-x_n)
+\end{align*}
+\vspace{-20pt}
+
+where $x_n$ is the population normalized between 0 and 1, and $r$ is the growth rate parameter.
+
+\textit{Fixed points}
+
+To find the fixed points of the logistic map, we will solve:
+
+\vspace{-20pt}
+\begin{align*}
+    x_{n+1}=x_n=x^{*}
+\end{align*}
+\vspace{-20pt}
+
+We'll substitute $x^{*}$ into the logistic map equation:
+
+\vspace{-20pt}
+\begin{align*}
+    x^{*}=rx^{*}\left(1-x^{*}\right)
+\end{align*}
+\vspace{-20pt}
+
+Factorizing gives:
+
+\vspace{-20pt}
+\begin{align*}
+    x^{*}\left[r\left(1-x^{*}\right)-1\right]=0
+\end{align*}
+\vspace{-20pt}
+
+Thus, the fixed points are:
+
+\vspace{-20pt}
+\begin{align*}
+    x^{*}_1=0, \ x^{*}_2=1-\frac{1}{r}
+\end{align*}
+\vspace{-20pt}
+
+\textit{Stability of fixed points}
+
+The stability of a fixed point is determined by the magnitude of the derivative of the map, $f'(x)$, at the fixed point:
+
+\vspace{-20pt}
+\begin{align*}
+    f'(x)=r(1-2x)
+\end{align*}
+\vspace{-20pt}
+
+We'll evaluate at $x^{*}_1=0$:
+
+\vspace{-20pt}
+\begin{align*}
+    f'(0)=r
+\end{align*}
+\vspace{-20pt}
+
+The fixed point $x^{*}_1=0$ is stable if $|r|<1$.
+
+We'll evaluate at $x^{*}_2=1-\frac{1}{r}$:
+
+\textbf{\vspace{-20pt}
+\begin{align*}
+    f'\left(1-\frac{1}{r}\right)=r\left[1-2\left(1-\frac{1}{r}\right)\right]=r\left(2\frac{1}{r}-1\right)=2-r
+\end{align*}
+\vspace{-20pt}}
+
+The fixed point $x^{*}_2=1-\frac{1}{r}$ is stable if $|2-r|<1$, leading to the stability condition:
+
+\vspace{-20pt}
+\begin{align*}
+    1<r<3
+\end{align*}
+\vspace{-20pt}
+
+\textit{Periodic doubling and chaos}
+
+As $r$ increases:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item For $r>3$: The fixed point $x^{*}$ becomes unstable, and the system transitions to a \textit{period-2 cycle}.
+    \vspace{-8pt}
+    \item For $r>3.57$: The system enters \textit{chaos}, where small perturbations grow exponentially, and trajectories become highly sensitive to initial conditions.
+    \vspace{-8pt}
+\end{itemize}
+
+\textit{Lyapunov exponent}
+
+The Lyapunov exponent quantifies the sensitivity to initial conditions. For the logistic map:
+
+\vspace{-20pt}
+\begin{align*}
+    \lambda=\lim_{n \to \infty}\frac{1}{n}\sum_{i=1}^{n}\ln\left|f'(x_i)\right|
+\end{align*}
+\vspace{-20pt}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $\lambda<0$: Trajectories converge (stability).
+    \vspace{-8pt}
+    \item $\lambda=0$: System is on the edge of chaos.
+    \vspace{-8pt}
+    \item $\lambda>0$: Exponential divergence, indicating chaos.
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Lorenz system}
+
+The Lorenz system models atmospheric convection and is defined by the coupled equations:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{dx}{dt}=\sigma(y-x) \\
+    \frac{dy}{dt}=x(\rho-z)-y \\
+    \frac{dz}{dt}=xy-\beta z
+\end{align*}
+\vspace{-20pt}
+
+where, $\sigma, \rho, \beta$ are parameters related to physical properties of the fluid.
+
+\textit{Fixed points}
+
+To find fixed points, we will set $\frac{dx}{dt}=\frac{dy}{dt}=\frac{dz}{dt}=0$:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $\sigma(y-x)=0$ implies $y=x$,
+    \vspace{-8pt}
+    \item $x(\rho-z)-x=0$ implies $z=\rho-1$ (when $x\neq0$),
+    \vspace{-8pt}
+    \item $xy-\beta z=0$
+    \vspace{-8pt}
+\end{itemize}
+
+Fixed points:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $(0,0,0)$ trivial fixed points,
+    \vspace{-8pt}
+    \item $\left(\pm \sqrt{\beta(\rho-1)},\pm\sqrt{\beta(\rho-1)},\rho-1\right)$ non-trivial fixed points (exist when $\rho>1$).
+    \vspace{-8pt}
+\end{itemize}
+
+\textit{Stability of fixed points}
+
+By linearizing the system around a fixed point $(x^*,y^*,z^*)$ by substituting $x=x^*+\partial x, \ y=y^*+\partial y, \ z=z^*+\partial z$, and linearizing the equation. The resulting Jacobian matrix is:
+
+\vspace{-20pt}
+\begin{align*}
+    J=  \begin{bmatrix}
+        -\sigma & \sigma & 0 \\
+        \rho-z & -1 & -x \\
+        y & x & -\beta \\
+        \end{bmatrix}
+\end{align*}
+\vspace{-20pt}
+
+The eigenvalues of $J$ determine the stability:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Negative real parts: stable.
+    \vspace{-8pt}
+    \item Positive real parts: unstable.
+    \vspace{-8pt}
+\end{itemize}
+
+\textit{Chaotic behaviour}
+
+For $\sigma=10, \beta=\frac{8}{3}$ and $\rho=28$:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item The system exhibits a strange attractor, characterized by trajectories that never settle into fixed points or periodic orbits.
+    \vspace{-8pt}
+    \item Lyapunov exponents show one positive value, indicating chaos:
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{-20pt}
+\begin{align*}
+    \lambda_1>0, \ \lambda_2=0, \ \lambda_3<0
+\end{align*}
+\vspace{-20pt}
+
+\subsection{Sensitive dependence on initial conditions}
+
+\subsubsection{Theoretical part}
+
+Sensitive dependence on initial conditions (SDIC) is one of the defining characteristics of chaotic systems. It describes a phenomenon where small differences in the starting conditions of a system grow exponentially over time, leading to vastly different outcomes. This sensitivity makes long-term predictions effectively impossible, even though the system is governed by deterministic rules. \cite{Lectures_10–11:_Bifurcations_in_Two_Dimensions}
+
+\vspace{5pt}
+
+\textbf{Mathematical foundation of SDIC}
+
+Exponential divergence: Let $x_0$ and $Y_0$ be two points in the state space of a dynamical system, representing two nearly identical initial conditions. Over time, their trajectories, $x(t)$ and $y(t)$, diverge according to:
+
+\vspace{-20pt}
+\begin{align*}
+    \left|x(t)-y(t)\right|\approx\left|x_0-y_0\right|e^{\lambda t}
+\end{align*}
+\vspace{-20pt}
+
+where:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $\lambda>0$ is the Lyapunov exponent, qualifying the rate of divergence.
+    \vspace{-8pt}
+    \item A larger $\lambda$ implies greater sensitivity.
+    \vspace{-8pt}
+\end{itemize}
+
+Lyapunov exponent: The Lyapunov exponent $\lambda$ measures the average rate of separation of infinitesimally close trajectories:
+
+\vspace{-20pt}
+\begin{align*}
+    \lambda=\lim_{t \to \infty}\lim_{\left|\partial x_0\right| \to 0} \frac{1}{t} \ln{\frac{\left|\partial x(t)\right|}{\left|\partial x_0\right|}}
+\end{align*}
+\vspace{-20pt}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $\lambda<0$: Trajectories converge, indicating stability.
+    \vspace{-8pt}
+    \item $\lambda=0$: Neutral stability.
+    \vspace{-8pt}
+    \item $\lambda>0$: The system exhibits SDIC (chaos).
+    \vspace{-8pt}
+\end{itemize}
+
+Deterministic but unpredictable: While chaotic systems are deterministic, meaning their evolution is governed by precise mathematical laws, their SDIC renders them practically unpredictable. This unpredictability arises because no measurement of the initial state can be infinitely precise, and even miniscule errors grow exponentially.
+
+\vspace{5pt}
+
+\textbf{Physical interpretation and importance}
+
+Finite precision and prediction limits: In practical applications, initial conditions can only be measured with finite precision. In chaotic systems, this small uncertainty grow rapidly, overwhelming the predictability of the system.
+
+For example: In weather forecasting, small errors in atmospheric measurements result in vastly different predictions after a few days.
+
+Phase space perspective: In the state space of a chaotic system, two trajectories starting very close to each other initially follow similar paths but eventually diverge exponentially. This divergence is often visualized using Poincaré sections or strange attractors.
+
+\subsubsection{Practical part}
+
+\textbf{Logistic map and SDIC}
+
+The logistic map, given by the equation:
+
+\vspace{-20pt}
+\begin{align*}
+    x_{n+1}=rx_n(1-x_n)
+\end{align*}
+\vspace{-20pt}
+
+which is a simple, one-dimensional discrete system that displays SDIC when the growth rate $r$ is above $3.57$, where the system transitions to chaos.
+
+To observe SDIC in the logistic map, we will consider two initial conditions that differ by a small amount, e.g., $x_0=0.5$ and $x_0'=0.5001$. As $n$ increases, the difference between the trajectories of $x_n$ and $x_n'$ will grow exponentially in the chaotic regime (where $r>3.57$).
+
+For example:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item We set $r=3.8$, which places the logistic map in a chaotic regime.
+    \vspace{-8pt}
+    \item We initialize two very close starting points, $x_0=0.5$ and $x_0'=0.5001$.
+    \vspace{-8pt}
+\end{itemize}
+
+We will let the simulation run and we can see the outcome in the figure \ref{fig:Logistic_system_SDIC}:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Initially, $x_n$ (shown as blue) and $x_n'$ (shown as red) follow similar paths. However after a few iterations, around $n=27$ the difference (shown as gray filling) between $x_n$ and $x_n'$ is starting to become clear. After $n=33$ the difference grows rapidly, and the trajectories diverge.
+    \vspace{-8pt}
+    \item The system is deterministic, but due to the SDIC, the outcomes for nearly identical initial conditions become vastly different over time.
+    \vspace{-8pt}
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{foto/Logistic_map_comparison.png}
+    \vspace{-20pt}
+    \caption{Logistic system SDIC}
+    \label{fig:Logistic_system_SDIC}
+\end{figure}
+
+\vspace{5pt}
+
+\textbf{Lorenz system and SDIC}
+
+The Lorenz system is defined by the coupled differential equations:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{dx}{dt}=\sigma(y-x), \ \frac{dy}{dt}=x(\rho -z)-y, \ \frac{dz}{dt}=xy-\beta z
+\end{align*}
+\vspace{-20pt}
+
+For specific parameter values (e.g., $\sigma=10$, $\rho=28$, and $\beta=\frac{8}{3}$), the Lorenz system exhibits chaotic behaviour and SDIC.
+
+For example:
+
+We will choose two initial conditions that differ slightly:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $(x_0,y_0,z_0)=(1,1,1)$
+    \vspace{-8pt}
+    \item $(x_0',y_0',z_0')=(1.0001,1,1)$
+    \vspace{-8pt}
+\end{itemize}
+
+We will run the simulations and we can see the outcome in the figure \ref{fig:Lorenz_system_SDIC}:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Initially, the trajectories of $(x_0,y_0,z_0)$ (shown as blue) and of $(x_0',y_0',z_0')$ (shown as orange) initially are almost identical, but as time progresses, the trajectories diverge exponentially due to SDIC.
+    \vspace{-8pt}
+    \item After a short time, the two trajectories are completely uncorrelated (shown in the second graph), even though the initial difference between the conditions was almost non-existent.
+    \vspace{-8pt}
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{foto/Lorenz_system_comparison.png}
+    \caption{Lorenz system SDIC}
+    \label{fig:Lorenz_system_SDIC}
+\end{figure}
+
+\textbf{Lyapunov exponent (quantifying SDIC)}
+
+Both the logistic map and the Lorenz system exhibit SDIC, which can be quantified using the \textit{Lyapunov exponent}. For a system with sensitive dependence on initial conditions, the Lyapunov exponent $\lambda$ is positive, indicating exponential divergence of nearby trajectories:
+
+\vspace{-20pt}
+\begin{align*}
+    \lambda=\lim_{t \to \infty}\frac{1}{t}\ln{\frac{\left|\partial x(t)\right|}{\left|\partial x(0)\right|}}
+\end{align*}
+\vspace{-20pt}
+
+where $\left|\partial (xt)\right|$ is the separation between two initially close trajectories at time $t$.
+
+Logistic map: For $r=3.8$, the logistic map has a positive Lyapunov exponent, confirming its chaotic behaviour and SDIC.
+
+Lorenz system: The Lorenz system also has a positive Lyapunov exponent for certain parameter values, further illustrating its chaotic nature and sensitivity to initial conditions.
+
+\subsection{How do small changes affect outcomes in chaotic systems}
+
+\subsubsection{Theoretical part}
+
+The phenomenon where small changes in the initial conditions of a system lead to vastly different outcomes is one of the core principles of chaos theory. This sensitivity arises due to the intrinsic properties of chaotic systems, which amplify tiny differences through their non-linear dynamics. We will look at an explanation, covering the mathematical, geometric, and physical aspects of this phenomenon.
+
+\vspace{5pt}
+
+\textbf{Mathematical perspective: Exponential divergence of trajectories}
+
+In chaotic systems, the evolution of the system's state is governed by a set of equations that describe how trajectories in the state space evolve over time. For two nearly identical initial conditions $x_0$ and $y_0$, the separation between their trajectories grows approximately as:
+
+\vspace{-20pt}
+\begin{align*}
+    \left|x(t)-y(t)\right| \varpropto e e^{\lambda t}\left|x_0-y_0\right|
+\end{align*}
+\vspace{-20pt}
+
+where:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $\lambda$ is the Lyapunov exponent, a measure of the rate of divergence.
+    \vspace{-8pt}
+    \item A positive $\lambda$ indicates chaos, as it implies exponential growth of the initial difference.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textit{Example: Logistic map}
+
+In the logistic map $x_{n+1}=rx_n(1-x_n)$ with $r>3.57$:
+
+A small perturbation $\partial x_0$ leads to:
+
+\vspace{-20pt}
+\begin{align*}
+    \partial x_n \approx \partial x_0 e^{n\lambda}
+\end{align*}
+\vspace{-20pt}
+
+Here, $n$ is the iteration number, and $\lambda$ depends in $r$. Even for small $\partial x_0, \partial x_n$ grows exponentially as $n$ increases, causing the trajectories to become completely uncorrelated, as seen in figure \ref{fig:Logistic_system_SDIC}.
+
+\vspace{5pt}
+
+\textit{Implication}
+
+The exponential divergence means that even the most precise measurements of the initial state are insufficient for long-term predictions, as tiny uncertainties grow beyond control.
+
+\vspace{5pt}
+
+\textbf{Geometric perspective: Folding and stretching in phase space}
+
+Chaotic systems often exhibit a process of stretching and folding in their phase space, leading to complex, fractal-like structures such as strange attractors.
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Stretching}: Amplifies small differences in initial conditions, separating nearby trajectories.
+    \vspace{-8pt}
+    \item \textbf{Folding}: Prevents trajectories from diverging infinitely by folding them back into a bounded region of phase space, creating self-similar structures.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textit{Example: Lorenz attractor}
+
+The Lorenz system generates a strange attractor, where trajectories starting from nearby points initially stay close but eventually diverge and trace out entirely different paths. This behaviour is a direct consequence of the stretching and folding mechanism:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Stretching amplifies differences in initial conditions.
+    \vspace{-8pt}
+    \item Folding confines the trajectories, maintaining bounded dynamics while introducing complexity.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Non-linear interactions}
+
+In chaotic systems, non-linear terms in the governing equations cause interactions between variables that are not proportional or additive. This non-linearity leads to feedback loops, which amplify small differences in initial conditions.
+
+\vspace{5pt}
+
+\textit{Example: Coupling in the Lorenz system}
+
+In the Lorenz equations:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{dx}{dt}=\sigma(y-x), \ \frac{dy}{dt}=x(\rho -z)-y, \ \frac{dz}{dt}=xy-\beta z
+\end{align*}
+\vspace{-20pt}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item The $xy$ term in the $z$-equation couples the $x$ and $y$ dynamics, creating feedback loops that amplify small perturbations.
+    \vspace{-8pt}
+    \item Nonlinearity ensures that even a tiny perturbation in $x$ or $y$ rapidly affects $z$, propagating unpredictability across all variables.
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Physical interpretation: Energy redistribution}
+
+Chaotic systems often involve the redistribution of energy across different modes or variables, making them highly sensitive to perturbations:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Energy amplification}: A small disturbance in one mode (e.g., a slight temperature variation) can cascade through the system, affecting all variables.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textit{Example}
+
+In weather systems, a small change in atmospheric pressure or temperature redistributes energy throughout the entire system, leading to large-scale effect like storms or calm weather.
+
+\vspace{5pt}
+
+\textbf{Long-term unpredictability and deterministic chaos}
+
+While chaotic systems are deterministic, meaning their evolution is governed by precise rules, their sensitivity to initial conditions makes them appear random over long timescales. This unpredictability arises because:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Small differences in initial conditions grow exponentially.
+    \vspace{-8pt}
+    \item The state space becomes densely packed with trajectories that never cross but come arbitrarily close, leading to erratic behaviour.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Fractal structures and strange attractors}
+
+The unpredictability of chaotic systems is closely tied to their fractal nature:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Fractal geometry}: Strange attractors have fractional dimensions, where trajectories densely fill a bounded region of space with self-similar patterns.
+    \vspace{-8pt}
+    \item \textbf{Implication}: Even within a bounded region, there are infinitely many divergent paths, making the system highly sensitive to initial conditions.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Practical implications of small changes}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Weather prediction}: Atmospheric dynamics, governed by the Navier-Stokes equation, are chaotic. Tiny errors in measuring initial conditions (e.g., temperature or wind speed) grow exponentially, limiting reliable forecasts to a few days.
+    \vspace{-8pt}
+    \item \textbf{Engineering and control systems}: In mechanical systems like the double pendulum, small variations in setup lead to entirely different trajectories, complicating control and prediction.
+    \vspace{-8pt}
+    \item \textbf{Ecosystems}: Predator-prey models exhibit chaos, where small changes in population sizes can drastically alter future dynamics, impacting conservation efforts.
+    \vspace{-8pt}
+    \item \textbf{Economics}: Financial markets, influenced by countless small variables, exhibit chaotic behaviours where minor changes in investor sentiment or external factors can cause large-scale economic shifts.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Practical part}
+
+\textbf{Henon map}
+
+The Henon map is a discrete dynamical system that serves as a simplified model of a chaotic attractor. It is given by:
+
+\vspace{-20pt}
+\begin{align*}
+    x_{n+1}&=1-ax_{n}^{2}+y_n \\
+    y_{n+1}&=bx_n
+\end{align*}
+\vspace{-20pt}
+
+where $a$ and $b$ are parameters.
+
+Behaviour:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item For certain values of $a$ and $b$, the Henon map exhibits chaotic behaviour.
+    \vspace{-8pt}
+    \item Sensitivity to initial conditions is evident as small differences in $(x_0,y_0)$ lead to exponentially diverging trajectories.
+    \vspace{-8pt}
+\end{itemize}
+
+We will make a simulation where, as seen in figure \ref{fig:Henon_map_SDIC}:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item We set $a=1.4, b=0.3$, and the initial $(x_0,y_0)=0.1,0.1$ (shown as blue), and $(x_0',y_0')=0.1001,0.1$ (shown as orange).
+    \vspace{-8pt}
+    \item We will let the iterate the Henon map for $n=140$ steps, and we can see that the trajectories of $(x_n,y_n)$ and $(x_n',y_n')$ diverge over time (shown in the second graph).
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{foto/Henon_map_comparison.png}
+    \vspace{-20pt}
+    \caption{Henon map SDIC}
+    \label{fig:Henon_map_SDIC}
+\end{figure}
+
+\vspace{5pt}
+
+\textbf{Duffing oscillation}
+
+The Duffing oscillation is a forced non-linear system that models phenomena like structural vibrations. Its dynamics are described by the equation:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{d^2x}{dt^2}+\delta \frac{dx}{dt}+\alpha x+\beta x^3=\gamma \cos{(\omega t)}
+\end{align*}
+\vspace{-20pt}
+
+where:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $\delta$: Damping coefficient,
+    \vspace{-8pt}
+    \item $\alpha, \beta$: Linear and non-linear stiffness coefficients,
+    \vspace{-8pt}
+    \item $\gamma$: Forcing amplitude,
+    \vspace{-8pt}
+    \item $\gamma$: Forcing frequency.
+    \vspace{-8pt}
+\end{itemize}
+
+In our simulation, as seen in figure \ref{fig:Duffing_oscillation_SDIC}:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item We choose parameters $\delta=0.2, \alpha=-1, \beta=1, \gamma=0.3$ and $\omega=1$.
+    \vspace{-8pt}
+    \item We set two initial conditions: $x(0)=0.1, \dot{x}(0)=0$ (shown as blue), and $x'(0)=0.10001, \dot{x}'(0)=0$ (shown as orange).
+    \vspace{-8pt}
+    \item As we plot $x(t)$ for both initial conditions, we can see that the divergence start to be apparent after the $n=42$ iteration, where $x'(t)$ is no longer similar with $x(t)$.
+    \vspace{-8pt}
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{foto/Duffing_oscillation_comparison.png}
+    \vspace{-20pt}
+    \caption{Duffing oscillation SDIC}
+    \label{fig:Duffing_oscillation_SDIC}
+\end{figure}
+
+\newpage
+
+\vspace{5pt}
+
+\textbf{Chua's circuit}
+
+Chua's circuit is an electronical system that demonstrates chaos through its non-linear resistor (called Chua's diode). It is widely studied for its simplicity and ability to produce chaotic attractors.
+
+\textit{Equations of motion}:
+
+The dynamics of Chua's circuit are modelled by the following set of coupled first-order differential equations:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{dx}{dt}&=\alpha\left(y-x-f\left(x\right)\right) \\
+    \frac{dy}{dt}&=x-y+z \\
+    \frac{dz}{dt}&=-\beta y
+\end{align*}
+\vspace{-20pt}
+
+where:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $x,y,z$: State variables representing voltages and currents in the circuit,
+    \vspace{-8pt}
+    \item $\alpha,\beta$: Circuit parameters,
+    \vspace{-8pt}
+    \item $f(x)$: A piecewise-linear function representing the nonlinearity of the diode:
+    \vspace{-10pt}
+    \begin{align*}
+        f(x)=m_1x+0.5(m_0-m_1)\left(\left|x+1\right|-\left|x-1\right|\right)
+    \end{align*}
+    \vspace{-30pt}
+    where $m_0,m_1$ are slopes defining the diode's nonlinearity.
+\end{itemize}
+
+\vspace{25pt}
+
+For our simulation, as seen in figure \ref{fig:Chua's_circuit_SDIC}, we will set:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item We choose parameters $\alpha=9.8, \beta=14.87, m_0=-1.143, m_1=-0.714$, which are known to produce chaos.
+    \vspace{-8pt}
+    \item We set two initial conditions:
+    
+    $(x_0,y_0,z_0)=(0.1,0.2,-0.1)$
+    
+    $(x_0',y_0',z_0')=(0.1001,0.2,-0.1)$.
+    \vspace{-8pt}
+    \item State space plot: The trajectories of $(x,y,z)$ for both initial conditions in 3D space. AS time progresses, the trajectories, initially close, diverge exponentially, tracing out Chua's attractor.
+    \vspace{-8pt}
+    \item Time series: the plot of $x(t)$ (shown as blue) and $x'(t)$ (shown as orange) for both initial conditions. The two curves will be initially overlapping but after $n=15$ iterations the divergence becomes clear, and grows exponentially with time (shown in the second graph).
+    \vspace{-8pt}
+\end{itemize}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{foto/Chua's_circuit_comparison.png}
+    \vspace{-20pt}
+    \caption{Chua's circuit SDIC}
+    \label{fig:Chua's_circuit_SDIC}
+\end{figure}
+
+\newpage
+
+\subsection{Examples of chaos theory}
+
+\subsubsection{The Butterfly effect}
+
+\textbf{Origin and concept}
+
+The Butterfly effect is a term popularized by Edward Lorenz in the 1960s when studying atmospheric convection. It symbolizes the \textit{sensitive dependence on initial conditions}, where minor variations in the initial state of a chaotic system that can grow exponentially, resulting in drastically different outcomes.
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Lorenz's discovery}: While running simulations of a simplified weather model, Lorenz noticed that even tiny rounding errors in the initial condition led to vastly different weather predictions. This sensitivity illustrated the limit of long-term predictability in chaotic systems.
+    \vspace{-8pt}
+    \item The metaphor of the butterfly, where "a butterfly flapping its wings in Brazil can set off a tornado in Texas," captures the unpredictable amplification of small changes.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Mathematical foundation in the Lorenz system}
+
+The Lorenz system is a set of coupled non-linear differential equations designed to model atmospheric convection:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{dx}{dt}=\sigma(y-x), \ \frac{dy}{dt}=x(\rho-z)-y, \ \frac{dz}{dt}=xy-\beta z
+\end{align*}
+\vspace{-20pt}
+
+where:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $x$: Horizontal temperature difference,
+    \vspace{-8pt}
+    \item $y$: Vertical temperature difference,
+    \vspace{-8pt}
+    \item $z$: Convection intensity,
+    \vspace{-8pt}
+    \item $\sigma,\rho,\beta$: Positive parameters related to physical properties.
+    \vspace{-8pt}
+\end{itemize}
+
+\textit{Fixed points}
+
+Setting $\frac{dx}{dt}=\frac{dy}{dt}=\frac{dz}{dt}=0$, the fixed points are:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $(0,0,0)$: Trivial fixed points.
+    \vspace{-8pt}
+    \item $\left(\pm \sqrt{\beta(\rho-1)}, \pm \sqrt{\beta(\rho-1)},\rho-1\right)$: Non trivial fixed points (exist for $\rho>1$).
+    \vspace{-8pt}
+\end{itemize}
+
+\textit{Linear stability}
+
+The stability of the fixed points is determined by the eigenvalues of the Jacobian matrix:
+
+\vspace{-20pt}
+\begin{align*}
+    J=  \begin{bmatrix}
+        -\sigma & \sigma & 0 \\
+        \rho-z & -1 & -x \\
+        y & x & -\beta \\
+        \end{bmatrix}
+\end{align*}
+\vspace{-20pt}
+
+Eigenvalues with positive real parts indicate instability and sensitivity to initial conditions.
+
+\textit{Lyapunov exponent}
+
+The exponential divergence of nearby trajectories is quantified by the largest Lyapunov exponent ($\lambda>0$):
+
+\vspace{-20pt}
+\begin{align*}
+    \lambda=\lim_{t \to \infty}\frac{1}{t}\ln{\left|\frac{\partial x(t)}{\partial x(0)}\right|}
+\end{align*}
+\vspace{-20pt}
+
+A positive $\lambda$ confirms the chaotic nature of the Lorenz system and the Butterfly effect.
+
+The Lorenz system was already described and shown in figure \ref{fig:Lorenz_system_SDIC}.
+
+\textit{Implications of the Butterfly effect}
+
+Weather prediction:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item The Lorenz system is a simplified weather model, and its sensitivity illustrates the inherent limits of long-term forecasting.
+    \vspace{-8pt}
+    \item Small errors in initial measurements grow, making precise predictions impossible beyond a few days.
+    \vspace{-8pt}
+\end{itemize}
+
+Philosophical insight:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item The Butterfly effect challenges the classical notion of determinism, demonstrating that deterministic systems can still be unpredictable due to their sensitivity to initial conditions.
+    \vspace{-8pt}
+\end{itemize}
+
+Applications:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Beyond meteorology, the Butterfly effect is relevant in fields like ecology (population dynamics), economics (market fluctuations), and engineering (control systems).
+    \vspace{-8pt}
+\end{itemize}
+
+
+\subsubsection{Double pendulum}
+
+The double pendulum is a classic mechanical system that exhibits chaotic behaviour due to its non-linear dynamics. Despite being deterministic, its sensitive dependence on initial conditions leads to vastly different trajectories over time, making it an ideal example of chaos in action.
+
+\textit{Description and setup}
+
+The double pendulum consists of:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Two pendulums connected end-to-end,
+    \vspace{-8pt}
+    \item A fixed pivot for the first pendulum.
+    \vspace{-8pt}
+    \item A second pendulum attached to the end of the first.
+    \vspace{-8pt}
+\end{itemize}
+
+Parameters:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $\theta_1, \theta_2$: Angles of the first and second pendulum relative to the vertical,
+    \vspace{-8pt}
+    \item $l_1,l_2$: Lengths of the first and second rods,
+    \vspace{-8pt}
+    \item $m_1,m_2$: Masses of the pendulum bobs,
+    \vspace{-8pt}
+    \item $g$: Acceleration due to gravity.
+    \vspace{-8pt}
+\end{itemize}
+
+\textit{Equations of motion}
+
+The dynamics of the double pendulum are described by a set of coupled second-order non-linear differential equations derived from the Lagrangian mechanics. The system's Lagrangian $L$ is:
+
+\vspace{-20pt}
+\begin{align*}
+    L=T-V
+\end{align*}
+\vspace{-20pt}
+
+where $T$ is the kinetic energy and $V$ is the potential energy.
+
+Kinetic energy:
+
+\begin{align*}
+    T=\frac{1}{2}m_1l_1^2\dot{\theta}_1^2+\frac{1}{2}m_2\left[l_1^2\dot{\theta}_1^2 + l_2^2\dot{\theta}_2^2 + 2l_1l_2\dot{\theta}_1\dot{\theta}_2\cos{(\theta_1-\theta_2)}\right]
+\end{align*}
+
+Potential energy:
+
+\vspace{-20pt}
+\begin{align*}
+    V=-m_1gl_1\cos{\theta_1} - m_2g\left[l_1\cos{\theta_1} + l_2\cos{\theta_2}\right]
+\end{align*}
+\vspace{-20pt}
+
+Equations of motion:
+
+Using the Euler-Lagrange equations:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\theta_i}}\right)-\frac{\partial L}{\partial \theta_i}=0 \ (i=1,2)
+\end{align*}
+\vspace{-20pt}
+
+The resulting equations are:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{d^2\theta_1}{dt^2}=\frac{-g(2m_1+m_2)\sin{\theta_1-m_2g\sin{(\theta_1-2\theta_2)-2\sin{(\theta_1-\theta_2)m_2\left(\dot{\theta}_2^2l_2+\dot{\theta}_1^2l_1\cos{(\theta_1-\theta_2)}\right)}}}}{l_1\left(2m_1+m_2-m_2\cos{(2\theta_1-2\theta_2)}\right)} \\
+    \frac{d^2\theta_2}{dt^2}=\frac{2\sin{(\theta_1-\theta_2)\left(\dot{\theta}_1^2l_1(m_1+m_2)+g(m_1+m_2)\cos{\theta_1}+\dot{\theta}_2^2l_2m_2\cos{(\theta_1-\theta_2)}\right)}}{l_2\left(2m_1+m_2-m_2\cos{(2\theta_1-2\theta_2)}\right)}
+\end{align*}
+\vspace{-20pt}
+
+\textit{Sensitive dependence on initial conditions}
+
+We will simulate the motion of the double pendulum for two nearly identical initial conditions, as seen in figure \ref{fig:Double_pendulum_SDIC}:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $\theta_1(0)=\frac{\pi}{4}, \theta_2(0)=\frac{\pi}{6}$,
+    \vspace{-8pt}
+    \item $\theta_1'(0)=\frac{\pi}{4+0.001}, \theta_2(0)=\frac{\pi}{6}$.
+\end{itemize}
+
+For a short time, the trajectories of both pendulums are similar, reflecting their nearly identical conditions. However, over time, small differences amplify exponentially, and the trajectories diverge completely, as seen in figure \ref{fig:Double_pendulum_trajectory_comparion}, showing sensitive dependence on initial conditions.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[scale=0.475]{foto/Double_pendulum.png}
+    \vspace{-10pt}
+    \caption{Double pendulum SDIC}
+    \label{fig:Double_pendulum_SDIC}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[scale=0.475]{foto/Double_pendulum_comparison.png}
+    \vspace{-20pt}
+    \caption{Double pendulum trajectory comparison}
+    \label{fig:Double_pendulum_trajectory_comparion}
+\end{figure}
+
+\textit{Physical interpretation}
+
+The chaotic behaviour of the double pendulum arises from:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Non-linear coupling: The motion of one pendulum affects the other in a non-linear fashion, amplifying small differences.
+    \vspace{-8pt}
+    \item Energy redistribution: Energy transfers unpredictably between the pendulums, driving the system into complex motion.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Rössler attractor}
+
+The Rössler Attractor is a simple system of three coupled differential equations that exhibits chaotic behaviour. Developed by Otto Rössler in 1976, it is often compared to the Lorenz system but is conceptually simpler and features a distinct looping structure in its chaotic attractor.
+
+\textit{Description and setup}
+
+The Rössler Attractor was originally proposed as a theoretical model to demonstrate chaotic behaviour with minimal complexity. It is particularly notable for its:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Strange attractor: A fractal structure in phase space.
+    \vspace{-8pt}
+    \item Sensitivity to initial conditions: Characteristic of chaotic systems.
+    \vspace{-8pt}
+\end{itemize}
+
+\textit{Equations of motion}
+
+The Rössler system is defined by:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{dx}{dt}&=-y-z \\
+    \frac{dy}{dt}&=x+ay \\
+    \frac{dz}{dt}&=b+z(x-c)
+\end{align*}
+\vspace{-20pt}
+
+where:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $x,y,z$ are the state variables,
+    \vspace{-8pt}
+    \item $a,b,c$ are positive parameters.
+    \vspace{-8pt}
+\end{itemize}
+
+\textit{Dynamics and fixed points}
+
+Fixed points
+
+To find the fixed points, we will solve for $\frac{dx}{dt}=\frac{dy}{dt}=\frac{dz}{dt}=0$:
+
+\vspace{-20pt}
+\begin{align*}
+    x=-\frac{b}{c}, \ y=-\frac{b}{ca}, \ z=\frac{b}{c}
+\end{align*}
+\vspace{-20pt}
+
+Stability
+
+The stability of the fixed points is determined by the Jacobian matrix:
+
+\vspace{-20pt}
+\begin{align*}
+    J=\begin{bmatrix}
+        0 & -1 & -1 \\
+        1 & a & 0 \\
+        z & 0 & x-c
+    \end{bmatrix}
+\end{align*}
+\vspace{-20pt}
+
+The eigenvalues of $J$ depend on the parameters $a,b,c$. For certain parameter values, one eigenvalue has a positive real part, indicating chaos.
+
+\textit{Chaotic behaviour and parameters}
+
+Parameter choices
+
+Commonly used values to observe chaos are:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $a=0.2,b=0.2,c=5.7$
+    \vspace{-8pt}
+\end{itemize}
+
+Behaviour:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item For small $c$, the system exhibits periodic behaviour.
+    \vspace{-8pt}
+    \item As $c$ increases beyond a critical value (e.g., $c \approx 5.7$), the system transitions to chaos.
+    \vspace{-8pt}
+    \item In the chaotic regime, the trajectories form a strange attractor with a looping structure.
+    \vspace{-8pt}
+\end{itemize}
+
+\textit{Sensitive dependence on initial conditions}
+
+We will simulate the Rössler attractor for the SDIC, as seen in figure \ref{fig:Rössler_attractor_SDIC}:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $(x_0,y_0,z_0)=(1,1,1)$,
+    \vspace{-8pt}
+    \item $(x_0',y_0',z_0')=(1.001,1,1)$.
+    \vspace{-8pt}
+\end{itemize}
+
+Initially, the trajectories overlap closely. However, over time the trajectories diverge exponentially, filling the attractor in distinct, uncorrelated paths.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{foto/Rossler_attractor_comparison.png}
+    \vspace{-20pt}
+    \caption{Rössler attractor SDIC}
+    \label{fig:Rössler_attractor_SDIC}
+\end{figure}
+
+When we plot the trajectory of the Rössler attractor in 3D phase space $(x,y,z)$ (seen in the left graph of the figure), the attractor appears as a looping structure with a fractal geometry. As for the time series of the differences (seen in the right graph of the figure), the function of $\left|x(t)-x'(t)\right|$ shows an irregular, non-repeating oscillation characteristic of chaos.
+
+\textit{Physical interpretation and applications}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Minimal complexity: The Rössler system is simpler than the Lorenz system but still exhibits chaos, making it an excellent tool for introducing chaos systems.
+    \vspace{-8pt}
+    \item Fractal nature: The attractor's fractal structure highlights self-similarity, a hallmark of chaos.
+    \vspace{-8pt}
+    \item Applications: Used in theoretical studies of chaos and non-linear dynamics.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Kuramoto-Sivashinsky equation of spatio-temporal chaos}
+
+\textit{Description and setup}
+
+The Kuramoto-Sivashinsky (KS) equation is a fourth-order non-linear partial differential equation used to model a variety of physical phenomena, including:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Instabilities in laminar flame fronts,
+    \vspace{-8pt}
+    \item Fluid dynamics,
+    \vspace{-8pt}
+    \item Reaction-diffusion systems.
+    \vspace{-8pt}
+\end{itemize}
+
+Equation
+
+The KS equation in one spatial dimension is:
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{\partial u}{\partial t}+u\frac{\partial u}{\partial x}+\frac{\partial^2u}{\partial x^2}+\frac{\partial^4u}{\partial x^4}=0
+\end{align*}
+\vspace{-20pt}
+
+where:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $u(x,t)$: Represents the system's state (e.g., velocity, temperature) at position $x$ and time $t$,
+    \vspace{-4pt}
+    \item $\frac{\partial^4u}{\partial x^4}$: Represents hyper-viscosity or damping at small scales,
+    \vspace{-4pt}
+    \item $\frac{\partial^2u}{\partial x^2}$: Represent linear instability,
+    \vspace{-4pt}
+    \item $u\frac{\partial u}{\partial x}$: Represents non-linear advection.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textit{Physical meaning of terms}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Non-linear advection $u\frac{\partial u}{\partial x}$: Describes how the state $u$ is transposed by itself, leading to the formation of sharp gradients or "fronts."
+    \vspace{-4pt}
+    \item Linear instability $\frac{\partial^2u}{\partial x^2}$: Represents growth of perturbations due to instability in the system.
+    \vspace{-4pt}
+    \item Hyper-viscosity $\frac{\partial^4u}{\partial x^4}$: Suppresses small-scale perturbations, preventing the system from diverging uncontrollably.
+    \vspace{-16pt}
+    \item Temporal evolution $\frac{\partial u}{\partial t}$: Tracks how the system evolves over time due to the interplay of these competing effects.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textit{Chaotic behaviour and dynamics}
+
+Bifurcations and chaos:
+
+The KS equation exhibits a transition from regular, periodic behaviour to fully developed chaos as system parameters (e.g., domain size or boundary conditions) are varied.
+
+Chaos arises due to the delicate balance between instability (amplifying perturbations) and damping (suppressing perturbations).
+
+Spatio-temporal chaos:
+
+Unlike the purely temporal chaos systems like the Lorenz attractor, the KS equation exhibits chaos across both space and time.
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Spatial chaos: Irregular patterns form and evolve across the spatial domain.
+    \vspace{-8pt}
+    \item Temporal chaos: These patterns change unpredictably over time.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textit{Sensitive dependence on initial conditions}
+
+For our simulation we have to:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Define a spatial domain $x\in\left[0,L\right]$ with periodic boundary conditions.
+    \vspace{-8pt}
+    \item We will choose two slightly different initial conditions, for example:
+    \begin{itemize}
+        \vspace{-8pt}
+        \item $u(x,0)=\sin{(\frac{2\pi x}{L})}$,
+        \vspace{-4pt}
+        \item $u'(x,0)=\sin{(\frac{2\pi x}{L})}+\epsilon \cos{\frac{4\pi x}{L}}$, where $\epsilon$ is a small perturbation, in our case $\epsilon=0.0001$.
+        \vspace{-4pt}
+    \end{itemize}
+    \vspace{-4pt}
+\end{itemize}
+
+As seen in figure \ref{fig:Kuramoto-Sivashinsky_SDIC} the functions $u(x,t)$ and $u'(x,t)$ remain close, shown in the left graph.
+
+However the divergence is continuously oscillating as time progresses, illustrating the sensitive dependence on initial conditions, shown in the right graph.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{foto/Kuramoto-Sivashinsky_comparison.png}
+    \vspace{-20pt}
+    \caption{Kuramoto-Sivashinsky SDIC}
+    \label{fig:Kuramoto-Sivashinsky_SDIC}
+\end{figure}
+
+\vspace{5pt}
+
+\textit{Numerical calculation}
+
+The KS equation can be solved numerically using finite difference methods or spectral methods:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Discretize the spatial domain $x$ into $N$ grid points.
+    \vspace{-8pt}
+    \item Approximate derivatives using finite differences or Fourier transforms.
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{5pt}
+
+\textit{Applications and relevance}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Fluid dynamics: The KS equation models thin film instabilities, where chaotic patterns form in liquid layers.
+    \vspace{-8pt}
+    \item Combustion: Used to study instabilities in flame fronts, providing insights into turbulent combustion.
+    \vspace{-8pt}
+    \item Non-linear science: The KS equation serves as a canonical model for understanding chaos in spatially extended systems.
+    \vspace{-8pt}
+\end{itemize}
+
+\newpage
+
+\section{Conclusion}
+
+Dynamical systems and chaos theory provide valuable insights into the behaviour of complex systems. Dynamical systems model the evolution of systems over time, and as systems become more non-linear, their behaviour becomes more unpredictable. Non-linear systems, in particular, can lead to chaotic behaviour, where small changes in initial conditions lead to vastly different outcomes. This is the core of sensitive dependence and is exemplified by the butterfly effect, where tiny perturbations grow exponentially over time.
+
+Chaos theory has transformed our understanding of determinism and unpredictability, showing that even systems governed by precise rules can behave unpredictably due to non-linear interactions. Through examples like the Lorenz system, logistic map, and double pendulum, we see how chaos emerges from simple systems and leads to complex, irregular patterns. These systems often exhibit fractal-like structures and strange attractors, reinforcing the unpredictable nature of chaos.
+
+The practical implications of chaos theory are widespread, affecting fields like weather prediction, economics, ecology, and engineering. Despite the complexity, chaos theory helps us understand how small, seemingly insignificant changes can have large-scale impacts on both natural and man-made systems.
+
+In conclusion, dynamical systems and chaos theory reveal that complexity and unpredictability are inherent in many systems, even when they are governed by deterministic laws. The study of chaos highlights the limits of prediction and the fascinating nature of complex behaviour in the world around us.
+
+\newpage
+
+\section{References}
+
+\printbibliography[heading=none]
+
+\end{document}

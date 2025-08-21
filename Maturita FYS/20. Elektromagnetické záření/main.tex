@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+\usepackage{url}
+
+\begin{document}
+
+\section*{20. Elektromagnetické záření}
+
+\subsection*{Elektromagnetické kmitání, vlnění a záření}
+
+\subsection*{Kmitání}
+
+Kmitání se na rozdíl od vlnění nešíří v prostoru. Kmity jsou dány $LC$ oscilátory s rezonanční frekvencí (viz minulý text). Využití je v různých vysílačích a přijímačích. Kmity jsou tvořeny periodickými změnami vektorů elektrické intenzity $E$ a magnetické indukce $B$, které na sebe musí být vždy kolmé.
+
+\subsection*{Vlnění}
+
+Vlnění je de facto kmitání, které se navíc šíří v prostoru. Směr šíření je kolmý na oba vektory $E$ a $B$, tedy na rovinu, ve které probíhají jejich kmity – viz graf.
+
+\begin{center}
+    \includegraphics[scale=0.8]{Foto/elek_vlneni.png}
+\end{center}
+
+Délka jedné vlny se značí $\lambda$ a nazývá se vlnová délka. Amplituda vlny je úměrná přenášené energii. Platí, že rychlost vlnění (obvykle se značí $c$) je rovna (bez ohledu na vlnovou délku) rychlosti světla, tedy $c=3\cdot10^8\ m/s$. Pro frekvenci vlnění, tedy počet kmitů v určitém místě za jednu sekundu, pak platí $f=\frac{c}{\lambda}$. Frekvence elektromagnetické vlny se někdy také značí symbolem $\nu$.
+
+\subsection*{Záření}
+
+Záření je přenos energie na dálku. Odehrává se prostřednictvím fotonů. Fotony jsou nehmotné částice, které zároveň působí jako vlna (tzv. vlnově-korpuskulární dualismus, více o tom bude v kapitole věnované kvantové fyzice). Foton představuje nedělitelné kvantum energie, dle vzorce:
+
+\[E=h\cdot f=\frac{h\cdot c}{\lambda}\]
+
+Hodnota $h$ je tzv. Planckova konstanta, $h=6.626\cdot10^{-34}\ J\cdot s$
+
+\subsection*{Elektronvolt}
+
+Elektronvolt je jednotka energie, která vychází z energie, nutné k urychlení elektronu (nebo protonu či jednomocného iontu, prostě částice s jednotkovým elementárním nábojem) napětím 1 Volt, podle vztahu $E=Q\cdot U$. Odpovídá tedy číselně $1\ eV=1.602\cdot10^{-19}\ J$. Používají se i násobné jednotky, jako je $keV$ (kiloelektronvolt), $MeV$ (Megaelektronvolt) či $GeV$ (Gigaelektronvolt).
+
+\subsection*{Spektrum}
+
+Spektrum podle vlnových délek obsahuje následující tabulka. Částí záření, která patří pod rozsah viditelného světla, se zabývá optika (jiné zdroje uvádí též rozsah $380-750\ nm$ nebo i odlišný). Ostatní záření má jiné, velmi široké využití. V astrofyzice se jedná vlastně o jediný zdroj informací o vzdáleném vesmíru.
+
+\begin{center}
+    \includegraphics[scale=1]{Foto/spektrum.png}  
+\end{center}
+
+\end{document}

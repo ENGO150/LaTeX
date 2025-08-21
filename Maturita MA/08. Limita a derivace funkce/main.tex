@@ -1,0 +1,1421 @@
+\documentclass{article}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\usepackage[textwidth=15cm, textheight=25cm]{geometry} %edditing the width of the text
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+\usetikzlibrary{positioning} %when drawing diagrams needed for location positioning
+\usepackage{pgfplots} %drawing graphs
+\pgfplotsset{compat=1.18}
+
+\usepackage{tocloft}
+\usepackage{caption}
+\setlength{\intextsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\textfloatsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\abovecaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a popiskem
+\setlength{\belowcaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a textem
+
+\newcommand{\arccotan}{\operatorname{arccotan}}
+\newcommand{\cotan}{\operatorname{cotan}}
+\newcommand{\cotanh}{\operatorname{cotanh}}
+
+\title{Maturitní otázka: 08. Limita a derivace funkce}
+\author{Rémi Petit}
+
+\begin{document}
+\maketitle
+
+
+\renewcommand{\contentsname}{}
+\tableofcontents
+
+\section{Limity a spojitost funkce}
+
+\textbf{Vlastní limita funkce ve vlastním bodě}
+
+Pro funkce $f$ platí: Jestliže $x$ se blíží neomezeně k $a$, pak $f(x)$ se blíží k $b$. (Píšeme $x \to a \Rightarrow f(x) \to b$) V tomto případě říkáme, že \textit{funkce $f$ má v bodě $a$ limitu $b$} ($a,b \in \mathbb{R}$). Přitom může být $b=f(a)$ anebo $b \neq f(a)$.
+
+\begin{tikzpicture}
+
+    % První graf: b = f(a)
+    \begin{scope}[shift={(-7,0)}, scale=1.75] % Posunutí prvního grafu vlevo
+        % Definice bodů a, \delta_1, \delta_2
+        \def\a{0.9}
+        
+        % Osy
+        \draw[->] (-0.5,0) -- (3,0) node[below] {$x$}; % osa x
+        \draw[->] (0,-0.5) -- (0,3) node[left] {$y$}; % osa y
+        
+        % Funkce f(x)
+        \draw[thick, blue, domain=0:2.5, samples=100] plot (\x, {sqrt(3*\x)}) node[right] {$f(x)$};
+
+        % vyznačení bodu (a,0) a (a, f(a))
+        \draw[dashed, black] (\a,-0.3) -- (\a,{sqrt(3*\a)});
+        \node at (\a,0) [above right] {$a$};
+        \draw[dashed, black] (-0.3,{sqrt(3*\a)}) -- (\a,{sqrt(3*\a)});
+        \node at (0,{sqrt(3*\a)}) [above right] {$f(a)=b$};
+        \draw[draw=black, fill=blue] (\a,{sqrt(3*\a)}) circle (1pt);
+        
+        % Vyznačení bodů \delta_1 a \delta_2
+        \draw[dashed, black] (0.6,-0.3) -- (0.6,{sqrt(3*0.6)});
+        \draw[dashed, black] (1.2,-0.3) -- (1.2,{sqrt(3*1.2)});
+        
+        \draw[<->, black] (0.6,-0.25) -- (0.9,-0.25) node[midway, above] {$\delta$};
+        \draw[<->, black] (0.9,-0.25) -- (1.2,-0.25) node[midway, above] {$\delta$};
+
+        % Vyznačení bodů \varepsilon_1 a \varepsilon_2
+        \draw[dashed, black] (-0.3,{sqrt(3*0.6)}) -- (0.6,{sqrt(3*0.6)});
+        \draw[dashed, black] (-0.3,{sqrt(3*\a)+(((sqrt(3*\a))-(sqrt(3*0.6)))}) -- ({((sqrt(3*\a)+(sqrt(3*\a)-sqrt(3*0.6)))^2)/3},{sqrt(3*\a)+(((sqrt(3*\a))-(sqrt(3*0.6)))});
+
+        \draw[<->, black] (-0.25,{sqrt(3*0.6)}) -- (-0.25,{sqrt(3*\a)}) node[midway, right] {$\varepsilon$};
+        \draw[<->, black] (-0.25,{sqrt(3*\a)}) -- (-0.25,{sqrt(3*\a)+(((sqrt(3*\a))-(sqrt(3*0.6)))}) node[midway, right] {$\varepsilon$};
+    \end{scope}
+    
+    % Druhý graf: b ≠ f(a)
+    \begin{scope}[shift={(1,0)}, scale=1.75] % Posunutí druhého grafu vpravo
+        % Definice bodů a, \delta_1, \delta_2
+        \def\a{0.9}
+        
+        % Osy
+        \draw[->] (-0.5,0) -- (3,0) node[below] {$x$}; % osa x
+        \draw[->] (0,-0.5) -- (0,3) node[left] {$y$}; % osa y
+        
+        % Funkce f(x)
+        \draw[thick, blue, domain=0:2.5, samples=100] plot (\x, {sqrt(3*\x)}) node[right] {$f(x)$};
+
+        % vyznačení bodu (a,0) a (a, f(a))
+        \draw[dashed, black] (\a,-0.3) -- (\a,{sqrt(3*\a)});
+        \node at (\a,0) [above right] {$a$};
+        \draw[dashed, black] (-0.3,{sqrt(3*\a)}) -- (\a,{sqrt(3*\a)});
+        \node at (0,{sqrt(3*\a)}) [above right] {$f(a) \neq b$};
+        \draw[draw=black, fill=white] (\a,{sqrt(3*\a)}) circle (1pt);
+        
+        % Vyznačení bodů \delta_1 a \delta_2
+        \draw[dashed, black] (0.6,-0.3) -- (0.6,{sqrt(3*0.6)});
+        \draw[dashed, black] (1.2,-0.3) -- (1.2,{sqrt(3*1.2)});
+        
+        \draw[<->, black] (0.6,-0.25) -- (0.9,-0.25) node[midway, above] {$\delta$};
+        \draw[<->, black] (0.9,-0.25) -- (1.2,-0.25) node[midway, above] {$\delta$};
+
+        % Vyznačení bodů \varepsilon_1 a \varepsilon_2
+        \draw[dashed, black] (-0.3,{sqrt(3*0.6)}) -- (0.6,{sqrt(3*0.6)});
+        \draw[dashed, black] (-0.3,{sqrt(3*\a)+(((sqrt(3*\a))-(sqrt(3*0.6)))}) -- ({((sqrt(3*\a)+(sqrt(3*\a)-sqrt(3*0.6)))^2)/3},{sqrt(3*\a)+(((sqrt(3*\a))-(sqrt(3*0.6)))});
+
+        \draw[<->, black] (-0.25,{sqrt(3*0.6)}) -- (-0.25,{sqrt(3*\a)}) node[midway, right] {$\varepsilon$};
+        \draw[<->, black] (-0.25,{sqrt(3*\a)}) -- (-0.25,{sqrt(3*\a)+(((sqrt(3*\a))-(sqrt(3*0.6)))}) node[midway, right] {$\varepsilon$};
+    \end{scope}
+\end{tikzpicture}
+
+Obdobně jako v případě limity posloupnosti je ovšem nutné limitu funkce v bodě $a \in \mathbb{R}$ definovat, tj. vyjádřit přesně co se rozumí slovy "blíží se k $a$, resp. k $b$".
+
+K tomuto použijeme pojem okolí bodu $a$, který nyní zavedeme:
+
+\color{blue}
+$r$-\textbf{okolím bodu} $a$ ($r>0, a \in \mathbb{R}$) označovaným $\mathbf{U}(a,r)$ se rozumí otevřený interval: $\mathbf{U}(a,r)=(a-r,a+r)$.
+
+\color{black}
+
+\begin{center}
+\begin{tikzpicture}
+
+    % Osa x
+    \draw[->, thick] (-3,0) -- (3,0);
+    \draw[-, thick, blue] (-2,0) -- (2,0);
+
+    % Bod uprostřed (a)
+    \draw[draw=black, fill=blue] (0,0) circle (1.5pt) node[below] {$a$};
+
+    % Bod vlevo (a-r)
+    \draw[draw=black, fill=white] (-2,0) circle (1.5pt) node[below] {$a-r$};
+
+    % Bod vpravo (a+r)
+    \draw[draw=black, fill=white] (2,0) circle (1.5pt) node[below] {$a+r$};
+
+    \draw[-] (-2,0) -- (-2,0.5);
+    \draw[-] (0,0) -- (0,0.5);
+    \draw[-] (2,0) -- (2,0.5);
+
+    \draw[<->] (-2,0.4) -- (0,0.4) node[midway, above] {$r$};
+    \draw[<->] (0,0.4) -- (2,0.4) node[midway, above] {$r$};
+\end{tikzpicture}
+\end{center}
+
+Přitom víme:
+
+\vspace{-20pt}
+\begin{align*}
+    (a-r,a+r)&=\left\{x \in \mathbb{R};a-r<x<a+r\right\} \\
+    &=\left\{x \in \mathbb{R};\left|x-a\right|<r\right\}
+\end{align*}
+\vspace{-20pt}
+
+Číslo $r>0$ se nazývá \textbf{poloměr okolí} $\mathbf{U}(a,r)$.
+
+Místo $\mathbf{U}(a,r)$ se někdy píše pouze $\mathbf{U}(a)$, pokud hodnota poloměru není podstatná v dané situaci.
+
+\textit{Definice vlastní limity funkce v bodě $a \in \mathbb{R}$}
+
+\color{blue}
+
+\textbf{Funkce $f$ má v bodě $a \in \mathbb{R}$ limitu $b \in \mathbb{R}$}, právě když
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item je funkce $f$ definována v nějakém okolí bodu $a$, popřípadě s výjimkou samotného bodu $a$,
+
+    \vspace{-6pt}
+    \item ke každému (libovolně zvolenému) $\varepsilon$-okolí $\mathbf{U}(b, \varepsilon)$ bodu $b$ existuje takové $delta$-okolí $\mathbf{U}(a, \delta)$ bodu $a$, že pro všechna reálná $x \neq a$, platí
+\end{enumerate}
+
+\vspace{-20pt}
+\[x \in \mathbf{U}(a, \delta) \Rightarrow f(x) \in \mathbf{U}(b, \varepsilon).\]
+\vspace{-15pt}
+
+\color{black}
+Skutečnost, že funkce $f$ má v bodě $a$ limitu $b$, vyjadřujeme zápisem
+
+\vspace{-10pt}
+\[\lim_{x \to a} f(x)=b,\]
+
+Pro praktické využití definice limity $b \in \mathbb{R}$ funkce $f$ v bodě $a \in \mathbb{R}$ je účelné v ní vyjádřit okolí $\mathbf{U}(a, \delta), \mathbf{U}(b, \varepsilon)$ pomocí nerovností. Dospíváme tak k této formulaci definice limity:
+
+\color{blue}
+\vspace{-10pt}
+\[\lim_{x \to a} f(x)=b \ (a,b \in \mathbb{R}) \text{, právě když platí:}\]
+
+\begin{enumerate}
+    \item funkce $f$ je definována v nějakém okolí bodu $a$, popřípadě s výjimkou bodu $a$ samého,
+
+    \vspace{-6pt}
+    \item k libovolnému $\varepsilon>0$ existuje $\delta>0$ tak, že pro všechna reálná $x \neq a$, pro něž je $|x-a|<\delta$, platí $|f(x)-b|<\varepsilon$.
+\end{enumerate}
+\vspace{-10pt}
+
+\color{black}
+\textit{Geometrický výklad definice limity funkce $\lim_{x \to a}f(x)=b \ (a,b \in \mathbb{R})$}
+
+Sestrojíme $\varepsilon$-pás s hraničními přímkami kolmými k ose $y$ kartézské soustavy souřadnic a prochá\-zejícími body $b-\varepsilon$, $b+\varepsilon$ osy $y$. Pak ať je šířka $2\varepsilon$ tohoto pásu jakákoliv, existuje vždy takové $\delta$-okolí bodu $a$, že pro každé $x \neq a$ z tohoto $\delta$-okolí příslušný bod $\left[x,f(x)\right]$ grafu funkce $f$ leží ve zvoleném $\varepsilon$-pásu.
+
+\textbf{Příklad určení vlastní limity funkce ve vlastním bodě}
+
+Odhadněte $\lim_{x \to 1} \frac{x^2-1}{x-1}$ a odhad ověřte přímým užitím její definice
+
+\textit{Řešení}
+
+Funkce $f:y=\frac{x^2-1}{x-1}$ je definována pro všechna $x \in \mathbb{R} \setminus \{1\}$ a pro každé $x \in \mathbf{D}(f)$ platí $y=x+1$, takže grafem funkce $f$ je přímka s výjimkou bodu $\left[1;2\right]$.
+
+\begin{center}
+\begin{tikzpicture}
+    % Nastavení osy
+    \draw[->] (-2.5, 0) -- (2.5, 0) node[right] {$x$}; % Osa x
+    \draw[->] (0, -1.5) -- (0, 3.5) node[above] {$y$}; % Osa y
+
+    % Vykreslení funkce y = x + 1
+    \draw[domain=-2:2, smooth, variable=\x, blue, thick] plot ({\x}, {\x + 1}) node[right] {$y = x + 1$};
+
+    % Označení osy x a y
+    \foreach \x in {-2,-1,1,2} \draw (\x,1pt) -- (\x,-1pt) node[below] {\footnotesize $\x$};
+    \foreach \y in {-1,1,2,3} \draw (1pt,\y) -- (-1pt,\y) node[left] {\footnotesize $\y$};
+
+    \draw[draw=black, fill=white] (1,2) circle (1.5pt) node[below, right] {$\left[1;2\right]$};
+    \draw[dashed] (1,0) -- (1,2);
+    \draw[dashed] (0,2) -- (1,2);
+\end{tikzpicture}
+\end{center}
+
+Zřejmě pro $x \to 1$ bude $f(x) \to 2$, tj. $\lim_{x \to 1} \frac{x^2-1}{x-1}=2$, což podle definice limity znamená: Ke každému číslu $\varepsilon>0$ musí existovat takové číslo $\delta>0$, že pro všechna $x \in \mathbf{D}(f)$, pro která $0<\left|x-1\right|<\delta$, platí $\left|\frac{x^2-1}{x-1}-2\right|<\varepsilon$. Poslední nerovnice je však pro $x \neq 1$ ekvivalentní s nerovnicí $\left|x-1\right|<\varepsilon$. Stačí proto položit $\delta=\varepsilon$ (nebo vzít kterékoliv $\delta<\varepsilon$), a ke každému $\varepsilon>0$ tedy existuje skutečně takové $\delta>0$, že platí pro každé $x\in\mathbf{D}(f)=\mathbb{R}\setminus\{1\}:\left|x-1\right|<\delta\Rightarrow\left|f(x)-2\right|<\varepsilon$, čímž je důkaz proveden.
+
+\textbf{Věty o limitách funkcí (vlastních limitách ve vlastním bodě)}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[V.1.] \textit{Věta o jednoznačnosti limity funkce}
+
+    \vspace{-5pt}
+    Funkce $f$ má v bodě $a \in \mathbb{R}$ nejvýše jednu limitu.
+
+    \vspace{-5pt}
+    \textit{Důsledek věty V.1.} Existuje-li v bodě $a \in \mathbb{R}$ limita funkce $f$, pak je jediná (právě jedna).
+
+    \item[V.2.] Je-li $f$ konstantní funkce, tj. $f(x)=c$ pro každé $x \in \mathbb{R}$, pak $\lim_{x \to a} f(x)=c$ pro každé $a \in \mathbb{R}$.
+
+    \vspace{-5pt}
+    \item[V.3.] \textit{Věta o limitě součtu, rozdílu, součinu a podílu funkcí}
+
+    \vspace{-5pt} Mají-li funkce $f,g$ v bodě $a$ limity, tj. existují-li limity $\lim_{x \to a} f(x), \lim_{x \to a} g(x)$, pak mají v tomto bodě limitu i funkce $f+g, f-g,fg,cf$, kde $c \in \mathbb{R}$ je konstanta, a je-li $\lim_{x \to a} g(x) \neq 0$, pak má limitu také funkce $\frac{f}{g}$ a platí:
+
+    \vspace{-10pt}
+    \[\lim_{x \to a}\left[f(x)+g(x)\right]=\lim_{x \to a}f(x)+\lim_{x \to a}g(x)\]
+    \[\lim_{x \to a}\left[f(x)-g(x)\right]=\lim_{x \to a}f(x)-\lim_{x \to a}g(x)\]
+    \vspace{-10pt}
+    \[\lim_{x \to a}\left[f(x) \cdot g(x)\right]=\lim_{x \to a}f(x) \cdot \lim_{x \to a}g(x)\]
+    \vspace{-10pt}
+    \[\lim_{x \to a}\left[cf(x)\right]=c \ \lim_{x \to a}f(x)\]
+    \vspace{-10pt}
+    \[\lim_{x \to a}\frac{f(x)}{g(x)}=\frac{\lim_{x \to a}f(x)}{\lim_{x \to a}g(x)}\]
+\end{enumerate}
+
+\textbf{Příklady výpočtu limity funkce užitím vět V.2, V.3}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[a)] $\lim_{x \to 1}(x^2=5x+7)=1^2-5 \cdot 1+7=3$
+
+    \vspace{-5pt}
+    \item[b)] $\lim_{x \to -3}\frac{x^2+x-6}{x^2-x-2}$, když $\lim_{x \to a}(x^2-x-2)=10 \neq 0$, je $\lim_{x \to -3}\frac{x^2+x-6}{x^2-x-2}=\frac{\lim_{x \to -3}(x^2+x-6)}{\lim_{x \to -3}(x^2-x-2)}=\frac{9-3-6}{9+3-2}=\frac{0}{10}=10$
+\end{enumerate}
+
+Z definice limity funkce $f$ v bodě $a \in \mathbb{R}$ plyne, že existence této limity nezávisí na tom, zda funkce $f$ je, anebo není v bodě $a$ definována. 
+Pro výpočet limit je často užitečná \textit{věta}:
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[V.4.] Jestliže pro dvě funkce $f,g$ platí, že pro všechna $x \neq a$ z jistého okolí bodu $a$ je $f(x)=g(x)$, potom $\lim_{x \to a}f(x)$ existuje, právě když existuje $\lim_{x \to a}g(x)$ a platí $\lim_{x \to a}f(x)=\lim_{x \to a}g(x)$
+\end{enumerate}
+
+\textbf{Příklady výpočtu limity užitím věty V.4}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[a)] $\lim_{x \to a}\frac{x^2-a^2}{x-a}$, pro všechna $x \neq a$ je $\frac{x^2-a^2}{x-a}=x+a$, takže $\lim_{x \to a}\frac{x^2-a^2}{x-a}=\lim_{x \to a}(x+a)=2a$.
+
+    \vspace{-5pt}
+    \item[b)] $\lim_{x \to -3}\frac{x^2+x-6}{x^2-x-2}$, pro všechna $x \neq 2$ je $\frac{(x+3)(x-2)}{(x+1)(x-2)}=\frac{x+3}{x+1}$, takže
+    
+    $\lim_{x \to -3}\frac{x^2+x-6}{x^2-x-2}=\lim_{x \to -3}\frac{(x+3)(x-2)}{(x+1)(x-2)}=\frac{\lim_{x \to 2}(x+3)}{\lim_{x \to 2}(x+1)}=\frac{5}{3}$
+\end{enumerate}
+
+\vspace{-15pt}
+\begin{enumerate}
+    \item[V.5.] \textit{Věta o sevření pro vlastní limity funkce (věta o třech limitách funkcí)}
+
+    \vspace{-5pt}
+    Jestliže pro tři funkce $f,g,h$ platí, že pro všechna $x \neq a$ z nějakého okolí $\mathbf{U}(a)$ bodu $a \in \mathbb{R}$ je $f(x) \leq h(x) \leq g(x)$ a funkce $f,g$ mají v bodě $a$ sobě rovné vlastní limity $\lim_{x \to a} f(x)=\lim_{x \to a} g(x)=b$, pak také funkce $h$ má v bodě $a$ vlastní limitu a platí $\lim_{x \to a} h(x)=b$.
+\end{enumerate}
+
+\textbf{Příklady významných vlastních limit funkcí}
+
+Užitím předchozí věty lze odvodit významnou limitu: $\lim_{x \to 0}\frac{\sin{x}}{x}=1$. Pomocí této limity a goniometrických vzorců $\tan{x}=\frac{\sin{x}}{\cos{x}}$, $1-\cos{x}=2 \sin^2{\frac{x}{2}}$ lze odvodit další důležité limity: $\lim_{x \to 0}\frac{\tan{x}}{x}=1$, $\lim_{x \to 0 }\frac{1-\cos{x}}{x}=0$. 
+
+\textbf{Jednostranné limity funkcí}
+
+Při definování jednostranných limit funkcí se používají pojmy pravé a levé okolí bodu a:
+
+\color{blue}
+\textbf{Pravým $r$-okolím bodu $a$} $(r>0,a\in \mathbb{R})$ označovaným $\mathbf{U}_{+}(a,r)$ se rozumí polouzavřený interval $\mathbf{U}_{+}(a,r)=\left<a;a+r\right)$.
+
+\textbf{Levým $r$-okolím bodu $a$} $(r>0,a\in \mathbb{R})$ označovaným $\mathbf{U}_{-}(a,r)$ se rozumí polouzavřený interval $\mathbf{U}_{-}(a,r)=\left(a-r;a\right>$.
+
+\color{black}
+\begin{tikzpicture}
+    \begin{scope}[shift={(-5,0)}, scale=1.5]
+        
+    % Osa x
+    \draw[->, thick] (-1,0) -- (3,0);
+    \draw[-, thick, blue] (0,0) -- (2,0);
+
+    % Bod uprostřed (a)
+    \draw[draw=black, fill=blue] (0,0) circle (1.5pt) node[below] {$a$};
+
+    % Bod vpravo (a+r)
+    \draw[draw=black, fill=white] (2,0) circle (1.5pt) node[below] {$a+r$};
+
+    \draw[-] (0,0) -- (0,0.5);
+    \draw[-] (2,0) -- (2,0.5);
+
+    \draw[<->] (0,0.4) -- (2,0.4) node[midway, above] {$r$};
+    \end{scope}
+    \begin{scope}[shift={(6,0)}, scale=1.5]
+        
+    % Osa x
+    \draw[->, thick] (-3,0) -- (1,0);
+    \draw[-, thick, blue] (-2,0) -- (0,0);
+
+    % Bod uprostřed (a)
+    \draw[draw=black, fill=blue] (0,0) circle (1.5pt) node[below] {$a$};
+
+    % Bod vlevo (a-r)
+    \draw[draw=black, fill=white] (-2,0) circle (1.5pt) node[below] {$a-r$};
+
+
+    \draw[-] (-2,0) -- (-2,0.5);
+    \draw[-] (0,0) -- (0,0.5);
+
+    \draw[<->] (-2,0.4) -- (0,0.4) node[midway, above] {$r$};
+    \end{scope}
+\end{tikzpicture}
+
+Přitom víme, že
+
+$\left<a;a+r\right)=\left\{x\in \mathbb{R};a \leq x<a+r\right\}, \ \ \left(a-r;a\right>=\left\{x \in \mathbb{R};a-r<x \leq a\right\}$
+
+\textit{Definice jednostranných vlastních limit funkce v bodě $a \in \mathbb{R}$}
+
+\color{blue}
+\textbf{Funkce $f$ má v bodě $a \in \mathbb{R}$ limitu zprava $b_1 \in \mathbb{R}$}, právě když
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item je definována v nějakém pravém okolí bodu $a$, popřípadě s výjimkou samého bodu $a$
+
+    \vspace{-5pt}
+    \item ke každému (libovolně zvolenému) $\varepsilon$-okolí $\mathbf{U}(b_1,\varepsilon)$ bodu $b_1$ existuje právě $\delta$-okolí $\mathbf{U}_{+}(a,\delta)$ bodu $a$ tak, že pro všechna reálná $x \neq a$ platí: $x \in \mathbf{U}_{+}(a,\delta) \Rightarrow f(x)\in \mathbf{U}(b_1,\varepsilon)$.
+
+    \vspace{-5pt}
+    Značí se $\lim_{x \to a+} f(x)$.
+\end{enumerate}
+\vspace{-10pt}
+
+\textbf{Funkce $f$ má v bodě $a \in \mathbb{R}$ limitu zleva $b_2 \in \mathbb{R}$}, právě když 
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item je definována v nějakém levém okolí bodu $a$, popřípadě s výjimkou samého bodu $a$
+
+    \vspace{-5pt}
+    \item ke každému (libovolně zvolenému) $\varepsilon$-okolí $\mathbf{U}(b_2,\varepsilon)$ bodu $b_2$ existuje levé $\delta$-okolí $\mathbf{U}_{-}(a,\delta)$bodu $a$ tak, že pro všechna reálná $x \neq a$ platí: $x \in \mathbf{U}_{-}(a,\delta) \Rightarrow f(x) \in \mathbf{U}(b_2,\varepsilon)$.
+
+    \vspace{-5pt}
+    Značí se $\lim_{x \to a-} f(x)$.
+\end{enumerate}
+\vspace{-10pt}
+
+\color{black}
+Souhrnně se limitám funkce v bodě zprava a zleva říká \textbf{jednostranné limity}. Pro funkci $f$, která má v bodě $a \in \mathbb{R}$ obě jednostranné vlastní limity, jež jsou navzájem různé, limita (oboustranná) v bodě $a$ neexistuje.
+
+Platí \textit{věta}:
+
+Limita funkce $f$ v bodě $a \in \mathbb{R}$ existuje, právě když existují v bodě $a$ limity zprava i zleva a jsou si rovny. Potom je
+
+\vspace{-15pt}
+\[\lim_{x \to a}f(x)=\lim_{x \to a+}f(x)=\lim_{x \to a-}f(x)\]
+
+\textbf{Další druhy limit a jednostranných limit funkce v bodě}
+
+Definovalo se \textbf{limity funkce $f$ v bodě $a$} a označilo se ji $\lim_{x \to a} f(x)=b$, kde $a,b \in \mathbb{R}$. Tento pojem lze rozšířit pro případy, kdy $a$, popř. $b$  jsou $+\infty$, resp. $-\infty$ (tzv. nevlastní body). V této souvislosti limita funkce $f$ v bodě $a \in \mathbb{R}$ se určitěji nazývá \textbf{vlastní limita funkce $f$ ve vlastním bodě $a$}. Obdobně se pro $\lim_{x \to a+} f(x)=b_1$, $\lim_{x \to a-} f(x)=b_2$, kde $a,b_1,b_2 \in \mathbb{R}$, užívají názvy \textbf{jednostranné vlastní limity funkce $f$ ve vlastním bodě $a$}.
+
+\textit{Další druhy limit funkce v bodě} jsou tyto:
+
+\color{blue}
+\vspace{-10pt}
+\begin{enumerate}
+    \item[a)] \textbf{Nevlastní limity funkce $f$ ve vlastním bodě $a \in \mathbb{R}$}: 
+    
+    \vspace{-5pt}
+    $\lim_{x \to a} f(x)=+\infty, \lim_{x \to a} f(x)=-\infty$.
+
+    \vspace{-5pt}
+    \item[b)] \textbf{Jednostranné nevlastní limity funkce $f$ ve vlastním bodě $a \in \mathbb{R}$}:
+
+    \vspace{-5pt}
+    $\lim_{x \to a+} f(x)=\pm \infty, \lim_{x \to a-} f(x)=\pm \infty$.
+
+    \vspace{-5pt}
+    \item[c)] \textbf{Vlastní limity funkce $f$ v nevlastním bodě}:
+
+    \vspace{-5pt}
+    $\lim_{x \to +\infty} f(x)=b; b \in \mathbb{R}, \lim_{x \to -\infty} f(x)=b; b \in \mathbb{R}$.
+
+    \vspace{-5pt}
+    \item[d)] \textbf{Nevlastní limity funkce $f$ v nevlastním bodě}:
+
+    \vspace{-5pt}
+    $\lim_{x \to +\infty} f(x)=\pm \infty, \lim_{x \to -\infty} f(x)=\pm \infty$.
+\end{enumerate}
+\vspace{-5pt}
+
+\color{black}
+\textit{Intuitivní pojetí všech druhů limit funkce v bodě}:
+
+$\lim_{x \to a} f(x)=b$, kde $a,b \in \mathbb{R}$ nebo $a=+\infty$, resp. $a=-\infty$, $b=+\infty$, resp. $b=-\infty$, znamená, že pro $x$ neomezeně se blížící k $a$ $(x \to a)$ se $f(x)$ blíží k $b$ $(f(x) \to b)$;
+
+$\lim_{a \to a+} f(x)= b_1$, kde $a,b_1 \in \mathbb{R}$ nebo $b_1=+\infty$, resp. $b_1=-\infty$, znamená, že pro $x$ neomezeně se blížící k $a$ zprava $(x \to a+)$ se $f(x)$ blíží $b_1$ $(f(x) \to b_1)$;
+
+$\lim_{a \to a-} f(x)=b_2$, kde $a,b_2 \in \mathbb{R}$ nebo $b_2=+\infty$, resp. $b_2=-\infty$, znamená, že pro $x$ neomezeně se blížící k $a$ zleva $(x \to a-)$ se $f(x)$ blíží k $b_2$ $(f(x) \to b_2)$;
+
+\vspace{4pt}
+\textit{Definice limity funkce $f$ ve vlastním bodě $a$ $(\lim_{x \to a} f(x)=+\infty)$}
+
+\color{blue}
+\textbf{Funkce $f$ má v bodě $a \in \mathbb{R}$ limitu $+\infty$}, právě když
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item Funkce $f$ je definována pro všechna $x \neq a$ z nějakého okolí bodu $a \in \mathbb{R}$.
+
+    \vspace{-5pt}
+    \item Ke každému (libovolně zvolenému) číslu $K \in \mathbb{R}$ existuje číslo $\delta>0$ tak, že pro všechna $a \neq a$ z okolí $\mathbf{U}(a,\delta)$ (tj splňující nerovnosti $0<|x-a|<\delta$) jsou příslušné funkční hodnoty $f(x)>K$.
+\end{enumerate}
+\vspace{-10pt}
+
+\color{black}
+\textit{Definice vlastní limity funkce $f$ v nevlastním bodě $+\infty$ $(\lim_{x \to +\infty}f(x)=b; b\in \mathbb{R})$}
+
+\color{blue}
+\textbf{Funkce $f$ má v bodě $+\infty$ limitu $b \in \mathbb{R}$}, právě když platí:
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item Funkce $f$ je definována na nějakém intervalu $\left(c;+\infty\right)$.
+
+    \vspace{-5pt}
+    \item Ke každému (libovolně zvolenému) číslu $\varepsilon>0$ existuje takové číslo $K \in \left(c;+\infty\right)$, že pro všechna $x>K$ jsou příslušné funkční hodnoty $f(x)$ v okolí $\mathbf{U}(b,\varepsilon)$ (tj. platí pro ně $|f(x)-b|<\varepsilon$).
+\end{enumerate}
+\vspace{-5pt}
+
+\color{black}
+\textbf{Příklady dalších významných limit funkcí}
+
+Uvedeme limity funkcí důležité pro aplikace (např. pro odvození derivací některých základních elementárních funkcí).
+
+\vspace{-10pt}
+\[
+\lim_{x \to 0} \left(1+x\right)^{\frac{1}{x}}=e 
+\begin{cases}
+    \lim_{x \to +\infty} \left(1+\frac{1}{x}\right)^x=\lim_{x \to 0+} \left(1+x\right)^{\frac{1}{x}}=e \\
+    \lim_{x \to -\infty} \left(1+\frac{1}{x}\right)^x=\lim_{x \to 0-} \left(1+x\right)^{\frac{1}{x}}=e 
+\end{cases} 
+\]
+
+\[\lim_{x \to 0}\frac{\ln{(1+x)}}{x}=1, \ \lim_{x \to 0}\frac{e^x-1}{x}=1, \ \lim_{x \to 0}\frac{a^x-1}{x}=\ln{a} \ (a>0, a \neq 1)\]
+
+\textbf{Spojitost funkce v bodě}
+
+Máme-li zaveden pojem vlastní limity ve vlastním bodě, pak pro funkci $f$ definovanou na nějakém okolí bodu $a \in \mathbb{R}$ lze \textit{definovat} pojem spojitosti funkce $f$ v bodě takto:
+
+\color{blue}
+Říkáme, že \textbf{funkce $f$ je spojitá v bodě $a \in \mathbb{R}$} takovém, že $f$ je definovaná v jeho okolí, právě když existuje $\lim_{x \to a} f(x)$ a platí: $\lim_{x \to a} f(x)=f(a)$.
+
+\color{black}
+\textit{Geometrický výklad spojitosti funkce v bodě}: Spojitost funkce $f$ v bodě $a \in \mathbb{R}$, v jehož okolí je $f$ definovaná, znamená, že její graf je pro hodnotu argumentu $x=a$ "nepřetržitý", tj. obsahuje bod $\left[a;f(a)\right]$.
+
+Platí následující \textit{věty o funkcích spojitých v bodě}:
+
+\textit{Věta o spojitosti součtu, rozdílu, součinu a podílu funkcí}
+
+Jsou-li funkce $f,g$ spojité v bodě $a$, pak jsou v tomto bodě též spojité funkce $f+g,f-g,f \cdot g$, a je-li kromě uvedeného předpokladu splněna podmínka $g(a) \neq 0$, je v bodě $a$ spojitá též funkce $\frac{f}{g}$.
+
+Větu o spojitosti součtu a součinu funkce, lze zobecnit pro libovolný počet funkcí: Jsou-li funkce $f_1,f_2,...,f_n$ spojité v bodě $a$, pak jsou v tomto bodě spojité též funkce $f_1+f_2+...+f_n$, $f_1 \cdot f_2 \cdot ... \cdot f_n$ ($n \in \mathbb{N}$).
+
+\textit{Věta o limitě složené funkce v bodě, v němž je spojitá}
+
+Je-li funkce $u=g(x)$ spojitá v bodě $a$, tj. $\lim_{x \to a} g(x)=g(a)$, a funkce $y=f(u)$ spojitá v bodě $g(a)$, tj. $\lim_{u \to g(a)} f(u)=f\left[g(a)\right]$, pak existuje $\lim_{x \to a} f\left[g(x)\right]$ a platí:
+
+$\lim_{x \to a}f\left[g(x)\right]=f\left[\lim_{x \to a} g(x)\right]=f\left[g(a)\right]$
+
+\textit{Věta o spojitosti základních elementárních funkcí v bodech jejich definičního oboru}
+
+Každá základní elementární funkce $f$ (mocninná, exponenciální, logaritmická, goniometrická) je v každém vnitřním bodě svého definičního oboru $\mathbf{D}(f)$.
+
+\textit{Důsledek} uvedených tří vět: Každá elementární funkce $f$ je spojitá v každém vnitřním bodě svého definičního oboru $\mathbf{D}(f)$.
+
+\textbf{Příklady vyšetřování spojitosti funkcí užitím vět o funkcích spojitých v bodě}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[a)] $f_1:y=1+x \cos{x}$. Funkce $f_1$ je spojitá ve všech bodech $x \in \mathbb{R}$
+
+    \vspace{-5pt}
+    \item[b)] $f_2:y=\frac{x}{x^2-1}$. Funkce $f_2$ je spojitá ve všech bodech $x \in \mathbb{R} \setminus \{\pm 1\}$
+
+    \vspace{-5pt}
+    \item[c)] $f_3:y=\frac{1}{\sin{x}}$. Funkce $f_3$ je spojitá ve všech bodech $x \in \mathbb{R} \setminus \bigcup_{k \in \mathbb{Z}} \{k \pi\}$ 
+
+    \vspace{-5pt}
+    \item[d)] $f_4:y=\left(\frac{x+1}{x-1}\right)^2$. Funkce $f_4$ je spojitá ve všech bodech $x \in \mathbb{R} \setminus \{1\}$ 
+\end{enumerate}
+
+\textbf{Jednostranná spojitost funkce v bodě a spojitost funkce na intervalu}
+
+\color{blue}
+Nechť je funkce $f$ definována na nějakém pravém okolí bodu $a \in \mathbb{R}$. Říkáme, že \textbf{funkce $f$ je spojitá zprava v bodě $a$}, právě když v něm má vlastní limitu zprava, která se rovná funkční hodnotě v tomto bodě: $\lim_{x \to a+}f(x)=f(a)$.
+
+Nechť je funkce $f$ definována na nějakém levém okolí bodu $a \in \mathbb{R}$. Říkáme, že \textbf{funkce $f$ je spojitá zleva v bodě $a$}, právě když v něm má vlastní limitu zleva, která se rovná funkční hodnotě v tomto bodě: $\lim_{x \to a-}f(x)=f(a)$.
+
+\color{black}
+\textit{Věta o spojitosti funkce v bodě}
+
+Funkce $f$ je spojitá v bodě $a$, právě když je v něm spojitá zprava i zleva.
+
+\color{blue}
+\textbf{Funkce $f$ je spojitá na otevřeném intervalu} $\left(a;b\right)$, je-li spojitá v každém  bodě tohoto intervalu.
+
+\textbf{Funkce $f$ je spojitá na uzavřeném intervalu} $\left<a;b\right>$, je-li spojitá na $\left(a;b\right)$ a v bodě $a$ je spojitá zprava, v bodě $b$ je spojitá zleva. Obdobně lze definovat \textbf{spojitost funkce $f$ na polouzavřených intervalech} $\left<a;b\right)$, $\left(a;b\right>$.
+
+\color{black}
+\textit{Významné věty o funkcích spojitých na uzavřeném intervalu:}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[V.1.] \textit{Věta Weierstrassova o globálních extrémech} 
+
+    \vspace{-5pt}
+    Je-li funkce $f$ spojitá na uzavřeném intervalu $\left<a;b\right>$, pak na něm nabývá v alespoň jednom bodě $x_1$ nejmenší hodnoty (globálního minima) $\min_{a \in \left<a;b\right>} f(x)=f(x_1)$ a v alespoň jednom bodě $x_2$ největší hodnoty (globálního maxima) $\max_{a \in \left<a;b\right>}f(x)=f(x_2)$, tj. existuje dvojice takových bodů $x_1,x_2 \in \left<a;b\right>$, že pro každé $\left<a;b\right>$ platí $f(x_1) \leq f(x) \leq f(x_2)$.
+
+    \vspace{-5pt}
+    \textit{Důsledek Weierstrassovy věty V.1.:} Je-li funkce $f$ spojitá na uzavřeném intervalu $\left<a;b\right>$, pak je na něm omezená. Na otevřeném intervalu $\left(a;b\right)$ a polouzavřených intervalech $\left<a;b\right)$, $\left(a;b\right>$ věta V.1 a její důsledek neplatí.
+
+    \vspace{-5pt}
+    \item[V.2.] \textit{Věta o "mezihodnotách"}
+
+    \vspace{-5pt}
+    Je-li funkce $f$ spojitá na uzavřeném intervalu $\left<a;b\right>$ a $f(a) \neq f(b)$, pak se každému číslu $K$ ležícímu mezi čísly $f(a)$, $f(b)$, existuje alespoň jeden takový bod $c \in \left(a;b\right)$, že platí $f(c)=K$. (Tj. funkce $f$ nabývá na $\left(a;b\right)$ všech "mezihodnot" mezi $f(a)$ a $f(b)$; této její vlastni se říká \textit{Darboauxova vlastnost}.)
+
+    \vspace{-5pt}
+    \item[V.3.] \textit{Věta Bolzanova o nulové hodnotě}
+
+    \vspace{-5pt}
+    Je-li funkce $f$ spojitá na uzavřeném intervalu $\left<a;b\right>$ a mají-li funkční hodnoty $f(a)$, $f(b)$ různá znaménka, tj. platí-li $f(a) \cdot f(b) < 0$, pak existuje alespoň jeden takový bod $c \in \left(a;b\right)$, že je v něm $f(c)=0$.
+
+    \vspace{-5pt}
+    \textit{Důsledek Bolzanovy věty V.3.:} Je-li funkce $f$ mající vlastnosti podle $V.3$ navíc ryze monotónní (rostoucí, resp. klesající) na intervalu $\left(a;b\right)$, pak existuje \textit{právě jeden} bod $c \in \left(a;b\right)$ takový, že je v něm $f(c)=0$.
+\end{enumerate}
+
+\section{Derivace funkce}
+
+\textit{Motivace pojmu derivace funkce v bodě}. Zvolme na grafu spojité funkce $f:y=f(x)$ dva body $P\left[x_0;f(x_0)\right]$, $Q\left[x_0+h,f(x_0+h)\right]$ a označme $\phi$ velikost orientovaného úhlu, který svírá \textbf{sečna} $s=\leftrightarrow PQ$ \textbf{grafu funkce} $f$ s kladnou poloosou $+x$. Směrnice sečny je: $k_s=\tan{\phi}=\frac{f(x_0+h)-f(x_0)}{h}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.8]
+    % Osy
+    \draw[->] (-0.5,0) -- (4,0) node[above] {$x$};
+    \draw[->] (0,-0.5) -- (0,2.5) node[left] {$y$};
+
+    % Funkce f(x)
+    \draw[black, thick, domain=0.4:3.1, samples=100] plot(\x, {sin(deg(0.4 * \x - 5)) / 1.2 * \x}) node[below, right] {$y=f(x)$};
+
+    % Body P a Q
+    \draw[draw=black, fill=blue] (1.5,1.19) circle (1pt); % Bod P
+    \node at (1.5,1.3) [left] {$P$};
+    \draw[dashed] (1.5,1.19) -- (1.5,0) node[below] {$x_0$};
+    \draw[dashed] (2.5,1.19) -- (0,1.19) node[left] {$f(x_0)$};
+    
+    \draw[draw=black, fill=blue] (2.5,1.58) circle (1pt);
+    \node at (2.5,1.55) [above] {$Q$};
+    \draw[dashed] (2.5,1.19) -- (2.5,0) node[below] {$x=x_0+h$};
+    \draw[dashed] (2.5,1.58) -- (0,1.58) node[left] {$f(x)$};
+    \draw[<->] (2.5,1.19) -- (2.5,1.58);
+    \node at (2.5,1.3) [below, right] {$f(x)-f(x_0)=f(x_0+h)-f(x_0)$};
+    \draw[<->] (1.5,0.5) -- (2.5,0.5) node[midway, above] {$h$};
+
+    % Tečna t 
+    \draw[blue, thick, domain=0.3:3, samples=100] plot(\x, 0.64 * \x + 0.23);
+    \node at (3,2.2) [left] {$t$};
+
+    % Sečna s
+    \draw[black, domain=0.3:3.3, samples=100] plot(\x, 0.39 * \x + 0.61);
+    \node at (3.25,1.95) [left] {$s$};
+\end{tikzpicture}
+\end{center}
+
+Pro $h \to 0$ se bod $Q$ blíží po grafu funkce $f$ k bodu $P$, přičemž v mezním případě, kdy bod $Q$ splyne s bodem $P$, přejde sečna $s$ v \textbf{tečnu $t$ grafu funkce $f$ v bodě dotyku $P$}. Označme $\alpha$ velikost orientovaného úhlu, který svírá tečna $t$ s kladnou poloosou $+x$. Směrnice tečny $t$ je: $k_t=\tan{\alpha}=\lim_{h \to 0}\frac{f(x_0+h)-f(x_0)}{h}$.
+
+Tato limita má velký význam i pro další aplikace, a proto se pro ni zavádí speciální název.
+
+\textbf{Derivace funkce v bodě}
+
+\color{blue}
+
+Je-li funkce $f:y=f(x)$ definována v nějakém okolí $\mathbf{U}(x_0)$ bodu $x_0 \in \mathbb{R}$ a existuje-li vlastní limita $\lim_{h \to 0}\frac{f(x_0+h)-f(x_0)}{h}$, pak se tato limita nazývá \textbf{derivace funkce $f$ v bodě $x_0$}. Značí se $f'(x_0)$, tj. platí: $f'(x_0)=\lim_{h \to 0}\frac{f(x_0+h)-f(x_0)}{h}$.
+
+\color{black}
+Často je též užitečné alternativní vyjádření derivace $f'(x_0)$, které dostaneme položíme-li $x=x_0+h$ čili $h=x-x_0$: $f'(x_0)=\lim_{x \to x_0}\frac{f(x)-f(x_0)}{x-x_0}$.
+
+\textbf{Příklady výpočtu derivace funkce v bodě přímým užitím definice}
+
+\vspace{-5pt}
+\begin{enumerate}
+    \item[a)] $f_y=f(x)=k$, kde $k$ je konstanta, $\mathbf{D}(f)=\mathbb{R}$. $f'(x_0)=\lim_{h \to 0}\frac{k-k}{h}=\lim_{h \to 0} 0=0$
+
+    \vspace{-5pt}
+    \item[b)] $f:y=x, \mathbf{D}(f)=\mathbb{R}$, $f'(x_0)=\lim_{h \to 0}\frac{h}{h}=\lim_{h \to 0}1=1$
+
+    \vspace{-5pt}
+    \item[c)] $f:y=x^2, \mathbf{D}(f)=\mathbb{R}$, $f'(x_0)=\lim_{h \to 0}\frac{2x_0h+h^2}{h}=\lim_{h \to 0}(2x_0+h)=2x_0$
+\end{enumerate}
+
+\textbf{Geometrický význam derivace funkce v bodě}
+
+Z motivace derivace funkce $f$ v bodě $x_0 \in \mathbb{R}$ plyne:
+
+\textit{Derivace (vlastní derivace) funkce $f$ v bodě $x_0$ je rovna směrnici $k_t$ tečny $t$ ke grafu funkce $f$ v bodě $\left[x_0;f(x_0)\right]$}; tedy platí: $k_t=f'(x_0); \ t:y-f(x_0)=f'(x_0)(x-x_0)$.
+
+\textit{Nevlastní derivace funkce $f$ v bodě $x_0 \in \mathbb{R} \left[f'(x_0)=+\infty, \ \text{resp.} \ f'(x_0)=-\infty\right]$}, znamená, že tečna $t$ ke grafu funkce $f$ v bodě $\left[x_0;f(x_0)\right]$ je rovnoběžná s osou $y$; tedy platí: $t:x=x_0$.
+
+\textbf{Jednostranné derivace funkce v bodě}
+
+Ukazuje se účelné zavést také \textbf{jednostranné derivace funkce $f$ v bodě $x_0 \in \mathbb{R}$} těmito \textit{definicemi}:
+
+\color{blue}
+Je-li funkce $f$ definovaná v nějakém pravém okolí $\mathbf{U}_{+}(x_0)$ bodu $x_0 \in \mathbb{R}$ a existuje-li limita zprava $\lim_{h \to 0+}\frac{f(x_0+h)-f(x_0)}{h}$, nazývá se \textbf{derivace zprava funkce $f$ v bodě $x_0$}. Značí se $f'_{+}(x_0)$. Je tedy: $f'_{+}(x_0)=\lim_{h \to 0+}\frac{f(x_0+h)-f(x_0)}{h}=\lim_{x \to x_0+}\frac{f(x)-f(x_0)}{x-x_0}$.
+
+Je-li funkce $f$ definovaná v nějakém levém okolí $\mathbf{U}_{-}(x_0)$ bodu $x_0 \mathbb{R}$ a existuje-li limita zleva $\lim_{h \to 0-}\frac{f(x_0+h)-f(x_0)}{h}$ nazývá se \textbf{derivace zleva funkce $f$ v bodě $x_0$}. Značí se $f'_{-}(x_0)$. Je tedy: $f'_{-}(x_0)=\lim_{h \to 0-}\frac{f(x_0+h)-f(x_0)}{h}=\lim_{x \to x_0-}\frac{f(x)-f(x_0)}{x-x_0}$.
+
+\color{black}
+
+\textbf{Příklad výpočtu jednostranných derivací v bodě přímým užitím}
+
+Určete jednostranné derivace funkce $f:y=\left|x-1\right|$ v bodě $x_0=1$.
+
+\vspace{-5pt}
+\begin{enumerate}
+    \item[a)] $f'_{+}(1)=\lim_{h \to 0+} \frac{f(1+h)-f(1)}{h}=\lim_{h \to 0+} \frac{|h|}{h}=\lim_{h \to 0+} \frac{h}{h}=1$
+
+    \vspace{-5pt}
+    \item[b)] $f'_{-}(1)=\lim_{h \to 0-} \frac{f(1+h)-f(1)}{h}=\lim_{h \to 0-} \frac{|h|}{h}=\lim_{h \to 0-} \frac{-h}{h}=-1$
+\end{enumerate}
+
+\textbf{Derivace funkce na množině}
+
+\color{blue}
+Je-li $f$ funkce, která má derivace $f'(x)$ v každém bodě $x$ jisté množiny $\mathbf{M} \in \mathbf{D}(f)$, potom je na množině $\mathbf{M}$ definována funkce, která každému $x \in \mathbf{M}$ přiřazuje právě jedno číslo $f'(x)$. Tuto funkci značíme $f'$ a nazýváme ji \textbf{derivace funkce $f$ na množině $\mathbf{M}$}.
+
+\color{black}
+Hodnotu derivace v bodě $x_0$ dostaneme, když za argument dosadíme do funkčního předpisu pro $f'$ hodnotu argumentu $x_0$.
+
+Podle uvedené \textit{definice} \textbf{funkce $f$ má derivaci $f'$ na otevřeném intervalu} $\left(a;b\right)$, právě když má v každém bodě $x \in \left(a;b\right)$ derivaci $f'$. Pomocí jednostranných derivací v bodech $a,b$ lze tuto definici rozšířit i pro uzavřený interval $\left<a;b\right>$ a polouzavřené intervaly $\left<a;b\right)$, $\left(a;b\right>$.
+
+\color{blue}
+Dále \textit{definujeme}: \textbf{Funkce $f$ má derivaci $f'$ na uzavřeném intervalu $\left<a;b\right>$, resp. na polouzavřeném intervalu} $\left<a;b\right)$, $\left(a;b\right>$, právě když má derivaci $f'(x)$ v každém bodě $x \in \left(a;b\right)$ a derivaci zprava $f'_{+}(a)$ v bodě $a$, když interval obsahuje bod $a$, popř. derivaci zleva $f'_{-}(b)$ v bodě $b$, když interval obsahuje bod $b$.
+
+\color{black}
+\textbf{Věty o derivacích funkcí}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[V.1.] \textit{Věta p vztahu mezi derivací a spojitostí funkce v bodě}
+
+    \vspace{-5pt}
+    Má-li funkce $f$ v bodě $x_0 \in \mathbb{R}$ derivaci $f'(x_0) \in \mathbb{R}$, je v tomto bodě spojitá.
+
+    \vspace{-5pt}
+    \item[V.2.] \textit{Věta o derivaci základních elementárních funkcí}
+
+    \vspace{-5pt}
+    Základní elementární funkce mají derivace uvedené v nadcházející tabulce.
+\end{enumerate}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|p{3.5cm}|p{3cm}|p{5.5cm}|}
+    \hline
+    Funkce $f:y=f(x)$ & Vzorce po derivaci funkce $f$ & Podmínky platnosti vzorce $x \in \mathbf{D}(f')$ \\
+    \hline
+    $y=c \ (c \in \mathbb{R})$ & $y'=0$ & $x \in \left(-\infty;+\infty\right)$ \\
+    $y=x^n, n \in \mathbb{N}$ & $y'=nx^{n-1}$ & $x \in \left(-\infty;+\infty\right)$ \\
+    $y=x^k, k \in \mathbb{Z}$ & $y'=kx^{k-1}$ & $x \in \left(-\infty;0\right) \cup \left(0;\right)$ \\
+    $y=x^r, r \in \mathbb{R}$ & $y'=rx^{r-1}$ & $x \in \left(0;+\infty\right)$ \\
+    $y=e^x$ & $y'=e^x$ & $x \in \left(-\infty;+\infty\right)$ \\
+    $y=a^x \ \left(a>0, a \neq 1\right)$ & $y'=a^x \ln{a}$ & $x \in \left(-\infty;+\infty\right)$ \\
+    $y=\ln{x}$ & $y'=\frac{1}{x}$ & $x \in \left(0;+\infty\right)$ \\
+    $y=\log_{a}{x} \ \left(a > 0\right)$ & $y'=\frac{1}{x \ln{a}}$ & $x \in \left(0;+\infty\right)$ \\
+    $y=\sin{x}$ & $y'=\cos{x}$ & $x \in \left(-\infty;+\infty\right)$ \\
+    $y=\cos{x}$ & $y'=-\sin{x}$ & $x \in \left(-\infty;+\infty\right)$ \\
+    $y=\tan{x}$ & $y'=\frac{1}{\cos^2{x}}$ & $x \in \bigcup_{k \in \mathbb{Z}}\left(\left(2k-1\right)\frac{\pi}{2};\left(2k+1\right)\frac{\pi}{2}\right)$ \\
+    $y=\cotan{x}$ & $y'=-\frac{1}{\sin^2{x}}$ & $x \in \bigcup_{k \in \mathbb{Z}}\left(k \pi; \left(k-1\right)\pi \right)$ \\
+    $y=\arcsin{x}$ & $y'=\frac{1}{\sqrt{1-x^2}}$ & $x \in \left(-1;1\right)$ \\
+    $y=\arccos{x}$ & $y'=-\frac{1}{\sqrt{1-x^2}}$ & $x \in \left(-1;1\right)$ \\
+    $y=\arctan{x}$ & $y'=\frac{1}{1+x^2}$ & $x \in \left(-\infty;+\infty\right)$ \\
+    $y=\arccotan{x}$ & $y'=-\frac{1}{1+x^2}$ & $x \in \left(-\infty;+\infty\right)$ \\
+    $y=\sinh{x}$ & $y'=\cosh{x}$ & $x \in \left(-\infty;+\infty\right)$ \\
+    $y=\cosh{x}$ & $y'=\sinh{x}$ & $x \in \left(-\infty;+\infty\right)$ \\
+    $y=\tanh{x}$ & $y'=\frac{1}{\cosh^2{x}}$ & $x \in \left(-\infty;+\infty\right)$ \\
+    $y=\cotan{x}$ & $y'=-\frac{1}{\sinh^2{x}}$ & $x \in \left(-\infty;0\right) \cup \left(0;+\infty\right)$ \\
+    \hline
+    \end{tabular}
+    \caption{Vzorce pro derivace elementárních funkcí}
+    \label{table:1}
+\end{table}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[V.3.] \textit{Věta o derivaci součtu, rozdílu, součinu a podílu funkcí}
+
+    \vspace{-5pt}
+    Mají-li funkce $f, g$ v bodě $x_0$ derivaci $f'(x)$ a $g'(x)$, pak v tomto bodě mají derivaci i funkce $f+g$, $f-g$, $fg$, $cf$, kde $c \in \mathbb{R}$ je konstanta, a pro $g(x_0) \neq 0$ také funkce $\frac{f}{g}$, přičemž platí:
+
+    \vspace{-5pt}
+    $(f+g)'(x_0)=f'(x_0)+g'(x_0)$
+
+    \vspace{-5pt}
+    $(f-g)'(x_0)=f'(x_0)-g'(x_0)$
+    
+    \vspace{-5pt}
+    $(f \cdot g)'(x_0)=f'(x_0)g(x_0)+f(g_0)g'(x_0)$
+
+    \vspace{-5pt}
+    $(cf)'(x_0)=cf'(x_0)$
+
+    \vspace{-5pt}
+    $\left(\frac{f}{g}\right)'(x_0)=\frac{f'(x_0)g(x_0)-f(g_0)g'(x_0)}{\left[g(x_0)\right]^2}$
+\end{enumerate}
+
+\textbf{Vzorce pro derivaci součtu, rozdílu, součinu a podílu funkcí}
+
+Jestliže funkce $f:u=f(x)$, $g:v=g(x)$ mají derivaci v každém bodě $x \in \mathbf{M}$ (kde množina $\mathbf{M}$ je interval, resp. sjednocení intervalů), pak vzorce pro derivaci součtu, rozdílu, součinu a podílu těchto funkcí platí pro všechna $x \in \mathbf{M}$ (u podílu za předpokladu, že $g(x) \neq 0$) a stručně je zapisujeme takto:
+
+\vspace{-8pt}
+\begin{enumerate}
+    \item[] $(u+v)'=u'+v'$
+
+    \vspace{-6pt}
+    \item[] $(u-v)'=u'-v'$
+
+    \vspace{-6pt}
+    \item[] $(uv)'=u'v+uv'$
+
+    \vspace{-6pt}
+    \item[] $(cu)'=cu', \ c \in \mathbb{R}$
+
+    \vspace{-6pt}
+    \item[] $\left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2}, \ v \neq 0$
+\end{enumerate}
+
+\vspace{-14pt}
+\begin{enumerate}
+    \item[V.4.] \textit{Věta o derivaci složené funkce}
+
+    \vspace{-5pt}
+    Nechť funkce $g:u=g(x)$ má v bodě $x_0$ derivaci $g'(x_0)$ a nechť funkce $f:y=f(u)$ má v bodě $u_0=g(x_0)$ derivaci $f'(u_0)$. Pak složená funkce $h:f(g(x))$ má derivaci v bodě $x_0$, přičemž platí $h'(x_0)=f'(u_0)g'(x_0)$.
+\end{enumerate}
+
+\vspace{-8pt}
+K zapamatování vzorce pro derivaci složené funkce je vhodný tvar vyjadřující tuto derivaci v obecném (proměnném) bodě $x$, který uvádíme v následující tabulce. Vzorec vyjadřuje, že derivace složené funkce (podle proměnné $x$) je rovna součinu derivace vnější funkce (podle proměnné $u$) a derivace vnitřní funkce (podle proměnné $x$).
+
+\textbf{Vzorec pro derivaci složené funkce}
+
+Jestliže je dána složená funkce $h:y=f(g(x))$, přičemž vnitřní funkce $g$ má derivaci v každém bodě $x \in \mathbf{M}$ a vnější funkce $f$ má derivaci $f'$ v každém odpovídajícím bodě $u=g(x)$, pak složené funkce $h=f \circ g$ má derivaci $h'$ v každém bodě $x \in \mathbf{M}$, pro niž platí $h'(x)=f'(u)g'(x)$.
+
+\textbf{Derivace vyšších řádů}
+
+\color{blue}
+Je-li $f$ funkce, která má v každém bodě $x$ nějakého otevřeného intervalu $\left(a;b\right)$ derivaci $f'(x)$, potom $f'$ je funkcí definovanou na tomto intervalu. Má-li funkce $f'$ v nějakém bodě $x_0 \in \left(a;b\right)$ derivaci, tj. existuje-li limita $\lim_{h \to 0}\frac{f'(x_0+h)-f'(x_0)}{h}$, nazýváme ji \textbf{druhou derivací funkce $f$ v bodě $x_0$} a značíme $f''(x_0)$. Existuje-li druhá derivace v každém bodě $x \in \left(a;b\right)$, pak lze definovat na $\left(a;b\right)$ \textbf{funkci} $f''(x)$ tak, že její hodnota v každém bodě $x$ je rovna $f''(x)$. Místo $f''(x)$ se píše též $y''$. Analogicky lze definovat \textbf{třetí} a obecně $n$\textbf{-tou derivaci}.
+
+\color{black}
+
+\section{Užití diferenciálního počtu k vyšetřování průběhu funkce}
+
+Je-li analyticky zadaná funkce definována v intervalu nebo ve sjednocení intervalů, nelze určit všechny body jejího grafu, ale jen některé. Určení vlastností funkce, které nám usnadní resp. upřesní sestrojení jejího grafu, nazýváme \textbf{vyšetřování průběhu funkce}. Podstatné zjednodušení a obecné metody vyšetřování průběhu funkcí přináší matematická analýza.
+
+\textbf{Vyšetřování monotónnosti funkce užitím derivací}
+
+Speciálně k vyšetřování monotónnosti funkce na intervalech (tzv. \textbf{intervalech monotónnosti funkce}) lze výhodně užít vět, které se dokazují na základě následující Lagrangeovy věty
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[V.1.] \textit{Lagrangeova věta diferenciálního počtu}
+
+    \vspace{-5pt}
+    Nechť funkce $f$ má tyto vlastnosti:
+
+    \vspace{-10pt}
+    \begin{enumerate}
+        \item[1.] je spojitá na uzavřeném intervalu $\left<a;b\right>$,
+
+        \vspace{-5pt}
+        \item[2.] má derivaci $f'(x)$ v každém bodě $x \in \left(a;b\right)$.
+    \end{enumerate}
+
+    \vspace{-10pt}
+    Potom existuje alespoň jeden bod $c \in \left(a;b\right)$, pro který platí $f'(x)=\frac{f(b)-f(a)}{b-a}$.
+
+    \vspace{-5pt}
+    \item[v.2.] \textit{Věta o postačujících ryzí monotónnosti funkce na intervalu}
+
+    \vspace{-5pt}
+    Nechť funkce $f$ má v každém bodě $x \in \left(a;b\right)$ derivaci $f'(x)$. Pak platí:
+
+    \vspace{-10pt}
+    \begin{enumerate}
+        \item[a)] Je-li $f'(x)>0, \ \forall x \in \left(a;b\right)$, je funkce $f$ rostoucí na $\left(a;b\right)$.
+
+        \vspace{-5pt}
+        \item[b)] Je-li $f'(x)<0, \ \forall x \in \left(a;b\right)$, je funkce $f$ klesající na $\left(a;b\right)$.
+    \end{enumerate}
+
+    \vspace{-10pt}
+    Je-li navíc funkce $f$ spojitá na uzavřeném intervalu $\left<a;b\right>$, potom je rostoucí, resp. klesající na $\left<a;b\right>$.
+\end{enumerate}
+
+\vspace{-10pt}
+\textbf{Lokální extrémy funkce a jejich určování užitím derivací}
+
+\color{blue}
+Uvažujme funkci $f:y=f(x)$ definovanou v bodě $x_0$ a jeho jistém okolí. Říkáme, že \textbf{funkce $f$ má v bodě $x_0$ lokální minimum}, právě když existuje takové okolí $\mathbf{U}(x_0)$ bodu $x_0$, že pro všechna $x \in \mathbf{U}(x_0) \bigcap \mathbf{D}(f)$ platí $f(x) \geq f(x_0)$. Říkáme, že \textbf{funkce $f$ má v bodě $x_0$ lokální maximum}, právě když existuje takové okolí $\mathbf{U}(x_0)$, že pro všechna $x \in \mathbf{U}(x_0) \bigcap \mathbf{D}(f)$ platí $f(x) \leq f(x_0)$. Platí-li přitom pro každé $x \neq x_0$ pouze ostré nerovnosti mluvíme o \textbf{ostrém lokálním minimu}, resp. \textbf{ostrém lokálním maximu}.
+
+\color{black}
+Souhrnně se lokální minima a lokální maxima nazývají \textbf{lokální extrémy funkce}. Následující funkce $f$ graficky znázorněna má tyto lokální extrémy v bodech $x_1,x_3,x_5$ ostrá lokální maxima a v bodech $x_2,x_4$ ostrá minima.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.3]
+    % Nastavení osy
+    \draw[->] (-1,0) -- (7.5,0) node[right] {$x$}; % Osa x
+    \draw[->] (0,-3) -- (0,3) node[above] {$y$}; % Osa y
+
+    % Vykreslení funkce y = sin(x)
+    \draw[domain=0.3:3.4, smooth, blue, thick, samples=300] plot (\x, {2*sin(deg(2*\x))});
+
+    % Vykreslení funkce y = (1/2x-4)^2-4.3
+    \draw[domain=3.4:4.5, smooth, blue, thick, samples=300] plot (\x, {(0.5*\x-4)^2-4.3});
+
+    % Vykreslení funkce y = -(3/7x-3.9)^2+2.65
+    \draw[domain=4.5:5.7, smooth, blue, thick, samples=300] plot (\x, {-(3/7*\x-3.9)^2+2.65});
+
+    % Vykreslení funkce y = (1/9x-1.98)^2-1.29
+    \draw[domain=5.7:6.7, smooth, blue, thick, samples=300] plot (\x, {(1/9*\x-1.98)^2-1.29});
+
+    % Body a,b
+    \draw[dashed, black] (0.3,1.13) -- (0.3,0) node[below] {$a$};
+    \draw[dashed, black] (6.7,0.24) -- (6.7,0) node[below] {$b$};
+
+    % Body x_1,x_2,x_3,x_4,x_5
+    \draw[dashed, black] (0.79,2) -- (0.79,0) node[below] {$x_1$};
+    \draw[dashed, black] (2.36,-2) -- (2.36,0) node[above] {$x_2$};
+    \draw[dashed, black] (3.4,0.99) -- (3.4,0) node[below] {$x_3$};
+    \draw[dashed, black] (4.5,-1.24) -- (4.5,0) node[above] {$x_4$};
+    \draw[dashed, black] (5.7,0.52) -- (5.7,0) node[below] {$x_5$};  
+
+    % Tečny x_1,x_2,x_5
+    \draw[black, thick] (0.3,2) -- (1.3,2);
+    \node at (1.2,2) [above] {$t$};
+    \draw[black, thick] (1.85,-2) -- (2.85,-2);
+    \node at (2.75,-2) [below] {$t$};
+    \draw[black, thick] (5.2,0.52) -- (6.2,0.52);
+    \node at (6.1,0.52) [above] {$t$};
+\end{tikzpicture}
+\end{figure}
+
+\begin{enumerate}
+    \item[V.3.] \textit{Věta p nutné podmínce pro lokální extrém funkce v bodě, ve kterém má derivaci}
+
+    \vspace{-5pt}
+    Má-li funkce funkce v bodě $x_0$ lokální extrém a existuje-li v tomto bodě derivace $f'(x_0)$, pak je $f'(x_0)=0$.
+
+    \vspace{-5pt}
+    \textit{Definice}: Body $x_k$, ve kterých je $f'(x_k)=0$, se nazývají \textbf{stacionární body funkce $f$.}
+
+    \vspace{-5pt}
+    \textit{Důsledek věty V.3.} Spojitá funkce $f$ může mít na otevřeném intervalu lokální extrémy pouze buď ve stacionárních bodech, anebo v bodech, ve kterých derivace neexistuje.
+
+    \vspace{-5pt}
+    \item[V.4.] \textit{První věta o postačujících podmínkách pro lokální extrém}
+
+    \vspace{-5pt}
+    Nechť $x_0$ je buď stacionárním bodem funkce $f$ (tj. bodem, v němž $f'(x_0)=0$), anebo bodem, ve kterém derivace $f'$ neexistuje. je-li funkce $f$ spojitá v nějakém okolí bodu $x_0$ a má-li derivaci v každém bodě $x \neq x_0$ tohoto okolí, pak platí:
+
+    Jestliže pro $x<x_0$ je $f'(x)<0$ a pro $x>x_0$ je $f'(x)>0$, tj. znaménko derivace $f'(x)$ se mění v bodě $x_0$ ze záporného na kladné, má funkce $f$ v bodě $x_0$ ostré lokální minimum.
+
+    Jestliže pro $x<x_0$ je $f'(x)>0$ a pro $x>x_0$ je $f'(x)<0$, tj. znaménko derivace $f'(x)$ se mění v bodě $x_0$ z kladného na záporné, má funkce $f$ v bodě $x_0$ ostré lokální maximum.
+
+    Jestliže v bodě $x_0$ nemění $f'(x)$ znaménko, nemá funkce $f$ v bodě $x_0$ lokální extrém.
+
+    \vspace{-5pt}
+    \item[V.5.] \textit{Druhá věta o postačujících podmínkách pro lokální extrém}
+
+    \vspace{-5pt} Nechť $x_0$ je stacionárním bodem funkce $f$. Existuje-li $f''(x_0)$, pak platí:
+
+    Je-li $f''(x_0)>0$, má funkce $f$ v bodě $x_0$ ostré lokální minimum.
+
+    Je-li $f''(x_0)<0$, má funkce $f$ v bodě $x_0$ ostré lokální maximum.
+
+    Je-li $f''(x_0)=0$, může, ale nemusí mít funkce $f$ v bodě $x_0$ lokální extrém.
+\end{enumerate}
+
+\textbf{Příklady vyšetření lokálních extrémů dané funkce}
+
+Určete body, v nichž mají lokální extrémy funkce:
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[a)] $f_1:y=ax^2+bx+c, \ a \neq 0$
+
+    $y'=2ax+b, y''=2a$ pro každé $x \in \left(-\infty;+\infty\right)$. Lokální extrém může nastat jen v bodě $x_0$, pro který platí $f'_1(x_0)=2ax_0+b=0$, tj. v bodě $x_0=-\frac{b}{2a}$. Protože $f''_1(x_0)=2a$, má daná kvadratická funkce v bodě $x_0$ lokální minimum, je-li $a>0$ a lokální maximum, jeli $a<0$.
+    
+    \vspace{-5pt}
+    \item[b)] $f_2:y=x^5$
+
+    $y'=5x^4, y''=20x^3$ pro každé $x \in \left(-\infty;+\infty\right)$. Lokální extrém může funkce mít jen v bodě $x_0$, ve kterém platí $f'_2(x_0)=5x_{0}^{4}=0$, tj. v bodě $x_0$. Protože však také $f''_2(x_0)=0$, nelze na základě věty V.5 rozhodnout, zda v bodě $x_0=0$ nastává lokální extrém. Užijeme proto věty V.4: Jelikož je $f'_2(x)>0$ pro $x \in \left(-\infty;0\right)$ i pro $x \in \left(0;+\infty\right)$, funkce $f_2$ v bodě $x_0=0$ nemá lokální extrém.
+\end{enumerate}
+
+\textbf{Konvexnost a konkávnost funkce, inflexní body, určování užitím 2. derivace}
+
+\color{blue}
+Funkce $f$ spojitá na intervalu $\mathbf{J}$ se nazývá \textbf{funkce konvexní na intervalu $\mathbf{J}$}, právě když pro libovolnou trojici čísel $x_1,x,x_3 \in \mathbf{J}$ takových, že splňují nerovnost $x_1<x<x_2$, platí: bod $P\left[x;f(x)\right]$ grafu funkce $f$ leží buď pod přímkou procházející body $P_1\left[x_1;f(x_1)\right]$, $P_2\left[x_2;f(x_2)\right]$ nebo na ní, tj. analyticky vyjádřeno platí: $f(x) \leq f(x_1)+\frac{f(x_2)-f(x_1)}{x_2-x_1}(x-x_1)$.
+
+Speciálně: Funkce $f$ se nazývá \textbf{funkce ryze konvexní na intervalu $\mathbf{J}$}, když bod $P\left[x;f(x)\right]$ grafu funkce $f$ leží pod přímkou procházející body $P_1\left[x_1;f(x_1)\right]$, $P_2\left[x_2;f(x_2)\right]$, tj. platí-li ostrá nerovnost: $f(x)<f(x_1)+\frac{f(x_2)-f(x_1)}{x_2-x_1}(x-x_1)$.
+
+Funkce $f$ se nazývá \textbf{funkce konkávní na intervalu $\mathbf{J}$}, právě když pro libovolnou trojici čísel $x_1,x,x_3 \in \mathbf{J}$ takových, že splňují nerovnost $x_1<x<x_2$, platí: bod $P\left[x;f(x)\right]$ grafu funkce  $f$ leží buď nad přímkou procházející body $P_1\left[x_1;f(x_1)\right]$, $P_2\left[x_2;f(x_2)\right]$ nebo na ní, tj. analyticky vyjádřeno platí: $f(x) \geq f(x_1)+\frac{f(x_2)-f(x_1)}{x_2-x_1}(x-x_1)$.
+
+Speciálně: Funkce $f$ se nazývá \textbf{funkce ryze konkávní na intervalu $\mathbf{J}$}, když bod $P\left[x;f(x)\right]$ grafu funkce $f$ leží nad přímkou procházející body $P_1\left[x_1;f(x_1)\right]$, $P_2\left[x_2;f(x_2)\right]$, tj. platí-li ostrá nerovnost: $f(x)>f(x_1)+\frac{f(x_2)-f(x_1)}{x_2-x_1}(x-x_1)$.
+
+\color{black}
+Např. funkce $f$ s grafem v obr. a) je ryze konvexní na intervalu $\left<a;b\right>$, obr. b) je konvexní (ne ovšem ryze konvexní) na intervalu $\left<a;b\right>$, v obr. c) je ryze konkávní na intervalu $\left<a;b\right>$ a v obr. d) je konkávní (ne však ryze konkávní) na intervalu $\left<a;b\right>$.
+
+\begin{tikzpicture}
+
+    % Nastavení prvního grafu (a) - ryze konvexní funkce
+    \begin{scope}[shift={(0,0)}]
+        \node at (0,4.5) [left] {a)};
+        
+        % Nastavení osy
+        \draw[->] (-0.5,0) -- (5,0) node[above] {$x$}; % Osa x
+        \draw[->] (0,-0.5) -- (0,4.5) node[right] {$y$}; % Osa y
+        
+        % Vykreslení funkce y = x^2/4 - 0.75*x + 2
+        \draw[domain=0.71:4.3, smooth, blue, thick] plot (\x, {(\x)^2/2-2*\x+3});
+
+        % Přímka P_1P_2
+        \draw[domain=0.3:4.7, black, thick] plot (\x, {0.2*\x+1.3}) node[below] {$p$};
+        
+        % Body a,b,x_1,x,x_2
+        \draw[dashed] (0.71,1.83) -- (0.71,0) node[below] {$a$};
+        \draw[dashed] (1,1.5) -- (1,0) node[below] {$x_1$};
+        \draw[draw=black, fill=black] (1,1.5) circle (1pt) node[above] {$P_1$};
+        \draw[dashed] (2,1) -- (2,0) node[below] {$x$};
+        \draw[draw=black, fill=black] (2,1) circle (1pt) node[above] {$P$};
+        \draw[dashed] (3.4,1.98) -- (3.4,0) node[below] {$x_2$};
+        \draw[draw=black, fill=black] (3.4,1.98) circle (1pt) node[above left] {$P_2$};
+        \draw[dashed] (4.3,3.64) -- (4.3,0) node[below] {$b$};
+    \end{scope}
+
+    % Nastavení druhého grafu (b) - konvexní funkce
+    \begin{scope}[shift={(8,0)}, scale=0.9]
+        \node at (0,5) [left] {b)};
+
+        % Nastavení osy
+        \draw[->] (-0.5,0) -- (6,0) node[above] {$x$}; % Osa x
+        \draw[->] (0,-0.5) -- (0,5) node[right] {$y$}; % Osa y
+         
+        % Vykreslení funkce y = x^2/4 -1.8x +5
+        \draw[domain=2.73:5.5, smooth, blue, thick] plot (\x, {(\x)^2/4-1.8*\x+5});
+
+        %  Vzkreslen9 funkce y = -0.53x +3.395
+        \draw[domain=0.75:2.74, smooth, blue, thick] plot (\x, {-0.53*\x+3.395});
+
+        % Body a,b,x_1,x,x_2
+        \draw[dashed] (0.75,3) -- (0.75,0) node[below] {$a$};
+        \draw[dashed] (5.5,2.67) -- (5.5,0) node[below] {$b$};
+        \draw[dashed] (1.5,2.6) -- (1.5,0) node[below] {$x_1$};
+        \draw[draw=black, fill=black] (1.5,2.6) circle (1pt) node[above] {$P_1$};
+        \draw[dashed] (2.2,2.33) -- (2.2,0) node[below] {$x_2$};
+        \draw[draw=black, fill=black] (2.2,2.33) circle (1pt) node[above] {$P_2$};
+        \draw[dashed] (2.75,1.94) -- (2.75,0) node[below] {$x$};
+        \draw[draw=black, fill=black] (2.75,1.94) circle (1pt) node[above] {$P$};
+    \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+
+    % Nastavení prvního grafu (a) - ryze konkávní funkce
+    \begin{scope}[shift={(0,0)}]
+        \node at (0,4.5) [left] {c)};
+        
+        % Nastavení osy
+        \draw[->] (-0.5,0) -- (5,0) node[above] {$x$}; % Osa x
+        \draw[->] (0,-0.5) -- (0,4.5) node[right] {$y$}; % Osa y
+        
+        % Vykreslení funkce y = -x^2/2 + 2.5x
+        \draw[domain=0.65:3.75, smooth, blue, thick] plot (\x, {-(\x)^2/2+2.5*\x});
+
+        % Přímka P_1P_2
+        \draw[domain=0.3:4, black, thick] plot (\x, {0.25*\x+2.09}) node[below] {$p$};
+        
+        % Body a,b,x_1,x,x_2
+        \draw[dashed] (0.65,1.41) -- (0.65,0) node[below] {$a$};
+        \draw[dashed] (1.3,2.41) -- (1.3,0) node[below] {$x_1$};
+        \draw[draw=black, fill=black] (1.3,2.41) circle (1pt) node[above] {$P_1$};
+        \draw[dashed] (2.5,3.13) -- (2.5,0) node[below] {$x$};
+        \draw[draw=black, fill=black] (2.5,3.13) circle (1pt) node[above] {$P$};
+        \draw[dashed] (3.2,2.88) -- (3.2,0) node[below] {$x_2$};
+        \draw[draw=black, fill=black] (3.2,2.88) circle (1pt) node[above] {$P_2$};
+        \draw[dashed] (3.75,2.34) -- (3.75,0) node[below] {$b$};
+    \end{scope}
+
+    % Nastavení druhého grafu (b) - konkávní funkce
+    \begin{scope}[shift={(8,0)}, scale=0.9]
+        \node at (0,5) [left] {d)};
+
+        % Nastavení osy
+        \draw[->] (-0.5,0) -- (6,0) node[above] {$x$}; % Osa x
+        \draw[->] (0,-0.5) -- (0,5) node[right] {$y$}; % Osa y
+         
+        % Vykreslení funkce y = -x^2/2 + 2.8x + 0
+        \draw[domain=2.75:4.8, smooth, blue, thick] plot (\x, {-(\x)^2/2+3.5*\x-1.75});
+
+        % Vykreslení funkce y = 0.65x + 2.25
+        \draw[domain=0.75:2.75, smooth, blue, thick] plot (\x, {0.71*\x+2.14});
+
+        % Body a,b,x_1,x,x_2
+        \draw[dashed] (0.75,2.67) -- (0.75,0) node[below] {$a$};
+        \draw[dashed] (4.8,3.53) -- (4.8,0) node[below] {$b$};
+        \draw[dashed] (1.3,3.06) -- (1.3,0) node[below] {$x_1$};
+        \draw[draw=black, fill=black] (1.3,3.06) circle (1pt) node[above] {$P_1$};
+        \draw[dashed] (1.7,3.35) -- (1.7,0) node[below] {$x_2$};
+        \draw[draw=black, fill=black] (1.7,3.35) circle (1pt) node[above] {$P_2$};
+        \draw[dashed] (2.3,3.78) -- (2.3,0) node[below] {$x$};
+        \draw[draw=black, fill=black] (2.3,3.78) circle (1pt) node[above] {$P$};
+    \end{scope}
+\end{tikzpicture}
+
+Pro funkci $f$, která má na intervalu $\mathbf{J}$ druhou derivaci $f''$, lze provést vyšetření její konvexnosti, resp. konkávnosti na intervalu $\mathbf{J}$ jednodušeji než přímým užitím definice pomocí následujících \textit{vět}.
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[V.4.] \textit{Věty o postačujících podmínkách konvexnosti, resp. konkávnosti funkce na intervalu}
+
+    \vspace{-5pt}
+    Nechť funkce $f$ je spojitá na intervalu $\mathbf{J}$ a má duhou derivaci na jeho vnitřku, tj. pro všechny vnitřní body $x$ intervalu $\mathbf{J}$. Potom platí:
+
+    Jestliže pro všechny vnitřní body $x$ je $f''(x) \geq 0$, pak je funkce $f$ konvexní na intervalu $\mathbf{J}$.
+
+    Jestliže pro všechny vnitřní body $x$ je $f''(x)>0$, resp. s výjimkou konečného počtu bodů $x$, ve kterých je  $f''(x)=0$, pak je funkce $f$ ryze konvexní na intervalu $\mathbf{J}$.
+
+    Jestliže pro všechny vnitřní body $x$ je $f''(x) \leq 0$, pak je funkce $f$ konkávní na intervalu $\mathbf{J}$.
+
+    Jestliže pro všechny vnitřní body $x$ je $f''(x)<0$, resp. s výjimkou konečného počtu bodů $x$, ve kterých je  $f''(x)=0$, pak je funkce $f$ ryze konkávní na intervalu $\mathbf{J}$.
+\end{enumerate}
+
+Dále se budeme zabývat takovými body $x_0 \in \mathbf{D}(f)$, ve kterých se funkce $f$ mění z konvexní na konkávní, anebo naopak a pro něž má graf funkce $f$ v bodě $T\left[x_0;f(x_0)\right]$ tečnu $t$. Za těchto předpokladů graf funkce $f$ přechází v tomto bodě $T$ z polohy "nad tečnou" do polohy "pod tečnou" (a)), resp. z polohy "pod tečnou" do polohy "nad tečnou" (b)). Pro takovéto body $x_0$ zavádíme speciální název \textit{definicí}:
+
+\color{blue}
+Nechť funkce $f$ je spojitá v bodě $x_0$ a má něm derivaci $f'(x_0)$, tj. graf funkce $f$ má v bodě $T\left[x_0;f(x_0)\right]$ tečnu $t$. Mění-li se v bodě $x_0$ funkce $f$ z konvexní na konkávní, tj. přechází-li v bodě $\left[x_0;f(x_0)\right]$ graf funkce $f$ z polohy "nad tečnou" do polohy "pod tečnou" (a)), resp. naopak mění-li se v bodě $x_0$ funkce $f$ z konkávní na konvexní, tj. přechází-li v bodě $\left[x_0;f(x_0)\right]$ graf funkce $f$ z polohy "pod tečnou" do polohy "nad tečnou" (b)), potom bod $x_0$ se nazývá \textbf{inflexní bod funkce $f$} a říká se též, že \textbf{funkce $f$ má v bodě $x_0$ inflexi}. Bod $\left[x_0;f(x_0)\right]$ se pak nazývá \textit{inflexní bod grafu funkce $f$}.
+
+\color{black}
+\begin{tikzpicture}
+    % Nastavení prvního grafu (a) - z konvexní na konkávní
+    \begin{scope}[shift={(0,0)}]
+        \node at (0,5.5) [above left] {a)};
+        
+        % Nastavení osy
+        \draw[->] (-0.5,0) -- (6,0) node[above] {$x$}; % Osa x
+        \draw[->] (0,-0.5) -- (0,6) node[right] {$y$}; % Osa y
+        
+        % Vykreslení funkce (přechod z konvexní na konkávní)
+        \draw[domain=1:5, smooth, blue, thick] plot (\x, {-(\x-3)^3/2+\x});
+
+        % Tečna v bodě x_0
+        \draw[domain=1:5, black, thick] plot (\x, {\x}) node[below] {$t$};
+        
+        % Označení bodu x_0
+        \draw[dashed] (3,3) -- (3,0) node[below] {$x_0$};
+    \end{scope}
+
+    % Nastavení druhého grafu (b) - z konkávní na konvexní
+    \begin{scope}[shift={(7,0)}]
+        \node at (0,5.5) [above left] {b)};
+
+        % Nastavení osy
+        \draw[->] (-0.5,0) -- (6,0) node[above] {$x$}; % Osa x
+        \draw[->] (0,-0.5) -- (0,6) node[right] {$y$}; % Osa y
+         
+        % Vykreslení funkce (přechod z konkávní na konvexní)
+        \draw[domain=1:5, smooth, blue, thick] plot (\x, {(\x-3)^3/2-\x+6});
+
+        % Tečna v bodě x_0
+        \draw[domain=1:5, black, thick] plot (\x, {-\x+6}) node[below] {$t$};
+        
+        % Označení bodu x_0
+        \draw[dashed] (3,3) -- (3,0) node[below] {$x_0$};
+    \end{scope}
+\end{tikzpicture}
+
+K praktickému určení inflexních bodů funkce se používají \textit{věty}:
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[V.7.] \textit{Věta o nutné podmínce pro inflexní bod funkce, v němž má druhou derivaci}
+
+    \vspace{-5pt}
+    Je-li bod $x_0$ inflexní bod funkce $f$ a má-li v něm funkce $f$ druhou derivaci $f''(x_0)$, pak platí $f''(x_0)=0$.
+
+    \vspace{-5pt}
+    \textit{Důsledek věty V.7.} Funkce $f$ může mít inflexní bod jen v takovém bodě $x_0$, ve kterém druhá derivace funkce $f''(x_0)$ je rovna nule, anebo v němž neexistuje.
+
+    \vspace{-5pt}
+    \item[V.8.] \textit{Věta o postačující podmínce pro inflexní bod funkce}
+
+    \vspace{-5pt}
+    Jestliže v bodě $x_0 \in \mathbf{D}(f)$ existuje vlastní derivace $f'(x_0)$ (tj. graf funkce $f$ má v bodě $\left[x_0;f(x_0)\right]$ tečnu $t$ se směrnicí $f'(x_0)$) a existuje-li nějaké okolí $\mathbf{U}(x_0)$ bodu $x_0$, v němž pro každé $x \neq x_0$ má funkce $f$ druhou derivaci $f''(x)$, která v bodě $x_0$ mění znaménko, tj. platí-li $f''(x)>0$ pro $x<x_0$ a $f''(x)<0$ pro $x>x_0$, anebo $f''(x)<0$ pro $x<x_0$ a $f''(x)>0$ pro $x>x_0$, pak bod $x_0$ je inflexním bodem funkce $f$.
+\end{enumerate}
+
+\textbf{Příklad vyšetření intervalů konvexnosti a konkávnosti funkce, inflexních bodů funkce}
+
+Zjistěte intervaly, na nichž je konvexní a na nichž je konkávní funkce: $f:y=x^3=3x^2+1, \ \mathbf{D}(f)=\mathbf{R}$, a určete její inflexní body.
+
+\textit{Řešení}
+
+Vypočteme první a druhou derivaci funkce $f$:
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[a)] $f'(x)=3x^2-6x, \ \mathbf{D}(f')=\mathbf{R}$
+    
+    \vspace{-5pt}
+    \item[b)] $f''(x)=6x-6, \ \mathbf{D}(f'')=\mathbf{R}$
+\end{enumerate}
+\vspace{-10pt}
+
+Odtud plyne, že funkce $f$ je konvexní na intervalu, pro který platí $f''(x)>0$ čili $6x-6>0 \Leftrightarrow x>1 \Leftrightarrow x \in \left(1;+\infty\right)$, a konkávní na intervalu, pro který platí $f''(x)<0$ čili $6x-6<0 \Leftrightarrow x<1 \Leftrightarrow x \in \left(=\infty;1\right)$. Bod $x_0=1$, ve kterém je $f(x_0)=0$, je inflexním bodem funkce $f$, neboť se v něm mění funkce $f$ z konkávní na konvexní.
+
+\textbf{Asymptoty grafu funkce}
+
+Rozlišují se \textit{dva druhy asymptot grafu funkce}:
+
+\vspace{-10pt}
+\color{blue}
+\begin{enumerate}
+    \item[a)] Jestliže se graf funkce $f:y=f(x)$ pro $x \to +\infty$ nebo $x \to -\infty$ neomezeně blíží k přímce $p:y=kx+q$ (a)) platí, že $\lim_{x \to +\infty} \left[f(x)-(kx+q)\right]=0$ nebo $\lim_{x \to -\infty} \left[f(x)-(kx+q)\right]=0$, pak se přímka $p$ nazývá \textbf{asymptota se směrnicí $k$ grafu funkce $f$ v bodě} $+\infty$, resp. $+\infty$.
+
+    \vspace{-5pt}
+    \textit{Speciálně}: Pro $k=0$ je přímka $p:y=q$ \textbf{horizontální asymptota}. Pro $k \neq 0$ je přímka $p:y=kx+q$ \textbf{šikmá asymptota}.
+
+    \vspace{-5pt}
+    \item[b)] Jestliže graf funkce $fy=f(x)$ se pro $x \to a+$ nebo $x \to a-$ neomezeně blíží k přímce $p:x=a$ (b)), tj, platí-li alespoň jedna z rovností $\lim_{x \to a+} f(x)=+\infty$, $\lim_{x \to a+} f(x)=-\infty$, $\lim_{x \to a-} f(x)=+\infty$, $\lim_{x \to a-} f(x)=-\infty$, pak se přímka $p$ nazývá \textbf{asymptota bez směrnice grafu funkce $f$} nebo též \textbf{vertikální asymptota grafu funkce $f$ v bodě $a$}.
+\end{enumerate}
+
+\color{black}
+\begin{tikzpicture}
+
+    % Nastavení prvního grafu (a) - šikmá asymptota
+    \begin{scope}[shift={(0,0)}, scale=0.9]
+        \node at (0,6) [left] {a)};
+        
+        % Nastavení osy
+        \draw[->] (-0.5,0) -- (6.5,0) node[above] {$x$}; % Osa x
+        \draw[->] (0,-0.5) -- (0,6.5) node[right] {$y$}; % Osa y
+        
+        % Vykreslení funkce y = (6 sin(1.3x+6))/(0.6x+2.6)+x
+        \draw[domain=0.2:5.5, smooth, blue, thick] plot (\x, {(6*sin(deg(1.3*\x+6)))/(0.6*\x+2.6)+\x});
+        
+        % Vykreslení šikmé asymptoty y = x
+        \draw[black, thick] (0.5,0.5) -- (5.6,5.6);
+        \node at (4,5) [below left] {$p: \ y=kx+q$};
+    \end{scope}
+
+    % Nastavení druhého grafu (b) - vertikální asymptota
+    \begin{scope}[shift={(7.5,0)}, scale=0.9]
+        \node at (0,6) [left] {b)};
+        
+        % Nastavení osy
+        \draw[->] (-0.5,0) -- (6.5,0) node[above] {$x$}; % Osa x
+        \draw[->] (0,-0.5) -- (0,6.5) node[right] {$y$}; % Osa y
+        
+        % Vykreslení funkce y = - 1 / (x - 3)^3+0.5(x-3)+3
+        \draw[domain=0.5:2.33, smooth, blue, thick] plot (\x, {(-1)/((\x-3)^3) + (1/2)*(\x-3) + 3});
+        \draw[domain=3.7:5, smooth, blue, thick] plot (\x, {(-1)/((\x-3)^3) + (1/2)*(\x-3) + 3});
+        
+        % Vykreslení vertikální asymptoty y = 0.5x+1.5
+        \draw[black, thick] (3,-0.3) -- (3,6) node[midway, right] {$x=a$};
+    \end{scope}
+\end{tikzpicture}
+
+Asymptota se směrnicí grafu funkce se určuje užitím \textit{věty}:
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[] \textit{Věta o rovnici asymptoty se směrnicí grafu funkce}
+
+    \vspace{-5pt}
+    Přímka $py=k+q$ je asymptota se směrnicí $k$ grafu funkce $f:y=f(x)$ v bodě $x=+\infty$ (tj. pro $x \to +\infty$), právě když platí $k=\lim_{x \ to +\infty} \frac{f(x)}{x}$ a $q=\lim_{x \to +\infty} \left[f(x)-kx\right]$.
+
+    \vspace{-5pt}
+    Platí též $k=\lim_{x \to +\infty} f'(x)$, pokud tato limita existuje. Obdobná věta platí i pro $x \to -\infty$.
+\end{enumerate}
+\vspace{-10pt}
+
+Asymptota bez směrnice se určuje vyšetřením příslušných jednostranných limit.
+
+\textbf{Příklad vyšetření asymptot grafu dané funkce}
+
+Určete asymptoty grafu funkce $f:y=\frac{x^3}{(x-1)^2}, \ \mathbf{D}(f)=\mathbb{R} \setminus \{1\}$.
+
+\textit{Řešení}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[a)] $k=\lim_{x \to \pm \infty} \frac{f(x)}{x}=\lim_{x \to \pm \infty} \frac{x^2}{(x-1)^2}=\lim_{x \to \pm \infty} \left(\frac{x}{x-1}\right)^2=1^2=1$,
+
+    \vspace{-10pt}
+    \item[] $q=\lim_{x \to \pm \infty} \left[f(x)-kx\right]=\lim_{x \to \pm \infty}\frac{2x^2-x}{(x-1)^2}=\lim_{x \to \pm \infty} \frac{2-\frac{1}{x}}{1-\frac{2}{x}+\frac{1}{x^2}}=2$, a tedy asymptotou se směrnicí (šikmou asymptotou) je přímka o rovnici $y=x+2$,
+
+    \vspace{-5pt}
+    \item[b)] $\lim_{x \to 1} f(x)=\lim_{x \to 1} \frac{x^3}{(x-1)^2}=\lim_{x \to 1} x^3 \cdot \lim_{x \to 1} \frac{1}{(x-1)^2}=1 \cdot (+\infty)=+\infty$, a tedy vertikální asymptotou je přímka o rovnici $x=1$.
+\end{enumerate}
+
+\textbf{Určování globálních (absolutních) extrémů funkce na intervalu}
+
+\textit{Globální (absolutní) extrémy funkce na uzavřeném intervalu $\left<a;b\right>$}
+
+Pro spojitou funkci $f$ zaručuje jejich existenci Weierstrassova věta. Při praktickém určování globálních extrémů spojité funkce $f$ na uzavřeném intervalu $\left<a;b\right>$ se užívá tohoto \textit{důsledku Weierstrassovy věty}:
+
+Funkce $f$ spojitá v intervalu $\left<a;b\right>$ má na něm globální extrém v bodě $x_0$ buď bodem lokálního extrému, anebo krajním bodem intervalu $\left<a;b\right>$, tj. $x_0=a$ nebo $x_0=b$ (viz obrázky a, b, c).
+
+
+\begin{tikzpicture}
+
+    % První graf
+    \begin{scope}[shift={(0,0)}, scale=0.9]
+         \node at (0,3) [above left] {a)};
+         
+        \draw[->] (-0.5,0) -- (4.5,0) node[below left] {$x$}; % Osa x
+        \draw[->] (0,-0.5) -- (0,3.5) node[right] {$y$};  % Osa y
+        
+        % Vykreslení funkce (6 sin(1.8x-0.6))/(8)+1.7
+        \draw[domain=0.33:3.87, smooth, blue, thick, samples=300] plot (\x, {(6*sin(deg(1.8*\x-0.6)))/(8) +1.7});
+        
+        % Označení bodů a, b a x_0
+        \draw[dashed, black] (0.33,1.7) -- (0.33,0) node[below] {$a$};
+        \draw[dashed, black] (3.87,1.7) -- (3.82,0) node[below] {$b$};
+        \draw[black, thick] (1.21,2.45) -- (1.21,1.45);
+        \draw[black, thick] (1.21,1) -- (1.21,0) node[below] {$x_0=c$};
+        \node at (1.21,1.225) {max$f(x)$};
+        \draw[black, thick] (2.95,0.95) -- (2.95,0.7);
+        \draw[black, thick] (2.95,0.25) -- (2.95,0) node[below] {$x_0=d$};
+        \node at (2.95,0.475) {min$f(x)$};
+    \end{scope}
+
+    % Druhý graf
+    \begin{scope}[shift={(4.75,0)}, scale=0.9]
+         \node at (0,3) [above left] {b)};
+         
+        \draw[->] (-0.5,0) -- (4.5,0) node[below left] {$x$}; % Osa x
+        \draw[->] (0,-0.5) -- (0,3.5) node[right] {$y$};  % Osa y
+        
+        % Funkce - kvadratická funkce
+        \draw[domain=0.5:3.5, smooth, blue, thick] plot (\x, {-(\x^2)/6+3});
+        
+        % Označení bodů a, b a x_0
+        \draw[thick, black] (0.5,2.96) -- (0.5,1.71);
+        \draw[thick, black] (0.5,1.25) -- (0.5,0) node[below] {$a$};
+        \node at (0,1.48) [right] {max$f(x)$};
+        \draw[thick, black] (3.5,0.96) -- (3.5,0.71);
+        \draw[thick, black] (3.5,0.25) -- (3.5,0) node[below] {$b$};
+        \node at (3.5,0.48) {min$f(x)$};
+    \end{scope}
+
+    % Třetí graf
+    \begin{scope}[shift={(9.5,0)}, scale=0.95]
+         \node at (0,3) [above left] {c)};
+         
+        \draw[->] (-0.5,0) -- (4.5,0) node[below left] {$x$}; % Osa x
+        \draw[->] (0,-0.5) -- (0,3.5) node[right] {$y$};  % Osa y
+        
+        % Funkce
+        \draw[domain=0.58:3.75, smooth, blue, thick, samples=300] plot (\x, {(sin(deg(1.5*\x+0.7)))/(1.2) +1.7});
+
+        % Označení bodů a, b a x_0
+        \draw[thick, black] (0.58,2.53) -- (0.58,1.495);
+        \draw[thick, black] (0.58,1.035) -- (0.58,0) node[below] {$a$};
+        \node at (0,1.265) [right] {max$f(x)$};
+        \draw[thick, black] (2.67,0.87) -- (2.67,0.665);
+        \draw[thick, black] (2.67,0.205) -- (2.67,0) node[below] {$x_0=c$};
+        \node at (2.67,0.435) {min$f(x)$};
+        \draw[dashed] (3.75,1.73) -- (3.75,0) node[below] {$b$};
+    \end{scope}
+\end{tikzpicture}
+
+Z tohoto plyne \textit{praktický postup určování globálních extrémů funkce $f$ spojité na $\left<a;b\right>$}:
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item Určíme všechny body $x_k \in \left<a;b\right>$, ve kterých nastávají lokální extrémy, a vypočteme funkční hodnoty $f(x_k)$.
+
+    \vspace{-5pt}
+    \item Vypočteme funkční hodnoty $f(a)$, $f(b)$.
+
+    \vspace{-5pt}
+    \item Určíme nejmenší a největší z vypočtených hodnot $f(x_k)$, $f(a)$, $f(b)$, čímž dostáváme hledané globální minimum a maximum dané spojité funkce $f$ na $\left<a;b\right>$.
+\end{enumerate}
+
+\textit{Globální (absolutní) extrémy funkce na otevřeném intervalu $\left(a;b\right)$}
+
+Funkce $f$ spojitá na otevřeném intervalu $\left(a;b\right)$ nemusí mít na tomto intervalu žádný globální extrém (např. lineární funkce $f:y=2x+1$ nemá globální extrémy na žádném otevřeném intervalu $\left(a;b\right)$). Pokud ho má, je to minimální, resp. maximální hodnota z lokálních extrémů funkce $f$ na $\left(a;b\right)$.
+
+\textbf{Příklady určování globálních extrémů funkce na intervalu}
+
+\vspace{-6pt}
+\begin{enumerate}
+    \item[a)] $f_1:y=x^2=6+8$ na intervalu $\left<-4;4\right>$, $y'=2x-6$, $y''=2$; $f'_{1}(x)=2x-6=0$ pro $x_0=3$; v tomto bodě nabývá funkce $f_1$ lokálního minima, neboť $f''_{1}(x_0)=2>0$. Vypočteme hodnotu $f_1(3)=-1$. V krajních bodech intervalu $\left<-4;4\right>$ nabývá funkce $f_1$ hodnot $f_1(-4)=48$, $f_1(4)=0$. Má tedy na tomto intervalu globální minimum $\min_{x \in \left<-4;4\right>} f_1(x)=f_1(3)=-1$ a globální maximum $\max_{x \in \left<-4;4\right>} f_1(x)=f_1(-4)=48$.
+
+    \vspace{-5pt}
+    \item[b)] $f_2:y=2x^3-3x^2+5$ na intervalu $\left(0;2\right)$, $y'=6x^2-6x=6x(x-1)$, $y''=12x-6=6(2x-1)$; $f'_2(x)=0$ pro $x_0=1 \in \left(0;2\right)$ a $x_1=0 \notin \left(0;2\right)$, v bodě $x_0$ je $f''_{2}(1)=6>0$, takže v něm nastává lokální a zároveň globální minimum $\min_{x \in \left(0;2\right)} f_2(x)=f_2(1)=2-3+5=4$. Globálního maxima funkce $f_2$ na otevřeném intervalu $\left(0;2\right)$ nenabývá.
+\end{enumerate}
+
+\textbf{L'Hospitalovo pravidlo pro výpočet limit funkcí}
+
+K aplikaci diferenciálního počtu patří metoda výpočtu limit pomocí derivací. Je založena na následující \textit{větě}:
+
+\textit{Věta o l'Hospitalově pravidle}
+
+Nechť pro dané funkce $f, g$ a daný bod $a \in \mathbb{R}$, resp. $a=+\infty$ nebo $a=-\infty$ platí
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[a)] buď $\lim_{a \to n}f(x)=\lim_{x \to a}g(x)=0$, anebo $\lim_{x \to a} \left|g(x)\right|=+\infty$ (tj. $\lim_{x \to a}g(x)=+\infty$, resp. $\lim_{x \to a}g(x)=-\infty$),
+
+    \vspace{-5pt}
+    \item[b)] existuje limita $\lim_{x \to a}\frac{f'(x)}{g'(x)}$ (vlastní, anebo nevlastní). 
+\end{enumerate}
+\vspace{-10pt}
+
+Pak existuje limita $\lim_{x \to a} \frac{f(x)}{g(x)}$ a platí $\lim_{x \to a} \frac{f(x)}{g(x)}=\lim_{x \to a}\frac{f'(x)}{g'(x)}$
+
+Obdobná věta platí i pro limity jednostranné.
+
+Poznámky:
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item Z neexistence limity $\lim_{x \to a} \frac{f'(x)}{g'(x)}$ ovšem nevyplývá neexistence limity $\lim_{x \to a} \frac{f(x)}{g(x)}$. Pouze ji nelze v tomto případě vypočítat podle l'Hopspitalova pravidla.
+
+    \vspace{-5pt}
+    \item L'Hospitalova pravidla se užívá pro výpočet limity $\lim_{x \to a} \frac{f(x)}{g(x)}$, u které je $\lim_{x \to a}f(x)=0$ a $\lim_{x \to a}$ (říkáme, že je to \textit{limita typu} "$\frac{0}{0}$"), resp. je $\lim_{x \to a}f(x)=\pm \infty$ a $\lim_{x \to a}g(x)=\pm \infty$ (pak říkáme, že to je \textit{limita typu "$\frac{\infty}{\infty}$"}). Přitom se může stát, že také limita $\lim_{x \to a} \frac{f'(x)}{g'(x)}$ je téhož typu. V tomto případě zkusíme použít l'Hospitalovo pravidlo znovu. Potom platí, že $\lim_{x \to a} \frac{f'(x)}{g'(x)}=\lim_{x \to a} \frac{f''(x)}{g''(x)}$, pokud existuje limita na pravé straně této rovnosti. Tímto způsobem lze případně postupovat opakovaně.
+\end{enumerate}
+\vspace{-6pt}
+
+\textbf{Příklady užití l'Hospitalova pravidla}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[a)] $\lim_{x \to a}\frac{\sin{(x-a)}}{x-a}, \ a  \in \mathbb{R}$. Jsou splněny předpoklady věty o l'Hospitalově pravidle (limita typu "$\frac{0}{0}$"), a tedy: $\lim_{x \to a}\frac{\sin{(x-a)}}{x-a}=\lim_{x \to a}\frac{(\sin{(x-a}))'}{(x-a)'}=\lim_{x \to a}\frac{\cos{(x-a)}}{1}=\frac{\cos{0}}{1}=\frac{1}{1}=1$.
+
+    \vspace{-5pt}
+    \item[b)] $\lim_{x \to 0}\frac{\sin{3x}}{\sin{5x}}$. Analogicky dostáváme (limita typu "$\frac{0}{0}$"): $\lim_{x \to 0}\frac{\sin{3x}}{\sin{5x}}=\lim_{x \to 0}\frac{(\sin{3x})'}{(\sin{5x})'}=\lim_{x \to 0}\frac{3\cos{3x}}{5\cos{5x}}=\frac{3}{5}\lim_{x \to 0}\frac{\cos{3x}}{\cos{5x}}=\frac{3}{5}\cdot\frac{1}{1}=\frac{3}{5}$.
+
+    \vspace{-5pt}
+    \item[c)] $\lim_{x \to 0+}x^2 \ln{x}$ Daná jednostranná limita je typu "$0 \cdot \infty$" ($\lim_{x \to 0+}x^2=0$ a $\lim_{x \to 0+}\ln{x}=-\infty$). Lze ji však převést na limitu typu "$\frac{\infty}{\infty}$", kterou lze vypočítat užitím l'Hospitalova pravidla takto: $\lim_{x \to 0+}x^2 \ln{x}=\lim_{x \to 0+}\frac{\ln{x}}{\frac{1}{x^2}}=\lim_{x \to 0+}\frac{(\ln{x})'}{\left(\frac{1}{x^2}\right)'}=\lim_{x \to 0+}\frac{\frac{1}{x}}{-\frac{2}{x^3}}=-\frac{1}{2}$ $\lim_{x \to 0+}x^2=0$.
+
+    \vspace{-5pt}
+    \item[d)] $\lim_{x\to 0}\frac{1-\cos{3x}}{2x^2}$. Danou limitu typu "$\frac{0}{0}$" vypočteme dvojím užití l'Hospitalova pravidla: $\lim_{x\to 0}\frac{1-\cos{3x}}{2x^2}=\lim_{x\to 0}\frac{(1-\cos{3x})'}{(2x^2)'}=\lim_{x\to 0}\frac{3\sin{3x}}{4x}=\lim_{x\to 0}\frac{(3\sin{3x})'}{(4x)'}=\lim_{x\to 0}\frac{9\cos{3x}}{4}=\frac{9}{4}$.
+
+    \vspace{-5pt}
+    \item[e)] $\lim_{x \to +\infty}=\frac{e^x}{x^2}$. Znovu opakujeme dvojité užití l'Hospitalova pravidla (limita typu "$\frac{\infty}{\infty}$"): $\lim_{x \to +\infty}=\frac{e^x}{x^2}=\lim_{x \to +\infty}=\frac{(e^x)'}{(x^2)'}=\lim_{x \to +\infty}=\frac{e^x}{2x}=\lim_{x \to +\infty}=\frac{(e^x)'}{(2x)'}=\lim_{x \to +\infty}=\frac{e^x}{2}=+\infty$.
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

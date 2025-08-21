@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice - Úloha 3.5
+
+Steinitzova věta o výměně říká:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Počet lineárně nezávislých vektorů $m$ v prostoru $P$ je nejvýše roven počtu generátorů $n: \ m\leq n$.
+    \vspace{-8pt}
+    \item Existují indexy $k_1,...,k{m-n}$ takové, že množina $\{u_1,...,u_m,v_{k_1},...,v_{k_{n-m}}\}$ generuje prostor $P$.
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Důkaz}
+
+Předpoklady
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item $\{u_1,...,u_m\}$ je lineárně nezávislá množina vektorů z prostoru $P$.
+    \vspace{-8pt}
+    \item $\{v_1,...,v_n\}$ je množina generátorů prostoru $P$, tj. span$(v_1,...,v_n)=P$.
+    \vspace{-8pt}
+\end{itemize}
+
+Dokázání, že $m\leq n$
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Protože $\{u_1,...,u_m\}$ je množina lineárně nezávislých vektorů, žádný z vektorů $u_1,...,u_m$, nelze vyjádřit jako lineární kombinaci ostatních vektorů v této množině.
+    \vspace{-8pt}
+    \item Pokud by $m>n$, znamenalo by to, že máme více lineárně nezávislých vektorů než generátorů, což je v rozporu s tím, že $\{v_1,...,v_n\}$ generují celý prostor $P$. Proto musí platit $m\leq n$.
+    \vspace{-8pt}
+\end{itemize}
+
+Konstrukce generátorů $\{u_1,...,u_m,v_{k_1},...,v_{k_{n-m}}\}$
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Postupně nahrazujeme vektory $\{v_1,...,v_n\}$ vektory $\{u_1,...,u_m\}$, dokud nezískáme generátory prostoru $P$.
+    \vspace{-8pt}
+    \item Použijeme Lemma o výměně: Každý vektor $u_i$ lze vložit do množiny generátorů $\{v_1,...,v_n\}$ tím, že nahradíme jeden vektor $v_k$, který je lineárně závislý na ostatních generátorech.
+    \vspace{-8pt}
+    \item Protože $u_1\in P$, lze jej vyjádřit jako lineární kombinaci generátorů:
+    \vspace{-8pt}
+\end{itemize}
+
+\vspace{-20pt}
+\begin{align*}
+    u=c_1v_1+c_2v_2+...+c_nv_n.
+\end{align*}
+\vspace{-15pt}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Najdeme jeden vektor $v_k$ s $c_k\neq0$, který je lineárně závislý na ostatních vektorech.
+    \vspace{-8pt}
+    \item Nahradíme $v_k$ v množině $\{v_1,...,v_n\}$ vektorem $u_1$.
+    \vspace{-8pt}
+    \item Pokračujeme stejným způsobem s vektorem $u_2$: Po vložení $u_1$ nahradíme jeden zbylý generátor $v_k$ v množině $\{v_1,...,v_n\}$. Postupně nahradíme všechny vektory $u_1,...,u_m$.
+    \vspace{-8pt}
+    \item Po $m$ krocích výsledná množina $\{u_1,...,u_m,v_{k_1},...,v_{k_{n-m}}\}$ generuje prostor $P$, protože: Množina $\{v_1,...,v_n\}$ generuje prostor $P$; Nahrazené vektory $v_k$ byly lineárně závislé na zbylých generátorech.
+    \vspace{-8pt}
+\end{itemize}
+
+
+\end{document}

@@ -1,0 +1,289 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+
+\begin{document}
+
+\section*{05. Mechanika tuhého tělesa}
+
+\subsection*{Pojem tuhé těleso}
+
+Tuhé těleso je těleso pevného skupenství, u nějž nelze zanedbat rozměry (do této doby jsme mluvili o hmotném bodu – rozměry jsme zanedbávali), protože koná také rotační pohyby. Zároveň ale nedochází k deformacím – nemění se tedy tvar a velikost.
+
+\subsection*{Pohyby tuhého tělesa}
+
+Rozdělujeme na \textbf{translační} (posuvný) – všechny body tělesa konají stejnou trajektorii, v podstatě je tedy převoditelný na pohyb hmotného bodu, umístěného v těžišti tělesa. A pohyb \textbf{rotační} (otáčivý) – všechny body tělesa opisují kružnici se středem v ose rotace. Pohyb může být i kombinovaný – např. valení (těleso se otáčí, ale zároveň pohybuje i vpřed, komu to není jasné, udělá si fixou dvě tečky na váleček, jednu na vnějším okraji podstavy a druhou ve středu podstavy a zkoumá, jak se tečky pohybují při valení válečku).
+
+\subsection*{Moment síly}
+
+Otáčivé účinky síly popisuje veličina moment síly. Jedná se o vektorovou veličinu (směr je kolmý na rovinu, v níž otáčení probíhá), značka je $M$ a jednotka $N\cdot m$ (newtonmetr). Moment síly se spočítá jako vektorový součin (značí se křížkem) síly a jejího ramene (vzdálenosti působiště od osy otáčení), tedy
+
+\[M=F\times r\]
+
+Pokud chceme vypočítat velikost momentu síly, pak je součástí součinu sin úhlu, který svírá síla s ramenem síly, tj.
+
+\[M=F\cdot r\cdot\sin{\alpha}\]
+
+\begin{center}
+    \includegraphics[scale=0.6]{foto/moment_sily.png}
+\end{center}
+
+\subsection*{Momentová věta}
+
+Otáčivý účinek sil působících na tuhé těleso otáčivé kolem nehybné osy se ruší, jestliže vektorový součet momentů všech sil vzhledem k ose otáčení je nulový vektor, tj.
+
+\[\overrightarrow{M_1}+ \overrightarrow{M_2}+...+ \overrightarrow{M_n}=\overrightarrow{o}\]
+
+Praktické použití ukazuje třeba \textbf{rovnováha na páce}. Na obrázku máme situaci, že na levé straně páky jsou zavěšena tělesa o hmotnosti 2 ve vzdálenosti 8, hmotnosti 3 ve vzdálenosti 6 a hmotnosti 2 ve vzdálenosti 3. Naopak na pravé straně hmotnost 10 ve vzdálenosti 4. Celkový moment síly na levé straně je součtem dílčích momentů, tedy $2g\cdot8+3g\cdot6+2g\cdot3=40g$, na pravé straně pak jde o jeden moment $10g\cdot4=40g$. (Hodnota $g$ je tíhové zrychlení, neboť síla $F$ je zde tíhovou silou, tedy $m\cdot g$.) Obě hodnoty se rovnají, proto celkový moment je nulový (moment levé a moment pravé strany jsou vektory v protisměru, neboť způsobují otáčení opačnými směry). Tím je páka v rovnováze (tedy "otáčivý účinek sil se ruší“, jak říká momentová věta).
+
+\textit{Záměrně při výpočtu nebyly uvažovány jednotky, zjevně u školního modelu páky totiž nepůjde o kilogramy (resp. newtony) a metry, ale na jednotkách v tomto případě nezáleží, pokud jsou všechny stejné.}
+
+\begin{center}
+    \includegraphics[scale=0.5]{foto/vahy.png}
+\end{center}
+
+Na principu momentové věty pak funguje i \textbf{pevná a volná kladka}. Pevná kladka nemění velikost působící síly, jen její směr (místo nahoru tahám dolů, což je jednodušší). Volná kladka pak umožňuje snížit potřebnou sílu na polovinu (síla $F_2$ se rozloží na 2 stejně velké síly, jednou působí lano vlevo a druhou tahám $F_1$ vpravo). Pro vytažení však je nutno působit po dvojnásobné dráze. Kombinace kladek se nazývá \textbf{kladkostroj}. Čím více volných kladek, tím menší je potřebná síla, ale tím delší je také potřebná dráha. Platí totiž, že celková práce, tedy součin síly a dráhy $W=F\cdot s$, se nemění.
+
+\begin{center}
+    \includegraphics[scale=0.45]{foto/kladka.png}
+\end{center}
+
+\subsection*{Skládání sil}
+
+Znamená nahrazení dvou či více sil jednou výslednicí, která bude mít stejné posuvné i otáčivé účinky.
+
+\textbf{a) stejného směru}
+
+Velikost výslednice je součtem velikosti dílčích sil. $F=F_1+F_2$ Poloha výslednice je dána tak, aby v daném místě byl moment síly $F_1$ roven momentu síly $F_2$ (s opačným znaménkem). Pak se totiž momenty odečtou a celkový moment bude nulový (což by pro sílu $F$ v jejím působišti být měl – v působišti je rameno rovno nule, když je rameno vzdálenost působiště od osy otáčení).
+
+\[F_1\cdot d_1=F_2\cdot d_2\]
+
+\begin{center}
+    \includegraphics[scale=0.4]{foto/paka.png}
+\end{center}
+
+Pakliže známe vzdálenost působišť obou původních sil (tedy vzdálenost $|AB|=l$) a hledáme polohu bodu O např. jako vzdálenost $|AO|=x$, lze psát:
+
+\vspace{-20pt}
+\begin{align*}
+    F_1\cdot x&=F_2\cdot\left(l-x\right) \\
+    F_1\cdot x&=F_2\cdot l-F_2\cdot x \\
+    F_1\cdot x+F_2\cdot x&=F_2\cdot l \\
+    x&=\frac{F_2\cdot l}{F_1+F_2}
+\end{align*}
+\vspace{-15pt}
+
+Grafické řešení (vlevo): Sílu $F_1$ přenesu do bodu $B$ ($F_1'$). Sílu $F_2$ přenesu do bodu $A$ a otočím ji ($F_2'$). Koncové body nových sil spojím a kde protnou vodorovnou spojnici $AB$, je hledané působiště $O$.
+
+\begin{center}
+    \includegraphics[scale=0.4]{foto/paka2.png}
+\end{center}
+
+\textbf{b) opačného směru}
+
+Velikost výslednice je rozdílem velikosti dílčích sil. $F=F_1-F_2$ (pokud je tedy $F_1>F_2$). Poloha výslednice je opět dána tak, aby v daném místě byl moment síly $F_1$ roven momentu síly $F_2$ (s opačným znaménkem).
+
+\[F_1\cdot d_1=F_2\cdot d_2\]
+
+\begin{center}
+    \includegraphics[scale=0.4]{foto/paka3.png}
+\end{center}
+
+Pakliže známe vzdálenost působišť obou původních sil (tedy vzdálenost $|AB|=l$) a hledáme polohu bodu O např. jako vzdálenost $|AO|=x$, lze psát:
+
+\[x=\frac{F_2\cdot l}{F_1-F_2}\]
+
+Grafické řešení (vpravo): Sílu $F_1$ přenesu do bodu $B$ a otočím ji ($F_1'$). Sílu $F_2$ přenesu do bodu $A$ ($F_2'$). Koncové body nových sil spojím a kde protnou vodorovnou přímku $AB$, je hledané působiště $O$. (Pozor, bod $O$ leží mimo úsečku $AB$.)
+
+\begin{center}
+    \includegraphics[scale=0.4]{foto/paka2.png}
+\end{center}
+
+\textbf{c) různoběžné síly}
+
+Síly, které budeme skládat, přesuneme po vektorových přímkách do společného působiště $C$. Poté doplníme na rovnoběžník a máme výslednou sílu $F$. Výslednou sílu $F$ většinou potom posuneme po vektorové přímce do bodu $D$, který leží na spojnici bodů $A$ a $B$. Podobným způsobem postupujeme při skládání více různoběžných sil. Výsledná síla musí mít stejné otáčivé účinky jako skládané síly. Celkový moment síly musí být stejný jako součet momentů skládaných sil.
+
+\begin{center}
+    \includegraphics[scale=0.4]{foto/skladani_sil.png}
+\end{center}
+
+\subsection*{Moment dvojice sil}
+
+Dvě rovnoběžné síly o stejné velikosti, ale opačných směrech, nelze nahradit jednou silou. Jejich výslednice je totiž nulová, ale síly mají přesto otáčivý účinek (jejich momenty se sčítají). V tomto případě mluvíme o momentu dvojice sil. Ten je roven součinu $F\cdot d$. Příkladem je třeba pohyb volantem obouruč.
+
+\subsection*{Rozklad sil}
+
+Je to rozdělení jedné síly na dvě či více dílčích sil se stejným účinkem. Tedy vlastně opačný proces, než je skládání sil.
+
+\textbf{a) na rovnoběžné složky}
+
+Používá se např. tehdy, je-li nějaké těleso podepřeno v několika místech a vy chcete zjistit jejich zatížení. Pro tyto složky musí platit momentová věta, tedy celkový součet momentů složek vůči působišti původní síly musí být nulový. Známe-li tedy vzdálenosti sil $F_1$ a $F_2$ od těžiště, popořadě $d_1$ a $d_2$, bude platit $F=F_1+F_2$ a  $F_1\cdot d_1=F_2\cdot d_2$
+
+\begin{center}
+    \includegraphics[scale=0.4]{foto/paka.png}
+\end{center}
+
+\textbf{b) na kolmé složky}
+
+Používá se často v případě, že účinky sil v jednotlivých osách jsou výrazně odlišné (např. jedna ze složek je kompenzována tíhovou silou a druhá způsobuje pohyb na nakloněné rovině apod.). Platí pak v souladu s obrázkem, že je-li $\alpha$ úhel mezi silou $F$ a osou $x$, je $x$-ová složka této síly $F_1$ přilehlou odvěsnou pravoúhlého trojúhelníka (tvořeného $F$, $F_1$ a $F_2$), tedy platí $F_1=F\cdot\cos{\alpha}$, a $y$-ová složka síly $F_2$ protilehlou odvěsnou, tedy $F_2=F\cdot\sin{\alpha}$
+
+\begin{center}
+    \includegraphics[scale=0.4]{foto/kolme_slozky.png}
+\end{center}
+
+\textbf{c) na obecné (nekolmé) složky}
+
+Graficky je řešitelný opačným procesem, než skládání sil, tedy posunutím sil po vektorech do společného působiště a dokreslením rovnoběžníku, kde výsledná síla $F$ je úhlopříčkou a síly $F_1$ a $F_2$ jsou tvořeny stranami rovnoběžníku. Početně je pak nutno používat cosinovou větu, což zde řešit nebudeme.
+
+\subsection*{Těžiště}
+
+Těžiště je místem působení gravitační (na Zemi tíhové) síly. Kromě extrémních příkladů, kdy se těleso přibližuje černé díře a na jeho spodní okraj tak působí mnohem větší gravitace než na horní okraj (což může vést k deformaci tělesa a jeho roztrhání), je toto místo zároveň i hmotným středem tělesa. U homogenních pravidelných těles není problém jej určit, u trojúhelníka je to průsečík těžnic. U těles nepravidelných nebo nehomogenních (skládajících se ze dvou či více materiálů rozdílné hustoty, např. kladivo) je jeho určení obtížnější. \textbf{Experimentálně} lze těžiště určit jako místo, v němž když těleso podepřeme, tak nespadne. To lze zjistit např. jako průsečík \textbf{těžnic} – úseček, které na tělese vytkne olovnice, pokud jej zavěsíme v různých místech (viz obrázek nahoře).
+
+\begin{center}
+    \includegraphics[scale=0.4]{foto/teziste1.png}
+\end{center}
+
+\textbf{Početně} jej lze určit tak, že si těleso rozdělíte na pravidelné homogenní části, a z jejich poloh dílčích těžišť (respektive souřadnic těchto poloh) určíte \textbf{vážený průměr}, což je znázorněno pro těleso v podobě nepravidelné činky na obrázku vpravo. Poloha $x$-ové souřadnice těžišť je pro 1. část $x_1$, pro 2. část $x_2$, pro 3. část $x_3$. V jednotlivých částech působí dílčí tíhové síly $F_{G1}$, $F_{G2}$, $F_{G3}$. Celková tíhová síla je $F_G=F_{G1}+F_{G2}+F_{G3}$ a působí ve vzdálenosti $x_T$. Pro $x_T$ lze psát:
+
+\[x_T=\frac{x_1\cdot F_{G1}+x_2\cdot F_{G2}+x_3\cdot F_{G3}}{F_{G1}+F_{G2}+F_{G3}}=\frac{x_1\cdot m_1+x_2\cdot m_2+x_3\cdot m_3}{m_1+m_2+m_3}\]
+
+Pravý zlomek vychází z toho, že v homogenním gravitačním poli je gravitační (tíhová) síla přímo úměrná hmotnostem. Pokud by se těleso skládalo z jiného počtu než tří pravidelných těles, je situace obdobná, jen je potřeba použít v jmenovateli i čitateli více sčítanců (podobně jako když si počítáte vážený průměr z 2, 3, 4 či jiného počtu známek). Ještě jedno upozornění ke vzorci. Souřadnice $x_1$ je v daném případě poloměr levé koule. Souřadnice $x_2$ je ale rovna nejen polovině délky tyče, ale ještě plus průměr (průměr, ne poloměr!) levé koule. A nakonec souřadnice $x_3$ je poloměr pravé koule + délky tyče + průměr levé koule. V tomhle se hodně chybuje.
+
+\begin{center}
+    \includegraphics[scale=0.4]{foto/teziste2.png}
+\end{center}
+
+\subsection*{Rovnováha tělesa}
+
+Těleso zůstane v rovnováze, nachází-li se těžiště nad jeho spojnicí s podložkou. Pokud se vychýlí mimo tuto spojnici, spadne a zaujme novou pozici. Podle toho, jak velká síla (případně energie) je potřeba k tomuto vychýlení a jak vypadá nová rovnovážná pozice, se rozlišují tři základní typy rovnováhy.
+
+\begin{enumerate}
+    \item \textbf{1) Stabilní (stálá)} - Těleso se po malém vychýlení vrací zpět do původní polohy. Případná nová rovnovážná poloha má těžiště výše, než je původní poloha.
+    \item \textbf{2) Labilní (vratká)} - Těleso se již malým vychýlením trvale odchyluje od původní polohy. Nová rovnovážná poloha má těžiště níže, než je původní poloha.
+    \item \textbf{3) Indiferentní (volná)} - Těleso se malým vychýlením sice odchyluje od původní polohy, ale nová rovnovážná poloha má těžiště stejně vysoko jako původní poloha. Odpovídá to valivému pohybu (válec, koule), při němž se výška těžiště nemění.
+\end{enumerate}
+
+Rovnovážné polohy jsou znázorněny i na horním obrázku v příkladě kuličky – tedy a = stabilní, b = labilní, c = indiferentní. Na spodním obrázku je pak rovnováha u zavěšeného tělesa – zavěšení nad těžištěm odpovídá stabilní rovnováze, pod těžištěm labilní a v místě těžiště indiferentní.
+
+\begin{center}
+    \includegraphics[scale=0.45]{foto/teziste3.png}
+\end{center}
+
+Práce nutná k překlopení tělesa do nové rovnovážné polohy se označuje jako \textbf{míra stability tělesa} a odpovídá $W=\Delta E_p=m\cdot g\cdot \Delta h_T$, kde $\Delta h_T$ je rozdíl ve výšce těžiště mezi původní a hraniční polohou, viz obrázek (zde je uvedený rozdíl $\Delta h_T=r-h$).
+
+\begin{center}
+    \includegraphics[scale=0.6]{foto/stabilita.png}
+\end{center}
+
+\subsection*{Moment setrvačnosti}
+
+Moment setrvačnosti je jakýsi rotační ekvivalent hmotnosti. Zatímco hmotnost vyjadřuje prostě jednoduše, kolik dané těleso váží, bez ohledu na jeho tvar, moment setrvačnosti zohledňuje i rozložení hmoty v tělese. Popisuje tak, jak je těžké rotující těleso danou silou urychlit či zastavit (podobně jako hmotnost totéž popisuje u pohybu posuvného).
+
+\textbf{Moment setrvačnosti hmotného bodu} $J_i$ se tedy vypočítá jako součin jeho hmotnosti $m_i$ a druhé mocniny vzdá\-lenosti od osy rotace $r_i$, tedy $J_i=m_i\cdot r_i^2$.
+
+Odtud plyne i jednotka momentu setrvačnosti – $kg\cdot m^2$.
+
+\textbf{Moment setrvačnosti soustavy $n$ hmotných bodů} je roven součtu momentů setrvačnosti jednotlivých hmotných bodů, tedy: $J=\sum_{i=1}^{n}\left(m_i\cdot r_i^2\right)$
+
+Jedná se o sumu od 1 do $n$, tedy součet $n$ hodnot součinů pro každý z hmotných bodů.
+
+\textbf{Moment setrvačnosti prstence o poloměru $r$} je nejjednodušší případ tělesa. Všechny body jsou vzdáleny stejnou vzdálenost od osy prstence, takže $r_i=r$ a lze s ním pracovat jako s konstantou a sečíst jen dílčí hmotnosti mi na celkovou hmotnost $m$. Tedy platí $J=m\cdot r^2$ . Stejný vzorec platí i pro dutý válec (tedy pouze plášť válce).
+
+\textbf{Moment setrvačnosti válce o poloměru $r$} už takhle jednoduše odvodit nejde. Lze postupovat úvahou, že ne všechny body jsou vzdáleny $r$, některé jsou výrazně blíže, proto výsledný moment setrvačnosti musí být menší. Kolikrát, už je věc vyšší matematiky (konkrétně integrování), nicméně my budeme raději věřit, že to bude přesně polovina, tedy $J=\frac{1}{2}\cdot m\cdot r^2$.
+
+\textbf{Moment setrvačnosti koule o poloměru $r$} je obdobně ještě menší (koule má více bodů s menší vzdáleností než válec), tedy opět budeme věřit $J=\frac{2}{5}\cdot m\cdot r^2$.
+
+\textbf{Moment setrvačnosti kuželu o poloměru $r$} je $J=\frac{3}{10}\cdot m\cdot r^2$.
+
+\textbf{Moment setrvačnosti tyče o délce $a$}, která je ve vodorovné rovině a rotuje kolem svislé osy, je roven $J=\frac{1}{12}\cdot m\cdot a^2$.
+
+Všechny tyto vzorce platí v případě, že těleso rotuje kolem své vlastní osy $o$. Pokud rotuje kolem jiné (ovšem rovnoběžné) osy $o'$, která je vzdálena $d$ od původní osy, platí podle tzv. Steinerovy věty, že moment setrvačnosti $J=J_0+m\cdot d^2$ ($J$ je posunutý moment setrvačnosti dle osy $o'$, $J_0$ je původní dle osy $o$).
+
+\subsection*{Moment hybnosti}
+
+Moment hybnosti je rotační ekvivalent hybnosti. Značka je $L$, jednotka $kg\cdot m^2\cdot s^{-1}$ (důvod viz definice). Jestliže pro hybnost platí, že je rovna součinu hmotnosti a rychlosti $p=m\cdot v$, pak pro moment hybnosti obdobně platí, že je roven součinu momentu setrvačnosti a úhlové rychlosti, tedy $L=J\cdot\omega$. 
+
+Obdobně jestliže síla je časová změna hybnosti (pro posuvný pohyb), pak moment síly je časová změna momentu hybnosti (pro rotační pohyb).
+
+\[F=\frac{\Delta p}{\Delta t}\ \ M=\frac{\Delta L}{\Delta t}\]
+
+Podobně jako pro posuvný pohyb platí zákon zachování hybnosti, že hybnost v mechanicky izolované soustavě (nulová síla) se nemění, platí pro rotační pohyb \textbf{zákon zachování momentu hybnosti}, tedy že moment hybnosti v mechanicky izolované soustavě (nulový moment síly) se nemění.
+
+Praktický dopad – pokud krasobruslařka při piruetě připaží ruce, klesne její moment setrvačnosti (což je součin hmotnosti a vzdálenosti na druhou), a proto se zvýší úhlová rychlost, pokud je rozpaží, moment setrvačnosti vzroste a tím se úhlová rychlost sníží. (Podívejte se pořádně na vztahy pro moment hybnosti a moment setrvačnosti a snad to z toho pochopíte.)
+
+\subsection*{Kinetická energie rotujícího tělesa}
+
+Pro běžnou kinetickou energii posuvného pohybu znáte vzorec $E_{kp}=\frac{1}{2}\cdot m\cdot v^2$ Pokud použijeme ekvivalentní veličiny – moment setrvačnosti $J$ místo hmotnosti a úhlovou rychlost $\omega$ místo běžné posuvné rychlosti, můžeme pro kinetickou energii rotačního pohybu psát:
+
+\[E_{kp}=\frac{1}{2}\cdot J\cdot v^2\]
+
+\subsection*{Celková kinetická energie}
+
+Pokud těleso rotuje a zároveň se pohybuje posuvně, je jeho celková kinetická energie rovna součtu té posuvné a rotační, tedy:
+
+\[E_k=E_{kp}+E_{kr}=\frac{1}{2}\cdot m\cdot v^2+\frac{1}{2} J\cdot\omega^2\]
+
+Při \textbf{valení} navíc platí, že úhlová rychlost valení je rovna podílu obvodové rychlosti (která vystupuje v prvním sčítanci pro posuvnou složku energie) a poloměru (který pak vystupuje v momentu setrvačnosti) $\omega=\frac{v}{r}$. Tedy např. pro válec ($J=\frac{1}{2}\cdot m\cdot r^2$) lze psát:
+
+\[E_k=E_{kp}+E_{kr}=\frac{1}{2}\cdot m\cdot v^2+\frac{1}{2}\cdot J\cdot\omega^2=\frac{1}{2}\cdot m\cdot v^2+\frac{1}{2}\cdot\frac{1}{2}\cdot m\cdot r^2\cdot \left(\frac{v}{r}\right)^2\]
+
+$r^2$ lze zkrátit a platí tak: $E_k=\frac{1}{2}\cdot m\cdot v^2+\frac{1}{4}\cdot m\cdot v^2=\frac{3}{4}\cdot m\cdot v^2$
+
+Kinetická energie valícího se válce je tak rovna $\frac{3}{4}\cdot m\cdot v^2$ a nikoliv jen $\frac{1}{2}\cdot m\cdot v^2$. Rotační složka představuje polovinu posuvné. Pozor, pro dutý válec nebo pro kouli to bude zase jinak, protože je jiný vzorec pro moment setrvačnosti.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

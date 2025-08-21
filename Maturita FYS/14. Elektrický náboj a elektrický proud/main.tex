@@ -1,0 +1,452 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+
+\begin{document}
+
+\section*{14. Elektrický náboj a elektrický proud}
+
+\section*{Elektrostatika}
+
+Nauka o elektrickém poli (nepohybujícím se náboji)
+
+\subsection*{Elektrický náboj}
+
+Jedná se o vlastnost tělesa. Značka je $Q$ a jednotka $C$ (Coulomb). Je dán převahou počtu protonů nad elektrony (kladný elektrický náboj), nebo naopak převahou počtu elektronů nad protony (záporný elektrický náboj). Pokud má atom stejný počet protonů jako elektronů, označujeme ho jako elektroneutrální. Pokud je jeho náboj záporný (má více elektronů), mluvíme o aniontu. Pokud je jeho náboj kladný (má méně elektronů), mluvíme o kationtu.
+
+\subsection*{Elementární náboj}
+
+Náboj protonu i elektronu je nejmenší nedělitelnou hodnotou náboje, nazývá se elementární náboj $e$ a má hodnotu $e=1.602\cdot10^{-19}\ C$. Náboj libovolného tělesa musí být celočíselným násobkem elementárního náboje.
+
+\subsection*{Elektrická síla}
+
+Je síla působící mezi dvěma nabitými tělesy. Na tělesa bez náboje elektrická síla nepůsobí (na rozdíl od gravitační). Navíc velikost této síly závisí i na prostředí (to popisuje charakteristika prostřední zvaná relativní permitivita), může být přitažlivá i odpudivá.
+
+\subsection*{Elektrické pole}
+
+Je to oblast působení dané síly. Rozlišujeme dva základní typy polí.
+
+a) \textbf{Homogenní pole} – jeho intenzita je ve všech místech stejná, její vektory jsou rovnoběžné (př. mezi deskami kondenzátoru, uvnitř cívky)
+
+b) \textbf{Radiální pole} (též centrální) – intenzita směřuje vždy do středu a klesá s druhou mocninou vzdálenosti (běžné u všech bodových nábojů)
+
+\textbf{Intenzita pole $K_e$} (někdy se též značí $E$, ale tato značka pak může způsobit zmatení se značkou pro potenciální energii) – dána nábojem centrálního tělesa a vzdáleností od jeho středu, jednotka $N\cdot C^{-1}$ nebo $V\cdot m^{-1}$, $K_e=\frac{F_e}{q}$
+
+\textbf{Potenciální energie $E_p$} – práce $W$ na přesunutí tělesa v daném poli (obdoba potenciální energie v gravitačním poli)
+
+\textbf{Potenciál $\Phi$} [fí] – potenciální energie "jednotkového" tělesa (vztah k potenciální energii stejný, jako vztah intenzity pole k síle, tedy $\Phi=\frac{W}{q}$). Jednotka u gravitačního pole $J\cdot kg^{-1}$, u elektrického V (rozdíl potenciálů ve dvou místech je napětí $U=\Delta\Phi$).
+
+Ve vztazích obecně používáme 2 způsoby \textbf{značení nábojů}:
+
+a) $Q_1$ a $Q_2$, jde-li o sílu mezi dvěma srovnatelnými náboji
+
+b)	 $q$ a $Q$, jde-li o centrální (radiální) pole, kdy centrální náboj generující pole $Q$ je výrazně větší než druhý malý náboj $q$ (srovnej např. zeměkoule jako zdroj radiálního gravitačního pole s hmotností $M$ a běžné těleso na jejím povrchu s hmotností $m$, platí $m<<M$)
+
+\subsection*{Vztahy pro homogenní pole}
+
+Intenzita je konstantní $K_e=konst$ 
+
+\[F_e=q\cdot K_e\]
+
+$W=E_p=F_e\cdot d=q\cdot K_e\cdot d$ ($d$ je vzdálenost, kterou se posouvá náboj $q$ ve směru siločar, tedy ve směru působení intenzity)
+
+\[\Phi=U=\frac{E_p}{q}=K_e\cdot d\]
+
+\subsection*{Vztahy pro radiální pole}
+
+Coulombův zákon: $F_e=k\cdot\frac{q\cdot Q}{r^2}$
+
+\vspace{-20pt}
+\begin{align*}
+    K_e&=\frac{F_e}{q}=k\frac{Q}{r^2}\\
+    E_p&=k\cdot q\cdot Q\cdot\left(\frac{1}{r_1}-\frac{1}{r_2}\right)\\
+    \Phi_e&=U=\frac{E_p}{q}=k\cdot Q\cdot\left(\frac{1}{r_1}-\frac{1}{r_2}\right)
+\end{align*}
+\vspace{-15pt}
+
+$r_1$, $r_2$ jsou vzdálenosti náboje od středu pole, mezi nimiž došlo k přesunutí tělesa při konání práce měnící potenciální energii 
+
+$k$ je konstanta úměrnosti, jejíž velikost je rovna $k=\frac{1}{4\cdot\pi\cdot \varepsilon_0\cdot\varepsilon_r}$
+
+$\varepsilon_0$ je permitivita vakua, $\varepsilon_0=8.854\cdot10^{-12}\ F\cdot m^{-1}$ (Farad na metr)
+
+$\varepsilon_r$ je relativní permitivita, určující zeslabení elektrické síly v daném poli, platí $\varepsilon_r\geq1$ (pro vakuum a poměrně dobře i pro vzduch je $\varepsilon_r=1$)
+
+\subsection*{Siločáry}
+
+Jsou myšlené čáry znázorňující směr intenzity elektrického pole (resp. elektrické síly). Na obrázku jsou siločáry kolem bodových nábojů – typické pro \textbf{radiální pole}.
+
+\textbf{Siločáry homogenního pole} - náboj je rovnoměrně rozložen na dvou deskách, šipka opět udává pohyb kladně nabitého tělesa:
+
+\begin{center}
+    \includegraphics[scale=0.4]{Foto/silocary1.png}
+    \includegraphics[scale=0.45]{Foto/silocary2.png}
+\end{center}
+
+\textbf{Siločáry dipólu} – dipól je tvořen dvěma stejně velkými náboji, kladným a záporným. Je-li dipól orientován ve směru osy $x$ (jako na obrázku), klesá intenzita pole ve směru osy $y$ se třetí mocninou vzdálenosti (rychleji než v radiálním poli, kde je to s druhou mocninou, je to proto, že čím jsme od dipólu dále, tím víc se jeví jako bod s nulovým nábojem), ve směru osy $x$ se to chová de facto jako radiální pole, tedy klesá intenzita s druhou mocninou.
+
+\begin{center}
+    \includegraphics[scale=0.4]{Foto/dipol.png}
+\end{center}
+
+Dipól nachází využití v různých elektrotechnických konstrukcích – je např. základem vysílačů a přijímačů.
+
+\subsection*{Elektrostatická indukce}
+
+Na povrchu tělesa se indukuje (vytváří) elektrický náboj přiblížením jiného elektricky nabitého tělesa, proto se označuje jako indukovaný náboj. Indukovaný náboj má opačnou polaritu než náboj, který tuto indukci vyvolal.
+
+Elektrostatická indukce je jeden z druhů elektrování těles, dalším je např. tření (pletený svetr nebo známý liščí ohon a ebonitová tyč).
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/el_indk.png}
+\end{center}
+
+Vlevo: Pokud se v blízkosti tělesa nenachází jiný elektrický náboj, jsou elektrické náboje v tělese rozloženy rovnoměrně. Těleso se jeví jako neutrální.
+
+Vpravo: Pokud se v blízkosti tělesa nachází jiný elektrický náboj, dochází elektrostatickou indukcí k nerovno\-měrnému rozložení náboje v tělese. 	
+
+Využití: kopírování a tisk, také v kondenzátoru, kdy elektrická pole nabitých desek vzájemně indukují elektrické náboje opačné polarity, čímž lze elektrický náboj na deskách po nějakou dobu uchovat. Dielektrikum (látka s relativní permitivitou větší než 1) mezi deskami umožňuje zvětšit množství indukovaného náboje. 
+
+Pozor! Elektrostatická indukce je něco jiného než elektrická indukce (fyzikální veličina popisující chování pole) a elektromagnetická indukce (viz příslušná kapitola).
+
+\subsection*{Elektrická kapacita}
+
+Označuje množství náboje, které daná součástka (vodič, kondenzátor) udrží za jednotkového napětí. Pozor, jde o jinou veličinu než kapacita baterie (ta viz zdroje elektrického napětí v příští kapitole), ta totiž závisí na napětí.
+
+Značka je $C$, jednotka $F$ (Farad). Nepleťte si značku elektrické kapacity a jednotku elektrického náboje! Definiční vztah $C=\frac{Q}{U}$.
+
+\textbf{Kapacita osamoceného kulového vodiče}
+
+Vychází ze vztahu pro napětí v radiálním poli
+
+\[U=\frac{1}{4\cdot\pi\cdot\varepsilon_0\cdot \varepsilon_r}\cdot Q\cdot\left(\frac{1}{r_1}-\frac{1}{r_2}\right)\]
+
+Uvažujeme-li napětí ve vakuu (a přibližně i tedy ve vzduchu) vůči nekonečně vzdálenému okolí (tedy místu mimo vliv pole), lze psát $r_2=\infty$ (tedy $\frac{1}{r_2}=0$) a $\varepsilon_r=1$.
+
+Pak je tedy
+
+\[U=\frac{1}{4\cdot\pi\cdot \varepsilon_0\cdot}\cdot Q\cdot\frac{1}{r_1}\]
+
+A je-li $C=\frac{Q}{U}$, platí matematickou úpravou (vynásobení obou stran jmenovateli pravé strany a vydělení napětím), že:
+
+\[C=4\cdot\pi\cdot\varepsilon_0\cdot r\]
+
+\textbf{Kapacita deskového kondenzátoru}
+
+Vzorec je odvoditelný z Gaussovy věty elektrostatiky (nutná je znalost integrování). Pro ostatní prostě platí, že:
+
+\[C=\varepsilon_0\cdot\varepsilon_R\cdot\frac{S}{d}\]
+
+Kdy $S$ je plocha desek a $d$ jejich vzdálenost. Čím tedy větší desky, tím vyšší kapacita (přímá úměra), čím blíže jsou, tím vyšší kapacita (nepřímá úměra).
+
+\textbf{Sestava více kondenzátorů}
+
+Je-li \textbf{zapojení paralelní ($C_p$)}, je napětí na obou kondenzátorech stejné a náboj se dělí. Celkový náboj je součtem dílčích nábojů, celková kapacita součtem dílčích kapacit.
+
+\vspace{-20pt}
+\begin{align*}
+    C&=\frac{Q}{U}\\
+    C_1&=\frac{Q_1}{U}\\
+    C_2&=\frac{Q_2}{U}\\
+    Q=Q_1+Q_2,\ \text{tedy}\ C&=\frac{Q_1+Q_2}{U}=\frac{Q_1}{U}+\frac{Q_2}{U}=C_1+C_2
+\end{align*}
+\vspace{-15pt}
+
+\begin{center}
+    \includegraphics[scale=0.8]{Foto/el_zap1.png}
+\end{center}
+
+Je-li \textbf{zapojení sériové ($C_s$)}, je náboj na obou kondenzátorech stejný a napětí se dělí. Celkové napětí je součtem dílčích napětí, převrácená hodnota celkové kapacity součtem převrácených hodnot dílčích kapacit.
+
+\vspace{-20pt}
+\begin{align*}
+    \frac{1}{C}&=\frac{U}{Q}\\
+    \frac{1}{C_1}&=\frac{U_1}{Q}\\
+    \frac{1}{C_2}&=\frac{U_2}{Q}\\
+    U=U_1+QU2,\ \text{tedy}\ \frac{1}{C}&=\frac{U_1+U_2}{Q}=\frac{U_1}{Q}+\frac{U_2}{Q}=\frac{1}{C_1}+\frac{1}{C_2}
+\end{align*}
+\vspace{-15pt}
+
+\section*{Elektrodynamika}
+
+Nauka o pohybujících se nábojích. Základní veličinou je \textbf{elektrický proud}, který se značí $I$ a jednotkou je Ampér, což je jedna ze základních fyzikálních jednotek.
+
+Elektrický proud je definován jako množství náboje, které proteče určitým místem za jednotku času, tedy platí:
+
+\[I=\frac{\Delta Q}{\Delta t}\]
+
+Čím více nabitých částic (zpravidla elektronů či iontů) za daný čas projde daným místem, tím větší je proud. Můžeme si to představit jako průtok vodních částic v řece. Napětí pak je vlastně rozdíl potenciálu dvou míst, existuje tedy i bez proudu a u oné říční analogie by šlo o rozdíl nadmořské výšky na začátku a konci toku. 
+
+Napětí a proud jsou tedy dvě naprosto různé veličiny (velký rozdíl nadmořských výšek může mít malý potůček i velká řeka), ve skutečnosti mezi nimi samozřejmě existuje souvislost, kterou popisuje Ohmův zákon. 
+
+\subsection*{Kapacita baterie (akumulátoru, monočlánku)}
+
+Jedná se o množství náboje, které je schopné v sobě maximálně pojmout daný zdroj stejnosměrného proudu. Vyjadřuje se v ampérhodinách (tedy de facto jde o náboj jako součin proudu a napětí, platí, že $1\ Ah=3\ 600\ C$, protože 1 hodina odpovídá 3 600 sekund). Často se používá také dílčí jednotka miliampérhodina. 
+
+Pozor, tato kapacita nemá nic společného s kapacitou jako fyzikální veličinou ve faradech, jedná se o jinou veličinu s jinou jednotkou.
+
+\subsection*{Stejnosměrný proud }
+
+Jde o proud se stálou velikostí a směrem. Oproti tomu střídavý proud (o němž bude řeč později) mění v průběhu času svou velikost i směr. Konvenčně se jako směr proudu zapisuje směr od kladného pólu (plus) k zápornému pólu (minus), přestože by takto proudily kladné částice (plus je odpuzuje, minus přitahuje) a nositelem náboje jsou většinou elektrony, tedy záporné částice.
+
+\subsection*{Látky z hlediska vedení proudu}
+
+Z hlediska vedení elektrického proudu rozlišujeme vodiče (kam patří kovy a některé další materiály, např. uhlík) a izolanty (nevodiče – sklo, porcelán guma, plast, suché dřevo...). Kovy vedou dobře elektrický proud díky tomu, že jejich valenční elektrony nejsou v krystalové mřížce pevně vázány na své atomy, ale tvoří volně pohyblivý elektronový plyn. Tyto elektrony jsou pak přitom nosiče náboje. Pozor, tyto elektrony v sobě nenesou informaci o uzavřeném obvodu, ta se šíří vlněním a to jde rychlostí světla.
+
+Specifickou skupinou jsou polovodiče, které vedou elektřinu za určitých podmínek. Budou probrány ve zvláštní kapitole.
+
+\subsection*{Elektrický odpor}
+
+Jde o veličinu, která popisuje, jak moc nesnadno proud protéká určitým vodičem. Čím větší odpor, tím větší překážky jsou elektronům (případně jiným nosičům náboje) kladeny při jejich pohybu.
+
+Značka je $R$ a jednotka $\Omega$ (ohm).
+
+Definiční vztah $R=\frac{U}{I}$
+
+\subsection*{Ohmův zákon}
+
+Popisuje, že u kovového vodiče platí, že odpor je konstantní, tedy že napětí je lineárně úměrné proudu. Pokud tedy zvýším napětí $3\times$, zvýší se obdobně i proud (a opačně). Viz graf závislosti proudu na napětí, pro tři různé hodnoty odporů $R_1$ až $R_3$.
+
+Pozor, jedná se o Ohmův zákon pro část obvodu, tedy pro určitý spotřebič, rezistor, motor apod. Pro celý obvod je situace složitější, bude probrána později.
+
+\begin{center}
+    \includegraphics[scale=0.3]{Foto/zavislost_proud_napeti.png}
+\end{center}
+
+\subsection*{Závislost odporu vodiče na teplotě}
+
+Ohmův zákon má několik omezení. Nejvýznamnějším je fakt, že vodič, kterým prochází proud, se vlivem proudu zahřívá. Odpor přitom je závislý na teplotě. Výrazně je to vidět u žárovky, kdy zdvojnásobení napětí nezpůsobí dvojnásobný růst proudu, ale menší (protože se žárovky zahřeje a tím se její odpor zvětší).
+
+Závislost odporu na teplotě popisuje vztah
+
+\[R=R_0\cdot\left(1+\Delta t\cdot\alpha\right)\]
+
+$R_0$ je odpor při nějaké počáteční teplotě, $R$ při sledované teplotě, $\Delta t$ je rozdíl těchto teplot a $\alpha$ je součinitel teplotní závislosti odporu s jednotkou $K^{-1}$.
+
+Vztah sice na první pohled připomíná vztah pro délkovou teplotní roztažnost, ale pozor, jde o závislost odporu, což je naprosto odlišná veličina. Jen prostě funguje geometricky stejně (tedy zvýšení teploty o každý $1 ^{\circ}C$ způsobí růst odporu o určitou konstantní hodnotu – lineární závislost).
+
+\subsection*{Závislost odporu na charakteristikách vodiče}
+
+Odpor nezávisí jen na teplotě, ale i na jiných vlastnostech vodiče. Tuto závislost popisuje vztah:
+
+\[R=\rho\cdot\frac{l}{S}\]
+
+Jak to funguje, dobře ilustruje obrázek. Parametr $S$ je průřez vodiče, čím větší je, tím víc proudu vodičem může procházet, a odpor je proto menší. Parametr $l$ je délka vodiče, čím větší je, tím déle proud vodičem prochází a tím více překážek překonává, a odpor je proto větší. Proto jsou vodiče stavěné na větší proud obecně silnější.
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/vodic.png}
+\end{center}
+
+Veličina $\rho$ je materiálová charakteristika (závisí ovšem na teplotě) a nazývá se měrný elektrický odpor, nebo také rezistivita. Její jednotka je $\Omega\cdot m$ (pozor, opravdu ohm krát metr, ne ohm na metr!). Pro běžné vodiče má velmi nízké hodnoty, třeba pro měď $1.6\cdot10^{-8}\ \Omega\cdot m$. Je to proto, že obvyklý průřez drátů není v $m^2$, ale spíš v $mm^2$.
+
+I pro závislost rezistivity na teplotě pak platí stejný vztah jako pro odpor (délka a průřez vodiče se s teplotou prakticky nemění).
+
+\[\rho=\rho_0\cdot\left(1+\Delta t\cdot\alpha\right)\]
+
+Kromě elektrického odporu se také někdy používá jeho převrácená hodnota, zvaná vodivost. Značí se $G$ a jednotka je $S$ (Siemens). Zatímco odpor vyjadřuje, jak moc překážek proud má, vodivost vyjadřuje, jak dobře vodič vede proud. Vztah je tedy opačný než pro odpor:
+
+\[G=\frac{1}{R}=\frac{I}{U}\]
+
+\textbf{Měrná elektrická vodivost}, neboli \textbf{konduktivita}, pak označuje převrácenou hodnotu rezistivity. Značí se $\sigma$ a její jednotka je $S\cdot m^{-1}$ (tentokrát opravdu na metr). Využívá se např. při měření rozpuštěných iontů ve vodě (čím větší měrná vodivost, tím více iontů voda obsahuje) a při konduktrometrické titraci (stanovení kyseliny nebo zásady ne pomocí indikátoru, ale měřidla konduktivity – ta je nejnižší právě v bodě ekvivalence).
+
+Platí tedy $\sigma=\frac{1}{\rho}$
+
+\subsection*{Zapojení rezistorů}
+
+Ohmův zákon jsme probírali pro situaci, že máme jeden rezistor (spotřebič, žárovku). V obvodu jich může být ale řazeno i více.
+
+Rozlišujeme dva základní způsoby zapojení – sériové a paralelní.
+
+\textbf{Sériové zapojení}
+
+Sériové = za sebou. V tomto zapojení se dělí napětí, naopak proud zůstává stejný. 
+
+\textit{Nezapomeňte, že napětí je rozdíl potenciálů mezi dvěma body, tedy vždy když měřím napětí, musím ho měřit připojením voltmetru ke dvěma bodům, mezi nimiž mne napětí zajímá. Proud naopak fyzicky protéká určitým jedním místem ve vodiči, takže se dělí tam, kde se dělí vodiče. }
+
+Pro dva rezistory tedy platí:
+
+\vspace{-20pt}
+\begin{align*}
+    U&=U_1+U_2\\
+    I&=I_1=I_2\\
+    R&=\frac{U}{I}\\
+    \text{dosadím za}\ U,\ \text{tedy}\ R&=\frac{U_1+U_2}{I}=\frac{U_1}{I}+\frac{U_2}{I}=R_1+R_2
+\end{align*}
+\vspace{-15pt}
+
+Obecně pak je celkový odpor sériového zapojení roven součtu dílčích odporů (platí pro 3, 4 i více rezistorů).
+
+\begin{center}
+    \includegraphics[scale=0.4]{Foto/zapoj_rez1.png}
+\end{center}
+
+\textbf{Paralelní zapojení}
+
+Paralelní = vedle sebe, obvod se větví. V tomto zapojení se dělí proud, naopak napětí zůstává stejné (je jedno, kterou větví obvodu proud jde, mezi dvěma body musí napětí být vždy stejné). 
+
+Pro dva rezistory tedy platí:
+
+\vspace{-20pt}
+\begin{align*}
+    I&=I_1+I_2\\
+    U&=U_1=U_2\\
+    I&=\frac{U}{R}\\
+    \text{dosadím za}\ &\text{proudy do prvního vztahu}\ I=I_1+I_2,\ \text{tedy}\\
+    \frac{U}{R}&=\frac{U}{R_1}+\frac{U}{R_2}\\
+    \text{Napětí mohu}\ &\text{zkrátit a dostanu výsledný vzorec:}\\
+    \frac{1}{R}&=\frac{1}{R_1}+\frac{1}{R_2}
+\end{align*}
+\vspace{-15pt}
+
+\begin{center}
+    \includegraphics[scale=0.4]{Foto/zapoj_rez2.png}
+\end{center}
+
+Obecně pak je převrácená hodnota celkového odporu paralelního zapojení rovna součtu převrácených hodnot dílčích odporů (platí pro 3, 4 i více rezistorů).
+
+Je to tedy obráceně než u kondenzátorů (tam je sériové zapojení součet převrácených hodnot a paralelní součet prostých hodnot).
+
+Tento výpočet je o něco problematičtější, takže ho předvedu na příkladu:
+
+Celkové napětí na zdroji je $24\ V$, odpory třech paralelně řazených rezistorů jsou $12\ \Omega$,  $24\ \Omega$ a $40\ \Omega$. Určete celkový odpor a proudy jednotlivými větvemi.
+
+Řešení: Napětí je všude stejné, $24\ V$. Proudy se dělí, a to takto:
+
+\[I_1=\frac{U}{R_1}=\frac{24}{12}=2\ A\]
+\[I_2=\frac{U}{R_2}=\frac{24}{24}=1\ A\]
+\[I_3=\frac{U}{R_3}=\frac{24}{40}=0.6\ A\]
+
+Celkový odpor je $\frac{1}{R}=\frac{1}{R_1}+\frac{1}{R_2}+\frac{1}{R_2}=\frac{1}{12}+\frac{1}{24}+\frac{1}{40}=\frac{10+5+3}{120}=\frac{18}{120}=\frac{3}{20}$. Pozor ale, tohle je $\frac{1}{R}$. Abychom dostali $R$, musíme zlomek převrátit, tedy výsledek je $R=\frac{20}{3}=6.7\ \Omega$
+
+Celkový proud lze spočítat buď jak součet dílčích proudů $I=I_1+I_2+I_3=2+1+0.6=3.6\ A$, nebo jako podíl celkového napětí a celkového odporu $I=\frac{U}{R}=\frac{24}{6.7}=3.6\ A$. Oba výsledky by měly být stejné, to je kontrolou správnosti.
+
+\textbf{Složitější zapojení}
+
+Často je možné najít kombinaci paralelního a sériového zapojení. To je pak nutno počítat postupně tak, že si to rozdělíte na jednotlivá dílčí jednoduchá zapojení.
+
+Příkladem je obrázek. V tomto případě je celkový odpor tvořen sériovým zapojením dvou paralelních zapojení. Nejprve tedy spočítáte celkový odpor paralelního zapojení $R_1$, $R_2$, pak celkový odpor paralelního zapojení $R_3$, $R_4$, $R_5$ a tyto dvě vypočtené hodnoty pak jako sériové zapojení sečtete.
+
+Viz pracovní list.
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/zapoj_rez3.png}
+\end{center}
+
+\subsection*{Reostat a potenciometr}
+
+Rezistor lze použít také k regulaci hodnoty napětí a proudu v obvodu, a to tak, že užijeme rezistor o proměnném odporu. Musí mít tři vývody – standardní vstup, výstup a navíc ještě třetí vývod - pohyblivý jezdec. 
+
+Máme-li zdroj o určitém napětí, je možné správným použitím rezistoru jako \textbf{potenciometru} použít jen část tohoto napětí (potenciometr také někdy nazýváme dělič napětí), protože část napětí zůstane na tom potenciometru. Regulaci proudu lze pak zajistit pomocí \textbf{reostatu}.
+
+\textbf{Potenciometr}
+
+Zapojují se všechny tři vývody – do hlavní větve obvodu (se zdrojem) standardně vstup i výstup, navíc do boční větve jezdec. V boční větvi je rezistor o stálém odporu R, na němž chceme regulovat to napětí.
+
+Na rezistoru $R$ je maximální napětí (rovné napětí zdroje), je-li jezdec potenciometru na obr. 2 úplně vlevo. V tom případě tvoří rezistor $R$ a potenciometr $R_1$ paralelně zapojené rezistory a rezistorem R teče maximální proud  $I_{max}=\frac{U}{R}$. Je-li jezdec potenciometru úplně vpravo, je napětí na rezistoru R nulové a také jím neteče žádný proud.
+
+Potenciometr se tedy používá tam, kde je třeba měnit napětí nebo proud od nulové hodnoty, např. při měření voltampérových charakteristik (to je závislost napětí na proudu).
+
+\begin{center}
+    \includegraphics[scale=0.8]{Foto/potenciometr.png}
+\end{center}
+
+\textbf{Reostat}
+
+Zapojuje se jen vstup a jezdec, výstup tedy zůstává nepoužit. Obvod není rozvětvený a rezistor $R$, kterým chceme regulovat proud, je tedy řazen k reostatu sériově.
+
+Rezistorem $R$ teče minimální proud v případě, že reostat $R_2$ má maximální odpor $R_{2max}$ . V takovém případě je proud  $I_{min}=\frac{U}{R_2+R_{2min}}$. Napětí na rezistoru $R$ je v takovém případě minimální možné, $U_{min}=R\cdot I_{min}$. Napětí na rezistoru $R$ nemůže dosáhnout nulové hodnoty a proud rezistorem také ne. Maximální proud teče rezistorem $R$ v případě, že odpor reostatu je nulový. Proud je pak $I_{max}=\frac{U}{R}$, napětí na rezistoru je rovno napětí zdroje.
+
+\begin{center}
+    \includegraphics[scale=0.7]{Foto/reostat.png}
+\end{center}
+
+\subsection*{Ohmův zákon pro celý obvod}
+
+Nezatíženým zdrojem (tedy takovým, který není připojen na elektrický obvod, třeba plochá baterie na stole) neprochází elektrický proud. Kladná svorka zdroje má vyšší potenciál, záporná svorka má nižší potenciál, takže mezi elektrodami zdroje je elektrické pole, které je kompenzováno intenzitou tzv. vtištěných sil. Elektromotorické napětí $U_e$ zdroje se rovná svorkovému napětí $U$ nezatíženého zdroje, tzv. napětí naprázdno. Svorkové napětí je to, co fyzicky naměřím na takovém zdroji voltmetrem.
+
+\begin{center}
+    \includegraphics[scale=0.7]{Foto/nezapojeny_obvod.png}
+\end{center}
+
+V uzavřeném elektrickém obvodu prochází proud všemi částmi obvodu, tzn. spojovacími vodiči, spínačem a spotřebičem, ale také zdrojem napětí. Přitom všechny části obvodu kladou procházejícímu proudu elektrický odpor (tedy i zdroj napětí). Odpor, který klade proudu zdroj napětí, nazýváme vnitřní odpor zdroje a označujeme ho $R_i$. Jestliže se jeho hodnota blíží nule, pak hovoříme o ideálním zdroji elektromotorického napětí (příkladem je olověný akumulátor v automobilech).
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/vnitrni_odpor.png}
+\end{center}
+
+Je-li $R$ celkový odpor elektrického spotřebiče, spojovacích vodičů a spínače a $R_i$ vnitřní odpor zdroje, pak celkový odpor uzavřeného obvodu je $R+R_i$. Při elektromotorickém napětí $U_e$, prochází celým uzavřeným obvodem proud:
+
+\[I=\frac{U_e}{R+R_I}\]
+
+Přičemž platí, že svorkové napětí $U=R\cdot I$ a napětí na vnitřním odporu zdroje $U_i=R_i\cdot I$. Elektromotorické napětí je pak součtem těchto dvou napětí $U_e=U+U_i$.
+
+Je to tedy vnitřní odpor zdroje $R_i$, který je příčinou poklesu napětí při zapnutí žárovky v elektrickém obvodu. Svorkové napětí v obvodu je vždy menší než elektromotorické, a to tím menší, čím větší je proud v obvodu (viz vztah pro $U_i$).
+
+\subsection*{Typy zdrojů podle vnitřního odporu}
+
+\textbf{Tvrdé zdroje napětí} - velmi malý vnitřní odpor. Svorkové napětí se liší od elektromotorického napětí celkem nepatrně. Proto při zatížení zdroje zapnutím žárovky pozorujeme jen nepatrný pokles napětí. Příkladem tvrdého zdroje je olověný akumulátor a také elektrická síť. 
+
+\textbf{Měkké zdroje napětí} - zatížení se projevuje větším poklesem svorkového napětí. Příkladem měkkého zdroje je plochá baterie.
+
+\subsection*{Zkratový proud}
+
+Jestliže vnější odpor (např. spotřebiče) klesne na hodnotu daleko menší, než je hodnota vnitřního odporu, pak hovoříme o spojení nakrátko neboli zkratu. Obvodem pak prochází zkratový proud $I_z$, pro jehož velikost vychází z Ohmova zákona pro celý obvod $I_z=\frac{U_e}{R_i}$ (viz vzorec výše, předpokládejte $R=0$)
+
+U tvrdých zdrojů může vzhledem k malým hodnotám vnitřního odporu $R_i$ může zkratový proud dosáhnout nebe\-zpečně velké hodnoty. Zkratové proudy mohou jednak poškodit samotný zdroj napětí, jednak se vodiče elektrického obvodu zkratovým proudem silně zahřívají a zkrat je častou příčinou vzniku požáru. Proto se do elektrických sítí zařazují pojistky nebo jističe, které obvod při zkratu včas přeruší.
+
+Závislosti svorkového napětí na odebíraném proudu se nazývá zatěžovací charakteristika zdroje (viz graf). Grafem je klesající přímka. 
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/zkratovy_proud.png}
+\end{center}
+
+\subsection*{Práce a výkon stejnosměrného proudu}
+
+Rozlišujeme následující veličiny:
+
+\textbf{Příkon} - dodaná energie za jednotku času (čili kolik elektřiny se spotřebuje)
+
+\[P_{pr}=U\cdot I\]
+
+\textbf{(Užitečný) výkon} - ta energie za jednotku času, která je využita k požadované činnosti (např. svícení žárovky – že žárovka rovněž topí a deformuje se teplem její vlákno, nás celkem obvykle nezajímá). Někdy se specificky tento výkon pojmenovává podle toho, o jakou činnost se jedná, tedy u žárovky světelný výkon, u elektrokotle tepelný výkon, u elektromotoru pohybový výkon, u vysavače sací výkon, u reproduktoru akustický výkon apod.
+
+\textbf{Účinnost} - podíl užitečného výkonu na příkonu, tedy
+
+\[\eta=\frac{P}{P_{pr}}\]
+
+Je to bezrozměrná veličina, vyjadřuje se obvykle v procentech. Symbol $\eta$ je řecké písmeno éta. S ohledem na zákon zachování energie musí být nutně $\eta<1$.
+
+\textbf{Práce} - zpravidla počítána z dodané energie, tedy příkonu. 
+
+\[W=P_{pr}\cdot t=U\cdot I\cdot t\]
+
+Vyjadřuje se v jednotkách $J$ (Joule, je-li příkon ve wattech a čas v sekundách), častěji ale v $Wh$ (Watthodina, je-li příkon ve wattech a čas v hodinách). Užívají se i násobné jednotky, jako $kWh$ (kilowatthodina), $MWh$ (megawatthodina) apod.
+
+\textbf{Převody jednotek práce}
+
+Protože platí, že $1\ h=3\ 600\ s$, platí i $1\ Wh=3\ 600\ J$ a analogicky $1\ kWh=3.6\ MJ$.
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

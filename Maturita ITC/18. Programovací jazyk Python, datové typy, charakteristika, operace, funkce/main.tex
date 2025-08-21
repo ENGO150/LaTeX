@@ -1,0 +1,100 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+
+\begin{document}
+
+\section{Datové typy v Pythonu}
+V Pythonu existuje několik základních datových typů:
+
+\begin{itemize}
+    \item \textbf{int} – celá čísla (např. 1, -5, 42)
+    \item \textbf{float} – desetinná čísla (např. 3.14, -0.001, 2.0)
+    \item \textbf{bool} – logické hodnoty (True, False)
+    \item \textbf{str} – řetězce (např. "Hello", 'Python')
+    \item \textbf{list} – seznamy (např. [1, 2, 3])
+    \item \textbf{tuple} – n-tice (např. (1, 2, 3))
+    \item \textbf{set} – množiny (např. \{1, 2, 3\})
+    \item \textbf{dict} – slovníky (např. \{"klíč": "hodnota"\})
+\end{itemize}
+
+\section{Operace v programovacím jazyce Python}
+V Pythonu lze provádět různé operace na různých datových typech.
+
+\subsection{Aritmetické operace}
+\begin{itemize}
+    \item Sčítání (+), odčítání (-), násobení (*), dělení (/)
+    \item Celé dělení (//), modulo (\%), umocnění (**)
+\end{itemize}
+
+\begin{verbatim}
+a = 10
+b = 3
+print(a + b)  # 13
+print(a - b)  # 7
+print(a * b)  # 30
+print(a / b)  # 3.3333
+print(a // b) # 3
+print(a % b)  # 1
+print(a ** b) # 1000
+\end{verbatim}
+
+\subsection{Porovnávací operace}
+\begin{itemize}
+    \item Rovnost (==), nerovnost (!=), menší (\textless), větší (\textgreater), menší nebo rovno (\textless=), větší nebo rovno (\textgreater=)
+\end{itemize}
+
+\begin{verbatim}
+x = 5
+y = 10
+print(x == y)  # False
+print(x != y)  # True
+print(x < y)   # True
+print(x > y)   # False
+\end{verbatim}
+
+\subsection{Logické operace pro datový typ BOOLEAN}
+\begin{itemize}
+    \item \textbf{and} – logický součin (vrací True, pokud jsou obě hodnoty True)
+    \item \textbf{or} – logický součet (vrací True, pokud alespoň jedna hodnota je True)
+    \item \textbf{not} – logická negace (převrací hodnotu)
+\end{itemize}
+
+\begin{verbatim}
+a = True
+b = False
+
+print(a and b)  # False
+print(a or b)   # True
+print(not a)    # False
+\end{verbatim}
+
+\section{Funkce v Pythonu}
+Některé základní matematické funkce:
+
+\begin{itemize}
+    \item \textbf{abs(x)} – absolutní hodnota čísla
+    \item \textbf{ord(ch)} – vrací ASCII kód znaku
+    \item \textbf{math.sqrt(x)} – druhá odmocnina čísla
+    \item \textbf{math.sin(x), math.cos(x)} – sinus a kosinus (v radianech)
+    \item \textbf{math.ln(x)} – přirozený logaritmus (v Pythonu jako \textbf{math.log})
+    \item \textbf{math.exp(x)} – exponenciála ($e^x$)
+\end{itemize}
+
+\begin{verbatim}
+import math
+
+print(abs(-5))       # 5
+print(ord('A'))      # 65
+print(math.sqrt(9))  # 3.0
+print(math.sin(math.pi / 2)) # 1.0
+print(math.cos(0))   # 1.0
+print(math.log(2.718)) # Přibližně 1.0
+print(math.exp(1))   # Přibližně 2.718
+\end{verbatim}
+
+\end{document}

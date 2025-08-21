@@ -1,0 +1,193 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+\usepackage{url}
+
+\begin{document}
+
+\section*{18. Základy geometrické optiky}
+
+\subsection*{Základní pojmy}
+
+Geometrická optika se zabývá zobrazením pomocí optických prvků. Základními optickými prvky jsou zrcadla (rovin\-ná, kulová, parabolická, nepravidelná) a čočky. Zobrazení se děje podle geometrických pravidel, odtud název.
+
+Rozlišujeme \textbf{předmět} (vzor) a jeho \textbf{obraz}. Hlavní osa kolmá na optický prvek se nazývá \textbf{optická osa}, zpravidla se zobrazuje ve směru osy $x$. Předmět pak umisťujeme vždy vlevo od optického prvku, obraz může být dle situace vlevo i vpravo.
+
+Průsečík optické osy s optickým prvkem se nazývá \textbf{střed} (u čoček a rovinného zrcadla) nebo \textbf{vrchol} zrcadla (u ostatních typů zrcadel). \textbf{Vzdálenost} předmětu od tohoto bodu se značí $a$, obrazu $a'$. Vzdálenost předmětu i obrazu u zrcadel směrem vlevo se označuje kladnými čísly, vpravo zápornými, takže vždy $a>0$, zato $a'$ může být kladné i záporné dle polohy obrazu. (U čoček se s ohledem na to, že světlo jimi prochází, měří vzdálenost obrazu obráceně, tedy vpravo kladně, vlevo záporně).
+
+\textbf{Výška} předmětu se značí $y$, obrazu $y'$. Opět platí, že $y>0$, zato $y'$ může být kladné i záporné, kdy záporné hodnoty označují převrácený obraz (tedy "nahoře je dole").
+
+\textbf{Zvětšení} $Z=\frac{y'}{y}$ (v případě, že se díváme na poměr úhlů, pod kterými jdou paprsky, mluvíme o úhlovém zvětšení, pro naše účely to nebudeme komplikovat a rozlišovat, protože pro malé úhly se obě zvětšení prakticky rovnají).
+
+\subsection*{Vlastnosti obrazu:}
+
+\textbf{skutečný obraz} – lze jejich zachytit fyzicky na stínítku (charakteristické paprsky se tam skutečně protnou)
+
+\textbf{zdánlivý obraz} (neskutečný) – paprsky se tam fyzicky neprotnou, obraz je tvořen jejich myšlenkovým prodloužením (takový obraz lze ale pozorovat okem – např. dobrý příklad je odraz v rovinném zrcadle, žádné paprsky se samozřejmě za zrcadlo nedostanou)
+
+\textbf{přímý obraz} - zvětšení $Z>0$
+
+\textbf{převrácený obraz} - zvětšení $Z<0$
+
+\textbf{zvětšený obraz} - absolutní hodnota zvětšení $|Z|>1$
+
+\textbf{zmenšený obraz} - absolutní hodnota zvětšení $|Z|<1$
+
+\subsection*{Zobrazení rovinným zrcadlem}
+
+Obraz je vždy \textbf{zdánlivý} (neskutečný), přímý, stranově převrácený, velikost se zachovává. Platí tedy $a=a'$, $y=y'$, $Z=1$
+
+De facto matematicky jde o osovou souměrnost.
+
+\begin{center}
+    \includegraphics[scale=0.8]{Foto/rovin_zrcadlo.png}
+\end{center}
+
+\subsection*{Zobrazení kulovým zrcadlem}
+
+Kulové zrcadlo je tvořeno částí povrchu koule. Jde-li o vnější povrch (jako když se koukáte na meloun v obchodě), je to zrcadlo \textbf{vypuklé}. Pokud jde o vnitřní povrch (jako když se koukáte na vydlabaný meloun), je to zrcadlo \textbf{duté}.
+
+Zrcadlo má střed $S$ (případně $C$), vrchol V a poloměr $r$. Poloměr $r=|SV|$. Podle pravidel odrazu existuje bod $F$, který je středem úsečky $SV$, a do tohoto bodu se odráží paprsky přicházející rovnoběžně s optickou osou ("z nekonečna"). Bod $F$ se nazývá \textbf{ohnisko} a $f=|FV|=\frac{r}{2}$ pak \textbf{ohnisková vzdálenost}.
+
+Pro paraxiální paprsky (blízko optické osy) platí, že obraz lze zkonstruovat pomocí chodu tří charakteristických paprsků. Pro paprsky dále od osy totiž se uplatňuje tzv. kulová vada, tedy že paprsky jdoucí rovnoběžně se neodráží do ohniska. Tato kulová vada se dá odstranit např. pomocí parabolických zrcadel (nachází využití v příjmu satelitního signálu pomocí parabolické antény nebo v astronomii).
+
+1. Paprsek procházející středem křivosti zrcadla má po odrazu od zrcadla opačný směr než měl před odrazem; tj. tento paprsek se odráží zpět do původního bodu. Tato vlastnost paprsku je dána tím, že tento paprsek dopadá na zrcadlo kolmo - dopadá totiž v směru poloměru křivosti zrcadla. 
+
+2. Paprsek rovnoběžný s optickou osou se od zrcadla odráží tak, že optickou osu protíná v bodě $F$.
+
+3. Paprsek procházející bodem $F$ se po odrazu od zrcadla šíří rovnoběžně s optickou osou. Jedná se vlastně o předchozí paprsek s využitím záměnnosti chodu paprsků
+
+\subsection*{Duté zrcadlo}
+
+Paprsky v ohnisku se skutečně protínají – viz nákres (střed zde označen $C$). Ohnisková vzdálenost $f>0$. Paprsek 1 je červený, 2 zelený a 3 modrý.
+
+Vlastnosti obrazu závisí na předmětové vzdálenosti, viz tabulka: 
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/dute_zrcadlo.png}
+    \includegraphics[scale=0.6]{Foto/vlast_obrz_tabl.png}
+\end{center}
+
+\subsection*{Vypuklé zrcadlo}
+
+Paprsky v ohnisku se neprotínají, protože ohnisko (stejně jako střed zrcadla) je až za vrcholem. Ohnisková vzdálenost $f<0$. Obraz je bez ohledu na předmětovou vzdálenost vždy zmenšený, přímý a zdánlivý. 
+
+ Zobrazení charakteristickými paprsky je opět na obrázku vlevo. Paprsek 1 je opět červený, 2 zelený a 3 modrý.
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/vypuk_zrcadlo.png}
+\end{center}
+
+\subsection*{Typy čoček}
+
+Čočky se zhotovují z průhledných materiálů o indexu lomu $n_2$, který bývá zpravidla větší než index lomu prostředí $n_1$. Jsou tvořeny dvěma plochami o poloměrech křivosti $r_1$ a $r_2$ (a středy $S_1$ a $S_2$, respektive $C_1$ a $C_2$), kdy $r_1$ odpovídá ploše, na kterou dopadá světlo. Čočky mohou být tenké (paprsek jimi prochází bez vnitřního dvojlomu, existuje jeden bod O, optický střed čočky), nebo tlusté (paprsek se dvakrát láme, jednou při vstupu do čočky, podruhé při výstupu). My se budeme zabývat pouze čočkami tenkými, i když v reálu každá čočka je alespoň trochu tlustá.
+
+Podle uspořádání ploch rozlišujeme 6 typů čoček:
+
+\begin{center}
+    \includegraphics[scale=0.7]{Foto/typy_cocek.png}
+\end{center}
+
+Podle ohniskové vzdálenost pak dva typy čoček – spojky ($f>0$) a rozptylky ($f<0$). Spojka má předmětové ohnisko $F$ vlevo a obrazové $F'$ vpravo, rozptylka opačně.
+
+Pro ohniskovou vzdálenost čočky pak platí:
+
+\[\frac{1}{f}=\left(\frac{n_2}{n_1}-1\right)\left(\frac{1}{r_1}+\frac{1}{r_2}\right)\]
+
+Převrácená ohnisková vzdálenost $\frac{1}{f}$ se také označuje jako veličina optická mohutnost. Značí se $\Phi$ a jednotkou je $D$ (dioptrie). Pozor, při výpočtu optické mohutnosti musí být $f$ nutně v metrech (ostatní výpočty v geometrické optice lze provádět v libovolných, samozřejmě však stejných, jednotkách).
+
+Pro ploskovypuklé nebo ploskoduté čočky je poloměr rovinného rozhraní v podstatě nekonečný, pak platí, že $\frac{1}{r}=0$ (viz limita $\frac{1}{r}$ pro $r$ blížící se k nekonečnu).
+
+\subsection*{Zobrazení čočkou}
+
+Opět se použijí tři charakteristické paprsky:
+
+1. Paprsky procházející optickým středem čočky nemění svůj směr.
+
+2. Paprsky rovnoběžné s optickou osou v prostoru předmětovém se po průchodu čočkou lámou tak, že v prostoru obrazovém směřují do jednoho bodu na optické ose - do obrazového ohniska $F'$. V obrazovém ohnisku spojky se paprsky skutečně protínají, v obrazovém ohnisku rozptylky ne. Svazek rovnoběžných paprsků dopadajících na rozptylku je po lomu v rozptylce rozbíhavý.
+
+3. Na optické ose spojky v prostoru předmětovém leží předmětové ohnisko $F$, které má tu vlastnost, že paprsky, které jím procházejí, jsou po průchodu čočkou rovnoběžné s optickou osou v prostoru obrazovém. U rozptylky leží předmětové ohnisko v prostoru obrazovém a sbíhavé paprsky, které do něho míří, jsou po průchodu čočkou rovnoběžné s optickou osou.
+
+\subsection*{Spojka}
+
+Zobrazení ukazuje obrázek vpravo. Paprsek 1 je opět červený, 2 zelený a 3 modrý. Vlastnosti obrazu jsou analogicky jako u dutého zrcadla dány předmětovou vzdáleností $a$.
+
+\begin{center}
+    \includegraphics[scale=0.7]{Foto/spojka.png}
+    \includegraphics[scale=0.6]{Foto/spojka_tab.png}
+\end{center}
+
+\subsection*{Rozptylka}
+
+Zobrazení ukazuje obrázek vpravo. Pozor na to, že je zde opačné uspořádání ohnisek, předmětové je za čočkou a obrazové před ní (to je dáno zápornou ohniskovou vzdáleností). Obraz je bez ohledu na předmětovou vzdálenost vždy zmenšený, přímý a zdánlivý.
+
+\begin{center}
+    \includegraphics[scale=0.7]{Foto/rozptylka.png}
+\end{center}
+
+\subsection*{Zobrazovací rovnice zrcadla a čočky}
+
+Zobrazovací rovnici lze odvodit ideálně přes zvětšení. Lze využít podobnosti trojúhelníků, viz obrázek. Víme-li, že platí $Z=\frac{y'}{y}$ a zelené trojúhelníky a modré trojúhelníky jsou si vždy vzájemně podobné (jsou oba pravoúhlé a úhel u bodu $F$) se shoduje, bude platit, že stejný poměr Z lze definovat i jako:
+
+\[Z=\frac{y'}{y}=-\frac{a'}{a}=\frac{a'-f}{f}=-\frac{f}{a-f}\]
+
+Znaménko minus u jednotlivých členů nevychází z matematiky podobnosti, ale z toho, že znaménka u vzdáleností mají svůj fyzikální význam, když se paprsek odrazí do prostoru před zrcadlo a protne se tam, je obrazová vzdálenost kladná, přesto že z matematického hlediska jde vlastně o otočení směru paprsku (a opačně – paprsky konstruované za zrcadlo tam sice nikdy nedorazí, ale vzdálenost uvažujeme zápornou).
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/rce_zrcadla.png}
+\end{center}
+
+Ze vztahu pro zvětšení lze pak odvodit samotnou zobrazovací rovnici (to je již čistě matematický proces – úprava výrazu). Tato rovnice i vztahy pro zvětšení platí shodně i pro čočky.
+
+\[\frac{1}{a}+\frac{1}{a'}=\frac{1}{f}\]
+
+\subsection*{Oko jako optická soustava}
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/oko.png}
+\end{center}
+
+Z biologického hlediska je oko složitý orgán, jehož zjednodušené schéma je na obrázku. Na optickém zobrazení se podílejí průhledná prostředí s různým indexem lomu - rohovka, oční čočka, sklivec. K největší změně chodu paprsků dochází na rohovce - tam se rozhoduje o optické mohutnosti oka. Optická mohutnost rohovky je asi $50\ D$, nejde ji aktivně měnit. Optická mohutnost oční čočky se může měnit až do $18\ D$ a tak funguje zaostřování (akomodace).
+
+Při vstupu do oka prochází světlo rohovkou a očním mokem. Otvorem duhovky pokračuje do oční čočky, pak prochází sklivcem a dopadá na sítnici.
+
+Duhovka obsahuje barevné pigmenty, které určují barvu oka a zabraňují vstupu velkého množství světla do oka. V duhovce je otvor – zornice, který podobně jako clona fotoaparátu se může zvětšit při malém množství dopadajícího světla (a naopak).
+
+Oční čočka je dvojvypuklá spojka, jejíž index lomu (1,38 – 1,41) se zvětšuje od povrchu dovnitř. Její vzdálenost od sítnice je stálá (např. teleskopické oči hlubinných ryb fungují tak, že se mění vzdálenost čočky od sítnice, nikoliv optická mohutnost čočky).
+
+Rozsah vzdáleností, na které se může oko akomodovat, je určena dvěma body:
+
+\textbf{vzdálený bod oka} - největší vzdálenost, při které se pozorovaný předmět zobrazí ostře. Pro zdravé oko se nachází v nekonečnu. Jeho poloha se může s rostoucím věkem měnit.
+
+\textbf{blízký bod oka} - nejmenší vzdálenost pozorovaného předmětu, při níž se daný předmět zobrazí ostře a oko se přitom minimálně namáhá. Pro zdravé oko je tato vzdálenost maximálně 25 cm. Poloha blízkého bodu se s rostoucím věkem člověka mění tak, že blízký bod se posouvá dál od oka. S rostoucím věkem se totiž mění optická mohutnost oka, schopnost akomodace, složení a množství bílkovin v oku.
+
+Vidění na vzdálenosti menší než 25 cm je namáhavé - akomodace oka je maximální a oko se brzy unaví. Vzdálenost, v níž můžeme pozorovat (číst, psát, …) delší dobu bez větší námahy drobné předměty je právě $d=25\ cm$ a nazývá se \textbf{konvenční zraková vzdálenost}.
+
+Sítnice obsahuje světločivné buňky (buněk citlivých na světlo díky látce rhodopsin). Jsou dvou typů. Početnější tyčinky, které jsou extrémně citlivé i na malé množství světla, je jich 120 milionů v každém oku a umožňují nám vnímat intenzitu světla. Méně početné jsou čípky vnímající barvy, kterých je v oku 5-7 milionů, jejich největší koncentrace se nazývá žlutá skvrna a jde o místo nejostřejšího vidění. Existují tři druhy čípků – červené, zelené a modré (na stejném principu je založeno skládání barev např. barevné televize nebo monitoru – RGB systém). Asi 4 \% lidí trpí poruchami barvocitu, prakticky výhradně jde o muže. Noční vidění (tzv. skotopické vidění) je černobílé proto, že na světlo malé intenzity reagují více tyčinky (které nejsou schopny rozlišit barvy) než čípky.  
+
+\subsection*{Vady oka}
+
+Mezi nejčastější odchylky od vlastností normálního oka patří:
+
+\textbf{krátkozrakost} (myopie) - vzdálený bod je v konečné vzdálenosti (obvykle se za hranici nutné korekce považuje, je-li menší než 4 - 6 m) a blízký bod je posunutý blíže k oku. Krátkozraký člověk tedy vidí špatně na dálku. Obraz předmětu vzniká před sítnicí díky příliš velké optické mohutnosti oční čočky vzhledem k rozměrům oka. Korekcí je tedy třeba snížit optickou mohutnost celé soustavy (oko + další čočka), proto se používají brýle rozptylky.
+
+\textbf{dalekozrakost} (hypermetropie) - vzdálený bod je v nekonečnu a blízký bod ve větší vzdálenosti od oka než u zdravého oka (tedy min. 25 cm). Dalekozraký člověk tedy vidí špatně blízké předměty. Obraz předmětu vzniká za sítnicí díky tomu, že optická mohutnost oční čočky je příliš malá vzhledem k rozměrům oka. Proto se jako korekce používají spojky.
+
+\textbf{Vetchozrakost} (presbyopie) - optický aparát lidského oka ztrácí s postupujícím věkem svoji elasticitu a tím i schopnost zaostření (hlavně na blízko). Pak nezbývá než využít systému bifokálních skel. Bifokální čočka má v horní části vlastnost rozptylky, což umožňuje vidět na dálku, a ve spodní části vlastnost spojky, což umožňuje ostré vidění na blízko. Vetchozrakost postihuje více či méně každého člověka. První příznaky se mohou projevovat od 40. roku života.
+
+\textbf{Astigmatismus} - vada způsobená nepravidelným zakřivením oční rohovky. Toto zakřivení způsobuje, že světelné paprsky dopadají na sítnici pod různým úhlem. Vidění je pak nejen neostré, nýbrž i deformované; část obrazu se totiž zobrazí před sítnici, část obrazu za sítnici. Astigmatismus vzniká většinou již v dětství (vliv dědičnosti). Ke korekci astigmatismu se používají speciálně vybroušené čočky: tzv. cylindrické či torické.
+
+\end{document}

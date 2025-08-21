@@ -1,0 +1,119 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+
+\begin{document}
+
+\section{Import modulu \texttt{tkinter} a vytvoření grafické plochy}
+Modul \texttt{tkinter} slouží pro tvorbu grafického rozhraní (GUI). Nejprve ho importujeme a vytvoříme hlavní okno i plátno pro kreslení.
+
+\begin{verbatim}
+import tkinter
+
+main = tkinter.Tk()	
+canvas = tkinter.Canvas(main, width=400, height=400)
+canvas.pack()
+
+main.mainloop()
+\end{verbatim}
+
+\textbf{Popis:}
+\begin{itemize}
+    \item \texttt{main = tkinter.Tk()} – vytvoří hlavní okno.
+    \item \texttt{Canvas} – grafická plocha, kde můžeme kreslit.
+    \item \texttt{pack()} – vloží prvek do okna.
+    \item \texttt{main.mainloop()} – spustí hlavní smyčku aplikace.
+\end{itemize}
+
+\section{Souřadnice bodů}
+Souřadnice začínají v levém horním rohu okna (0, 0). X roste doprava, Y směrem dolů.
+
+\section{Základní geometrické útvary}
+
+\subsection{Čára}
+
+\begin{verbatim}
+canvas.create_line(50, 50, 200, 50, fill="red", width=3)
+\end{verbatim}
+
+\subsection{Obdélník}
+
+\begin{verbatim}
+canvas.create_rectangle(100, 100, 200, 200, outline="blue", fill="yellow", width=2)
+\end{verbatim}
+
+\subsection{Elipsa (ovál)}
+
+\begin{verbatim}
+canvas.create_oval(150, 50, 250, 150, outline="black", fill="green")
+\end{verbatim}
+
+\section{Změna barvy obrysu a výplně}
+Každý geometrický prvek může mít:
+\begin{itemize}
+    \item \texttt{outline} – barvu obrysu,
+    \item \texttt{fill} – barvu výplně,
+    \item \texttt{width} – tloušťku čáry.
+\end{itemize}
+
+\section{Zápis textu do grafické plochy}
+
+\begin{verbatim}
+canvas.create_text(200, 250, text="Ahoj, tkinter!", font=("Arial", 16), fill="purple")
+\end{verbatim}
+
+Text je umístěn do bodu (200, 250), písmo je Arial velikosti 16 a barva je fialová.
+
+\section{Události – reakce na klávesy a myš}
+
+\subsection{Stisk klávesy}
+
+\begin{verbatim}
+def klavesa(event):
+    print(f"Stisknuta klávesa: {event.keysym}")
+
+main.bind("<KeyPress>", klavesa)
+\end{verbatim}
+
+\subsection{Kliknutí myši}
+
+\begin{verbatim}
+def klik(event):
+    print(f"Kliknuto na souřadnicích: {event.x}, {event.y}")
+
+canvas.bind("<Button-1>", klik)
+\end{verbatim}
+
+\textbf{Události, které lze použít:}
+\begin{itemize}
+    \item \texttt{<KeyPress>} – stisk libovolné klávesy
+    \item \texttt{<KeyRelease>} – uvolnění klávesy
+    \item \texttt{<Button-1>} – levé tlačítko myši
+    \item \texttt{<Button-3>} – pravé tlačítko myši
+    \item \texttt{<Double-Button-1>} – dvojklik
+    \item \texttt{<Motion>} – pohyb myši
+\end{itemize}
+
+\section{Tlačítko v tkinter}
+
+\begin{verbatim}
+def reakce():
+    print("Tlačítko bylo stisknuto!")
+
+tlacitko = tkinter.Button(main, text="Klikni mě", command=reakce, fg="white", bg="blue")
+tlacitko.pack()
+\end{verbatim}
+
+\textbf{Parametry:}
+\begin{itemize}
+    \item \texttt{text} – popis na tlačítku,
+    \item \texttt{command} – funkce, která se spustí při kliknutí,
+    \item \texttt{fg} – barva textu,
+    \item \texttt{bg} – barva pozadí tlačítka.
+\end{itemize}
+
+\end{document}

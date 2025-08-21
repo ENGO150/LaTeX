@@ -1,0 +1,123 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage{xcolor}
+\usepackage{subcaption}
+
+\begin{document}
+
+\section{Počítačové sítě}
+
+Počítačové sítě propojují zařízení za účelem sdílení dat a služeb. Umožňují efektivní komunikaci, vzdálenou správu a zvýšenou spolehlivost.
+
+\subsection{Základní komponenty}
+
+\subsubsection{Pasivní prvky}
+
+\paragraph{Kabely}
+
+\begin{itemize}
+    \item \textbf{UTP} – nestíněná kroucená dvojlinka, rychlost do 1 Gb/s, délka do 100 m
+    \item \textbf{STP} – stíněná kroucená dvojlinka
+    \item \textbf{FTP} – fólií stíněná kroucená dvojlinka
+    \item \textbf{Koaxiální kabel} – dnes zastaralý, rychlost do stovek Mb/s
+    \item \textbf{Optický kabel} – moderní, nejvyšší spolehlivost, rychlost přes 100 Gb/s, dosah i kilometry
+\end{itemize}
+
+\paragraph{Bezdrátové připojení}
+
+\begin{itemize}
+    \item \textbf{IrDA, Bluetooth} – PAN sítě na krátkou vzdálenost
+    \item \textbf{Wi-Fi} – WLAN podle standardů 802.11a/b/g/n/ac/ax
+    \item \textbf{Mobilní sítě} – 2G, 3G, 4G, 5G
+\end{itemize}
+
+\paragraph{Telefonní a satelitní linky}
+
+\begin{itemize}
+    \item \textbf{Dial-up, ISDN, ADSL} – připojení přes telefonní linku
+    \item \textbf{Satelitní internet} – široké pokrytí, vysoká cena a latence
+\end{itemize}
+
+\subsubsection{Aktivní prvky}
+
+\begin{itemize}
+    \item Síťová karta (NIC)
+    \item Repeater, hub (zastaralý), switch
+    \item Router, bridge
+    \item Firewall, modem
+\end{itemize}
+
+\subsection{Topologie sítí}
+
+\begin{itemize}
+    \item \textbf{Sběrnicová} – všechna zařízení na jedné lince
+    \item \textbf{Kruhová} – uzly zapojené do kruhu
+    \item \textbf{Hvězdicová} – centrální prvek (switch/router) a větve k uzlům
+    \item \textbf{Hybridní} – kombinace výše uvedených
+\end{itemize}
+
+\subsection{Referenční modely}
+
+\subsubsection{ISO/OSI model (7 vrstev)}
+
+\begin{itemize}
+    \item \textbf{Fyzická vrstva} – přenos bitů (kabely, konektory)
+    \item \textbf{Linková vrstva} – rámce, MAC adresy, přepínače
+    \item \textbf{Síťová vrstva} – směrování, IP adresy, routery
+    \item \textbf{Transportní vrstva} – přenos mezi koncovými body (TCP, UDP)
+    \item \textbf{Relační vrstva} – správa relací mezi aplikacemi
+    \item \textbf{Prezentační vrstva} – formátování, šifrování, komprese dat
+    \item \textbf{Aplikační vrstva} – služby pro uživatele (HTTP, FTP, SMTP)
+\end{itemize}
+
+\subsubsection{TCP/IP model (4 vrstvy)}
+
+\begin{itemize}
+    \item \textbf{Aplikační} – protokoly vyšší vrstvy (HTTP, FTP, DNS, SMTP)
+    \item \textbf{Transportní} – TCP (spolehlivý přenos), UDP (rychlý, bez záruk)
+    \item \textbf{Internetová} – IP adresace, směrování
+    \item \textbf{Síťového přístupu} – fyzický přenos dat
+\end{itemize}
+
+\subsection{Adresace v síti}
+
+\begin{itemize}
+    \item \textbf{IP adresa} – logická adresa zařízení (IPv4: 32 bitů, IPv6: 128 bitů)
+    \item \textbf{MAC adresa} – fyzická (linková) adresa síťového rozhraní
+    \item \textbf{NAT (Network Address Translation)} – překlad mezi veřejnou a soukromou IP adresou v routeru
+\end{itemize}
+
+\subsection{Protokoly}
+
+\begin{itemize}
+    \item \textbf{HTTP / HTTPS} – přenos webových stránek
+    \item \textbf{FTP} – přenos souborů
+    \item \textbf{SMTP} – odesílání e-mailů
+    \item \textbf{DHCP} – dynamické přidělování IP adres
+    \item \textbf{DNS} – překlad doménových jmen na IP adresy
+    \item \textbf{ICMP} – chybová hlášení a diagnostika (ping)
+    \item \textbf{SSH / Telnet} – vzdálená správa terminálu
+    \item \textbf{SNMP} – monitorování síťových zařízení
+\end{itemize}
+
+\subsection{Diagnostika sítě}
+
+\begin{itemize}
+    \item Příkazové nástroje: \texttt{ping}, \texttt{tracert}/\texttt{traceroute}, \texttt{nslookup}, \texttt{netstat}, \texttt{arp}
+    \item Grafické i konzolové: Wireshark, TCPView
+\end{itemize}
+
+\subsection{Wi-Fi a bezpečnost}
+
+\begin{itemize}
+    \item Standardy: 802.11a/b/g/n/ac/ax
+    \item Šifrování: WPA2, WPA3; filtrování MAC adres
+    \item Hrozby: Man-in-the-Middle, spoofing, nezabezpečené veřejné sítě
+\end{itemize}
+
+\end{document}

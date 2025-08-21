@@ -1,0 +1,535 @@
+\documentclass{article}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\usepackage[textwidth=15cm, textheight=25cm]{geometry} %edditing the width of the text
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+\usetikzlibrary{positioning} %when drawing diagrams needed for location positioning
+\usepackage{pgfplots} %drawing graphs
+\pgfplotsset{compat=1.18}
+
+\usepackage{tocloft}
+\usepackage{caption}
+\setlength{\intextsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\textfloatsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\abovecaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a popiskem
+\setlength{\belowcaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a textem
+
+\title{Maturitní otázka: 03. Funkce, její vlastnosti, graf}
+\author{Rémi Petit}
+
+\begin{document}
+\maketitle
+
+
+\renewcommand{\contentsname}{}
+\tableofcontents
+
+\section{Základní pojmy}
+
+\textbf{Reálná funkce jedné reálné proměnné} je \textbf{definována} takto:
+
+\color{blue}
+Nechť $A,B$ jsou neprázdné množiny reálných čísel $(A\in\mathbb{R},B=\mathbb{R})$, Přiřadíme-li každému číslu $x\in A$ právě jedno číslo $y\in B$, pak se toto jednoznačné přiřazení reálných čísel nazývá \textbf{reálná funkce reálné proměnné $x$}. Značí se $f$.
+
+\color{black}
+Proměnná $x$ se nazývá \textbf{funkční proměnná} nebo též \textbf{argument funkce $f$}; jednotlivým číslům množiny $A$ se říká \textbf{hodnoty proměnné}. Množina $A$ všech hodnot proměnné $x$ se nazývá \textbf{definiční obor funkce $f$} a značí se $D(f)$. Číslo $y$ přiřazené číslu $x$ se nazývá \textbf{funkční hodnota} nebo \textbf{hodnota funkce $f$ v bodě $x$} a značí se $f(x)$; píšeme $y=f(x)$. Množina všech hodnot funkce $f$ se nazývá \textbf{obor hodnot funkce $f$} nebo \textbf{obor funkčních hodnot funkce $f$} a značí se $H(f)$.
+
+\color{blue}
+V rovině zvolíme pravoúhlou (speciálně kartézskou) soustavu souřadnic s počátkem $0$ a osami $x,y$. Pro všechna $x\in F(f)$ každé uspořádané dvojici reálných čísel $[x,f(x)]$ přiřadíme v této rovině bod, který má souřadnice $x,y=f(x)$. Množinu všech takových bodů roviny nazýváme \textbf{grafem funkce $f$}.
+
+\color{black}
+Obsahuje-li definiční obor $D(f)$ nekonečně mnoho hodnot argumentu $x$ lze sestrojit jen určitý konečný počet bodů grafu funkce $f$ o souřadnicích $[x,f(x)]$ a potom graf přibližně dokreslit. Ke správnému nakreslení grafu musíme ovšem uplatnit znalosti znalosti různých vlastností funkce. Je§li funkce $f$ dána analyticky, je možné její charakteristické vlastnosti vyšetřit systematicky metodami diferenciálního počtu; některé vlastnosti lze určit i metodami elementárními.
+
+\subsection{Způsoby zadání funkce}
+
+K \textbf{zadání funkce} je třeba stanovit:
+
+\begin{enumerate}
+    \vspace{-8pt}
+    \item \textbf{definiční obor funkce} $D(f)$,
+    \vspace{-8pt}
+    \item \textbf{funkční předpis}, podle kterého je ke každému číslu $x \in D(f)$ přiřazena jednoznačně funkční hodnota $y=f(x)$.
+    \vspace{-8pt}
+\end{enumerate}
+
+\color{blue}
+Podle formy funkčního předpisu rozlišujeme tyto základní \textbf{způsoby zadání funkce $f$}:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item[a)] \textbf{Analytické zadání}: funkční předpis je dán \textbf{vzorcem}, tj. rovnicí tvaru $y=f(x)$, kde $f(x)$ je výraz s proměnnou $x$, např. $f(x)=\sqrt{x^2-1}$ apod., anebo několika takovými rovnicemi platnými pro různé části definičního oboru funkce.
+    \vspace{-8pt}
+    \item[b)] \textbf{Grafické zadání}:  funkční předpis je dán \textbf{grafem funkce}.
+    \vspace{-8pt}
+    \item[c)] \textbf{Zadání výčtem funkce}: funkční předpis je určen spolu s definičním předpisem \textbf{výčtem} (zpravidla \textbf{tabulkou}) všech uspořádaných dvojic $[x,y=f(x)]$ hodnot argumentu $x$ a příslu\-šných funkčních hodnot $f(x)$. Takový způsob zadání funkce lze ovšem použít jen pro funkce, jejichž definičním oborem je konečná množina.
+    \vspace{-8pt}
+\end{itemize}
+
+\color{black}
+\textbf{\textit{Příklady funkcí}}
+
+a) V teorii čísel a jinde v matematice se užívá funkce, jež je dána funkčním předpisem: $y=[x]$ pro každé $x\in\mathbb{R}$, kde symbolem $[x]$ se značí \textbf{celá část čísla} $x$, tj. takové číslo $[x]=k$, že platí $k\leq x\leq k+1$. Např. $[5.82]=5$, $[\frac{5}{6}]=1$, $[\pi]=3$, $[-4,21]=-5$. Graf této funkce zvané \textbf{funkce celá část} ukazuje obr. \ref{ref:obr.1}
+
+b) Často se také užívá funkce, která je určena funkčním předpisem: $y=sgn\ x$ pro každé $x\in \mathbb{R}$, kde symbolem $sgn \ x$ se značí \textbf{signum čísla $x$} (latinské slovo signum znamená znak, znamení):
+
+\vspace{-20pt}
+\begin{align*}
+    sgn \ x=\begin{cases}
+            \frac{x}{|x|} \ \text{pro} \ x\neq0 \\
+            0 \ \text{pro} \ x=0
+        \end{cases} \ \text{neboli} \ sgn \ x=\begin{cases}
+            1 \ \text{pro} \ x>0 \\
+            0 \ \text{pro} \ x=0 \\
+            -1 \ \text{pro} \ x<0 \\
+        \end{cases}
+\end{align*}
+\vspace{-15pt}
+
+Graf této funkce zvané \textbf{funkce signum} ukazuje obr. \ref{ref:obr.2}.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+
+    % První graf: y = floor(x)
+    \begin{scope}[shift={(0,0)}]
+        % Osy
+        \draw[->] (-3.5, 0) -- (3.5, 0) node[below] {$x$};
+        \draw[->] (0, -3.5) -- (0, 3.5) node[left] {$y$};
+        
+        % Mřížka a značky
+        \foreach \x in {-3, -2, -1, 1, 2, 3} {
+            \draw[gray, dashed] (\x, -3.5) -- (\x, 3.5);
+            \draw (\x, 0) -- (\x, -0.2) node[below] {\x};
+        }
+        \foreach \y in {-3, -2, -1, 1, 2, 3} {
+            \draw[gray, dashed] (-3.5, \y) -- (3.5, \y);
+            \draw (0, \y) -- (-0.2, \y) node[left] {\y};
+        }
+        
+        % Graf funkce y = floor(x)
+        \foreach \x in {-3, -2, -1, 0, 1, 2} {
+            \draw[blue, thick] (\x, \x) -- (\x+1, \x);
+            \draw[fill, blue] (\x, \x) circle (2pt);
+            \draw[blue] (\x+1, \x) circle (2pt);
+        }
+        
+        % Popis
+        \node at (0, 3.8) {\textbf{Funkce $y = \lfloor x \rfloor$}};
+        \label{ref:obr.1}
+    \end{scope}
+
+    % Druhý graf: y = sgn(x)
+    \begin{scope}[shift={(7.5,0)}]
+        % Osy
+        \draw[->] (-3.5, 0) -- (3.5, 0) node[below] {$x$};
+        \draw[->] (0, -1.5) -- (0, 1.5) node[left] {$y$};
+        
+        % Mřížka a značky
+        \foreach \x in {-3, -2, -1, 1, 2, 3} {
+            \draw[gray, dashed] (\x, -1.5) -- (\x, 1.5);
+            \draw (\x, 0) -- (\x, -0.2) node[below] {\x};
+        }
+        \foreach \y in {-1, 1} {
+            \draw[gray, dashed] (-3.5, \y) -- (3.5, \y);
+            \draw (0, \y) -- (-0.2, \y) node[left] {\y};
+        }
+        
+        % Graf funkce y = sgn(x)
+        \draw[red, thick] (-3.5, -1) -- (0, -1);
+        \draw[red, thick] (0, 1) -- (3.5, 1);
+        \draw[red, thick, fill=red] (0, 0) circle (2pt);
+
+        % Popis
+        \node at (0, 1.8) {\textbf{Funkce $y = \text{sgn}(x)$}};
+        \label{ref:obr.2}
+    \end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+\subsection{Maximální definiční obor funkce}
+
+\color{blue}
+
+Je-li $f$ funkce zadaná analyticky vzorcem $y=f(x)$, kde $f(x)$ je nějaký výraz s proměnnou $x$, a není-li zároveň uveden definiční obor funkce, pak se jim rozumí množina všech takových reálných čísel $x$ pro něž má smysl výraz $d(x)$. Takovému definičnímu oboru $D(f)$ se říká \textbf{maximální definiční obor funkce}; pro stručnost se však slovo maximální vynechává a mluví se prostě o \textbf{definičním oboru funkce}.
+
+\color{black}
+\subsection{Rovnost funkcí a algebraické operace s funkcemi}
+
+\textit{Definice} rovnosti funkcí:
+
+\color{blue}
+O dvou funkcí $f,g$ říkáme, že \textbf{jsou si rovny} ($f=g$), právě když mají týž definiční obor $D(f)=D(g)$ a v každém bodě $x$ tohoto definičního oboru je $f(x)=g(x)$.
+
+\color{black}
+\textit{Např}. funkce $f:y=x^2, g:y=|x|^2$ jsou si rovny, neboť obě mají týž definiční obor $D(f)=D(g)=\mathbb{R}$ a pro každé $x\in\mathbb{R}$ je $x^2=|x|^2$.
+
+\textit{Definice} algebraických operací s funkcemi:
+
+\color{blue}
+Nechť průnik $D$ definičních oborů funkcí $f,g$ je neprázdná množina. Přiřadíme-li každému $x\in D$ číslo $f(x)+g(x)$, dostaneme funkci $f+g$ zvanou \textbf{součet funkcí} $f,g$. Obdobně se definuje \textbf{rozdíl, součin} a \textbf{podíl funkcí} $f,g$.
+
+\color{black}
+\subsection{Složená funkce}
+
+\color{blue}
+Nechť jsou dány dvě funkce $g:u=g(x),x\in D(g)$ a $f:y=f(u),u\in D(f)$, takové, že $H(g)\cap D(f)\neq \emptyset$. Funkce $h$ se nazývá \textbf{složená funkce} z funkcí $g,f$, právě když pro ni platí:
+
+\begin{enumerate}
+    \vspace{-8pt}
+    \item Definičním oborem funkce $h$ je množina všech těch čísel $x\in D(g)$, pro která je $g(x)\in D(f)$, tj. $D(h)=\{x\in D(g);g(x)\in D(f)\}$.
+    \vspace{-8pt}
+    \item Pro každé $x\in D(h)$ je $h(x)=f(u)$ čili $h(x)=f(g(x))$.
+    \vspace{-8pt}
+\end{enumerate}
+
+\color{black}
+Složená funkce $h$ přiřazuje každému prvku $x\in D(h)\subset D(g)$ právě jeden prvek $y=H(h)\subset H(f)$; značí se $h=f\circ g$. Funkce $g$ se nazývá \textbf{vnitřní složka} a funkce $f$ \textbf{vnější složka} složené funkce $h=f\circ g$. Stručně se někdy mluví o \textbf{vnitřní funkci} $g$ a \textbf{vnejší funkci} $f$.
+
+\section{Vlastnosti a druhy funkcí}
+
+\subsection{Sudé funkce, liché funkce}
+
+\color{blue}
+Nechť funkce $f$ s definičním oborem $D(f)$ má tuto vlastnost: Je-li $x\in D(f)$, pak také $-x\in D(f)$. Rozlišujeme dva významné typy takových funkcí: 1. Funkce $f$ se nazývá \textbf{sudá funkce}, právě když pro každé $x\in D(f)$ je $f(-x)=f(x)$. 2. Funkce $f$ se nazývá \textbf{lichá funkce}, právě když pro každé $x\in D(f)$ je $f(-x)=-f(x)$.
+
+\color{black}
+Z této definice plyne: \textit{Graf sudé funkce je souměrný podle osy $y$. Graf liché funkce je souměrný podle počátku.}
+
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+
+    % První graf: Sudá funkce (např. y = x^2)
+    \begin{scope}[shift={(0,0)}]
+        % Osy
+        \draw[->] (-3.5, 0) -- (3.5, 0) node[below] {$x$};
+        \draw[->] (0, -0.5) -- (0, 3.5) node[left] {$y$};
+
+        \draw[dashed] (-2, 2) -- (-2, 0) node[below] {$-x$};
+        \node at (-2.5, 1) {$f(-x)$};
+        
+        \draw[dashed] (2, 2) -- (2, 0) node[below] {$-x$};
+        \node at (2.5, 1) {$f(x)$};
+
+        \draw[dashed] (-2, 2) -- (2, 2);
+        
+        % Graf funkce y = x^2
+        \draw[blue, thick, domain=-3:3, smooth] plot (\x, {0.25*\x*\x+1}) node[left] {$y=f(x)$};
+        
+        % Popis
+        \node at (0, 4) {\textbf{Sudá funkce}};
+    \end{scope}
+
+    % Druhý graf: Lichá funkce (např. y = x^3)
+    \begin{scope}[shift={(7.5,0)}]
+        % Osy
+        \draw[->] (-3.5, 1) -- (3.5, 1) node[below] {$x$};
+        \draw[->] (0, -1) -- (0, 3) node[left] {$y$};
+
+        \draw[dashed] (-2, 0.2) -- (-2, 1) node[above] {$-x$};
+        \node at (-2.5, 0.5) {$f(-x)$};
+        
+        \draw[dashed] (2, 1.8) -- (2, 1) node[below] {$x$};
+        \node at (2.5, 1.5) {$f(x)$};
+
+        \draw[dashed] (-2, 0.2) -- (2, 1.8);
+        
+        % Graf funkce y = x^3
+        \draw[red, thick, domain=-2.5:2.5, smooth] plot (\x, {0.1*\x*\x*\x+1}) node[left] {$y=f(x)$};
+        
+        % Popis
+        \node at (0, 4) {\textbf{Lichá funkce: $y = x^3$}};
+    \end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+\subsection{Periodická funkce}
+
+\color{blue}
+Funkce $f$ se nazývá \textbf{periodická funkce}, právě když existuje takové číslo $p\neq0$, že pro každé $x\in D(f)$ je též $x\pm p\in D(f)$ a platí $f(x\pm p)=f(x)$. Číslo $p$ se nazývá \textbf{perioda funkce} $f$.
+
+\color{black}
+\textit{Graf periodické funkce se pravidelně opakuje}
+
+\begin{center}
+\begin{tikzpicture}
+    \draw[->] (-1, 0) -- (8, 0) node[below] {$x$};
+    \draw[->] (0, -2.5) -- (0, 2.5) node[left] {$y$};
+
+    \draw[-, blue, thick] (-0.5, -1.7) -- (1, 1.7) -- (2.5, -1.7) -- (4, 1.7) -- (5.5, -1.7) -- (7, 1.7) node[left] {$y=f(x)$};
+
+    \draw[-, black] (1.75, 0) -- (1.75, 2);
+    \draw[-, black] (4.75, 0) -- (4.75, 2);
+
+    \draw[<->, black] (1.75, 1.9) -- (4.75, 1.9);
+    \node at (3.25, 2.2) {$p$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Funkce omezené (zdola, shora)}
+
+\color{blue}
+Nechť $f$ je daná funkce a $M$ podmnožina jejího definičního oboru $D(f)$.
+
+Funkce $f$ se nazývá \textbf{funkce zdola omezená na množině $M$}, právě když existuje takové číslo $d\in\mathbb{R}$, že pro všechna $x\in M$ je $f(x)\geq d$.
+
+Funkce $f$ se nazývá \textbf{funkce shora omezená na množině $M$}, právě když existuje takové číslo $h\in\mathbb{R}$, že pro všechna $x\in M$ je $f(x)\leq h$.
+
+Funkce $f$ se nazývá \textbf{funkce omezená na množině $M$}, právě když je zdola omezená a shora omezená na $M$.
+
+\color{black}
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+
+    % První graf: zdola omezená
+    \begin{scope}[shift={(0, 0)}]
+        % Osy
+        \draw[->] (-0.5, 0) -- (5.5, 0) node[below] {$x$};
+        \draw[->] (0, -1) -- (0, 4) node[left] {$f(x)$};
+
+        % Funkce
+        \draw[blue, thick, domain=1:4, samples=100, variable=\x] 
+            plot ({\x}, {\x*\x-5*\x+7.5});
+
+        % Omezení
+        \draw[dashed, red] (-0.5, 1) -- (5.5, 1) node[right] {$d$};
+
+        % Popisek
+        \node[below] at (2.5, -0.5) {\textbf{Zdola omezená}};
+    \end{scope}
+
+    % Druhý graf: shora omezená
+    \begin{scope}[shift={(6.5, 0)}]
+        % Osy
+        \draw[->] (-0.5, 0) -- (5.5, 0) node[below] {$x$};
+        \draw[->] (0, -1) -- (0, 4) node[left] {$f(x)$};
+
+        % Funkce
+        \draw[blue, thick, domain=1:4, samples=100, variable=\x] 
+            plot ({\x}, {-\x*\x+5*\x-3.5});
+
+        % Omezení
+        \draw[dashed, red] (-0.5, 3) -- (5.5, 3) node[right] {$h$};
+
+        % Popisek
+        \node[below] at (2.5, -0.5) {\textbf{Shora omezená}};
+    \end{scope}
+
+    % Třetí graf: omezená
+    \begin{scope}[shift={(13.5, 0)}]
+        % Osy
+        \draw[->] (-0.5, 0) -- (5.5, 0) node[below] {$x$};
+        \draw[->] (0, -1) -- (0, 4) node[left] {$f(x)$};
+
+        % Funkce
+        \draw[blue, thick, domain=0:5, samples=100, variable=\x] 
+            plot ({\x}, {sin(deg(2*\x)) + 2});
+
+        % Omezení
+        \draw[dashed, red] (-0.5, 0.8) -- (5.5, 0.8) node[right] {$d$};
+        \draw[dashed, red] (-0.5, 3.2) -- (5.5, 3.2) node[right] {$h$};
+
+        % Popisek
+        \node[below] at (2.5, -0.5) {\textbf{Omezená}};
+    \end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+Pokud je funkce $f$ omezená na celém definičním oboru $D(f)$, budeme říkat stručněji, že je \textbf{funkce omezená}.
+
+Pro zdola, popř. shora omezené funkce $f$ na množině $M\subset D(f)$ se zavádějí pojmy \textbf{extrémy funkce $f$ na množině $M\subset D(f)$}:
+
+\color{blue}
+Nechť $f$ je daná funkce, $M$ podmnožina jejího definičního oboru $D(f), a\in M, b\in M$.
+
+Říkáme, že funkce $f$ má v bodě $a$ \textbf{minimum na množině $M$}, právě když pro všechna $x\in M$ je $f(x)\geq f(a)$.
+
+\color{black}
+Píšeme pak $f(a)=\min_{x\in M}f(x)$.
+
+Speciálně říkáme, že funkce $f$ má v bodě $a$ \textbf{ostré minimum na množině $M$}, právě když pro všechna $x\in M, x\neq a$, je $f(x)>f(a)$.
+
+\color{blue}
+Říkáme, že funkce $f$ má v bodě $b$ \textbf{maximum na množině $M$}, právě když pro všechna $x\in M$ je $f(x)\leq f(b)$. 
+
+\color{black}
+Píšeme pak $f(b)=\max_{x\in M}f(x)$.
+
+Speciálně říkáme, že $f$ má v bodě $b$ \textbf{ostré maximum na množině $M$}, právě když pro všechna $x\in M,x\neq b$, je $f(x)<f(b)$.
+
+Jestliže, v uvedených definicích uvažujeme speciálně $M=D(f)$, pak mluvíme stručně o \textbf{globálních} či \textbf{absolutních extrémech funkce $f$}.
+
+Píšeme pak $f(a)=\min_{x\in D(f)}f(x), \ f(b)=\max_{x\in D(F)}f(x)$.
+
+\subsection{Monotónní funkce}
+
+\color{blue}
+Nechť $f$ je funkce, $M$ podmnožina jejího definičního oboru $D(f)$.
+
+Funkce $f$ se nazývá \textbf{funkce rostoucí na množině $M$}, právě když pro každé dva prvky $x_1,x_2$ z $M$ platí: Je-li $x_1<x_2$, pak $f(x_1)<f(x_2)$.
+
+Funkce $f$ se nazývá \textbf{funkce klesající na množině $M$}, právě když pro každé dva prvky $x_1,x_2$ z $M$ platí: Je-li $x_1<x_2$, pak $f(x_1)<f(x_2)$.
+
+Funkce $f$ se nazývá \textbf{funkce neklesající na množině $M$}, právě když pro každé dva prvky $x_1,x_2$ z $M$ platí: Je-li $x_1<x_2$, pak $f(x_1)\leq f(x_2)$.
+
+Funkce $f$ se nazývá \textbf{funkce nerostoucí na množině $M$}, právě když pro každé dva prvky $x_1,x_2$ z $M$ platí: Je-li $x_1<x_2$, pak $f(x_1)\leq f(x_2)$.
+
+\color{black}
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+
+    % První graf: rostoucí funkce
+    \begin{scope}[shift={(0, 5)}]
+        % Osy
+        \draw[->] (-0.5, 0) -- (5, 0) node[below] {$x$};
+        \draw[->] (0, -0.5) -- (0, 4) node[left] {$y$};
+
+        % Funkce
+        \draw[blue, thick, domain=0:4.5, samples=100] 
+            plot (\x, {0.5*\x + 1});
+
+        % Popisek
+        \node[below] at (2.5, -0.5) {\textbf{Rostoucí}};
+    \end{scope}
+
+    % Druhý graf: klesající funkce
+    \begin{scope}[shift={(7, 5)}]
+        % Osy
+        \draw[->] (-0.5, 0) -- (5, 0) node[below] {$x$};
+        \draw[->] (0, -0.5) -- (0, 4) node[left] {$y$};
+
+        % Funkce
+        \draw[blue, thick, domain=0:4.5, samples=100] 
+            plot (\x, {-0.5*\x + 3.5});
+
+        % Popisek
+        \node[below] at (2.5, -0.5) {\textbf{Klesající}};
+    \end{scope}
+
+    % Třetí graf: neklesající funkce
+    \begin{scope}[shift={(0, -1)}]
+        % Osy
+        \draw[->] (-0.5, 0) -- (5, 0) node[below] {$x$};
+        \draw[->] (0, -0.5) -- (0, 4) node[left] {$y$};
+
+        % Funkce
+        \draw[blue, thick] (0, 1.5) -- (2, 1.5);
+        \draw[blue, thick] (2, 1.5) -- (3, 2.5);
+        \draw[blue, thick] (3, 2.5) -- (4.5, 2.5);
+
+        % Popisek
+        \node[below] at (2.5, -0.5) {\textbf{Neklesající}};
+    \end{scope}
+
+    % Čtvrtý graf: nerostoucí funkce
+    \begin{scope}[shift={(7, -1)}]
+        % Osy
+        \draw[->] (-0.5, 0) -- (5, 0) node[below] {$x$};
+        \draw[->] (0, -0.5) -- (0, 4) node[left] {$f(x)$};
+
+        % Funkce
+        \draw[blue, thick] (0, 2.5) -- (2, 2.5);
+        \draw[blue, thick] (2, 2.5) -- (3, 1.5);
+        \draw[blue, thick] (3, 1.5) -- (4.5, 1.5);
+
+        % Popisek
+        \node[below] at (2.5, -0.5) {\textbf{Nerostoucí}};
+    \end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+\subsection{Prosté funkce a funkce k nim inverzní}
+
+\color{blue}
+Funkce $f$ s definičním oborem $D(f)$ se nazývá \textbf{prostá funkce}, právě když pro každou dvojici $x_1,x_2 \in D(f), x_1\neq x_2$, platí $f(x_1)\neq f(x_2)$.
+
+\color{black}
+Prakticky velmi důležitou postačující podmínku, aby funkce byla prostá, vyjadřuje \textit{věta}: Je-li funkce ryze monotónní, tj. rostoucí, anebo klesající, pak je prostá.
+
+\color{blue}
+Prostá funkce je prosté zobrazení definičního oboru $D(f)$ na množinu všech funkčních hodnot $H(f)$ funkce $f$. K tomuto zobrazení existuje proto zobrazení inverzní, které je opět prosté a zobrazuje množinu $H(f)$ na množinu $D(f)$. Je to funkce, které říkáme \textbf{funkce inverzní} k funkci $f$ a značíme ji $f^{-1}$.
+
+\color{black}
+Platí pro ni: $f^{-1}:x=f^{-1}(y), \ D(f^{-1})=H(f) \ \text{a} \ H(f^{-1})=D(f)$, přičemž $x=f^{-1}(y)\Leftrightarrow y=f(x) \ \text{pro každé} \ x\in D(f)=H(f^{-1}), \ y\in H(f)=D(f^{-1})$.
+
+Z toho plyne pro \textbf{graf inverzní funkce $f^{-1}$} toto: Nechť je v dané kartézské soustavě souřadnic $Oxy$ sestrojen graf prosté funkce $f:y=f(x), x\in D(f)$. Zvolíme-li novou kartézskou soustavu souřadnic s týmž počátkem $O$ jako původní soustava, ale s první osou $y$ a druhou $x$, pak v této nové soustavě $Oxy$ je grafem funkce $f^{-1}$ graf funkce $f$ v původní soustavě $Oxy$. Pro body grafu funkce $f^{-1}$ o souřadnicích $[x,y]$ platí, že $x=f^{-1}(y)$. Avšak obvyklé je sestrojit graf funkce $f^{-1}$ také v původní soustavě souřadnic $Oxy$, což odpovídá vzájemné záměně proměnných $y,x$. Tím funkční předpis $x=f^{-1}(y)$ pro $f^{-1}$ přejde na tvar $y=f^{-1}(x)$, takže pak je: $f^{-1}:y=f^{-1}(x), \ x\in D(f^{-1})=H(f)$.
+
+\textit{Záměna proměnných $y,x$ představuje geometricky} transformaci kartézské soustavy souřadnic $Oxy$ v kartézskou soustavu souřadnic $Oxy$, kterou provedeme pomocí osové souměrnosti posle osy I. a III. kvadrantu, tj. přímky o rovnici $y=x$. Platí tedy \textit{věta}:
+
+Jestliže je v kartézské soustavě souřadnic $Oxy$ sestrojen graf libovolné prosté funkce $f$, pak graf inverzní funkce $f^{-1}$ v téže soustavě souřadnic je souměrně sdružený s grafem funkce $f$ podle přímky o rovnici $y=x$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    % Osy
+    \draw[->] (-0.5, 0) -- (7, 0) node[below] {$x$};
+    \draw[->] (0, -0.5) -- (0, 7) node[left] {$y$};
+
+    % Diagonála
+    \draw[black, thick] (0, 0) -- (6, 6) node[above left] {$y = x$};
+
+    % Funkce f(x) = x^2
+    \draw[blue, thick, domain=1.5:2.5, samples=100] 
+        plot (\x, {\x*\x});
+    \node at (2, 4) [above left] {$y=f^{-1}(x)$};
+
+    % Inverzní funkce f^{-1}(x) = sqrt(x)
+    \draw[blue, thick, domain=2.25:6.25, samples=100] 
+        plot (\x, {sqrt(\x)});
+    \node at (4, 2) [below right] {$y=f(x)\Leftrightarrow x=f^{-1}(y)$};
+
+    \draw[dashed] (0, 1.5) -- (2.25, 1.5) -- (2.25, 0);
+    \draw[dashed] (0, 2.25) -- (1.5, 2.25) -- (1.5, 0);
+
+    \draw[dashed] (0, 2.5) -- (6.25, 2.5) -- (6.25, 0);
+    \draw[dashed] (0, 6.25) -- (2.5, 6.25) -- (2.5, 0);
+
+    \draw[dashed] (2.5, 6.25) -- (6.25, 2.5);
+
+    \draw[<->] (2.25, -0.25) -- (6.25, -0.25);
+    \node at (4, -0.25) [below] {$D(f)=H(f^{-1})$};
+
+    \draw[blue, thick] (1.5, 0) -- (2.5, 0);
+    \node at (2, 0.25) [above] {$D(f^{-1})$};
+
+    \draw[<->] (-0.25, 2.25) -- (-0.25, 6.25);
+    \node at (-0.25, 4) [left] {$H(f^{-1})$};
+
+    \draw[blue, thick] (0, 1.5) -- (0, 2.5);
+    \node at (-0.1, 2) [left] {$H(f)=D(f^{-1})$};
+\end{tikzpicture}
+\end{center}
+
+\textit{Věty o inverzních funkcích}
+
+\begin{enumerate}
+    \vspace{-8pt}
+    \item[V.1.] K funkci $f$ existuje, a to jediná, inverzní funkce $f^{-1}$, právě když je funkce $f$ prostá.
+    \vspace{-8pt}
+    \item[V.2.] Je-li funkce $f$ rostoucí, pak k ní existuje inverzní funkce $f^{-1}$, která je také rostoucí.
+    \vspace{-8pt}
+    \item[] Je-li funkce $f$ klesající, pak k ní existuje inverzní funkce $f^{-1}$, která je též klesající.
+    \vspace{-8pt}
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+\end{document}

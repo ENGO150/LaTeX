@@ -1,0 +1,215 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+\usepackage{url}
+
+\begin{document}
+
+\section*{19. Vlnové vlastnosti světla}
+
+Nauka o světle, tedy o elektromagnetickém vlnění v rozsahu $380-750\ nm$ (plus většinou se do optiky zahrnuje i část ultrafialového a infračerveného záření o podobných vlastnostech, tedy rozsah cca $100-3\ 000\ nm$.
+
+\subsection*{Rozdělení optiky}
+
+\textbf{Vlnová optika} – zabývá se vlnovými vlastnostmi světla, tedy odrazem, ohybem, lomem atd. 
+
+\textbf{Geometrická optika} – zabývá se zobrazením světla pomocí paprsků, prostřednictvím nějakého zobrazovacího prvku (zrcadla, čočky, jejich kombinace)
+
+\textbf{Fotometrie} – zabývá se měřením množství světla (s ohledem na citlivost lidského oka), podobná disciplína je radiometrie, která se zabývá měřením veškerého záření, tedy neřeší konkrétní vlnové délky, ani citlivost lidského oka
+
+\subsection*{Vlnová optika}
+
+\subsection*{1) Odraz světla}
+
+Světlo se odráží na rozhraní dvou prostředí. Množství odraženého (versus prošlého či pohlceného) světla závisí na typu prostředí a procentuální podíl se nazývá \textbf{albedo}. Při odrazu se sice nemění vlnová délka konkrétního paprsku (fotonu), ale mění se spektrální složení světla – přednostně se odráží světlo té barvy, jakou má pohlcovaný objekt (opačná, tzv. doplňková barva se naopak přednostně pohlcuje – viz obrázek vpravo). Bílé objekty odráží všechny vlnové délky podobně, černé většinu (nebo prakticky vše) záření pohltí, opět bez ohledu na vlnovou délku. Čím je objekt tmavší, tím větší podíl má pohlcené záření.
+
+Pro odraz platí zákon odrazu – úhel dopadu se rovná úhlu odrazu. Pozor, úhel se vždy měří ke kolmici dopadu, viz obrázek. Zároveň odražený paprsek zůstává v rovině dopadu.
+
+Z hlediska prostupnosti světla dělíme prostředí na průhledné (drtivá většina světla projde, a to nezkresleně), průsvitné (většina světla projde, ale dojde k zkreslení např. ohybem nebo rozptylem) a neprůhledné (neprojde nic).
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/uhel_dopadu.png}
+    \includegraphics[scale=0.6]{Foto/diagram barev.png}
+\end{center}
+
+\subsection*{2) Lom světla}
+
+Nastává na rozhraní dvou průhledných prostředí s různými optickými vlastnostmi. Míru lomu popisuje veličina index lomu, jedná se o bezrozměrnou veličinu se značkou $n$. Udává, jak moc se zpomalí v daném prostředí světlo oproti vakuu, tedy index lomu je poměrem rychlostí ($v$ – rychlost v daném prostředí, $c$ – rychlost ve vakuu), mluvíme též o tzv. optické hustotě.
+
+\[n=\frac{c}{v}\]
+
+Lom nastává buď při vstupu do opticky hustšího prostředí (vyšší index lomu), pak mluvíme o lomu ke kolmici – obrázek vlevo, nebo naopak při vstupu do opticky řidšího prostředí (nižší index lomu), pak mluvíme o lomu od kolmice – obrázek vpravo.
+
+\begin{center}
+    \includegraphics[scale=0.65]{Foto/lom_ke_kolmici.png}
+    \includegraphics[scale=0.65]{Foto/lom_od_kolmice.png}
+\end{center}
+
+Pro úhel lomu $\beta$ platí vztah, tzv. Snellův zákon lomu: 
+
+\[\frac{n_1}{n_2}=\frac{\sin{\beta}}{\sin{\alpha}}\]
+
+V případě, že při lomu od kolmice by ve výpočtu vyšel $\sin{\beta}>1$, což je mimo obor hodnot funkce sinus, nastane tzv. totální odraz – k lomu vůbec nedojde a všechno záření se odrazí. Na obrázku je to paprsek 3. Mezní úhel, kdy je právě $\sin{\beta}=1$ (paprsek 2), se označuje jako $\alpha_m$.
+
+\begin{center}
+    \includegraphics[scale=0.7]{Foto/lom_obec.png}
+\end{center}
+
+\subsection*{3) Šíření a ohyb světla}
+
+Světlo se šíří v opticky \textbf{izotropním prostředí} (má ve všech směrech stejné vlastnosti – tedy např. stejný index lomu) po kulových vlnoplochách, neboť se v libovolném směru došíří za stejný časový okamžik do stejné vzdálenosti.
+
+Pokud narazí na překážku, ve které je např. drobný otvor, je tento otvor novým zdrojem světla – viz obrázek. Tomuto se říká \textbf{Hyugensův princip}. Světlo, které otvorem projde, se tak za otvorem šíří opět všemi možnými směry, nejen směrem přímým, což je principem tzv. \textbf{ohybu světla}. 
+
+Na obrázku je tak vidět záření přicházející z velké vzdálenosti, proto jsou před překážkou vlnoplochy prakticky rovné. Za překážkou se pak světlo nešíří jen rovně, ale všemi směry.
+
+\begin{center}
+    \includegraphics[scale=0.6, angle=90]{Foto/sireni_svetla.png}
+\end{center}
+
+\subsection*{4) Interference světla}
+
+Světlo je specifické v tom, že skládání (interference) nastává pouze u tzv. \textbf{koherentních} paprsků. To jsou paprsky, které pochází původně z jednoho zdroje. Paprsky z různých zdrojů se vždycky budou nepatrně lišit, a proto je nelze efektivně složit.
+
+Smysl se bavit o interferenci má navíc pouze u světla \textbf{monochromatického}, tedy majícího jen jednu vlnovou délku.
+
+\textbf{a) Interference na dvojštěrbině}
+
+Vpravo je obrázek průchodu paprsků přes dvě štěrbiny v souladu s Huygensovým principem. Jde-li o štěrbiny zanedbatelné šířky, tvoří se za každou z nich nová kulová vlnoplocha. Tam, kde se vlnoplochy z těch dvou štěrbin (vykreslené po určitých konstantních časových úsecích) potkají, se vlnění sečte "ve fázi", tedy vznikne interferenční maximum. V polovině mezi maximy se pak vlnění sečte "v protifázi", což znamená interferenční minimum.
+
+\begin{center}
+    \includegraphics[scale=0.65, angle=90]{Foto/dvojsterbin1.png}
+    \includegraphics[scale=0.55]{Foto/dvojsterbin2.png}
+\end{center}
+
+$b$ – vzdálenost štěrbin, $a$ – šířka štěrbiny, $\Delta l$ – rozdíl mezi drahou paprsků k bodu $A$, $\alpha$ – úhel odklonu paprsků od původního přímého směru
+
+Odvození vztahu – za předpokladu, že $d>>b$, je $b\cdot\sin{\alpha}=\Delta l$ (z příslušného pravoúhlého trojúhelníka vpravo od štěrbin), pro interferenční maximum pak musí toto $\Delta l$ být celočíselným násobkem vlnové délky použitého světla.
+
+Platí tedy pro maximum k-tého řádu, že $b\cdot\sin{\alpha}=k\cdot\lambda$
+
+Pro minimum pak $b\cdot\sin{\alpha}=\frac{2k-1}{2}\cdot\lambda$ (minimum je vždy uprostřed mezi maximy)
+
+\textbf{b) Interference na štěrbině}
+
+Probíhá obdobně, jen jako body, u nichž dochází k ohybu a interferenci, fungují okraje štěrbiny. Vzorec je tedy stejný jako u dvouštěrbiny, jen parametr $b$ v tomto případě tedy je šířka štěrbiny.
+
+\textbf{c) Interference na optické mřížce}
+
+Probíhá opět obdobně, jako body slouží jednotlivé vrypy mřížky, parametr $b$ je tedy tzv. mřížková konstanta – vzdálenost těchto vrypů. Někdy se udává mřížkový parametr – počet vrypů na mm, z něj je tedy nutné mřížkovou konstantu napřed vypočítat.
+
+\textbf{d) Interference na tenké vrstvě}
+
+Zde je situace výrazně odlišná. Pro jednoduchost uvažujme kolmo dopadající paprsky. Při odrazu od rozhraní s prostředím s indexem lomu $n>n_1$ se mění fáze vlnění na opačnou (červený paprsek), zatímco při odrazu od rozhraní s prostředím s menším indexem lomu $n_1<n$ se fáze vlnění nemění (zelený paprsek).
+
+\begin{center}
+    \includegraphics[scale=0.8]{Foto/interference_na_ten_vstv.png}
+\end{center}
+
+V případě obrázku a) jde o interferenční minimum. Dráhový rozdíl zeleného a červeného paprsku je $\Delta l=2\cdot n\cdot d$ (nezapomeňte, že index lomu vyjadřuje, kolikrát světlo v tom prostředí zpomalilo, takže tam nemůže být jen $2\cdot d$). Zároveň tento dráhový rozdíl odpovídá k-násobku vlnové délky. Tedy:
+
+\[2\cdot n\cdot d=k\cdot\lambda\]
+
+U interferenčního maxima, obrázek b) je nutné si uvědomit, že dochází k posunu fáze, tedy musíme počkat o čtvrtinu periody déle (modrý paprsek). Vzorec tedy pak je opačný než u minima, tedy:
+
+\[2\cdot n\cdot d=\frac{2k-1}{2}\cdot\lambda\]
+
+\textbf{Pozor, s ohledem na změnu fáze při odrazu jsou vzorce pro minimum a maximum na pravé straně opačně než u štěrbin a mřížky!}
+
+V případě, že u tenké vrstvy jsou obrazce interferenční nikoliv v odraženém, ale v procházejícím světle (typicky mýdlová bublina), k obrácení fází nedochází a situace na pravé straně je tedy stejná jako u štěrbin.
+
+\subsection*{5) Polarizace světla}
+
+Jak bylo řečeno v kapitole o vlnění, platí, že elektromagnetické vlnění musí splňovat, že vektory magnetické indukce $B$ a elektrické intenzity $E$ jsou na sebe kolmé a zároveň kmitají v rovině kolmé na směr šíření vlny. Samotná poloha vektoru $E$ v dané rovině je ovšem libovolná. Tomu se říká nepolarizované světlo (obrázek a). Polarizované světlo je pak takové, u nějž je poloha vektoru $E$ dána jednoznačným pravidlem. Nejjednodušší je lineárně polarizované světlo (obrázek b), tedy takové, že vektor $E$ má ve všech místech vlny vždy jen jeden konkrétní směr. (Kromě toho existuje světlo kruhově polarizované – směr vektoru se periodicky mění, a elipticky polarizované – směr vektoru se periodicky mění, ale v různých směrech se liší amplituda.)
+
+\begin{center}
+    \includegraphics[scale=1]{Foto/polarizace.png}
+\end{center}
+
+\textbf{Způsoby polarizace}
+
+\textbf{a) Polarizace odrazem}
+
+Nepolarizované světlo dopadá na skleněnou desku pod úhlem $\alpha$, polarizuje se tak, že v odraženém světle vektor $E$ kmitá kolmo k rovině dopadu (tzn. rovnoběžně s rovinou rozhraní) – nastává neúplná polarizace. Úplná polarizace nastane např. pro sklo o indexu lomu 1,5 při úhlu dopadu $\alpha_B=57^{\circ}$ (Brewsterův polarizační úhel – lomený a odražený paprsek jsou v tomto případě navzájem kolmé – viz obrázek vlevo). Pro tento úhel platí, že tg $\alpha_B=\frac{n_2}{n_1}$. Na rozdíl od totálního odrazu (kde je v obdobném vzorci sinus) tedy funguje polarizace odrazem pod Brewsterovým úhlem při přechodu z opticky hustšího do opticky řidšího prostředí i při přechodu obráceném.
+
+\begin{center}
+    \includegraphics[scale=0.65]{Foto/polarizace_odrazem1.png}
+    \includegraphics[scale=0.65]{Foto/polarizace_odrazem2.png}
+\end{center}
+
+\textbf{b) Polarizace dvojlomem}
+
+Používá se krystal islandského vápence (průhledný materiál krystalující v klencové soustavě). Světlo kmitající v určité rovině má jiný index lomu, proto se tzv. mimořádný paprsek chová nestandardně a projde pod jiným úhlem. Lze jej pak oddělit od zbylého světla, tzv. řádného paprsku.
+
+\begin{center}
+    \includegraphics[scale=0.7]{Foto/polarizace_dvojlomem.png}
+\end{center}
+
+\textbf{c) Polarizace polarizačním filtrem}
+
+Jedná se o speciální materiál (obvykle na principu LCD – tekutých krystalů), který propouští jen jeden směr kmitajícího vektoru $E$, tedy vytváří lineárně polarizované světlo.
+
+\textbf{Využití polarizovaného světla}
+
+Hlavním využitím v praxi jsou \textbf{LCD – displeje} (mobilní telefony, přístroje, kalkulačky, monitory, televize...). Dále polarizační \textbf{filtry ve fotoaparátech} – snížení odlesků, zvýšení sytosti barev a zlepšení věrnosti barevného podání. Třetím významným použitím je analytická metoda \textbf{polarimetrie}. Tou lze stanovit opticky aktivní látky (pro připomenutí z chemie – jde o látky s alespoň jedním tzv. chirálním uhlíkem, tedy uhlíkem, ze kterého vedou 4 jednoduché vazby a na každé je navázáno něco jiného).
+
+Polarimetr se skládá z pevně zabudovaného polarizátoru (tvořen polarizačním filtrem nebo krystalem islandského vápence) a otočného analyzátoru. Opticky aktivní látka (umístěná v průhledné kyvetě) stáčí rovinu polarizace světla vytvořeného polarizátorem. Úhel stáčení záleží na koncentraci. Pootočená polarizace pak projde analyzátorem jen tehdy, bude-li pootočen o stejný úhel – jinak světlo neprojde a bude tam tma.
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/polarizovane_svetlo.png}
+\end{center}
+
+\subsection*{6) Optické jevy v atmosféře}
+
+\textbf{Duha} – Svítí-li slunce a zároveň prší, tak podobně jako po průchodu paprsku skleněným hranolem, kde se světlo při vstupu do opticky hustšího prostředí rozkládá, vidíme i v duze rozložené sluneční světlo na jednotlivé barevné složky (každá má trochu jiný index lomu). Od vnějšího okraje duhy směrem k vnitřnímu plynule přechází v pořadí: červená, oranžová, žlutá, zelená, modrá až fialová. Do pověstných sedmi barev duhy zbývá zařadit už jen barvu indigovou. Ve skutečnosti jsou však barevné přechody zcela spojité. Někdy vzniká i duha sekundární, o něco výš a s větším průměrem, kde je odraz světla uvnitř kapek dvojitý a barvy jsou uspořádány opačně. Duhu lze pozorovat i u vodopádu, ve vodní tříšti fontán apod.
+
+\textbf{Halové jevy} – vznikají kolem Měsíce a Slunce v podobě kol, oblouků a skvrn. Podmínkou pro jejich objevení je přítomnost drobných ledových krystalů v atmosféře, na nichž dochází k odrazům a lomům paprsků. Nejvhodnější jdou krystalky ve tvaru šestiboké destičky a šestibokého sloupku. Ledové krystalky se nacházejí v jemných řasových oblacích ve výškách nad 6 km, výjimečně za chladu i níže.  
+
+Příkladem je obrázek – světlý kruh kolem Slunce a tzv. vedlejší slunce po stranách zvnějšku tohoto kruhu.
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/halo_efekt.png}
+\end{center}
+
+\textbf{Irizace oblaků} – vzniká na okraji tenčích oblaků nedaleko slunečního kotouče, jde o výrazné perleťové zbarvení oblaků. Nastává to nejvíce u vzácných oblaků stratosférických, které podle toho nesou také pojmenování perleťové oblaky. 
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/irizace_oblaku.png}
+\end{center}
+
+\textbf{Polární záře} (aurora borealis, aurora australis) – vzniká ve výšce 80 – 100 km, v důsledku kontaktu částic slunečního větru (vysoce energetické nabité částice – protony, elektrony, alfa částice), případně jiných částic extrasolárního původu (např. souvislost s výbuchy supernov) s magnetosférou Země. Protože magnetické indukční čáry sestupují k povrchu v blízkosti magnetických pólů, které jsou poblíž pólů geografických, je polární záře nejvíce pozorovatelná ve vyšších zeměpisných šířkách. Intenzivnější a častější je tento jev při zvýšené sluneční aktivitě (erupce, protuberance). Když se totiž malá část částic dostane skrz magnetické pole až k zemské atmosféře, jejich rychlost, potažmo energie, je stále o několik řádů větší, než energie okolních molekul ze zemské atmosféry. Částice slunečního větru se začnou srážet s molekulami atmosféry a při tom z nich vyrážejí elektrony, na jejichž místo se okamžitě obsazují jiné (viz fyzika atomového obalu). Při tomto ději se emituje elektromagnetické záření, které je ve viditelném spektru. Pro kyslík to je $558\ nm$ (zelená barva) a $630\ nm$ (červená barva). Jedná se o doutnavý výboj ve tvaru proudových stěn. 
+
+\begin{center}
+    \includegraphics[scale=0.8]{Foto/polar_zare.png}
+\end{center}
+
+\textbf{Fata morgana} - lze vidět obraz vzdáleného objektu zrcadlící se v atmosféře díky teplotní inverzi. Zrcadlené předměty se zdají být neskutečné, volně se vznášející ve vzduchu. Často se tyto jevy pozorují v místech, kde jsou rozsáhlé rovné homogenní plochy, například na pouštích, v polárních oblastech, případně nad vodními hladinami po chladném ránu či s rychlým ochlazením navečer. Vrstvy vzduchu mají různý index lomu, čímž se na nich vytváří podmínky k postupnému totálnímu odrazu, který odklání paprsky k pozorovateli, viz obrázek.
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/fata_morgana.png}
+\end{center}
+
+\textbf{Refrakce} – nastává u objektů nízko nad obzorem, typicky zapadající/vycházející Slunce nebo Měsíc. V atmosféře dochází k lomu ke kolmici, když paprsek postupuje z prostředí opticky řidšího do prostředí hustšího. Díky tomu, že se láme nejvíce světlo červené, vidíme vycházet Slunce (a jiné hvězdy) dříve a s červenějším zbarvením, než by odpovídalo geometrickým výpočtům východu. A západ se naopak koná později. Typické prodloužení dne je tak o 12 minut. 
+
+\begin{center}
+    \includegraphics[scale=0.4]{Foto/refrakce.png}
+\end{center}
+
+\textbf{Červánky} – odraz od mraků, typicky ve večerních hodinách, kdy je Slunce těsně nad obzorem či těsně pod ním. Souvisí s refrakcí – červené světlo je hojněji zastoupeno v paprscích podléhajících lomu, a proto se výrazně projevuje i v tom následném odrazu.
+
+
+
+\end{document}

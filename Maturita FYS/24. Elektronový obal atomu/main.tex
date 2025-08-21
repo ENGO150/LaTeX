@@ -1,0 +1,187 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+\usepackage{url}
+
+\begin{document}
+
+\section*{24. Elektronový obal atomu}
+
+\subsection*{Elektronový obal}
+
+Počet elektronů v obalu je stejný jako počet protonů, pak mluvíme o elektroneutrálním atomu. Pakliže je elektronů více, jde o aniont, pokud je jich méně, kationt. Vznik iontů popisuje podrobně chemie, protože souvisí s reaktivitou a my se jím tady zabývat nebudeme. Poloha elektronů v obalu není libovolná, ale je určena pomocí tzv. kvantových čísel. \textbf{Kvantová čísla} jsou 4. Polohu elektronu v souladu s pravidly kvantové mechaniky nelze určit přesně, ale jen pomocí pravděpodobnosti. Oblast, v níž se elektron nachází s pravděpodobností 95 \%, se nazývá \textbf{orbital}.
+
+\textbf{Hlavní kvantové číslo} – značí se $n$, nabývá u známých atomů hodnoty 1 až 7 (teoreticky ale může i vyšších). Určuje vzdálenost elektronu od jádra (čím větší $n$, tím větší vzdálenost) a tedy velikost orbitalu. Je jím také dána energie elektronu.
+
+\textbf{Vedlejší kvantové číslo} – značí se $l$, nabývá pro každé hlavní kvantové číslo hodnot 0 až $n-1$ (takže pro $n=1$ existuje jen $l=0$, pro $n=2$ může být $l=0$ nebo $l=1$ atd.). Určuje tvar orbitalu. Orbital vedlejšího kvantového čísla 0 se označuje jako $s$, čísla 1 jako $p$, čísla 2 jako $d$ a čísla 3 jako $f$.
+
+\textbf{Magnetické kvantové číslo}  - značí se $m$, nabývá pro každé vedlejší kvantové číslo hodnoty $-l$ až $+l$ (takže pro $l=0$ existuje jen $m=0$, pro $l=1$ může být $m=-1$, $0$ nebo $+1$, pro $l=2$ může být $m=-2$, $-1$, $0$, $+1$ nebo $+2$). Určuje prostorovou orientaci orbitalu.
+
+\textbf{Spinové kvantové číslo} – značí se $s$, nabývá vždy dvou možných hodnot, $+\frac{1}{2}$ a $-\frac{1}{2}$.
+
+\subsection*{Pravidla obsazování elektronových hladin}
+
+\textbf{Pauliho vylučovací princip} – každý elektron v obalu daného atomu musí mít unikátní kombinaci všech 4 kvantových čísel. Takže např. orbitaly s pojmou jen dva elektrony (pro $l=0$ je jen jedna možnost $m=0$, s dvěma možnými spinovými čísly $s=+\frac{1}{2},-\frac{1}{2}$), orbitaly $p$ pojmou 6 elektronů ($l=1$, má 3 možnosti magnetických kvantových čísel a každé dvě možnosti spinového) apod. Z hlediska fyziky je nejdůležitější.
+
+\textbf{Výstavbový princip} – hladiny se zaplňují podle rostoucí energie $1s,\ 2s,\ 2p,\ 3s,\ 3p,\ 4s,\ 3d$ (zde je výjimka, $d$-orbital se zaplňuje až po dalším $s$), $4p,\ 5s,\ 4d,\ 5p$ atd.
+
+\textbf{Hundovo pravidlo} – v rámci stejných orbitalů (např. $2p$) se nejprve zaplňuje jedno spinové číslo pro všechna magnetická a pak až druhé. Vyjadřuje se pomocí šipek v rámečcích orbitalů.
+
+Příklad aplikace uvedených tří pravidel na konfiguraci atomů kyslíku (počet elektronů 8), křemíku (14) a železa (26) viz obrázek.
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/orbitaly.png}
+\end{center}
+
+\subsection*{Energie elektronu v atomovém obalu}
+
+Vychází ze složité Schrödingerovy rovnice. Pro vodík platí, že energie elektronu na hladině hlavního kvantového čísla $n$ je:
+
+\[E_n=\frac{-13.6}{n^2}\ [eV]\]
+
+Pak energie (opět v $eV$) přeskoku atomu mezi dvěma vrstvami $i$ a $j$ je:
+
+\[E=E_i-E_J=\frac{-13.6}{i^2}+\frac{13.6}{j^2}\]
+
+např. pro vrstvy $i=3$ a $j=4$ je $E=E_3-E_4=\frac{-13.6}{3^2}+\frac{13.6}{4^2}$
+
+\section*{Kvantová mechanika}
+
+Nejprve vám bude představen především fotoelektrický jev, tedy pokus, který vedl k objasnění kvantových jevů ve fyzice. O jejich podstatě pak bude řeč následně.
+
+\subsection*{Fotoelektrický jev}
+
+Fotoelektrický jev je pokus, při němž na destičku kovu se svítí světelným paprskem. Energie světla přitom vyrazí z atomového obalu kovu elektrony, jejichž pohyb způsobí vznik elektrického proudu. Ten lze poté zaznamenat měřícím přístrojem. 
+
+Záhadou však bylo, že výsledek pokusu závisel na vlnové délce použitého světla. Pokud mělo světlo kratší vlnovou délku, proud procházel. Pokud delší, proud náhle procházet přestal. Bylo přitom jedno, jak intenzivní paprsek světla byl. 
+
+Tato zvláštnost byla vysvětlena až Albertem Einsteinem, kdy on poukázal na tzv. vlnově-korpuskulární dualismus, tedy že světlo není jen vlnění, ale také proud částic zvaných fotony. Přičemž tyto fotony jsou nedělitelné a jeden foton se chová jako určité množství energie, tzv. kvantum.
+
+\begin{center}
+    \includegraphics[scale=0.35]{Foto/fotoelek_jev.png}
+\end{center}
+
+\textbf{Energie fotonu}
+
+Vztah pro energii fotonu již znáte z optiky. 
+
+\[E=h\cdot f=\frac{h\cdot c}{\lambda}\]
+
+kde $h$ - Planckova konstanta, $h=6.626\cdot10^{-34}\ J\cdot s$
+
+$f$ – frekvence fotonu (v Hz)
+
+$c$ – rychlost světla ve vakuu, $c=299\ 792\ 458\ m\cdot s^{-1}$ (tato hodnota je přesná, je podle ní definován metr)
+
+$\lambda$ – vlnová délka fotonu (v $m$)
+
+\textbf{Fotoelektrický jev – kvantové vysvětlení}
+
+Pokud tedy energie fotonu je menší než energie, kterou potřebuje dostat elektron na opuštění atomového obalu daného kovu (tzv. výstupní práce $W$), pak bez ohledu na počet fotonů (= intenzitu světla) nikdy elektron obal neopustí a proud téci nezačne. Pokud je energie fotonu větší, pak platí, že se přemění na výstupní práci a její zbytek zůstane jako kinetická energie elektronu, tedy zapsáno pomocí vztahu:
+
+\[E=\frac{h\cdot c}{\lambda}=W+\frac{1}{2}\cdot m_e\cdot v^2\]
+
+kde $m_e$ je hmotnost elektronu a v jeho rychlost při opuštění atomu
+
+\subsection*{Základní myšlenky kvantové mechaniky}
+
+Kvantová mechanika je zobecněním a rozšířením klasické mechaniky (postavené např. na Newtonových zákonech pohybu) na atomární a subatomární úrovni. Zatímco v běžném makroskopickém světě se s kvantovými efekty prakticky nepotkáte, na subatomární úrovni patří mezi naprosto neopominutelné jevy, bez nichž by například nebylo možné popsat stavbu atomu (srovnej planetární a kvantově-mechanický model atomu).
+
+Stav částic v klasické fyzice popisuje jejich poloha a hybnost, ale kvantová mechanika tyto parametry nahrazuje \textbf{vlnovou funkcí}. Ta je vyjádřena pomocí komplexních čísel a počítání s ní vyžaduje naprosto specifický matematický aparát, který se jinde ve fyzice nepoužívá.
+
+\subsubsection*{Rozdíly mezi klasickou a kvantovou mechanikou}
+
+\textbf{a) Pravděpodobnostní popis} - Jednotlivým stavům kvantového systému jsou přiřazeny určité hodnoty hustoty pravdě\-podobnosti. Výsledky měření dané veličiny nejsou tedy pevně dány (není to jedno konkrétní číslo), ale lze je předpo\-vědět jen ve smyslu pravděpodobnostním.
+
+\textbf{b) Princip superpozice stavů} - Kvantový objekt může existovat ve stavu, který je dán lineární kombinací jiných stavů. (Viz poznámka 1)
+
+\textbf{c) Diskrétní spektrum} - Některé veličiny v určitých situacích (např. energie či moment hybnosti elektronu v obalu atomu) nemohou nabývat libovolných hodnot, ale jen konkrétních tzv. diskrétních hodnot (třeba 1, 2, 3, 4, 5, ale už ne $1.46$, pí, nebo odmocnina z 3); odtud pochází název "kvantová mechanika". (Viz poznámka 2)
+
+\textbf{d) Měření} - Zatímco měření v klasické mechanice neovlivňuje měřený objekt, v kvantové mechanice provedení měření na objektu vede ke změně stavu tohoto objektu. Takže pokud máte pravděpodobnostní popis veličiny (viz bod a), prostým provedením měření se rozložení pravděpodobností změní. Nelze provést přitom měření, aby tato změna nenastala a různá měření vedou k různým výsledkům.
+
+\textbf{e) Tunelový jev} - Částice mohou s určitou pravděpodobností pronikat i do oblasti, která je podle klasické mechaniky částicím nepřístupná, např. skrze překážku, na jejíž překonání nemají dostatek energie. Částice se také může s určitou pravděpodobností odrazit od překážky, kterou by měla v klasické mechanice s jistotou překonat.
+
+\textbf{f) Vlnově-částicový dualismus} - Kvantové objekty (fotony, elektrony...) se v některých situacích mohou chovat (být interpretovány) jako vlny (mají dobře lokalizovanou velikost hybnosti), v jiných jako částice (mají dobře lokalizovanou polohu).
+
+\textbf{g) Relace neurčitosti} - Určité veličiny nejsou na jednom systému současně přesně měřitelné, např. poloha a hybnost. Nejen že to nejde přesně žádným způsobem změřit, ale hlavně ani přesná hodnota v reálu neexistuje.
+
+\textbf{h) Princip nerozlišitelnosti částic} - Částice stejného druhu (např. dva elektrony) nemůžeme od sebe ani v principu odlišit, nelze je "očíslovat". Rozlišitelnost či nerozlišitelnost různých stavů systému se v rovnicích kvantové fyziky velmi konkrétně projevuje, například při popisu chemické vazby (viz např. teorie hybridizace). 
+
+Shrnutí těchto pravidel na představitelném modelu viz pozn. 3.
+
+\textit{Pozn. 1: Lineární kombinací, kterou možná někteří z vás znají z matematiky, se rozumí, že nový stav z lze vyjádřit jako součet a-násobku stavu $x$ a $b$-násobku stavu $y$, tedy: $z=a\cdot x+b\cdot y$. Konkrétně tedy třeba: $z=3\cdot x-2\cdot y$}
+
+\textit{Pozn. 2: Kvantum je pojmenování pro minimální hodnotu (či krok) takovéto diskrétní veličiny. Např. kvantum elektrického náboje je rovno elementárnímu náboji $e=1.602\cdot10^{-19}\ C$. Mohou existovat náboje $2\cdot e$, $-4\cdot e$, ale ne např. $1.62\cdot e$ nebo $-\pi\cdot e$.}
+
+\textit{Pozn. 3: Představte si kvantový obchod s nábytkem. Když vejdete dovnitř, nábytek může mít jen konkrétní kombinace rozměrů a žádné jiné (nejde ho ani dodatečně upravit), nevybíráte si určitý kus nábytku, ale saháte náhodně do velké skříně s krabicemi a co vytáhnete, závisí i na způsobu, jak tam sáhnete. Pokud vytáhnete ze skříně určitý konkrétní typ židle, je možné, že ve skříni už při dalším tahání nábytku budou nadále jen tyto židle, přesto že předtím, než jste tam sáhli, tam nebyla ani jedna. Pokud ale již vytáhlou židli do skříně vrátíte a po chvíli opět vytáhnete (a myslíte si, že to je stejná krabice), může se stát, že v krabici bude stůl. Neexistuje přitom žádný způsob, jak zjistit konkrétní složení nábytku ve skříni (můžete ale celkem přesně zjistit složení 5 000 takových skříní ze všech poboček obchodu a z něj odhadnout složení té vaší konkrétní). Krabice nejsou popsané a jakékoliv pokusy je popsat selžou. Někdy může krabice sama opustit skříň, aniž by byla narušena celistvost stěn skříně.}
+
+\subsection*{Comptonův jev}
+
+Comptonův jev (též Comptonův rozptyl) je další z experimentů, který představuje zásadní průlom při objevování zákonitostí kvantové fyziky, především vlnově-částicového dualismu (viz minulá hodina). Byl vysvětlen v roce 1923 Arthurem Hollym Comptonem, který za toto vysvětlení obdržel Nobelovu cenu.
+
+Compton při svých pokusech nechal dopadat rentgenové záření o energii $17.8\ keV$ na uhlíkovou destičku a měřil energii odražených fotonů v závislosti na úhlu odrazu. Změřená spektra vykazovala přitom podobný tvar jako původní záření, ale byla energeticky posunuta k větším vlnovým délkám, měla tedy nižší energii než původní budící záření.
+
+Foton narazí na elektron, který uvolní z jeho dráhy. Foton přitom ztratí pouze určitou část své energie, změní směr pohybu a pokračuje dál jako rozptýlené záření o větší vlnové délce. Čím víc energie získal elektron od fotonu, tím méně je odchýlen od původního směru pohybu fotonu. Foton v tomto případě změní svůj směr o větší úhel. Při předání menší části energie je tomu naopak: odchýlení dráhy elektronu (po srážce s fotonem) od původního směru fotonu je větší, odchýlení fotonu je menší.
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/comptonův_jev.png}
+\end{center}
+
+Fyzikální vztahy platné při rozptylu viz obrázek – to je ovšem "pro pokročilé", určitě to není základní součástí např. maturity z fyziky.
+
+\subsection*{DeBroglieho vlny}
+
+L. de Broglie navrhl v roce 1924 na základě rozboru Comptonova rozptylu každé volně se pohybující částici, která má energii $E$ a hybnost $p$ přiřadit frekvenci a vlnovou délku analogickými vztahy, které platí pro fotony. Fotony jsou sice částice s nulovou klidovou hmotností, ale podle de Broglieho hypotézy by měly ty vztahy platit i pro částice s nenulovou klidovou hmotností. Podle de Broglieho lze psát: 
+
+\[E=h\cdot f=m\cdot v^2\]
+
+\[p=\frac{E}{c}=\frac{h\cdot f}{c}=\frac{h}{\lambda}=m\cdot v\]
+
+Z toho lze vyjádřit frekvenci:
+
+\[f=\frac{E}{h}=\frac{m\cdot c^2}{h}\]
+
+A také vlnovou délku:
+
+\[\lambda=\frac{h}{p}=\frac{h}{m\cdot v}\]
+
+kde $v$ je velikost rychlosti pohybu částice 
+
+$m$ je její klidová hmotnost, v případě, že se částice pohybuje rychlostí blízkou $c$, tak pak je $m$ hmotnost relativistická
+
+Určitá energie a hybnost charakterizují stav rovnoměrně přímočaře se pohybující částice, určitá frekvence a vlnová délka zase postupnou rovinnou vlnu. De Broglie tyto pohyby spojil právě uvedenými vztahy, které jsou ale pouze ideální, ve skutečnosti musí být každé vlnění nutně tlumené. 
+
+De Broglieho myšlenka byla dost fantastická a neopírala se o žádné experimenty. Proto ji většina fyziků nebrala vážně, výjimkou byl např. A. Einstein. Aby mohla být experimentálně potvrzena, bylo třeba ověřit, zda např. elektrony projevují takové vlnové vlastnosti jako ohyb nebo interference. To bylo zjištěno experimenty ve 30. letech. Dnes je na dualitě elektronů založeno pozorování elektronovým mikroskopem, kdy fotony jsou nahrazeny právě elektrony.
+
+\subsection*{Heisenbergovy relace neurčitosti}
+
+Též zvané Heisenbergův princip neurčitosti. Je to vztah mezi dvěma tzv. konjugovanými veličinami, typicky poloha a hybnost elementární částice.
+
+Heisenbergův princip říká, že čím přesněji určíme jednu z konjugovaných vlastností, tím méně přesně můžeme určit tu druhou – bez ohledu na to, jak dobré přístroje máme. To také znamená, že představa z klasické fyziky, že můžeme předpovědět chování libovolně složitého systému, pokud známe jeho počáteční stav, je v praxi nepoužitelná: počáteční stav systému nikdy nemůžeme zjistit dostatečně přesně (protože nelze dostatečně přesně zjistit oba tyto konjugované parametry). Např. pokud určím s velkou přesností polohu částice, nemohu už určit její hybnost (tedy kam se pohybuje a kde bude za určitý čas) a naopak.
+
+Představa o tom funguje tak, že abyste mohli něco změřit, musíte si na to "posvítit", tedy získat informace pomocí fotonu. Ten může mít malou vlnovou délku (a tedy poměrně přesně určím polohu), ale tím pádem vysokou energii (a tedy neurčím přesně hybnost), nebo bude mít velkou vlnovou délku (a tedy nepřesně určím polohu), ale tím pádem nízkou energii (a tedy hybnost bude určena přesněji).
+
+Nejznámějším případem principu neurčitosti je pro standardní odchylky $\Delta x$ a $\Delta p_x$ (složka hybnosti ve směru osy $x$), pro které platí
+
+\[\Delta x\cdot\Delta p_x\geq \frac{h}{4\pi}\]
+
+kde $h$ je Planckova konstanta.
+
+Obdobný vztah by platil i pro souřadnice $y$ či $z$.
+
+Významný důsledek má tento vztah např. v meteorologii, kde se ukazuje, že pravděpodobně nikdy nebude možno předpovědět počasí se stoprocentní jistotou, neboť atmosféra je soubor samostatných částic, z nichž každá se chová nezávisle na ostatních. Dále také v chemii, kde prostorový orbital (tedy ta "kulička" nebo "osmička") je prostě oblast, kde se určitý elektron nachází s 95 \% pravděpodobností a není možné jeho pohyb popsat jakkoliv přesněji.
+
+\end{document}

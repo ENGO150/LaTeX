@@ -1,0 +1,145 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice-Úloha 3.7
+
+1. Přímka generovaná vektorem $v$
+
+Nejmenší podprostor, který obsahuje vektor $v$, je jeho lineární obal:
+
+\vspace{-20pt}
+\begin{align*}
+    span(v)=\{tv|t\in\mathbb{R}\}=\{{t\begin{bmatrix}
+        2 \\
+        0 \\
+        -1 \\
+    \end{bmatrix}}|t\in\mathbb{R}\}.
+\end{align*}
+
+Popis vektorovým obalem:
+
+\vspace{-20pt}
+\begin{align*}
+    span\left(\begin{bmatrix}
+        2 \\
+        0 \\
+        -1 \\
+    \end{bmatrix}\right).
+\end{align*}
+\vspace{-10pt}
+
+Popis rovnicí:
+
+Souřadnice bodů ležících na této přímce splňují dvě rovnice:
+
+\vspace{-20pt}
+\begin{align*}
+    y=0, \ z=-\frac{1}{2}x.
+\end{align*}
+\vspace{-20pt}
+
+Tedy podprostor lze zapsat jako:
+
+\vspace{-20pt}
+\begin{align*}
+    \{\left(x,y,z\right)\in\mathbb{R}^3|y=0,z=-\frac{1}{2}x\}.
+\end{align*}
+\vspace{-20pt}
+
+2. Rovnice obsahující vektor $v$
+
+Každý dvourozměrný podprostor (rovina) obsahující $v$ musí být generován tímto vektorem a ještě jedním dalším lineárně nezávislým vektorem. Obecně máme:
+
+\vspace{-20pt}
+\begin{align*}
+    span(v,w),
+\end{align*}
+\vspace{-20pt}
+
+kde $w$ je jakýkoliv vektor, který není násobkem $v$.
+
+Rovinu lze generovat například vektory
+
+\vspace{-20pt}
+\begin{align*}
+    v=\begin{bmatrix}
+        2 \\
+        0 \\
+        -1 \\
+    \end{bmatrix}, \ w=\begin{bmatrix}
+        0 \\
+        1 \\
+        0 \\
+    \end{bmatrix}.
+\end{align*}
+\vspace{-10pt}
+
+V tomto případě je výsledný podprostor:
+
+\vspace{-20pt}
+\begin{align*}
+        span\left(\begin{bmatrix}
+        2 \\
+        0 \\
+        -1 \\
+    \end{bmatrix}, \begin{bmatrix}
+        0 \\
+        1 \\
+        0 \\
+    \end{bmatrix}\right)
+\end{align*}
+\vspace{-10pt}
+
+Popis rovnicí:
+
+Rovina je popsána jednou rovnicí. Každý bod v rovině musí splňovat vztah:
+
+\vspace{-20pt}
+\begin{align*}
+    z+\frac{1}{2}x=0
+\end{align*}
+\vspace{-20pt}
+
+Obecně lze rovinu vyjádřit jako:
+
+\vspace{-20pt}
+\begin{align*}
+    ax+by+cz=0,
+\end{align*}
+\vspace{-20pt}
+
+kde $(a,b,c)$ je normálový vektor kolmý na oba generátory roviny.
+
+3. Celý prostor $\mathbb{R}^3$
+
+Největší podprostor, který obsahuje vektor $v$, je celý prostor $\mathbb{R}^3$. Ten můžeme vyjádřit jako:
+
+\vspace{-20pt}
+\begin{align*}
+    span\left(\begin{bmatrix}
+        2 \\
+        0 \\
+        -1 \\
+    \end{bmatrix}, \begin{bmatrix}
+        0 \\
+        1 \\
+        0 \\
+    \end{bmatrix}, \begin{bmatrix}
+        1 \\
+        0 \\
+        1 \\
+    \end{bmatrix}\right).
+\end{align*}
+
+Každý bod v prostoru může být vyjádřen jako lineární kombinace těchto tří vektorů.
+
+Popis rovnicí:
+
+Celý prostor není omezen žádnou rovnicí, protože $\mathbb{R}^3$ nemá žádné vynucené vztahy mezi souřadnicemi.
+
+\end{document}

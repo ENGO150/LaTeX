@@ -1,0 +1,123 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[czech]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[colorlinks=false]{hyperref}
+\usepackage{graphicx}
+\graphicspath{foto}
+\usepackage{authblk}
+\usepackage[backend=biber, style=iso-numeric, giveninits=true, maxbibnames=99]{biblatex}
+
+\DeclareNameAlias{default}{last-first}
+\makeatletter
+\renewcommand\Authands{ a }
+\makeatother
+
+
+\textwidth 15.92cm \textheight 24.62cm
+\topmargin -2.2cm
+\oddsidemargin 0cm \evensidemargin 0cm
+
+
+\pagestyle{empty}
+\addbibresource{refs.bib}
+\nocite{*}
+
+
+\title{Cestující plamen - studium excitabilních médii}
+\date{\small  RNDr. Ing. Michal Jex, Ph.D. KF FJFI ČVUT\vspace{-2em}}
+
+\author[1]{S. Řezníčková}
+\author[2]{R. Petit}
+
+\affil[1]{Gymnázium Tachov; sibarez@seznam.cz}
+\affil[2]{Gymnázium Prachatice; remipetit@post.cz \vspace{-1em}}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\begin{abstract} \noindent
+Excitabilní média jsou systémy, ve kterých se vzruch může šířit pouze s časovým omezením kvůli nutnosti "zotavení" jednotlivých buněk systému. V rámci projektu jsme vytvořili jednoduchý model v Pythonu, který simuluje šíření excitace v diskré\-tním cyklickém prostoru. Následně jsme prováděli pokusy se lehkým benzinem do zapalovačů v cyklických strukturách, porovnávali jejich chování s výstupy modelu a nakonec vypočítali průměrnou rychlost šíření plamene v kruhovém 3D modelu. Cílem bylo ukázat, jak se jednoduchý nelineární systém může chovat komplexně a repetativně.
+\end{abstract}
+
+
+\section{Úvod}
+
+Excitabilní média jsou dynamické systémy, které se vyskytují v mnoha oblastech příro\-dních věd - od šíření akčního potenciálu v nervové tkáni až po šíření požáru v krajině. Typickým rysem těchto systémů je to, že každé místo může být aktivováno (excitováno) pouze po určité době zotavení, což vede ke komplexnímu prostorově-časovému chování. Systém se tak dělí do tří stavů: 1) relaxovaný - připraven k šíření signálu, 2) excitovaný: aktuálně signál šíří, 3) refrakterní: předal signál a nastává doba regenerace před přijetím nového signálu. Takové systémy často vykazují jevy jako jsou rotující vlny, oscilace nebo stabilní vzory.
+
+\section{Materiály a metody}
+
+\subsection{Numerický model}
+
+V jazyce Python jsme vytvořili jednoduchý buněčný automat s diskrétními stavy, který simuluje šíření lesního požáru, ve kterém každá buňka mřížky mohla být v jednom ze tří již zmíněných stavů: relaxovaném (zelená), excitovaném (hořícím - červená) a refrakterním (vyhořelém - šedá). Přechod mezi stavy byl určen jednoduchými pravidly založenými na přítomnosti sousedních excitovaných buněk a době zotavení. Mřížka byla vizualizována pomocí knihovny PyGame a byla upravena tak, aby v některých směrech umožňovala cyklické šíření (periodicita řádku).
+
+Simulace ukázala, že za vhodného výběru cyklické dráhy dochází k pravidelnému šíření excitace v uzavřené smyčce - tzv. "cestujícímu plameni", který se opakuje díky tomu, že buňky se po daném časovém kroku zregenerují. Odkaz pro kód naší simulace se nachází na: \url{https://github.com/loloremi8/travelling_flame}
+
+\begin{figure}[ht!]
+    \centering
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{foto/plameny1.PNG}
+        \caption{Vizualizace v Pythonu - snímek 1}
+        \label{ref:plameny1}
+    \end{minipage}
+    \hspace{6pt}
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{foto/plameny2.PNG}
+        \caption{Vizualizace v Pythonu - snímek 2}
+        \label{ref:plameny2}
+    \end{minipage}
+\end{figure}
+
+\subsection{Experimentální část}
+
+Experiment spočíval v zapalování lehkého benzinu (pro "bezpečnost" v digestoři), který je vhodný pro své hořlavé páry, v kruhových nebo smyčkových kanálech různých 3D modelů (kruhový, smyčkový, paprskový, spirálovitý). Pohyb plamene byl zaznamenávám staticky umístěnou kamerou a ukázal, že skutečně může vzniknout trvalý, pohybující se vzruch - podobně jako v simulaci. V některých případech plamen zhasl, pokud neměl dostatečný prostor k obnově. V cyklických modelech docházelo k vyrušení protijdoucích plamenů při vzájemném střetu. Při vyšším počtu blízko sousedících drah, či při nadměrné přítomnosti par, hořlavé páry skupinově vzplanuly a celý systém "vyhořel", což odpovídá "vyčerpání" média v modelu. 
+
+
+\begin{figure}[ht!]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{foto/plamen2.jpg}
+        \caption{Cestování plamene - snímek 1}
+        \label{ref:plamen2}
+    \end{minipage}
+    \hspace{6pt}
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{foto/plamen1.jpg}
+        \caption{Cestování plamene - snímek 2}
+        \label{ref:plamen1}
+    \end{minipage}
+\end{figure}
+
+\subsection{Výpočet rychlosti}
+
+Videa z fotoaparátuo frekvenci 50 snímků za vteřinu jsme exportovali do počítače a následně jsme analyzovali počet snímků potřebných k uražení určené dráhy. Kvůli jednoduchosti jsme zvolili plechový kruhový model o průměru $15.6$ cm. Jelikož se nejedná o model s jasným uzavřením, plamen se šířil oběma směry a přesně v polovině dráhy se jednotlivé plameny střetly a vyrušily. Měřili jsme tedy dráhu o polovině celého obvodu, $s=24.5\ cm=0.245\ m$. Dalším faktorem byla koncentrace benzinových par, které ovlivňovaly rychlost šíření plamene. Průměrnou naměřenou a vypočítanou rychlostí šíření plamene vyšla $v=0.92\pm0.01\ m\cdot s^{-1}$.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{foto/plamen_kruh.png}
+    \caption{Měření rychlosti plamene na plechovém kruhu}
+    \label{fig:kruh}
+\end{figure}
+
+\section{Výsledky a diskuse}
+
+Simulace i experiment ukázaly, že i jednoduchý systém s jasně danými pravidly může vykazovat komplexní a opakující se chování. Periodické šíření plamene v kruhové smyčce se podařilo pozorovat jak numericky, tak fyzicky. Překvapivě dobře odpovídala doba "vyhoření a zotavení" v modelu reálné době, kdy plamen znovu dokázal zapálit danou část okruhu.
+
+\section{Závěr}
+
+V projektu se nám podařilo propojit jednoduchý numerický model s fyzickým experimentem a demonstrovat tak základní chování excitabilních médií. Model pomocí buněčného automatu dobře vystihl klíčové rysy, jako je šíření vzruchu a nutná doba regenerace. Experimentálně jsme ověřili, že podobné chování lze pozorovat i u plamene v cyklické geometrii. Tento přístup nabízí dobrý výchozí bod pro hlubší studium nelineárních systémů a šíření vln v různých prostředích - od chemických reakcí až po biologické tkáně. Do budoucna by bylo možné model rozšířit o více stavů nebo pracovat s reálnými parametry fyzikálních systémů.
+
+\section*{Poděkování}
+
+Největší poděkování patří vedoucímu našeho miniprojektu, Ing. Michalovi Jexovi a dále děkujeme ČVUT FJFI za uskutečnění Týdne vědy. 
+
+\printbibliography
+
+\end{document}

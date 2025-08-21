@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice-Úloha 4.5
+
+\section*{Vztah mezi determinantem matice \( A \) a její transponovanou maticí \( A^T \)}
+
+Nechť \( A \) je čtvercová matice řádu \( n \), tedy \( A \in \mathbb{R}^{n \times n} \). Víme, že její determinant je \( \det(A) = d \). Chceme určit \( \det(A^T) \).
+
+\subsection*{Vztah mezi \(\det(A)\) a \(\det(A^T)\)}
+
+Jednou ze základních vlastností determinantu je, že determinant transponované matice se rovná determinantu původní matice:
+
+\[
+\det(A^T) = \det(A).
+\]
+
+Tedy pokud platí \( \det(A) = d \), pak platí také:
+
+\[
+\det(A^T) = d.
+\]
+
+\subsection*{Důkaz}
+
+Determinant čtvercové matice lze definovat pomocí sumy přes permutace:
+
+\[
+\det(A) = \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) \prod_{i=1}^{n} a_{i, \sigma(i)}.
+\]
+
+Pokud transponujeme matici \( A \), pak se prvky na pozicích \( (i,j) \) vymění s prvky na pozicích \( (j,i) \), tedy:
+
+\[
+A^T = (a_{ji}).
+\]
+
+Při výpočtu determinantu podle této definice se změní pouze pořadí násobení prvků v produktech, což však nemění jejich hodnotu:
+
+\[
+\det(A^T) = \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) \prod_{i=1}^{n} a_{\sigma(i), i}.
+\]
+
+Protože násobení je komutativní, zůstává součet stejný a dostáváme:
+
+\[
+\det(A^T) = \det(A).
+\]
+
+\subsection*{Závěr}
+
+Pro libovolnou čtvercovou matici \( A \) platí:
+
+\[
+\det(A^T) = \det(A).
+\]
+
+Pokud víme, že \( \det(A) = d \), pak platí:
+
+\[
+\det(A^T) = d.
+\]
+
+
+\end{document}

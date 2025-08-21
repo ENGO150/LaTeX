@@ -1,0 +1,199 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage{subcaption}
+
+\begin{document}
+
+\section*{Prezentační editor – teorie}
+
+\subsection*{Typy prezentačních editorů}
+
+Prezentační editory slouží k tvorbě a předvádění prezentací, obvykle formou posloupnosti snímků (slidů), které mohou obsahovat text, obrázky, grafy, videa či animace. Existují tři základní typy prezentačních editorů:
+
+\begin{itemize}
+    \item \textbf{Lineární} – Prezentace probíhá v pevně daném pořadí snímků. Typickým příkladem je Microsoft PowerPoint nebo LibreOffice Impress.
+    \item \textbf{Nelineární} – Umožňují volné přeskakování mezi částmi prezentace podle potřeby. Příkladem je Prezi.
+    \item \textbf{Cloudové} – Běží v internetovém prohlížeči, často umožňují spolupráci více uživatelů v reálném čase. Mezi cloudové editory patří např. Google Slides nebo Canva.
+\end{itemize}
+
+\subsection*{Zásady úspěšné prezentace}
+
+\paragraph{Přednášející:}
+\begin{itemize}
+    \item Měl by být připraven, znát obsah své prezentace a umět reagovat na dotazy.
+    \item Oční kontakt s publikem, přirozený projev a vhodná gestikulace pomáhají udržet pozornost.
+    \item Neměl by pouze číst text na slajdu, ale obsah rozvíjet a vysvětlovat.
+\end{itemize}
+
+\paragraph{Prezentace:}
+\begin{itemize}
+    \item Měla by být přehledná, stručná a vizuálně příjemná.
+    \item Na jednom snímku by mělo být pouze několik klíčových bodů (např. pravidlo 6x6 – max. 6 řádků, 6 slov na řádek).
+    \item Používat kontrastní barvy, čitelné písmo a dostatek prostoru (tzv. "white space“).
+    \item Vhodně kombinovat text, obrázky a grafy – vizuální složka pomáhá s porozuměním.
+\end{itemize}
+
+\subsection*{Obecná pravidla prezentace}
+
+\begin{itemize}
+    \item Jednotný styl napříč prezentací – barvy, fonty, zarovnání.
+    \item Vyhnout se přeplácanosti a přílišným efektům.
+    \item Nezahrnovat zbytečně velké množství textu.
+    \item Zohlednit publikum – jiná forma je vhodná pro studenty, jiná pro odborníky.
+\end{itemize}
+
+\subsection*{Prostředí PowerPointu}
+
+\paragraph{Základní obrazovka PowerPointu:}
+Po spuštění PowerPointu se zobrazí pracovní plocha, která obsahuje následující části:
+
+\begin{itemize}
+    \item \textbf{Pás karet (Ribbon)} – obsahuje karty jako \textit{Domů}, \textit{Vložení}, \textit{Návrh}, \textit{Přechody}, atd., kde jsou nástroje pro úpravu prezentace.
+    \item \textbf{Snímkový panel (Slide Pane)} – náhled jednotlivých snímků v levé části obrazovky.
+    \item \textbf{Pracovní plocha (Slide Workspace)} – hlavní plocha pro úpravu vybraného snímku.
+    \item \textbf{Poznámky (Notes)} – prostor pro doprovodný text, který není vidět při promítání, ale slouží před\-nášejícímu.
+\end{itemize}
+
+\subsection*{Animace a přechody}
+
+\begin{itemize}
+    \item \textbf{Přechody (Transitions)} – efekty při přechodu mezi snímky (např. prolínání, posun, zmizení). Používat s mírou, ideálně konzistentně v celé prezentaci.
+    \item \textbf{Animace (Animations)} – efekty pro jednotlivé objekty na snímku (např. text se objeví po kliknutí). Umožňují dávkovat informace a udržet pozornost.
+\end{itemize}
+
+\subsection*{Vkládání objektů}
+
+PowerPoint umožňuje vkládání různých objektů do snímků:
+
+\begin{itemize}
+    \item Textová pole, obrázky, videa, zvuky
+    \item Grafy, tabulky, SmartArt (např. organizační diagramy)
+    \item Tvary, ikony a 3D objekty
+\end{itemize}
+
+Objekty lze dále upravovat: měnit velikost, barvu, zarovnání, přidávat efekty nebo animace.
+
+\newpage
+
+\section*{Základní operace s PowePointem}
+
+Základní úpravy písma, odstavců atd. jsou stejné jako ve Wordu.
+
+\subsection*{Odkazy}
+
+V PowerPointu lze vytvořit interaktivní prezentaci pomocí hypertextových odkazů a akčních tlačítek, které umožňují například přechod na jiný snímek, otevření webové stránky, spuštění souboru nebo návrat na začátek prezentace.
+
+\begin{center}
+    \includegraphics[width=0.7\textwidth]{foto/odkaz1.png}    
+\end{center}
+
+Při zvolení objektu a pravém kliknutím na něj, zobrazí se možnosti co můžeme dělat. Zvolíme ikonu \textbf{Odkaz} (zelený obdélník), poté zvolíme okno \textbf{Místo v tomto dokumentu} (1), následně zvolíme žádaný snímek (2) a zmáčkneme \textbf{OK} (3). Tímto se nám vytvořilo tlačítko, které když během prezentace stiskneme, tak nás přesune na snímek 4, a snímky mezi nimi budou vynechané.
+
+\begin{center}
+    \includegraphics[width=0.7\textwidth]{foto/odkaz2.png}
+\end{center}
+
+Tímto způsobem, lze vytvořit odkazy napříč celou prezentací.
+
+\subsection*{Přechody a animace}
+
+\textbf{Přechody} slouží k přecházení mezi snímky a \textbf{animace} slouží k vytvoření animací na samotném snímku, tzn. animace pro text, objekty. 
+
+V hlavním panelu při volbě \textbf{Přechody} se nám zobrazí při rozbalení všechny možnosti přechodů. 
+
+\begin{center}
+    \includegraphics[width=0.7\textwidth]{foto/prechody1.png}
+\end{center}
+
+Na pravé straně je možné nastavit zvukový efekt, dobu přechodu, zda se efekt použije u všech snímků prezentace a jak se přechod zaktivuje a možný automaticky časovaný přechod.
+
+\begin{center}
+    \includegraphics[width=0.7\textwidth]{foto/prechody2.png}
+\end{center}
+
+\newpage
+
+Pro vytvoření animace, je možné zvolit o jakou animaci se jedná: úvodní, zvýrazňující, závěrečná a dráhy pohybu.
+
+\begin{itemize}
+    \item \textbf{Úvodní}: slouží k zobrazení textu při přechodu na snímek
+    \item \textbf{Zvýrazňující}: slouží k zvýraznění textu, který už je zobrazený, ale chce se na něj klást důraz
+    \item \textbf{Závěrečná}: slouží k odebrání textu při ukončení prezentování daného snímku
+    \item \textbf{Dráhy pohybu}: slouží k dodání animaci pohybu objektu
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.8\textwidth]{foto/animace1.png}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.8\textwidth]{foto/animace2.png}
+    \end{subfigure}
+\end{figure}
+
+Taktéž, jako u přechodů jde nastavit vlastnosti animací: aktivační událost, dobu trvání, zpoždění po aktivaci, změnit pořadí a možnosti efektu.
+
+\begin{center}
+    \includegraphics[width=0.9\textwidth]{foto/animace3.png}
+\end{center}
+
+\subsection*{Další funkce}
+
+Záznam prezentace (nahrávání mluveného slova)
+
+\begin{itemize}
+    \item Umožňuje vytvořit "mluvící prezentaci“ s časováním
+\end{itemize}
+
+Zobrazení osnovy / poznámek: Pomůcka pro přednášejícího
+
+\begin{itemize}
+    \item Poznámky se neukazují divákům
+    \item Zobrazení na dvou monitorech (režim prezentujícího)
+\end{itemize}
+
+\begin{itemize}
+    \item Jeden monitor pro diváky, druhý pro přednášejícího s náhledem, časem, poznámkami
+\end{itemize}
+
+Zamknutí a zarovnání objektů
+
+\begin{itemize}
+    \item Funkce jako zarovnání na střed, rozložení objektů rovnoměrně
+    \item Mřížka a vodítka pro přesné umístění
+\end{itemize}
+
+Export prezentace
+
+\begin{center}
+    \includegraphics[width=0.7\textwidth]{foto/export.png}
+\end{center}
+
+Tisk
+
+\begin{center}
+    \includegraphics[width=0.7\textwidth]{foto/tisk.png}
+\end{center}
+
+\begin{itemize}
+    \item Lze nastavit které snímky se vytisknou (všechny, od-do, konkrétní)
+    \item Lze nastavit kolik snímků se vytiskne na jeden papír (1, 2, 4, 6, 9...), lze taktéž vytisknout i s poznámkami
+    \item Lze nastavit jestli bude černobílý nebo barevný tisk
+    \item Lze nastavit záhlaví a zápatí, jestli bude obsahovat datum a čas, číslo snímku, vlastní zápatí
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.7\textwidth]{foto/tisk2.png}
+\end{center}
+
+
+\end{document}

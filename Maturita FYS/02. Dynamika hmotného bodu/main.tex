@@ -1,0 +1,148 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+
+\begin{document}
+
+\section*{02. Dynamika hmotného bodu}
+
+Dynamika je část fyziky, zabývající se působícími silami jako příčinami pohybu. Základem jsou tři Newtonovy zákony.
+
+\subsection*{První Newtonův zákon (zákon setrvačnosti)}
+
+\textit{Těleso setrvává v klidu nebo v rovnoměrném přímočarém pohybu, dokud není vnějšími silami přinuceno tento svůj stav změnit.}
+
+Z tohoto zákona vyplývají dvě zásadní skutečnosti: Za prvé že není fyzicky rozdíl mezi tím, jestli je těleso v klidu, nebo se pohybuje rovnoměrně přímočaře. Mluvíme o tzv. \textbf{relativitě pohybu}. Představte si, že jedete ve vlaku (jeho pohyb bývá s dobrou přesností rovnoměrný přímočarý, aspoň na kratší úseky) a držíte knihu. Pro vás a všechny ve vlaku je kniha v klidu. Pro člověka u trati ovšem se vlak, kniha i vy pohybujete stejnou rychlostí. Zákony fyzikální pak musí platit bez ohledu na to, kdo pohyb popisuje. Z čehož plyne skutečnost druhá – volba \textbf{vztažné soustavy}.
+
+Vztažná soustava je běžná souřadnicová soustava (v rovině $x,y$, v prostoru $x,y,z$, i když mohou být i jiné souřadné systémy), kterou znáte z matematiky. Důležité je, k čemu je vztažen počátek (proto pojem "vztažná“ soustava) – od tohoto bodu odvozujeme souřadnice, dráhy, rychlosti… V příkladu z minulého odstavce to může být pozorovatel u vlaku, nebo vy, který vlakem jedete (nebo třeba někdo jedoucí v autě jinou rychlostí někde úplně jinde). Hodnoty rychlostí a dalších souvisejících veličin se budou sice lišit, ale Newtonovy zákony budou platit stejně.
+
+Přesto neplatí první Newtonův zákon v jakékoliv vztažné soustavě. Existují totiž dva typy vztažných soustav – \textbf{soustava inerciální}, ve které tento zákon platí, a soustava \textbf{neinerciální}. Zjednodušeně se dá říci, že soustavy inerciální jsou všechny ty, které jsou vůči sobě v klidu nebo v rovnoměrném přímočarém pohybu. Jakmile ale nějaká soustava začne brzdit, zrychlovat nebo zatáčet, přestane být inerciální. V příkladu z prvního odstavce je tedy inerciální vlak, dokud jede rovnoměrně přímočaře, nebo pokud stojí ve stanici (to totiž vlastně také jede, třeba proti jinému vlaku, který stanicí pouze projíždí). Jakmile se ze stanice začne rozjíždět, brzdit před další stanicí, nebo vjede do oblouku, přestane být soustava spojená s ním inerciální. Jak se to projevuje? V tu chvíli začnou na tělesa v dané soustavě (např. na cestující) působit různé síly "odnikud“ – síly, jejichž příčinou není jiné konkrétní těleso, ale tzv. \textbf{síly zdánlivé}. Jde o hlavně o tři síly – setrvačnou, odstředivou a Coriolisovu. Řeč o nich bude později. Jsou to takové ty síly, které se vás snaží zatlačit do sedadla (či naopak) nebo vyhodit ze sedadla do strany. Je to také síla, kvůli které se vám udělá špatně na kolotoči.
+
+\subsection*{Druhý Newtonův zákon (zákon síly)}
+
+\textit{Jestliže na těleso (hmotu) působí síla, pak se těleso pohybuje zrychlením, které je přímo úměrné působící síle a nepřímo úměrné hmotnosti tělesa.}
+
+Z tohoto zákona vychází známý vzorec: $F=m\cdot a$ (včetně jeho obdoby pro gravitační sílu v homogenním gravitačním poli $F_g=m\cdot g$)
+
+Tento vzorec platí za předpokladu konstantní hmotnosti, což jsou případy běžných pohybů. Při vysokých rychlo\-stech blížících se rychlosti světla přestává platit, neboť hmotnost se relativisticky zvyšuje (více viz speciální teorie relativity).
+
+Protože mohu psát, že zrychlení $a=\Delta v/\Delta t$, lze vzorec pro sílu přepsat jako $F=m\cdot\Delta v/\Delta t$. Součin hmotnosti a rychlosti se označuje jako \textbf{hybnost} tělesa a značí se $p$ (jednotkou je $kg\cdot m\cdot s^{-1}$, což je jednotka vzniklá prostým vynásobením jednotek hmotnosti a rychlosti). Hybnost je veličina vektorová, má stejný směr jako rychlost tělesa. Pak platí pro působící sílu, že je příčinou změny hybnosti (tento vztah už platí i při relativistických rychlostech):
+
+\[F=\frac{\Delta p}{\Delta t}\]
+
+\subsection*{Třetí Newtonův zákon (zákon akce a reakce)}
+
+\textit{Jestliže těleso 1 působí silou na těleso 2 ("akce“), pak také těleso 2 působí na těleso 1 stejně velkou opačně orientovanou silou ("reakce“). Síly současně vznikají a zanikají.}
+
+Třetí Newtonův zákon tedy říká, že působení těles je vždy vzájemné. Přitom účinky sil akce a reakce se navzájem neruší. Nelze je sčítat, protože každá z těchto sil působí na jiné těleso. Dobrým příkladem je gravitační působení. Na mne působí Země stejně velkou gravitační silou jako já na Zemi (viz výpočet dle Newtonova gravitačního zákona – je jedno, kterou hmotnost dosadím za $m_1$ a kterou za $m_2$). Síly jsou opačně orientované (Země působí dolů, já nahoru), přesto se neruší, protože evidentně se vzájemně přitahujeme. Někdo by mohl položit otázku, jak je možné, že já tedy padám k Zemi a Země ke mně ne? Odpověď dává druhý Newtonův zákon. Pohyb (zrychlení) tělesa souvisí nepřímo úměrně s hmotností a Země je holt o hodně, hodně těžší (cca o 23 řádů) než já. Proto Země sice také zrychluje ke mně, ale velmi nepatrně a nejde to nijak pozorovat.
+
+Z třetího Newtonova zákona vychází princip zpětného rázu (viz dále) nebo reaktivních motorů.
+
+\subsection*{Zákon zachování hybnosti}
+
+Je důsledkem Newtonových zákonů.
+
+\textit{Celková hybnost izolované soustavy těles se vzájemným silovým působením těles nezmění.}
+
+Důležité je, že musí jít o tzv. mechanicky izolovanou soustavu – tělesa působí jen vzájemně na sebe, nikoliv na jiná tělesa mimo soustavu. Příkladem mohou být kulečníkové koule. Zákon zachování hybnosti pro soustavu koulí zjevně nebude splněn, když já do koule šťouchnu, ale pak už se pohybují přesně podle pravidel tohoto zákona (a pohybovaly by se tak neustále, nebýt tření).
+
+Ze zákona zachování hybnosti vycházejí pravidla \textbf{rázů těles} (srážek). Protože mluvíme stále o hmotných bodech, předpokládejme centrální srážky (tedy tělesa se srazí středy, nikoliv jen lehkým otřením se o sebe – což se právě při kulečníku ale často využívá).
+
+\textbf{Dokonale pružný ráz} – tělesa si vzájemně vymění svou hybnost, takže pokud hybnosti před srážkou označíme $p_1$ a $p_2$ a po srážce $p_1'$ a $p_2'$, platí $p_1'=p_2$ a $p_2'=p_1$. (Hybnost je veličina vektorová, takže se zachovává po výměně i směr.) Pokud např. se první těleso pohybuje a druhé je v klidu, bude po srážce první těleso stát a druhé se naopak začne pohybovat. Takto (poměrně dobře) fungují právě zmíněné kulečníkové koule.
+
+\textbf{Dokonale nepružný ráz} – tělesa se po srážce spojí a jejich celková hybnost je (vektorovým) součtem hybností před srážkou, tedy $p=p_1+p_2$ (pokud jdou tělesa proti sobě, musí tam být tedy mínus), jejich rychlost po srážce je pak dána poměrem $v_1'=v_2'=v'=p/(m_1+m_2)$. Takto celkem dobře lze popsat např. srážky při dopravních nehodách.
+
+\textbf{Zpětný ráz} – projevuje se např. při střelbě z pušky/děla. Na začátku je hybnost nulová (předpokládáme tedy stojící zbraň), takže po výstřelu tomu tak musí zůstat. Tím pádem hybnost projektilu musí být číselně totožná s hybností zbraně, až na opačný směr. Platí tedy $p_1'=p_2'$
+
+\subsection*{Zdánlivé síly}
+
+Vznikají v neinerciálních soustavách, jejich příčinou je samotná neinercialita, nikoliv konkrétní jiné těleso. (Tedy to, že soustav zrychluje, zpomaluje, rotuje… způsobí právě vznik té zdánlivé síly). 
+
+\textbf{1) Setrvačná síla}
+
+Je silou, která vzniká v důsledku zpomalování či zrychlování soustavy a snaží se, aby dané těleso pokračovalo rovnoměrně přímočaře. Při zpomalování tedy soustavu předbíhá, při zrychlování naopak (důsledek – zatlačení do sedadla při rozjezdu nebo naopak při srážce snaha "proletět čelním sklem“). Velikost této síly je dána zrychlením či zpomalením neinerciální soustavy $a_s$, tedy jednoduše $F_s=m\cdot a_s$.
+
+\textbf{2) Odstředivá síla}
+
+Vzniká v důsledku otáčení soustavy – opět se snaží, aby těleso pokračovalo rovnoměrně přímočaře. Je číselně rovna síle dostředivé. Funguje to tak, že v neinerciální soustavě působí síla odstředivá, zatímco v inerciální síla dostředivá (vždy tedy existuje jen jedna z těchto sil – záleží na pozorovateli). Např. na kolotoči – vnější pozorovatel ví, že důvod, proč se sedačka otáčí, je řetěz, který ji drží za konstrukci kolotoče. Zato dítě sedící na sedačce vnímá náklon sedačky "od středu“, který si neumí nijak vysvětlit (nic v tomto směru přece na sedačku netlačí).
+
+Odstředivá síla je dána stejně jako dostředivá síla součinem hmotnosti a dostředivého zrychlení $a_d$, tedy:
+
+\[F_o=m\cdot a_d=m\cdot\frac{v^2}{r}=m\cdot\omega^2\cdot r\]
+
+kde $v$ je obvodová rychlost otáčení soustavy (v $m\cdot s^{-1}$), $\omega$ úhlová rychlost (v $rad\cdot s^{-1}$) a $r$ poloměr otáčení (v $m$)
+
+\textbf{3) Coriolisova síla}
+
+Síla působící na tělesa, která se pohybují v rotující neinerciální vztažné soustavě tak, že se mění jejich vzdálenost od osy otáčení (typicky tedy např. pohyb po rotující kouli směrem k pólu nebo k rovníku). Například na těleso padající volným pádem nad rovníkem působí Coriolisova síla směrem k východu, tedy po směru otáčení.
+
+Na Zemi se jakákoliv hmota díky rotaci Země, pohybující se ve směru poledníků, odklání na severní polokouli doprava, na jižní pak doleva. Významné a jasně viditelné jsou projevy Coriolisovy síly v meteorologii. Na severní polokouli se otáčejí tlakové níže vždy doleva a tlakové výše doprava, na jižní přesně opačně. U nás převládají jihozápadní a západní větry. Coriolisova síla má vliv i na mořské proudy.
+
+Výpočet velikosti Coriolisovy síly je poměrně obtížný a vyžaduje znalosti např. vektorového součinu. Proto ho zde neuvádím, jen pro úplnost ale je potřeba říct, že stáčení víru ve vaně není dáno touto silou (která je pro tento efekt moc slabá), ale náhodnými efekty v samotné vodě a nepravidelnostmi ve stavbě vany.
+
+\subsection*{Tření}
+
+Třecí síla vzniká v důsledku interakce mezi tělesem a podložkou. Vždy působí proti směru pohybu, tedy pohyb zpomaluje. Práce třecí síly se mění především v teplo.
+
+Tření mezi dvěma pevnými tělesy rozlišujeme dvou základní typů – smykové a valivé.
+
+\textbf{A) smykové tření}
+
+Smykové tření vzniká v souvislosti se smýkavým (posuvným) pohybem. Je větší než valivé. Závisí na materiálu tělesa i podložky (kombinace těchto dvou materiálů určuje hodnotu součinitele smykového tření, značeného $f$ – jde o bezrozměrnou veličinu) a na normálové síle $F_n$ (viz dále). Naopak nezávisí na styčné ploše ani na rychlosti pohybu (s výjimkou klidového tření, viz dále).
+
+Vzorec pro výpočet smykového tření je tedy:
+
+\[F_t=f\cdot F_n\]
+
+Normálová síla je kolmá na podložku (odtud název normála), tedy při pohybu po rovině jde o sílu tíhovou, na nakloněné rovině pak o její cosinovou složku.
+
+Pro pohyb po rovině tedy lze psát:
+
+\[F_t=f\cdot m\cdot g\]
+
+\begin{center}
+    \includegraphics[scale=0.8]{Foto/tření1.png}
+\end{center}
+
+Pro pohyb po nakloněné rovině:
+
+\[F_t=f\cdot m\cdot g\cdot\cos{\alpha}\]
+
+\begin{center}
+    \includegraphics[scale=0.2]{Foto/tření2.png}
+\end{center}
+
+Na nakloněné rovině pak platí, že celková síla působící na těleso je rovna rozdílu mezi sinovou složkou tíhové síly (na obrázku označené $F_1$) a třecí sílou. Těleso se začne pohybovat za podmínky, že $F_1>F_t$, tedy že $m\cdot g\cdot\sin{\alpha}>f\cdot m\cdot g\cdot\cos{\alpha}$. 
+
+Po zkrácení obou stran součinem $m\cdot g$ platí $\sin{\alpha}>f\cdot\cos{\alpha}$, tedy $\tan{\alpha}>f$
+
+Kromě tohoto kinematického tření existuje též klidové smykové tření, které je o něco větší než kinematické (asi o 20-25\%), proto je těžší těleso uvést do pohybu než aby v pohybu setrvalo. Pro něj platí stejné vztahy, jen místo součinitele $f$ se používá klidový součinitel $f_0$ (o oněch 20 – 25\% větší). 
+
+\textbf{B) valivé tření (odpor)}
+
+Valivé tření vzniká v důsledku valivého pohybu (což je vlastně pohyb po kružnici kombinovaný s posuvným pohybem, viz třeba co dělá bod na obvodu jízdního kola, když na tom kole jedete). Ve skutečnosti nejde o tření v pravém slova smyslu, ale o tzv. valivý odpor. Vzniká v důsledku deformace valícího se tělesa při jeho pohybu, následkem čehož není těleso přesně symetrické, ale zadní část je odlehčována.
+
+Kromě struktury povrchu tělesa i podložky závisí valivý odpor na poloměru valícího se tělesa $r$. Závislost je dána tzv. ramenem valivého odporu $\xi$ (písmeno ksí), což je délková veličina (jednotka je tedy metr, respektive spíše milimetr). 
+
+Platí tedy $F_V=\frac{\xi}{r}\cdot F_n$. 
+
+Vztah je tedy podobný smykovému tření, jen součinitel $f$ je nahrazen podílem $\frac{\xi}{r}$.
+
+Valivé tření (odpor) je celkově menší než smykové, s výjimkou extrémních situací (např. pneu na zledovatělém povrchu), které pak mohou vést ke změně valivého pohybu na smýkání.  Obecně se většina rizikového tření převádí na valivý odpor, především kvůli omezení práce nutné na překonání tření (proto lidé vynalezli kolo), ale také kvůli omezení deformace povrchů, které se o sebe třou, a také vznikajícího tepla (např. kuličková ložiska). 
+
+Často je tření ale prospěšné, např. bez jeho existence byste nikdy nemohli stát na sebemenším svahu, tělesa umístěná na rovných podložkách (třeba jídlo nebo počítač na stole) by padala čistě náhodnými pohyby vzduchu apod.
+
+\end{document}

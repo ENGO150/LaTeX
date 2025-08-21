@@ -1,0 +1,110 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+\usepackage{url}
+
+\begin{document}
+
+\section*{10. Struktura a tepelné vlastnosti plynů}
+
+\textbf{Ideální plyn}
+
+Jeho částice se nijak neovlivňují.
+
+Je dokonale stlačitelný.
+
+Je dokonale tekutý (= nulová viskozita).
+
+Co z toho plyne – vnitřní energie tohoto plynu je rovna kinetické složce, potenciální (daná mezimolekulovými silami) je nulová. Tedy $U=E_k$.
+
+Za běžných podmínek (teploty, tlaky) jsou běžné plyny (kyslík, vodík, dusík, oxid uhličitý...) poměrně blízké ideálním.
+
+\subsection*{Vnitřní energie jedné částice}
+
+Víme, že kinetická energie odpovídá obecně $E_k=\frac{1}{2}\cdot m\cdot v^2$. Tento vztah bude platit i pro jednu částici, kde hmotnost jedné částice označíme jako $m_0$. Zároveň platí, že vnitřní energie je přímo úměrná teplotě a počtu možných stupňů volnosti (= směrů pohybu). Platí tzv. \textbf{ekvipartiční teorém}, který říká, že každý tento směr pohybu má stejnou energii, a sice $\frac{1}{2}\cdot k\cdot T$. 
+
+Konstanta k je \textbf{Boltzmannova konstanta} a má hodnotu $k=1.38\cdot10^{-23}\ J\cdot K^{-1}$.
+
+Počet stupňů volnosti:
+
+\begin{itemize}
+    \item pro jednoatomový plyn 3 (pouze posuvné pohyby ve směru os $x, y, z$)
+    \item pro dvouatomový plyn 5 (3 posuvné pohyby a 2 rotační)
+    \item pro tří- a víceatomový plyn 6 (3 posuvné a 3 rotační).
+\end{itemize}
+
+Vnitřní energie pro jednoatomový plyn je pak rovna $U_0=\frac{3}{2}\cdot k\cdot T$, analogicky s jiným číslem (5/2, resp. 6/2) to platí i pro další plyny.
+
+\subsection*{Vnitřní energie 1 molu plynu}
+
+Protože jedna částice je poměrně malá, v praxi je vhodnější počítat s látkovým množstvím. 1 mol přitom obsahuje \textbf{Avogadrovu konstantu} $N_A=6.022\cdot10^{23}$ částic. Vnitřní energie jednoho molu plynu je tak (pro jednoatomový plyn) rovna $U_M=\frac{3}{2}\cdot k\cdot N_A\cdot T=\frac{3}{2}\cdot R\cdot T$
+
+Konstanta $R$ je tzv. \textbf{univerzální (též molární) plynová konstanta}, a její hodnota je rovna součinu Boltzmannovy a Avogadrovy konstanty, tedy $R=8.314\ J\cdot K^{-1}\cdot mol^{-1}$.
+
+\subsection*{Střední kvadratická rychlost}
+
+Pokud z rovnosti kinetické energie jedné částice plynu a vnitřní energie jedné částice plynu vyjádříme rychlost, obdržíme:
+
+\[v=\sqrt{\frac{3\cdot k\cdot T}{m_0}}\]
+
+Tato rychlost se často označuje jako $v_k$ a nazývá se střední kvadratickou rychlostí. Je tomu tak proto, že každá částice se pohybuje jinak rychle, nicméně rychlosti jejich pohybu mají určité pravděpodobnostní rozdělení. Pak ale $v_k$ není průměrnou (střední) rychlostí všech molekul, ale  průměrem (aby to energeticky odpovídalo) je až její druhá mocnina. Pravděpodobnostní rozdělení, že daná částice má určitou konkrétní rychlost, je pak tzv. Maxwel-Boltzmannovo rozdělení, viz graf.
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/stred_kvadr_rychl.png}
+\end{center}
+
+\subsection*{Tlak plynu}
+
+Odvození tlaku plynu je poměrně složité. Neuměl bych to určitě napsat a hlavně nakreslit lépe, než animace na adrese \url{https://slideplayer.cz/slide/3038168/}
+
+Takže si jí pusťte a vězte, že částice naráží na stěny nádoby náhodně, na každou z nich se zhruba stejnou frekvencí (změny ve frekvenci způsobují drobné fluktuace tlaku), při odrazu se přitom změní hybnost a síla, která ke změně hybnosti vedla, je podle 2. Newtonova zákona $F=\frac{\Delta p}{\Delta t}$. No a tato síla vztažená na jednotkovou plochu je právě onen tlak plynu $p=\frac{F}{S}$.
+
+Tlak plynu v nádobě je tedy roven po kompletním odvození (viz ta animace)
+
+\[p=\frac{1}{3}\cdot\frac{N}{V}\cdot m_0\cdot v_k^2\]
+
+kde $N$ je počet částic a $V$ objem plynu. (Poměr $N/V$ je pak objemová hustota částic.)
+
+\subsection*{Stavová rovnice ideálního plynu}
+
+Alternativně, při využití výše zmíněné rovnosti $\frac{1}{2}\cdot m_0\cdot v^2=\frac{3}{2}\cdot k\cdot T$ a tedy $m_0\cdot v^2=3\cdot k\cdot T$, lze vztah pro tlak plynu psát také jako 
+
+\[p=\frac{N}{V}\cdot k\cdot T\]
+
+Tento vztah se po úpravě (vynásobení V) nazývá \textbf{stavová rovnice ideálního plynu}.
+
+Používá se ve třech formulacích:
+
+\begin{enumerate}
+    \item \textbf{$p\cdot V=N\cdot k\cdot T$}
+    \item \textbf{$p\cdot V=n\cdot R\cdot T$} (vychází z toho, že látkové množství $n=N/N_A$ a analogicky $R=k\cdot N_A$)
+    \item \textbf{$p\cdot V=\frac{m}{M}\cdot R\cdot T$} (vychází z toho, že $n=\frac{m}{M}$, kde $M$ je molární hmotnost, tedy hmotnost 1 molu částic daného plynu)
+\end{enumerate}
+
+Stavová rovnice popisuje vztah mezi tzv. \textbf{stavovými veličinami}, což jsou jednoduše veličiny, popisující aktuální (okamžitý) stav plynu. Patří mezi ně zde zmíněný tlak $p$, objem $V$, teplota $T$, počet částic $N$, látkové množství $n$, hmotnost $m$ a molární hmotnost $M$. Kromě toho ale také hustota $\rho$ (lze jí vypočítat jako hmotnost vydělenou objemem, což jsou obojí stavové veličiny) a vnitřní energie $U$ (je přímo úměrná stavové veličině teplota).
+
+Veličiny, které nejsou stavové, jsou vyjádřené jako změna mezi dvěma stavy (tato změna se nazývá děj, proto se těm veličinám někdy, ovšem spíš řídce, říká dějové). Patří sem samozřejmě všechny změny vyjádřené pomocí znaménka $\Delta$, tedy např.  $\Delta T$,  $\Delta p$,  $\Delta V$, ale také  $\Delta U$. Navíc sem ale patří i práce $W$ a teplo $Q$ – tyto veličiny nikdy nemohou být spojeny s konkrétním stavem, ale vždy popisují procesy – vykonanou (či přijatou práci) a vykonané (či přijaté) teplo. Viz též první věta termodynamiky.
+
+
+
+
+
+
+
+
+
+
+\end{document}

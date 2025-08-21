@@ -1,0 +1,199 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+\usepackage{url}
+
+\begin{document}
+
+\section*{17. Střídavý elektrický proud}
+
+\subsection*{Vznik střídavého proudu}
+
+Střídavý proud vzniká elektromagnetickou indukcí, otáčením závitu (vodiče) v magnetickém poli. Protože  $\Phi$ je závislé na $\cos{\alpha}$, je napětí, tedy změna $\Phi$ v čase (pro krátké časové okamžiky jde de facto o derivaci - $\frac{d\Phi}{dt}$) závislé na $\sin{\alpha}$. Proto okamžitá hodnota napětí (značí se malé $u$) je rovna
+
+\[u=U_m\cdot\sin{(\omega t)}\]
+
+kde $U_m$ je maximální hodnota napětí (tzv. amplituda) 
+
+$\omega=2\pi f$ je úhlová frekvence napětí (jednotka $rad\cdot s^{-1}$)
+
+$f$ je frekvence napětí (kolik period je za 1 s)
+
+$V$ energetické síti se používá napětí o frekvenci $50\ Hz$, ve vysílací technice pak napětí v řádech $MHz$ až $GHz$.
+
+\begin{center}
+    \includegraphics[scale=0.8]{Foto/stridavy_proud1.png}
+\end{center}
+
+\subsection*{Obvod s rezistorem, cívkou či kondenzátorem}
+
+\textbf{Rezistor} má ve střídavém proudu stejný efekt jako ve stejnosměrném, jeho odpor je totiž konstantní a Ohmův zákon tak platí v libovolný časový okamžik. Nedochází k tzv. fázovému posunu.
+
+Platí tedy $R=\frac{u}{i}=\frac{U_m}{I_m}$ a také $u=U_m\cdot\sin{(\omega t)}$, $i=I_m\cdot\sin{(\omega t)}$
+
+\begin{center}
+    \includegraphics[scale=0.2]{Foto/stridavy_proud2.png}
+\end{center}
+
+\textbf{Cívka} při průchodu měnícího se proudu vytváří v obvodu měnící se magnetické pole, tím se v cívce indukuje napětí, které podle Lenzova zákona má opačnou polaritu než napětí zdroje. (Viz elektromagnetická indukce výše). Proto zde dochází k fázovému posuvu napětí vůči proudu, napětí se předbíhá o $\frac{\pi}{2}$. Fázový posun se značí $\Phi$.
+
+Platí-li tedy $i=I_m\cdot\sin{(\omega t)}$, je $u=U_m\cdot\cos{\omega t}=U_m\cdot\sin{(\omega t+\frac{\pi}{2})}$.
+
+Poměr mezi okamžitými hodnotami napětí a proudu se neustále mění, proto je možné jej vyjádřit jen mezi amplitudami, přičemž tento poměr se nazývá induktance, značí se $X_L$ a je jakýmsi ekvivalentem odporu.
+
+\begin{center}
+    \includegraphics[scale=0.2]{Foto/stridavy_proud3.png}
+\end{center}
+
+Zároveň platí, že $U=-L\cdot\frac{dI}{dt}$, což je vzorec z vlastní indukce dívky (jen změna proudu je vzata jako derivace), tedy $U=-L\cdot\frac{d(I_m\cdot\sin{(\omega t)})}{dt}=L\cdot I_m\cdot\omega\cos{(\omega t)}$. To vysvětluje výše uvedený fázový posuv.
+
+Jestliže nás zajímají poměry amplitud, tak tam nemá smysl uvažovat okamžitý průběh daný goniometrickou funkcí a pak platí $U_m=L\cdot I_m\cdot\omega$
+
+a tedy (pokud zvolím za $X_L=\omega\cdot L$) platí $U_m=I_m\cdot X_L$
+
+Induktance je tedy definována jako $X_L=\omega\cdot L$.
+
+\textbf{Kondenzátor}
+
+Kondenzátor nepropouští proud, ale střídavě se nabíjí a vybíjí. Napětí se zde zpožďuje za proudem, fázový posuv je tedy opačný než u cívky, $\varphi=-\frac{\pi}{2}$.
+
+Platí tedy $i=I_m\cdot\sin{(\omega t)}$, je $u=-U_m\cdot\cos{(\omega t)}=U_m\cdot\sin{(\omega t-\frac{\pi}{2})}$
+
+Poměr mezi okamžitými hodnotami napětí a proudu se neustále mění, proto je možné jej vyjádřit jen mezi amplitudami, přičemž tento poměr se nazývá kapacitance, značí se $X_C$ a je jakýmsi ekvivalentem odporu.  
+
+\begin{center}
+    \includegraphics[scale=0.2]{Foto/stridavy_proud4.png}
+\end{center}
+
+Pro kapacitu kondenzátoru platí$C=\frac{Q}{U}$. Zároveň je celková hodnota náboje na kondenzátoru rovna integrálu
+
+$Q=\int I\ dt=\int\left(I_m\cdot\sin{(\omega t)}\right)\ dt=-I_m\cdot\frac{1}{\omega}\cdot\cos{(\omega t)}$. Výsledek integrálu vysvětluje fázový posuv napětí vůči proudu. 
+
+Hodnota $C=-\frac{I_m}{U_M}\cdot\frac{1}{\omega}$. Pokud z toho vyjádřím $U_m$, dostanu $U_m=-\frac{I_m}{\omega\cdot C}$ 
+
+Zvolím-li $X_C=\frac{1}{\omega\cdot C}$, je $U_m=I_m\cdot X_C$
+
+Kapacitance je tedy definována jako $X_C=-\frac{1}{\omega\cdot C}$
+
+Záporné znaménko samozřejmě nemá zde význam nějakého záporného odporu, to reálně ani nemůže existovat, ve výpočtech se uvažuje kladná hodnota. Ale jde o to, že fázový posuv zde má opačný směr než u cívky, a to právě vyjadřuje kladná hodnota induktance a záporná kapacitance.
+
+\textbf{Kombinovaný obvod RL, RC nebo RLC}
+
+RL = obvod rezistor + cívka, RC = rezistor + kondenzátor, RLC = všechny tři prvky.
+
+Pro popis proudu a napětí v tomto obvodu je nutné zavést veličinu impedance Z, která je ekvivalentem odporu pro kombinované obvody, platí tedy $U_m=I_m\cdot Z$. Impedance má přitom dvě složky – odporovou, která snižuje hodnotu proudu (čím větší odpor, tím menší proud) a posuvnou, která posouvá fázi napětí vůči proudu. V podstatě si to lze představit jako komplexní číslo, kdy reálná složka $Z=R$ a imaginární složka $Z=X_L-X_C$. (Je jasné, že z hlediska fázového posuvu jde vliv induktance přesně opačným směrem než kapacitance). Viz obrázek.
+
+\begin{center}
+    \includegraphics[scale=0.8]{Foto/faz_diagram.png}
+\end{center}
+
+Z diagramu i pro neznalce teorie komplexních čísel jasně vyplývá, že velikost impedance (absolutní hodnota komplexního čísla) je v souladu s Pythagorovou větou: 
+
+\[Z^2=\left(ReZ\right)^2+\left(ImZ\right)^2=R^2+\left(X_L-X_C\right)^2\]
+
+Zároveň fázový posuv je z funkcí v pravoúhlém trojúhelníku (protilehlá ku přilehlé odvěsně): 
+
+\[\tan{\varphi}=\frac{ImZ}{ReZ}=\frac{X_L-X_C}{R}\]
+
+Převládá-li tedy $X_C$ nad $X_L$ je fázový posuv záporný, v opačném případě kladný. Je-li $(X_L-X_C)=0$, tedy $X_L=X_C$, je fázový posuv nulový impedance obvodu rovna R. V případě, že je $R$ velmi nízké (tedy obvod je tvořen jen cívkou s minimálním odporem a kondenzátorem bez obvodu), mluvíme o tzv. rezonanci obvodu a odpovídající frekvence $\omega$, pro níž tato rezonance nastává, je rezonanční frekvence.
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/faz_posun.png}
+\end{center}
+
+Platí pro ni $\omega\cdot L=\frac{1}{\omega\cdot C}$, z čehož je po úpravě $\omega=\frac{1}{\sqrt{L\cdot C}}$. Při rezonanci prudce narůstá proud. Na grafu vpravo je právě závislost proudu na frekvence obvodu pro velké $R$ (zde proud příliš neroste) a pro malé $R$ (zde roste výrazně). Tohoto jevu se využívá při elektromagnetických oscilacích $LC$ obvodů.
+
+\subsection*{Výkon střídavého proudu}
+
+Je jasné, že na rozdíl od proudu stejnosměrného musí zohlednit výpočet výkonu i fázový posuv mezi napětím a proudem. Pokud by byl totiž fázový posuv např. $\frac{\pi}{2}$, je jasné, že ve fázi maximálního napětí je nulový proud (a opačně), čímž je hodnota okamžitého výkonu nulová.
+
+Pro výpočet výkonu se proto kromě okamžité a maximální hodnoty (amplitudy) napětí a proudu zavádí též \textbf{hodnota efektivní}. Její zavedení je motivováno tím, aby vzorec pro výpočet průměrného výkonu byl bez fázového posuvu stejný pro stejnosměrný i střídavý proud, tedy platilo $P=U\cdot I$. Je-li průměrný výkon polovina maximálního, pak je potřeba pro $U$ (někdy psané jako $U_{ef}$, aby se zdůraznilo, že jde o efektivní hodnotu, častěji se ale píše zcela bez indexu) zvolit $U=\frac{U_m}{\sqrt{2}}$ a obdobně pro $I$ (resp. $I_{ef}$) platí $I=\frac{I_m}{\sqrt{2}}$.
+
+Pro výkon s fázovým posuvem je pak vzorec doplněn o $\cos{\Phi}$ a mluvíme o tzv. \textbf{činném výkonu}, tedy:
+
+$P=U\cdot I\cdot\cos{\Phi}$
+
+Hodnotě $\cos{\Phi}$ se říká \textbf{účiník}, čím větší je absolutní hodnota fázového posuvu, tím menší účiník je a tím menší je tedy i činný výkon. V extrémním případě fázového posuvu $\frac{\pi}{2}$ je činný výkon nulový.
+
+Činný výkon je ten, který můžete skutečně využít domácími spotřebiči a který naměříte na elektrických hodinách a wattmetrech. Na voltmetru a ampérmetru připojenému na střídavý proud/napětí pak naměříte právě zmíněné efektivní hodnoty, např. $230\ V$ v případě fázového a $400\ V$ v případě sdruženého napětí v domácnostech. Protože však vodiče musí být v případě fázového posuvu dimenzovány na vyšší hodnoty proudu, má smysl počítat i tzv. jalový výkon a zdánlivý.
+
+\textbf{Jalový výkon}: $Q=U\cdot I\cdot\sin{\Phi}$
+
+\textbf{Zdánlivý výkon}: $S=U\cdot I$ (tedy bez ohledu na fázový posuv – na to musí být dimenzovány vodiče). Platí pak ne prostý součet, ale Pythagorova věta, $S^2=Q^2+P^2$.
+
+Aby vodiče nemusely být dimenzovány na příliš velký proud, je pro větší firmy povinnost používat kompenzátor účiníku, který účiník snižuje. Domácnosti takovou povinnost nemají a jimi změřená spotřebovaná energie skutečně odpovídá činnému výkonu.
+
+\textbf{Práce střídavého proudu}: $W=P\cdot t=U\cdot I\cdot t\cdot\cos{\Phi}$
+
+\subsection*{Výroba a rozvod střídavého proudu}
+
+Střídavý proud se vyrábí v elektrárnách principem elektromagnetické indukce. Popisovat podrobně jadernou nebo tepelnou elektrárnu je mimo možnosti tohoto materiálu, takže doporučuji k samostudiu \url{https://www.cez.cz/edee/content/microsites/nuklearni/k33.htm}
+
+Zjednodušeně tepelná i jaderná elektrárna má zdroj tepla (reaktor s uranem nebo spalování fosilních paliv), kde se v \textbf{parogenerátoru} vytváří pára, ta pohání \textbf{parní turbínu}, která se točí a právě díky ní v \textbf{generátoru} principem elektromagnetické indukce se vytváří elektřina. Z turbíny se pára dostává do \textbf{kondenzátoru}, kde se zkapalňuje a následně chladí v chladicích věžích.
+
+\begin{center}
+    \includegraphics[scale=1]{Foto/jad_el.png}
+\end{center}
+
+Střídavý proud se vyrábí jako třífázový (sdružený), kdy jednotlivé fáze jsou posunuty o $120^{\circ}$. \textbf{Sdružené napětí} mezi fázemi (graf dole) je pak $\sqrt{3}\times$ větší než mezi fází a "nulákem" (zemí – graf nahoře), tedy např. $400\ V$ versus $230\ V$ u domácích rozvodů. 
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/3_faz_proud.png}
+\end{center}
+
+Vyrobený střídavý proud se transformuje na vyšší napětí v rozvodnách a následně je rozváděn dálkovým vedením $110-400\ kV$, které je pod správou státního \textbf{ČEPS}. V lokálních rozvodnách ho pak přebírá \textbf{distributor} elektrické energie (v jižních Čechách E.On distribuce, ve zbytku území ČEZ distribuce a v Praze Pražská energetika), místní vedení má 6 nebo 22 kV. Následuje dnes už většinou podzemní vedení přímo k \textbf{spotřebitelům}, které má už finální napětí (230, resp. 400 V).
+
+Důvodem, proč je lepší rozvod udělat na vyšším napětí, jsou nižší ztráty. \textbf{Ztrátový výkon} je stejně jako jakýkoliv výkon $P=U\cdot I$, ale pozor, U v tomto vzorci není napětí mezi vodiči, ale jedná se o ztrátové napětí mezi konci jednoho vodiče, tedy dle Ohmova zákona klasicky $R\cdot I$, kde $R$ je odpor vodiče. Ztrátový výkon je tedy $P=R\cdot I^2$. Čím větší napětí mezi vodiči v rozvodné síti, tím menší proud vodiči prochází, a tudíž tím menší ztráty ve vedení.
+
+\subsection*{Transformace střídavého proudu}
+
+Pokud chci změnit napětí (lhostejno zda nahoru, či dolů), je potřeba použít transformátor. Klasický transformátor je tvořen dvěma cívkami – primární a sekundární. Čím více závitů má cívka, tím vyšší magnetická indukce (a tedy i magnetický indukční tok), tím pádem i při stejné frekvenci větší indukované napětí.
+
+Platí $\frac{N_1}{N_2}=\frac{U_1}{U_2}$.
+
+Také platí $\frac{N_1}{N_2}=\frac{I_2}{I_1}$ (přenášený výkon, tedy součin napětí a proudu, musí být z důvodu zákona zachování energie totožný). Ve skutečnosti má transformátor jen určitou účinnost, část energie se přemění na teplo, sekundární proud je tedy o něco menší, než by odpovídalo ideálnímu výpočet ze vzorce. Účinnost velkých transformátorů v rozvodech se pohybuje okolo 95 – 98 \%.
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/transformator.png}
+\end{center}
+
+\subsection*{Usměrnění střídavého proudu}
+
+Někdy je vaším úkolem změnit střídavý proud na stejnosměrný – například při nabíjení akumulátorů. To umí zařízení zvané usměrňovač. (Běžná nabíječka např. na mobilní telefon nebo notebook, nebo zdroj pro stolní počítač, tak v sobě obsahují kombinaci transformátoru, který sníží střídavé napětí ze síťové hodnoty 230 V na 3,8 – 12 V užívaných v daném zařízení, a právě usměrňovače, který ze střídavého napětí učiní napětí stejnosměrné.)
+
+Nejjednodušším usměrňovačem, tzv. jednocestným usměrňovačem, je polovodičová dioda. Tím, že jedním směrem proud prochází a druhým neprochází, je výsledkem situace, kdy z celého střídavého proudu jsou využity jen "horní" půlvlny, viz obrázek (ukazuje právě zapojení transformátoru vlevo ve schématu a diody s rezistorem, který představuje spotřebič, vpravo ve schématu).
+
+\begin{center}
+    \includegraphics[scale=0.3]{Foto/zap1.png}
+\end{center}
+
+Toto zapojení je samozřejmě poměrně nepraktické. Celá dolní půlvlna se tak neefektivně ztrácí a přenášíme tak pouze polovinu celkového výkonu. Proto se obvykle používá dvoucestný usměrňovač, který obsahuje kombinaci dvou nebo dokonce čtyř diod – viz tzv. Gratzův můstek na obrázku.
+
+\begin{center}
+    \includegraphics[scale=0.3]{Foto/zap2.png}
+\end{center}
+
+V takovém případě je i "dolní půlvlna" využita, proud teče opačným směrem, a tak se dostáváme k napětí vyjádře\-nému grafem vpravo.
+
+Ani takto vzniklé stejnosměrné napětí není pochopitelně ideální, protože vidíme, že se napětí mění v čase od nuly až po maximální hodnotu. Proto se k usměrňovači připojuje ještě tzv. filtrační kondenzátor, jehož úkolem je, že při růstu usměrněného napětí se nabije a při jeho následném poklesu se pomalu vybíjí, čímž se křivka závislosti napětí na čase vyhlazuje. Tento kondenzátor lze připojit jak k jednocestnému usměrňovači (obrázek nahoře), tak k dvoucestnému (dole).
+
+\begin{center}
+    \includegraphics[scale=0.9]{Foto/zap3.png}
+\end{center}
+
+Slabá křivka ukazuje původní závislost napětí na proudu bez filtračního kondenzátoru, silná křivka pak vyhlazenou závislost po filtraci. Vidíme, že křivka z dvoucestného usměrňovače je výrazně rovnější.
+
+\end{document}

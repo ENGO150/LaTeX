@@ -1,0 +1,168 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+
+\begin{document}
+
+1. Dřevěný špalek plovoucí ve vodě (hustota 1 000 kg.m-3) má ponořeny ¾ svého objemu. Jaká je hustota dřeva?
+
+Víme že $F_{vz}=F_g$ což je $V_{ponorene}\cdot \rho_{voda} \cdot g=V_{celkove} \cdot \rho_{drevo}\cdot g$, což můžeme upravit na $\frac{3}{4}\cdot \rho_{voda}=\rho_{drevo}$, když dosadíme za $\rho_{voda}=1\ 000 \ kg\cdot m^{-3}$ dostaneme: $\rho_{drevo}=\frac{3}{4}\cdot 1 \ 000= 750 \ kg\cdot m^{-3}$.
+
+\vspace{8pt}
+
+2. Jaký plošný obsah musí mít kra tvaru kvádru o tloušťce 30 cm, aby unesla člověka o hmotnosti 80 kg? Hustota vody 1 000 kg.m-3, ledu 917 kg.m-3.
+
+Součet tíhových sil musí být roven vztlakové síle: $F_{vztlak}=F_{clovek}+F_{kra}$. Vztlaková síla $F_{vztlak}=V_{ponorene}\cdot \rho_{voda}\cdot g$, kde $V_{ponorene}=S\cdot h$. Tíhová síla člověka je: $F_{clovek}=m_{clovek}\cdot g$, a tíhová síla kry je: $F_{kra}=V_{kra}\cdot \rho_{led}\cdot g=S \cdot h \cdot \rho_{led} \cdot g$.
+
+Rovnováha sil: $S\cdot h \cdot \rho_{voda}\cdot g=m_{clovek}\cdot g+S\cdot h\cdot\rho_{led}\cdot g$. Zkrátíme $g$ a vyjádříme pro $S$: $S=\frac{m_{clovek}}{h \cdot (\rho_{voda}-\rho_{led})}$.
+
+Dosadíme hodnoty: $S=\frac{m_{clovek}}{h \cdot (\rho_{voda}-\rho_{led})}=\frac{80}{0.3\cdot (1 \ 000-917)}=\frac{80}{0.3\cdot 83}=\frac{80}{24.9}=3.21 \ m^2.$
+
+\vspace{8pt}
+
+3. Voda proudí vodorovným potrubím o poloměru 2 cm rychlostí 0,5 m.s-1, tlak v tomto místě je 40 kPa. Jaký tlak je v zúžené části potrubí, je-li poloměr 1 cm?
+
+Rovnice kontinuity: $Q=S_1 \cdot v_1=S_2 \cdot v_2$. Vyjádříme pro $v_2$ kdy $v_2=v_1 \cdot \frac{S_1}{S_2}=v_1 \cdot \frac{r_1^2}{r_2^2}$. Dosadíme hodnoty: $v_2=0.5\cdot \frac{0.02^2}{0.01^2}=0.5\cdot \frac{0.0004}{0.0001}=0.5\cdot 4=2 \ m\cdot s^{-1}.$
+
+Bernoulliho rovnice: $p?!+\frac{1}{2}\rho v_1^2=p_2+\frac{1}{2}\rho v_2^2$. Vyjádříme pro $p_2$: $p_2=p_1+\frac{1}{2}(v_1^2-v_2^2)$. Dosadíme hodnoty: $p_2=40 \ 000+\frac{1}{2}\cdot 1 \ 000 \cdot (0.5^2-2^2)=38 \ 125 \ Pa$.
+
+\vspace{8pt}
+
+4. Určete hustotu kamene, pokud při vážení na vzruchu ukáže váha hmotnost 4 kg a při vážení ve vodě hmotnost 3 kg.
+
+Archimédův zákon: $F_{vz}=V_{kamen}\cdot \rho_{voda}\cdot g$, víme hmotnost vytlačené vody, že je: $m_{vzduch}-m_{voda}=m_{vytlacena \ voda}$. Dosadíme hodnoty: $m_{vytlacena \ voda}=4-3=1 \ kg$.
+
+Objem vytlačené vody vypočítáme: $V_{kamen}=\frac{m_{vytlacena \ voda}}{\rho_{voda}}$. Dosadíme hodnoty: $V{kamen}=\frac{1}{1000}=0.001 \ m^3$.
+
+Hustota kamene: $\rho_{kamen}=\frac{m_{vzduch}}{V_{kamen}}$, dosadíme: $\rho_{kamen}=\frac{4}{0.001}=4 \ 000 \ kg \cdot m{-3}$
+
+\vspace{8pt}
+
+5. Hydraulický zvedák má zvednout automobil o hmotnosti 1,2 tuny. Větší píst má rozlohu 0,6 m2, menší píst 40 cm2. Jakou silou bude potřeba působit na menší píst? Jaká práce se vykoná při zvednutí automobilu o 10 cm a o jakou vzdálenost se přitom musí menší píst posunout?
+
+Síla působící na menší píst: $p=\frac{F_1}{S_1}=\frac{F_2}{S_2}$. $F_1=m\cdot g=1\ 200 \cdot 9.81=11\ 772 \ N$. Z Pascalova zákona: $F_2=F_1\cdot \frac{S_2}{S_1}=11 \ 772 \cdot \frac{0.004}{0.6}=78.48 \ N$.
+
+Práce $W$ při zvednutí automobilu o výšku $h$ je: $W=F_1\cdot h$, dosadíme: $W=11 \ 772 \cdot 0.1=1\ 177.2 \ J$.
+
+Posunutí menšího pístu, platí: $S_1\cdot h_1=S_2 \cdot h_2$, vyjádříme pro $h_2$: $h_2=h_1 \cdot \frac{S_1}{S_2}=0.1\cdot \frac{0.6}{0.004}=0.1\cdot 150=15 \ m$.
+
+\vspace{8pt}
+
+6. Vypočítejte velikost rychlosti, na které se ustálí rychlost pádu výsadkáře o celkové hmotnosti 75 kg, pokud polokulovitý padák má poloměr 6 m, jeho součinitel odporu je C = 1,33 a hustota vzduchu je 1,3 kg.m-3.
+
+Rovnováha sil při ustáleném pádu: $F_g=F_{odpor}$, tíhová síla: $F_g=m\cdot g$, odporová síla působící na padák: $F_{odpor}=\frac{1}{2}\cdot C\cdot \rho\cdot S\cdot v^2$.
+
+Plocha padáku: $S=\pi \cdot r^2=\pi \cdot 36=113.1 \ m^2$.
+
+Rovnice pro ustálenou rychlost: $m\cdot g=\frac{1}{2}\cdot C\cdot \rho\cdot S\cdot v^2$, vyjádříme pro $v_2$: $v_2=\frac{2 \cdot m\cdot g}{C\cdot\rho\cdot S}$. Dosadíme hodnoty: $v_2=\frac{2\cdot75\cdot9.81}{1.33\cdot1.3\cdot113.1}=7.52 \rightarrow v=\sqrt{7.52}=2.74 \ m\cdot s^{-1}$.
+
+\vspace{8pt}
+
+7. Balón tvaru koule je naplněn vodíkem (hustota 0,09 kg.m-3). Jaký musí být poloměr balonu, aby mohl nést zátěž 450 kg? Hustota vzduchu je 1,3 kg.m-3.
+
+Archimédův zákon: $F_{vztlak}=m_{zatez}\cdot g$, tíhová síla na balón je: $F_{vztlak}=V_{balon}\cdot\rho_{vzduch\cdot g}$. Objem koule je: $V_{balon}=\frac{4}{3}\pi r^3$. Můžeme to zapsat jako: $F_{vztlak}=V_{balon}\cdot(\rho_{vzduch}-\rho H_2)\cdot g$, platí: $m_{zatez}=V_{balon}\cdot(\rho_{vzduch}-\rho_{H_2})\cdot g$.
+
+Vyjádření objemu balonu: $V_{balon}=\frac{m_{zatez}}{(\rho_{vzduch}-\rho_{H_2})\cdot g}$. Dosadíme hodnoty: $V_{balon}=\frac{450}{(1.3-0.09)}=\frac{450}{1.21\cdot9.81}=37.9 \ m^2$.
+
+Vyjádříme $r$: $r^3=\frac{3V_{balon}}{4\pi}\rightarrow r=\sqrt[3]{\frac{3V_{balon}}{4\pi}}$. Dosadíme: $r=\sqrt[3]{\frac{3V_{balon}}{4\pi}}=\sqrt[3]{\frac{3\cdot37.9}{4\pi}}=\sqrt[3]{\frac{113.7}{4\pi}}=2.08 \ m$.
+
+\vspace{8pt}
+
+8. Na těleso o hmotnosti 50 kg působí dvě síly 35 N a 50 N pod úhlem 45°. Určete zrychlení tělesa.
+
+Výslednice sil: $F_R=\sqrt{F_1^2+F_2^2+2F_1F_2\cos{\alpha}}$, dosadíme hodnoty: $F_R=\sqrt{35^2+50^2+2\cdot35\cdot50\cdot\frac{\sqrt{2}}{2}}=78.74 \ N$.
+
+Výpočet zrychlení: $a=\frac{F_R}{m}=\frac{78.74}{50}=1.57 \ m\cdot s^{-2}$.
+
+\vspace{8pt}
+
+9. Určete velikost a polohu výslednice dvou rovnoběžných sil 70 N a 30 N, jejichž vektorové přímky jsou od sebe vzdáleny 0,8 m. Síly působí a) stejným b) opačným směrem.
+
+a) síly působící stejným směrem
+
+Velikost výslednice: $F_R=F_1+F_2=70+30=100 \ N$.
+
+Poloha výslednice. Moment síly $F_1$ v bodě $M_1=0$, moment síly $F_2$ je: $M_2=F_2\cdot d=30 \cdot 0.8=24 \ N\cdot m$. Poloha výslednice: $x_R=\frac{M_{celk}}{F_R}=\frac{0+24}{100}=0.24\ m$.
+
+b) síly působící opačným směrem
+
+Velikost výslednice: $F_R=F_1-F_2=70-30=40 \ N$.
+
+Poloha výslednice. Moment síly $F_1$ v bodě $M_1=0$, moment síly v bodě $M_2$ je: $M_2=-F_2\cdot d=-30\cdot0.8=-24 \ N\cdot m$. Poloha výslednice: $x_R=\frac{M_{celk}}{F_R}=\frac{0-24}{40}=-0.6 \ m$.
+
+\vspace{8pt}
+
+10.	Rozměry cihly jsou a = 0,3 m, b = 0,12 m a c = 0,06 m. Hmotnost cihly je 4 kg. Určete práci, kterou potřebujete na převrácení cihly kolem hrany b ze stálé do vratké polohy.
+
+Těžiště cihly v původní poloze leží na ploše $a\cdot b$ ve výšce $\frac{c}{2}$. Pro převrácení cihly kolem hrany $b$ do vratké polohy, znamená že stojí na ploše $b \cdot c$ se těžiště zvedne do výšky $\frac{a}{2}$.
+
+Výpočet výškového posunu těžiště: $\delta h=\frac{a}{2}-\frac{c}{2}=\frac{0.3}{2}-\frac{0.06}{2}=0.15-0.03=0.12 \ m$.
+
+Výpočet práce potřebné k převrácení cihly: $W=m\cdot g \cdot \delta h=4\cdot 9.81\cdot 0.12=4.71\ J$
+
+\vspace{8pt}
+
+11.	Tyč dlouhá 8 m má hmotnost 12 kg a je podepřena 1 m od levého a 2 m od pravého okraje. Ve vzdálenosti 2 m od levého okraje je zavěšeno závaží o hmotnosti 4 kg, na pravém okraji závaží o hmotnosti 2 kg. Určete, jaké síly působí na podpěry.
+
+Rozložení tíhových sil. Síla od tyče: $F_{tyc}=m_{tyc}\cdot g=12\cdot 9.81=117.72\ N$, síla od závaží 1: $F_1=m_1\cdot g=4\cdot 9.81=39.24 \ N$, síla od závaží 2: $F_2=m_2\cdot g=2\cdot 9.81=19.62 \ N$.
+
+Momentová rovnováha. Moment síly vzhledem k bodu je: $M=F\cdot d$, kde $F$ je síla a $d$ je vzdálenost od zvoleného bodu. Zvolíme levou podpěru (1m od levého okraje) jako bod otáčení. Podmínka rovnováhy je: Momenty sil doprava = Momenty sil doleva.
+
+Výpočet vzdáleností od bodu otáčení (levá podpěra): Závaží $F_1$ je ve vzdálenosti $2-1=1 \ m$; tíhová síla tyče působí uprostřed (v $x=4\ m$), tedy $4-1=3 \ m$; závaží $F_2$ je ve vzdálenosti $8-1=7\ m$; pravá podpěra je ve vzdálenosti $6-1=5\ m$.
+
+Rovnováha momentů: $F_P$ je síla na pravé podpěře. $F_P\cdot5=F_1\cdot1+F_{tyc}\cdot3+F_2\cdot7\rightarrow F_P\cdot5=39.24\cdot1+117.72\cdot3+19.62\cdot7\rightarrow F_P\cdot5=529.74\rightarrow F_P=\frac{529.74}{5}=105.95\ N$.
+
+Rovnováha sil: $F_{celk}=F_1+F_{tyc}+F_2$, dosadíme: $F_{celk}=39.24+117.72+19.62=176.58 \ N$. Pro rovnováhu bude platit: $F_L+F_P=F_{celk}=F_L+105.95=176.58\rightarrow F_L=176.58-105.95=70.63\ N$.
+
+\vspace{8pt}
+
+12.	Určete nejmenší frekvenci, na kterou se musí roztočit setrvačník s momentem setrvačnosti 250 kg.m2, pokud chceme, aby měl kinetickou energii nejméně 25 kJ.
+
+Kinetická energie rotačního pohybu je:  $E_k=\frac{1}{2}J\omega^2$, vyjádříme pro úhlovou rychlost: $\omega=\sqrt{\frac{2E_k}{J}}$. Dosadíme hodnoty: $\omega=\sqrt{\frac{2\cdot25\ 000}{250}}=\sqrt{200}=14.14\ rad\cdot s^{-1}$.
+
+Převedeme úhlovou rychlost na frekvenci: $\omega=2\pi f$, vyjádříme pro frekvenci: $f=\frac{\omega}{2\pi}=\frac{14.14}{2\pi}=2.25\ Hz$.
+
+\vspace{8pt}
+
+13.	Jakou rychlost získá válec, který se kutálí po nakloněné rovině z výšky 1 m – uvažujte energii posuvného i rotačního pohybu (válec má J = ½ mR2).
+
+Změna potenciální energie: $mgh=E_{posuv}+E_{rot}$, kdy $E_{posuv}=\frac{1}{2}mv^2$ a $E_{rot}=\frac{1}{2}J\omega^2$. Pro moment setrvačnosti válce $J=\frac{1}{2}mR^2$, úhlovou rychlost $\omega$, rychlost $v$ a poloměr $R$ platí vztah: $\omega=\frac{v}{R}$.
+
+Dosadíme $J$ a $\omega$ do $E_{rot}$: $E_{rot}=\frac{1}{2}\cdot\frac{1}{2}mR^2\cdot\left(\frac{v}{R}\right)^2=\frac{1}{4}mv^2$.
+
+Celková kinetická energie: $E_{kin}=E_{posuv}+E_{rot}=\frac{1}{2}mv^2+\frac{1}{4}mv^2=\frac{3}{4}mv^2$
+
+Rovnice energie: $mgh=\frac{3}{4}mv^2 \rightarrow gh=\frac{3}{4}v^2\rightarrow v^2=\frac{4}{3}gh$.
+
+Výpočet rychlosti: $v^2=\frac{4}{3}\cdot9.81\cdot1=\frac{39.24}{3}=13.08 \rightarrow v=\sqrt{13.08}=3.62\ m \cdot s^{-1}$.
+
+\vspace{8pt}
+
+14.	Určete celkovou kinetickou energii ocelového válce, který se valí rychlostí 5 m.s-1. Poloměr válce je 30 cm, výška válce 1 m, hustota oceli 7 800 kg.m-3. Celková kinetická energie valení se skládá z energie rotace a energie posuvného pohybu.
+
+Hmotnost válce: $m=\rho\cdot V$, kdy $V=\pi R^2h$, dosadíme: $m=7\ 800\cdot(\pi \cdot 0.3^2\cdot 1)=2\ 205.4 \ kg$.
+
+Kinetická energie posuvného pohybu: $E_{posuv}=\frac{1}{2}mv^2$, dosadíme: $E_{posuv}=\frac{1}{2}\cdot2\ 205.4\cdot5^2=27 \ 567.5 \ J$.
+
+Kinetická energie rotačního válce: $E_{rot}=\frac{1}{2}J\omega^2$, vyjádříme $\omega$ pro závislost $v$ a $R$: $\omega=\frac{v}{R}$. Dosadíme $\omega=\frac{5}{0.3}=16.66 \ rad \cdot s^{-1}$.
+
+Moment setrvačnosti $J$ je: $J=\frac{1}{2}\cdot m\cdot R^2=\frac{1}{2}\cdot 2\ 205.4 \cdot 0.3^2=99.24\ kg\cdot m^{-2}$.
+
+Energie rotačního válce: $E_{rot}=\frac{1}{2}J\omega^2$. Dosadíme: $E_{rot}=\frac{1}{2}\cdot99.24\cdot 16.66^2=13 \ 772.31 \ J$.
+
+Celková energie: $E_{celk}=E_{posuv}+E_{rot}=27 \ 567.5+13 \ 772.31=41\ 339.81\ J=41.3\ kJ$.
+
+\end{document}

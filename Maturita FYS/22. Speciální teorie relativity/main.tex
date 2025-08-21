@@ -1,0 +1,201 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+\usepackage{url}
+
+\begin{document}
+
+\section*{22. Speciální teorie relativity}
+
+Teorie relativity byla formulována matematicky i fyzikálně na začátku 20. století. Umožnila pochopit chování elektromagnetického vlnění (které nefunguje podle Newtonových pohybových zákonů) a také pohybu hmotných těles při rychlostech blízkých rychlosti světla. 
+
+Teorie relativity se dělí na \textbf{speciální} (1905 – za ni obdržel Albert Einstein Nobelovu cenu) a \textbf{obecnou} (1916). Speciální uvažuje jen fungování inerciálních soustav a neuvažuje efekty gravitačního pole. Obecná uvažuje i soustavy neinerciální, zavádí prostoročas a jeho deformace vlivem gravitace a například teoreticky předpověděla existenci černých děr (které prokázal až Stephen Hawking o cca 50 let později).
+
+\subsection*{Historická východiska speciální teorie relativity}
+
+Zatímco běžné pohyby těles se daly vysvětlit pomocí \textbf{Galileiho principu relativity}, elektromagnetické vlnění (tedy zejména světlo) se jim vymykalo. Galileův princip relativity je nejlépe popsatelný na dvou pozorovatelích, jeden ($A$) sedí na nádraží ve stojícím vlaku, druhý ($B$) v projíždějícím. Podle pozorovatele A se nádraží a jeho vlak nepohybuje, zato pozorovatel $B$ a jeho vlak ano. Podle pozorovatele $B$ je to obráceně. Přitom platí, že pokud bude kterýkoliv z pozorovatelů provádět různé mechanické pokusy (pouštět něco na zem volným pádem, srážet kuličky na stole, měřit hmotnost nebo délku...) budou výsledky těchto pokusů totožné. Z hlediska fyziky tedy nelze rozhodnout, jestli se něco pohybuje nebo stojí. (V této souvislosti doporučuji si připomenout první Newtonův zákon, který právě říká, že pokud na těleso nepůsobí žádná síla, zůstává v klidu nebo rovnoměrném přímočarém pohybu.)
+
+Elektromagnetické vlnění se ale zjevně pohybovalo plus minus stejnou rychlostí, bez ohledu na vzájemné pohyby soustav (např. ve směru oběhu Země okolo Slunce i proti němu byla rychlost světla aspoň dle přesnosti tehdejších měření stejná, což prostě by být neměla). Vedlo to ke snaze spojit toto vlnění s látkou zvanou \textbf{ether}, která prostupovala veškerou hmotu vesmíru a byla jakousi absolutní inerciální soustavou, ke které se ostatní mohou vztáhnout. Tuto teorii rozpracoval matematik a fyzik Hendrik Lorentz.
+
+Až Einstein prokázal, že nic jako ether neexistuje, a to právě vysvětlením podstaty Lorentzových transformací prostoru a času. Teorie relativity se původně jmenovala teorie invariantů – invariance jako nezávislost jevů na pozorovateli. Max Planck (známý spíše z kvantové mechaniky) navrhl přejmenování na současný název - teorii relativity.
+
+\subsection*{Postuláty speciální teorie relativity}
+
+\textbf{1. První postulát (rozšířený princip relativity)}
+
+Ve všech inerciálních vztažných soustavách probíhají fyzikální děje stejně (platí pro ně stejné fyzikální zákony). Nezávisí tedy na pozorovateli, pokud se přesune do jiné inerciální soustavy, neměly by se výsledky libovolných pokusů lišit
+
+\textbf{2. Druhý postulát (neměnnost rychlosti světla $c$)}
+
+Rychlost světla ve vakuu, obvykle značená $c$, je stejná pro všechny pozorovatele v inerciálních vztažných soustavách, stejná ve všech směrech, a nezávisí na rychlosti objektu vyzařujícího světlo.
+
+Důsledky:
+
+\textbf{Kontrakce délek} (délka těles i dráha závisí na vztažné soustavě)
+
+\textbf{Dilatace času} (plynutí času závisí na vztažné soustavě, mimochodem díky tomu nemusí platit současnost dějů, některé děje se mohou v jiné vztažné soustavě dít současně a v jiné ne)
+
+\textbf{Relativistická hmotnost} (hmotnost také závisí na vztažné soustavě, potažmo i hybnost a energie)
+
+\textbf{Paradox dvojčat} (jedno dvojče letí pryč kosmickou lodí rychlostí blízkou rychlosti světla, když se vrátí, zjistí, že druhé dvojče, které zůstalo na Zemi, stárlo mnohem rychleji než ono samo)  
+
+\subsection*{Kontrakce délek}
+
+Kontrakce délek byla navržena původně jako vysvětlení Michelsonova–Morleyova experimentu, což je slavný pokus z roku 1881, který měl prokázat, že hypotetický éter (viz úvod do teorie relativity) se vlivem oběhu Země kolem Slunce zpomaluje (tedy že rychlost světla závisí na tom, zda se pohybuje ve směru oběhu Země nebo proti směru oběhu). Protože nic takového se nenaměřilo, přistoupil Hendrik Lorentz k matematickému zdůvodnění, že se tak děje z důvodu kontrakce délek (bez zjevného vysvětlení, proč taková kontrakce délek nastává).
+
+Albert Einstein pak vysvětlil příčiny kontrakce délek právě teorií relativity a tím, že rychlost světla ve vakuu musí být ve všech soustavách konstantní.
+
+Kontrakce délek znamená, že pohybující se těleso se ve směru pohybu zkracuje vzhledem ke stojícímu pozorovateli. Toto zkracování je tím výraznější, čím je rychlost pohybu bližší rychlosti světla ve vakuu.
+
+Platí tedy:
+
+\[l=\frac{l_0}{\gamma}\]
+
+kde $l$ je délka tělesa v pohybující se soustavě
+
+$l_0$ je délka tělesa v klidu
+
+$\gamma$ je Lorentzův faktor, který popisuje změny veličin v důsledku relativistických efektů.
+
+Pro faktor $\gamma$ platí:
+
+\[\gamma=\frac{1}{\sqrt{1-\frac{v^2}{c^2}}}\]
+
+kde $v$ je rychlost tělesa vůči pozorovateli
+
+$c$ je rychlost světla ve vakuu
+
+Při sloučení těchto dvou vztahů do jednoho je tedy:
+
+\[l=l_0\cdot\sqrt{1-\frac{v^2}{c^2}}\]
+
+\textit{Příklad použití. Na nástupišti trati s relativistickými rychlíky stojí cestující $A$, v projíždějícím rychlíku sedí cestující $B$. Pro cestujícího A je rychlík zkrácený kontrakcí délek, pro cestujícího $B$ je rychlík "normálně dlouhý". S nástupištěm je to ale opačně. Pro cestujícího A má nástupiště "normální délku", ale projíždějící cestující $B$ ho vidí zkrácené.}
+
+Číselné výpočty v relativitě mohou být obecně dvou typů. Lze buď počítat normálně s rychlostmi pohybů, v $m\cdot s^{-1}$ (případně $km\cdot s^{-1}$), nebo dosazovat rychlost v v násobcích rychlosti světla, tedy např. $v=0.9\ c$. Pak lze psát $c=1$ a výsledný výpočet je pak jednodušší (např. ve vztahu pro kontrakci délek je pod odmocninou přímo $1-0.9^2$). 
+
+Efekty kontrakce délek se projevují až při opravdu vysokých rychlostech. Pokud je rychlost pohybu tělesa $v=0.1\ c$, je kontrakce asi 0.5 \% délky, při rychlosti $v=0.01\ c$ (což je pořád řádově víc než jakýkoliv dopravní prostředek) už jen 0.005 \% délky. Při běžných rychlostech je tedy nepozorovatelná a není nutné ji uvažovat.
+
+\subsection*{Dilatace času}
+
+Je dalším důsledkem postulátů speciální teorie relativity a stejně jako kontrakce délek je vzájemná. Může nastávat ale v souladu s obecnou teorií relativity i v důsledku působení silného gravitačního pole (tam pak nejde o vzájemný jev, neboť hodiny se zpomalují jen pozorovateli se silnějším polem).
+
+Platí tedy: 
+
+\[t=t_0\cdot\gamma\]
+
+kde $t$ je časový interval v pohybující se soustavě
+
+$t_0$ je časový interval soustavy v klidu
+
+$\gamma$ je Lorentzův faktor, který popisuje změny veličin v důsledku relativistických efektů (viz výše).
+
+Při sloučení těchto dvou vztahů do jednoho je tedy:
+
+\[t=\frac{t_0}{\sqrt{1-\frac{v^2}{c^2}}}\]
+
+\textit{Příklad použití. Na nástupišti trati s relativistickými rychlíky stojí cestující $A$, v projíždějícím rychlíku sedí cestující $B$. Pro cestujícího A jde čas cestujícího $B$ zpomalen oproti jeho vlastnímu času, pro cestujícího $B$ je zase čas cestujícího $A$ zpomalen oproti jeho vlastního času. Zatímco ve své soustavě spojené s nástupištěm naměří cestující $A$ např. 5 sekund, u cestujícího $B$ za stejný okamžik zjistí posun hodin jen o 3 sekundy. Cestující $B$ sedící v rychlíku přitom na svých hodinkách naměří 5 sekund a na nástupišti se posunou za stejnou dobu hodiny jen o 3 sekundy. Tento jev je velmi špatně představitelný a vymyká se běžným představám, kdy čas bereme jako něco absolutního.}
+
+Efekty dilatace času se opět jako u kontrakce délek projevují až při opravdu vysokých rychlostech. 
+
+\subsection*{Skládání rychlostí}
+
+Odpovídá na problém následujícího znění. Proti stojícímu pozorovateli se pohybují dvě soustavy  (např. dva automobily po přilehlé silnici) různými rychlostmi $v_1$ a $v_2$. Jaká je vzájemná rychlost těchto automobilů?
+
+\textbf{Nerelativistické}
+
+Pokud se pohybují stejným směrem, pak je vzájemná rychlost rozdílem $v=v_1-v_2$. Pokud opačným směrem, je to součet $v=v_1+v_2$. (To je zřejmé i z praxe a stačí si uvědomit, co to vlastně znamená. Pokud třeba osobní auto jedoucí $100\ km/h$ bude předjíždět nákladní automobil jedoucí $70\ km/h$, je vzájemná rychlost $30\ km/h$. Pokud pojedou proti sobě, je vzájemná rychlost $170\ km/h$. Proto srážky v protisměru mají mnohem horší následky.)
+
+\textbf{Relativistické}
+
+Pokud jsou rychlosti $v_1$ a $v_2$ vysoké, blíží se rychlosti světla, nemůže toto pravidlo platit. Vzájemná rychlost by totiž mohla hravě překročit rychlost světla, což víme, že není možné.
+
+Výsledná rychlost tak musí být upravena ještě korekcí, která je obsažena ve jmenovateli následujícího vztahu:
+
+\[v_2'=\frac{v_2-v_1}{1-\frac{v_1v_2}{c^2}}\]
+
+Pro rychlosti opačného směru je v čitateli i jmenovateli vzorce obdobně jako u nerelativistického skládání rychlostí znaménko plus. Pro malé rychlosti je člen $\frac{v_1v_2}{c^2}$ zanedbatelný, proto má jmenovatel prakticky hodnotu 1 a platí tak nerelativistické skládání.
+
+Obdobně dojdete výpočtem k závěru, že vzájemné pohyby rychlostí světla, tedy $c+c=$ relativisticky opět $c$, ale dokonce i $c-c=$ relativisticky překvapivě také $c$, protože rychlost světla prostě musí být ve všech soustavách stejná (tedy i v soustavě spojené s jiným fotonem letícím opačným nebo týmž směrem). Toto bylo experimentálně ověřeno v urychlovači částic v CERNu.
+
+Konkrétní příklad. \textit{Kosmická loď se pohybuje rychlostí $0.6\ c$ vůči Slunci a kosmonauti vystřelí dopředu pouzdro se zprávou rychlostí $0.8\ c$ vůči lodi. Jakou rychlostí se pouzdro pohybuje vůči Slunci?}
+
+\textit{Je zřejmé, že prostý součet to být nemůže ($0.6\ c+0.8\ c=1.4\ c>c$). Při použití relativistického vzorce dostáváme že čitatel je $0.6\ c+0.8\ c=1.4\ c$ a jmenovatel $1+\frac{0.6\ c\cdot0.8\ c}{c^2}=1.48$ ($c$ se vykrátí – proto je obecně v relativitě vhodné rychlosti počítat v násobcích $c$). Výsledná rychlost je tedy $\frac{1.4\ c}{1.48\ c}=0.946\ c$.}
+
+\subsection*{Relativistická hmotnost a hybnost}
+
+Protože víme, že první postulát teorie relativity tvrdí, že všechny fyzikální pokusy musí dopadnout stejně bez ohledu na volbu inerciální soustavy, musí platit i Newtonovy zákony. Druhý Newtonův zákon (zákon síly) přitom říká, že působením síly na určité těleso se mění jeho hybnost, tedy platí, že $F=\frac{\Delta p}{\Delta t}$. (Vy možná znáte jinou jeho formulaci, $F=m\cdot a$, ta je ale v relativitě nevhodná, jak uvidíte dále.) Hybnost je přitom součinem hmotnosti a rychlosti, tedy $p=m\cdot v$. Pokud působím stálou silou, nemůže rychlost ale stále růst, protože víme, že podle druhého postulátu je rychlost světla nepřekročitelná. S přibývajícím časem tak roste rychlost stále pomaleji. Protože však musí být 2. Newtonův zákon zachován (rychlost v jiné soustavě může být o hodně menší, třeba i nerelativistická) a rychlost růst dál nemůže, musí růst ta druhá veličina – hmotnost.
+
+\textbf{Relativistická hmotnost}
+
+Zavádíme proto novou veličinu – relativistická hmotnost. Obvykle se značí m a klidová hmotnost (tedy hmotnost, kterou má těleso při nulové rychlosti – taková ta "normální hmotnost", kterou zvážíte na váze) pak $m_0$. Mezi relativistickou a klidovou hmotností platí vztah s Lorentzovým faktorem
+
+\[m=m_0\cdot\gamma\]
+
+Tedy po dosazení za faktor $\gamma$
+
+\[m=\frac{m_0}{\sqrt{1-\frac{v^2}{c^2}}}\]
+
+Relativistická hmotnost je tedy vždy vyšší (nebo stejná – pro nulovou rychlost) jako klidová, a teoreticky nemá žádnou horní mez.
+
+Vidíme tedy, že nejen rychlost (u níž je to normální a pochopitelné), ale i délka, čas a dokonce i hmotnost (a hybnost) závisí na volbě soustavy. 
+
+Zatímco např. \textit{v soustavě nástupiště, v níž se těleso nepohybuje, má těleso určitou hmotnost třeba 1 kg, cestující v relativistickém rychlíku by navážil u téhož tělesa vždy vyšší hmotnost než 1 kg (kromě toho, že by to těleso bylo kratší a ještě by mu pomaleji plynul čas).}
+
+\textbf{Relativistická hybnost}
+
+Stejný vztah jako pro hybnost platí i pro hmotnost, tedy
+
+\[p=p_0\cdot\gamma\]
+
+\[\overrightarrow{p}=m\cdot\overrightarrow{v}=\frac{m_0\cdot\overrightarrow{v}}{\sqrt{1-\frac{v^2}{c^2}}}\]
+
+Pro relativistickou hybnost pak platí zákon zachování relativistické hybnosti (tedy zákony pružného a nepružného rázu, takový relativistický kulečník – bylo opravdu ověřeno na srážkách částic pohybujících se relativistickými rychlo\-stmi).
+
+\subsection*{Energie ve speciální teorii relativity}
+
+Poslední, nikoliv ovšem nejméně důležitou veličinou, která je ovlivněna relativistickými efekty, je energie. Vy víte, že existuje kinetická a potenciální energie. Kinetická energie se v klasické fyzice dá vyjádřit jako $E_k=\frac{1}{2}\cdot m\cdot v^2$. Je ovšem jasné, že pokud v relativistické fyzice se mění jak hmotnost, tak rychlost s ohledem na volbu soustavy a nepřekročitelnost rychlosti světla, tento vzorec použít nepůjde.
+
+\subsection*{Klidová a celková energie}
+
+V relativitě tak rozeznáváme klidovou energii $E_o$, kterou má každé hmotné těleso a která je přímo úměrná klidové hmotnosti pomocí známého Einsteinova vztahu:
+
+\[E_o=m_o\cdot c^2\]
+
+Jelikož konstanta $c$ se nemění s volbou soustavy (rychlost světla ve vakuu podle 2. postulátu musí být vždy stejná), lze pro celkovou energii $E$ psát analogický vztah, jen místo klidové hmotnosti zde bude relativistická hmotnost, tedy
+
+\[E=m\cdot c^2\]
+
+Rozdíl mezi klidovou a celkovou energií je způsoben urychlováním, je to tedy kinetická energie
+
+\[E_k=E-E_o=(m-m_o)\cdot c^2\]
+
+Zároveň poměr mezi celkovou a klidovou energií bude stejný jako poměr hmotností, tedy bude dán Lorentzovým faktorem 
+
+\[E=E_o\cdot\gamma\]
+
+a pro kinetickou energii pak platí
+
+\[E_k=E_o\cdot\left(\gamma-1\right)\]
+
+\textbf{Urychlení částice v elektrickém poli}
+
+Je-li částice elektricky nabitá (proton, elektron, pozitron, případně helion), lze ji urychlit elektrickým polem. Toho se využívá v urychlovačích. Energie urychlení je přitom rovná práci elektrického pole a zároveň jde o kinetickou energii částice. Platí tedy:
+
+\[E_k=Q\cdot U=e\cdot U=\left(m-m_o\right)\cdot c^2\]
+
+Kde $U$ je urychlující napětí, $e$ elementární náboj ($1.602\cdot10^{-19}\ C$). Mimochodem zde vidíte praktičnost používání jednotky elektronvolt. Pokud dosadíte totiž U ve Voltech (což je běžně používaná jednotka napětí) a $e$ uvažujete rovno 1, vyjde vám výsledná kinetická energie přímo v elektronvoltech. Elektronvolt je tedy energie, kterou získá elementární částice (nemusí to být tedy elektron, stačí, aby měla částice stejný náboj – tedy i proton nebo pozitron) při urychlení napětím o velikosti $1\ V$.
+
+\end{document}

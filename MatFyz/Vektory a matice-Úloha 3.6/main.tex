@@ -1,0 +1,127 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice - Úloha 3.6
+
+Konstrukce matice přechodu mezi dvěma bázemi
+
+Předpokládejme, že máme vektorový prostor $P$ o dimenzi $n$, a dvě jeho báze:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Báze $B=\{b_1,b_2,...,b_n\}$.
+    \vspace{-8pt}
+    \item Báze $C=\{c_1,c_2,...,c_n\}$.
+    \vspace{-8pt}
+\end{itemize}
+
+Chceme zkonstruovat matici přechodu $C[id]B$, která transformuje souřadnice vektoru k bázi $B$ na souřa\-dnice téhož vektoru vzhlede k bázi $C$.
+
+1. Vyjádření vektorů báze $B$ v souřadnicích báze $C$:
+
+Každý vektor $b_i\in B$ lze vyjádřit jako lineární kombinaci vektorů z $C$:
+
+\vspace{-20pt}
+\begin{align*}
+    b_i=a_{1i}c_1+a_{2i}c_1+...+a_{ni}c_n,
+\end{align*}
+\vspace{-20pt}
+
+kde $a_{1i},a_{2i},..,a_{ni}\in \mathbb{R}$ jsou koeficienty této lineární kombinace.
+
+2. Koeficientz jako sloupce matice přechodu:
+
+Koeficienty $a_{ji}$ tvoří $i$-tý sloupec matice přechodu $C[id]B$. Tedy:
+
+\vspace{-20pt}
+\begin{align*}
+    C[id]B=\begin{bmatrix}
+        a_{11} & a_{12} & \dotsi & a_{1n} \\
+        a_{21} & a_{22} & \dotsi & a_{2n} \\
+        \vdots & \vdots & \ddots & \vdots \\
+        a_{n1} & a_{n2} & \dotsi & a_{nn} \\
+    \end{bmatrix}.
+\end{align*}
+\vspace{-10pt}
+
+3. Výpočet koeficientů
+
+Koeficienty $a_{ji}$ zjistíme tak, že vektor $b_i\in B$ zapíšeme jako lineární kombinaci vektorů z báze $C$. To odpovídá řešení soustavy lineárních rovnic:
+
+\vspace{-20pt}
+\begin{align*}
+    M_C\begin{bmatrix}
+        a_{1i} \\
+        a_{2i} \\
+        \vdots \\
+        a_{ni} \\
+    \end{bmatrix}=b_i,
+\end{align*}
+\vspace{-10pt}
+
+kde $M_C$ je matice sestavená z vektorů báze $C$ jako sloupců:
+
+\vspace{-20pt}
+\begin{align*}
+    M_C=\begin{bmatrix}
+        c_1 & c_2 & \dotsi & c_n \\
+    \end{bmatrix}.
+\end{align*}
+\vspace{-20pt}
+
+4. Matice přechodu jako produkt
+
+Po vyřešení této soustavy pro všechny $b_i \in B$ dostaneme:
+
+\vspace{-20pt}
+\begin{align*}
+    C[id]B=M_{C}^{-1}M_{B},
+\end{align*}
+\vspace{-20pt}
+
+kde $M_B$ je matice sestavená z vektorů báze $B$ jako sloupců:
+
+\vspace{-20pt}
+\begin{align*}
+    M_B=\begin{bmatrix}
+        b_1 & b_2 & \dotsi & b_n \\
+    \end{bmatrix}.
+\end{align*}
+\vspace{-20pt}
+
+Vlastnosti matice přechodu:
+
+1. Invertibilita:
+
+Matice přechodu $C[id]B$ je čtvercová a invertibilní, protože převod mezi bázemi zachovává lineární nezávislost vektorů a dimenzi prostoru.
+
+2. Změna souřadnic:
+
+Pro libovolný vektor $v\in P$ platí vztah:
+
+\vspace{-20pt}
+\begin{align*}
+    [v]_C=C[id]B\cdot[v]_B,
+\end{align*}
+\vspace{-20pt}
+
+kde $[v]_B$ jsou souřadnice $v$ vzhledem k bázi $B$ a $[v]_C$ jsou souřadnice $v$ vzhledem k bázi $C$.
+
+3. Složené přechody:
+
+Přechody mezi více bázemi se skládají zprava doleva. Pokud máme tři báze $B,C,D$, pak:
+
+\vspace{-20pt}
+\begin{align*}
+    D[id]B=D[id]C\cdot C[id]B.
+\end{align*}
+\vspace{-20pt}
+
+
+
+\end{document}

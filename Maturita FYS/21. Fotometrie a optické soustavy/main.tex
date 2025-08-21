@@ -1,0 +1,152 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+\usepackage{url}
+
+\begin{document}
+
+\section*{21. Fotometrie a optické soustavy}
+
+Fotometrie je naukou o tom, jak měřit množství světla, čili odpovědět na otázky typu "jak moc něco svítí", "kam to svítí" a tak. Měření probíhá ve specifických veličinách, které musí zohlednit to, že lidské oko vnímá jako světlo jen část rozsahu vlnových délek a ještě ne stejně (viditelné světlo má rozsah $380-750\ nm$ a lidské oko je nejcitlivější kolem $550\ nm$, což je žlutozelené světlo).
+
+Pokud měříme skutečnou energii a výkon záření (tedy bez ohledu na vlnovou délku), mluvíme o radiometrii.
+
+\subsection*{Základní fotometrické veličiny}
+
+\textbf{Světelný tok} - značka $\Phi$, jednotka $lm$ (lumen)
+
+Světelný tok odpovídá na otázku, jak moc něco svítí, bez ohledu na směr. Je tedy ekvivalentní radiometrické veličině \textbf{zářivému toku}, což je de facto výkon nějakého zdroje záření. Zářivý tok se značí $\Phi_e$ nebo i obyčejně $P$ a jednotkou je $W$ (Watt).
+
+Pozor, nejde jednoduše přepočítávat radiometrické veličiny na fotometrické (tedy otázka, kolik lumenů má jeden Watt, nemá jednoznačnou odpověď), a to kvůli různým spektrálním charakteristikám zdrojů. Pokud bude zdroj třeba oheň, vyzáří drtivou většinu záření v infračervené oblasti, což znamená, že světelný tok bude minimální. Naopak třeba u LED žárovky nebo Slunce je velký podíl záření ve viditelné oblasti, takže světelný tok při stejném zářivém toku bude o hodně větší. Toto popisuje veličina \textbf{světelná účinnost}. Ta se značí K, jednotkou je $lm/W$ a její definice je $K=\frac{\Phi}{\Phi_e}$ nebo $\frac{\Phi}{P}$. Světelná účinnost žárovky se pohybuje kolem $10\ lm/W$, u kompaktní zářivky okolo $50\ lm/W$, u LED zdroje je $80-100\ lm/W$. Zmiňovaný oheň má kolem $2-3\ lm/W$.
+
+\textbf{Svítivost} - značka $I$, jednotka $cd$ (kandela)
+
+Kandela patří mezi základní fyzikální jednotky soustavy SI. Dřív byla definována ze svítivosti standardní voskové svíčky (candle = anglicky svíčka).
+
+Svítivost odpovídá na otázku, jak moc něco svítí určitým směrem. Směr je definován vyzařovacím \textbf{prostorovým úhlem}. Pokud mám bodový všesměrový zdroj (= svítí všemi směry stejně), pak osvítí vlastně povrch koule (vzpomeňte si na Huygensův princip) a koule má povrch $S=4\cdot\pi\cdot r^2$. Z násobku $r^2$ lze tedy určit prostorový úhel – značka $\Omega$, jednotka $srad$ (steradián). Plný úhel má $4\cdot\pi$ steradiánů. Je to něco podobného, jako rovinný úhel v radiánech (ten je zase násobkem délky kružnice, tedy plný úhel je podle obvodu kružnice $o=2\cdot\pi\cdot r$ roven $2\cdot\pi$ radiánů).
+
+Vztah mezi světelným tokem a svítivostí vyjadřuje vzorec:
+
+\[I=\frac{\Phi}{\Omega}\]
+
+Pokud by např. nějaký světelný zdroj byl vybaven stínítkem, které by jeho záření šířilo jen do poloviny prostoru, je $\Omega=2\cdot\pi$.
+
+Svítivost bez ohledu na vlnové délky (tedy radiometrickou) označujeme jako zářivost. Značí se $I_e$ a jednotka je $W/srad$, tedy watt na steradián. Definiční vztah:
+
+\[I_e=\frac{\Phi_e}{\Omega}\]
+
+\textbf{Osvětlení} – značka $E$, jednotka $lux$ (lux = latinsky světlo)
+
+Osvětlení odpovídá na otázku, jak moc je osvětlena určitá plocha. Osvětlení klesá s druhou mocninou vzdálenosti a závisí také na úhlu dopadu paprsků. Nezapomeňte, že úhel dopadu se určuje podle kolmice na plochu, na níž paprsky dopadají. Viz obrázek.
+
+\begin{center}
+    \includegraphics[scale=0.4]{Foto/osvetleni.png}
+\end{center}
+
+Vztah je $E=\frac{I}{r^2}\cdot\cos{\alpha}$
+
+Je to logické i v tom smyslu, že Slunce je od nás pořád stejně daleko (to je to $r$ ve vzorci) a svítí pořád stejně ($I$ ve vzorci), ale když je vysoko nad obzorem, je úhel $\alpha$ nízký a osvětlení tak významně větší, než když je jen nízko nad obzorem (další vliv má také to, že u slunce nízko nad obzorem prochází paprsek větší vrstvou atmosféry a je tak světlo více pohlcováno).
+
+Pro osvětlení existují i různé hygienické normy. Letní poledne má osvětlení asi 100 000 luxů, běžná místnost s umělým osvětlením 100 – 500 luxů, měsíční úplněk kolem 0,1 luxu.
+
+\subsection*{Optické přístroje}
+
+\subsection*{Lupa}
+
+Lupa je spojná čočka, která slouží ke zvětšení zorného úhlu při pozorování malých předmětů. Tato spojka je jednoduchá, a proto může předmět přiblížit jen 6 krát. Při větším zvětšení se projevují tzv. optické vady čočky (např. nezanedbatelnost její tloušťky, index lomu materiálu závisí na frekvenci použitého světla). Její ohnisková vzdálenost je obvykle menší než konvenční zraková vzdálenost $d$ (vzdálenost nejméně unavující oko 0,25 cm – zdravé oko). Při zvětšování lupou vzniká vzpřímený, zdánlivý a zvětšený obraz.
+
+Jde o tzv. subjektivní optický přístroj, u kterého je obraz zaznamenán jen okem.
+
+Při pozorování určitého předmětu, který se nachází v ohnisku lupy,  jsou světelné paprsky v obrazovém prostoru rovnoběžné. Obraz na sítnici oka vzniká bez akomodace, oko je tedy zaostřeno na předmět v nekonečnu.
+
+Pro lupu platí vztah $\tan{\tau'}=\frac{y}{f}$, kde $\tau'$ je zorný úhel, pod kterým vidíme předmět, $f$ je ohnisková vzdálenost lupy a $y$ je výška předmětu. Při malých úhlech platí $\tau'\approx\frac{y}{f}$.
+
+Zobrazení předmětu je určeno úhlovým zvětšením daným vztahem $\gamma=\frac{\tau'}{\tau}$, kde $\gamma$ je úhlové zvětšení. Pokud se za vztah dosadí vztahy pro malé zorné úhly, platí pro $\gamma$:
+
+$\gamma=\frac{\tau'}{\tau}\approx\frac{y}{f}:\frac{y}{d}=\frac{d}{f}$, kde $d$ je konvenční zraková vzdálenost. Tento vztah platí proto, že se předmět nachází v blízkosti ohniska lupy.
+
+Pro optickou mohutnost lupy platí $\gamma\approx0.25\varphi$
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/lupa.png}
+\end{center}
+
+\subsection*{Dalekohled}
+
+\textbf{Reflektory} - Jsou dalekohledy, které ke zvětšení pozorovaného objektu využívají soustavy čoček, proto je někdy také nazýváme čočkovými dalekohledy. Jeho zvětšení je vyjádřeno poměrem ohniskové vzdálenosti objektivu ku okuláru.
+
+$Z=\frac{f_{objektiv}}{f_{okular}}$
+
+Jejich hlavními omezeními jsou tzv. barevná vada, která je způsobena rozdílným indexem lomu různých vlnových délek světla, v důsledku čehož je obraz, v důsledku čehož dochází k poruše zobrazení mezi světlými a stinnými plochami. Dalším je pak velikost samotné čočky, kdy výroba čočky o velikost $0.5\ m$ a více je mimořádně nákladná a náročná. Současné největší reflektory mají čočky do průměru $1\ m$.
+
+\textbf{Galileův dalekohled} (levý obrázek) - V roce 1609 jej sestrojil Galileo Galilei. Objektiv je tvořen spojkou, okulár rozptylkou. Obraz je přímý, zdánlivý. Kvůli optickým vadám (rozostření okrajů, nízká světelnost) se dnes nevyužívá).
+
+\textbf{Keplerův dalekohled} (pravý obrázek) - Tvořen dvěma spojkami. Obraz je převrácený, skutečný. Dnes běžný typ. Převrácený obraz se zpět převrací pomocí hranolu nebo další spojky $\rightarrow$ triedr
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/galilio_dal.png}
+    \includegraphics[scale=0.6]{Foto/kepler_dal.png}
+\end{center}
+
+\textbf{Refraktory} - Někdy také zrcadlové dalekohledy využívají k zobrazení a zvětšení pozorovaného objektu soustavu zrcadle. V podstatě všechny hvězdářské dalekohledy jsou refraktory, kvůli jejich rozlišení a možnostem zvětšení.
+
+\textbf{Newtonův dalekohled} - Sestrojil jej v roce 1668 Isaac Newton. Využívá sférické zrcadlo, které odráží paprsky do rovinného zrcadla, které je směřuje mimo tubus objektivu. Obraz je převrácený. Rovinné zrcadlo stíní objektivu. Zrcadlo lze vyrobit téměř neomezeně velké. Dnes se využívají spíše parabolická zrcadla namísto sférických. Někdy také rovinné zrcadlo odráží obraz dírou ve středu objektivu. U některých typů dalekohledů se také využívají polopropustná zrcadla
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/newton_dal.png}
+\end{center}
+
+\subsection*{Optika fotoaparátu}
+
+fotoaparát – přístroj zaznamenávající obraz
+
+Princip: na světlo-citlivou vrstvu vstupuje přes objektiv světlo a zaznamenává se (dříve chemickou reakcí na film, dnes pomocí elektrických snímačů)
+
+Současné fotoaparáty mají mnoho možností elektronických nastavení, ale fungují na stejných principech jako dříve, zde jsou nejdůležitější ovládací prvky pro správné focení
+
+Clona a ostření - V otvoru, kterým vstupuje světlo je tzv. "clona", která mění plochu, kterou vstupuje světlo (větší plocha víc světla). Světlost fotografie, také ovlivňuje míru neostrosti (čím více se uzavře, tím větší je hloubka ostrosti).
+
+Osvit (expozice) - Doba, po kterou je světlo-citlivá plocha vystavena světlu – ovládáno tzv. "závěrkou". Při focení pohybu je nutno nastavit krátký čas.
+
+Zoom - Schopnost objektivu přibližovat – změna ohniskové vzdálenosti. U digitálního zoomu dochází ke zhoršení kvality (fotky z telefonu, …).
+
+\subsection*{Mikroskop}
+
+Mikroskop je optický přístroj pro zobrazení drobného sledovaného objektu ve větším zvětšení. Mikroskop zvětšuje zorný úhel.
+
+Mikroskop se skládá z optické soustavy (zajišťuje vznik a promítání obrazu), mechanické části (chrání optickou soustavu a tvoří tělo mikroskopu) a osvětlovací soustavy.
+
+\textbf{Princip činnosti mikroskopu}
+
+\textbf{Objektiv} - optický prvek, který se nachází blíže k pozorovanému předmětu, který přímo zobrazuje. Vytváří tedy skutečný obraz předmětu, a proto se jedná o spojný systém. Aby ovšem vznikl skutečný obraz, musí být předmět od objektivu dále, než je ohnisková vzdálenost objektivu. U objektivu je definováno příčné zvětšení poměrem $Z=\frac{y'}{y}$. Objektiv obraz převrací. 
+
+\textbf{Okulár} - optický prvek, který je blíže k oku. Skutečný obraz vytvořený objektivem okulár posouvá dále od oka, abychom mohli předmět lépe zaostřit okem. Oko se nejméně namáhá, pozoruje-li obraz předmětu v nekonečnu, a proto je okulár umístěn tak, aby se obraz vytvořený objektivem nacházel v ohnisku okuláru. Okulár tedy funguje jako lupa, kterou pozorujeme obraz vytvořený objektivem; posouvá obraz předmětu do nekonečna. Konečný obraz předmětu je tedy zvětšený, zdánlivý a převrácený.
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/mikroskop.png}
+\end{center}
+
+U mikroskopu je objektiv i okulár tvořen spojnými soustavami. Předmět je umístěn v blízkosti ohniska objektivu tak, že $a>f$. 
+
+Optický interval mikroskopu je vzdálenost mezi obrazovým ohniskem $F'$ objektivu a předmětovým ohniskem $F_0$ okuláru, tedy $\Delta=|F'F_0|$ 
+
+Zvětšení mikroskopu je dáno vztahem:
+
+\[Z=Z_{okular}\times Z_{objektiv}=\frac{d}{f_{okular}}\cdot\frac{\Delta}{f_{objektiv}}\]
+
+kde $\Delta$ je optický interval mikroskopu, $d$ je konvenční zraková vzdálenost, $f$ je ohnisková vzdálenost.
+
+\end{document}

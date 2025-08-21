@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice - Úloha 1.4
+
+Máme rovnost 6 matic $E(AB+C)+D=F$, kdy platí $A \in \mathbb{R}^{? \times k}, B \in \mathbb{R}^{? \times ?}, C \in \mathbb{R}^{? \times l}, D \in \mathbb{R}^{n \times ?}, E \in \mathbb{R}^{? \times m}, F \in \mathbb{R}^{? \times ?}$.
+
+Rozměry matic stanovíme podle pravidla součtu a součinu. Když budeme chtít sečíst dvě matice, tak musí mít stejné rozměry $a \times b + a \times b = a \times b$. Když budeme chtít vynásobit dvě matice, tak musí mít první matice stejný počet sloupců jako má druhá matice řádků $a \times b \cdot b \times c = a \times c$.
+
+Stanovíme, že matice $A$ má rozměry $p \times k$, abychom zjistili rozměry matice $B$ víme, že matice $C$ má rozměry $? \times l$, a za použití věty o násobení dvou matic a toho, že se musí matice $AB$ stejné rozměry jako matice $C$ dostaneme, že matice $B$ má rozměry $k \times l$ a matice $C$ má rozměry $p \times l$.
+
+Abychom zjistili rozměry matice $E$ použijeme pravidlo součinu matic, z čehož dostáváme, že matice $E$, která má rozměry $? \times m$ a matice $(AB+C)$ s rozměry $p \times l$, tím dostáváme, že se $p=m$ a matice $E$ o rozměrech $s \times l$.
+
+Takže teď má matice $A$ rozměry $m \times k$, $B$ rozměry $k \times l$, $C$ rozměry $m \times l$ a $E$ rozměry $s \times m$.
+
+Dále matice $D$ se musí rovnat matici $E(AB+C)$, která má rozměry $s \times l$. Matice $D$ má rozměry $n \times ?$, a jelikož tyto dvě matice sčítáme, tak musí mýt identické rozměry. Tím dostáváme, že $s=n$ a matice $E(AB+C)$ má rozměry $n \times l$, které platí taktéž pro matici $D$.
+
+A pokud sčítáme matici $E(AB+C)$ s rozměry $n \times l$ s maticí $D$ s rozměry $n \times l$ dostáváme matici $F$, která musí mít stejné rozměry $n \times l$.
+
+Takže nakonec dostáváme výsledek $A \in \mathbb{R}^{m \times k}, B \in \mathbb{R}^{k \times l}, C \in \mathbb{R}^{m \times l}, D \in \mathbb{R}^{n \times m}, E \in \mathbb{R}^{n \times l}, F \in \mathbb{R}^{n \times l}$.
+\end{document}

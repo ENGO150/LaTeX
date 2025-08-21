@@ -1,0 +1,2309 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+\usepackage{url}
+
+\begin{document}
+
+\section*{1. Kinematika hmotného bodu}
+
+Kinematika se zabývá \textbf{popisem pohybu těles}, aniž by zkoumala příčiny pohybu (to řeší dynamika). Hmotný bod je idealizovaný objekt, jehož rozměry zanedbáváme - používáme ho pro zjednodušený popis pohybu.
+
+\subsection*{Hmotný bod}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Definice}: Objekt, jehož rozměry a tvar zanedbáváme, protože nejsou důležité pro daný pohyb.
+    \vspace{-4pt}
+    \item[] \textbf{Použití}: Např. auto pohybující se po dálnici může být v některých výpočtech považováno za hmotný bod.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Rovnoměrný přímočarý pohyb}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Definice}: Pohyb, při kterém se těleso pohybuje stále stejnou rychlostí ($v=konst$) po přímce.
+    \vspace{-4pt}
+    \item[] \textbf{Dráha ($s$)}: $s=v\cdot t$
+    \vspace{-4pt}
+    \item[] \textbf{Zrychlení ($a$)}: $a=0$, protože se nemění rychlost.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Rovnoměrně zrychlený pohyb (přímočarý)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Definice}: Pohyb s konstantním zrychlením $a$, rychlost se rovnoměrně mění.
+    \vspace{-4pt}
+    \item[] \textbf{Rychlost}: $v=v_0+a\cdot t$
+    \vspace{-4pt}
+    \item[] \textbf{Dráha}: $s=v_0\cdot t+\frac{1}{2}\cdot a\cdot t^2$ 
+    \vspace{-4pt}
+    \item[] \textbf{Trajektorie}: Přímka.
+    \vspace{-4pt}
+    \item[] \textbf{Příklad}: Volný pád (pokud se zanedbá odpor vzduchu).
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Rovnoměrný pohyb po kružnici}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Definice}: Pohyb s konstantní velikostí rychlosti po kruhové trajektorii, i když se směr mění.
+    \vspace{-4pt}
+    \item[] \textbf{Trajektorie}: Kružnice.
+    \vspace{-4pt}
+    \item[] \textbf{Dostředivé zrychlení (centripetální)}: $a_d=\frac{v^2}{r}=\omega^2\cdot r$
+    \vspace{-4pt}
+    \item[] \textbf{Úhlová rychlost}: $\omega=\frac{\varphi}{t}$
+    \vspace{-4pt}
+    \item[] \textbf{Vztah mezi rychlostí a úhlovou rychlostí}: $v=\omega\cdot r$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Rychlost}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Okamžitá rychlost}: Rychlost v daném okamžiku, vektorová veličina.
+    \vspace{-4pt}
+    \item[] \textbf{Průměrná rychlost}: $v_p=\frac{\Delta s}{\Delta t}$, celková dráha dělená celkovým časem.
+    \vspace{-4pt}
+    \item[] \textbf{Jednotky}: $m/s$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Dráha ($s$)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Množství prostoru, které těleso urazí.
+    \vspace{-4pt}
+    \item[] Závisí na typu pohybu rovnoměrný/zrychlený.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Trajektorie}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Dráha, po které se těleso pohybuje.
+    \vspace{-4pt}
+    \item[] Přímočarý pohyb: přímka.
+    \vspace{-4pt}
+    \item[] Pohyb po kružnici: kružnice.
+    \vspace{-4pt}
+    \item[] Obecný pohyb: křivka.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Zrychlení}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Tečné}: mění velikost rychlosti (např. při zrychlení/brzdění) $a_t=\frac{dv}{dt}$
+    \vspace{-4pt}
+    \item[] \textbf{Dostředivé}: způsobuje změnu směru rychlosti při pohybu po kružnici $a_d=\frac{v^2}{r}$
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{2. Dynamika hmotného bodu}
+
+Dynamika zkoumá \textbf{příčiny pohybu těles} - tedy síly, které na tělesa působí.
+
+\subsection*{Newtonovy zákony pohybu}
+
+\textbf{1. Newtonův zákon (Zákon setrvačnosti)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Těleso zůstává v klidu nebo se pohybuje rovnoměrně přímočaře, pokud na něj nepůsobí žádná síla nebo výsle\-dnice sil je nulová.
+    \vspace{-4pt}
+    \item[] Vysvětluje, co se děje při nepřítomnosti sil.
+    \vspace{-4pt}
+    \item[] Platí pouze v inerciálních soustavách.
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{2. Newtonův zákon (Zákon síly)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Změna pohybu (zrychlení) je úměrná působící síle.
+    \vspace{-4pt}
+    \item[] Vztah: $\overrightarrow{F}=m\cdot\overrightarrow{a}$, $\overrightarrow{F}$ výsledná síla, $m$ hmotnost tělesa, $\overrightarrow{a}$ zrychlení.
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{3. Newtonův zákon (Zákon akce a reakce)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Každá akce vyvolává stejně velkou opačně orientovanou reakci.
+    \vspace{-4pt}
+    \item[] Tělesa na sebe působí stejně velkými silami opačného směru: $\overrightarrow{F_{AB}}=\overrightarrow{-F_{BA}}$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Inerciální a neinerciální vztažné soustavy}
+
+\textbf{Inerciální soustava:}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Soustava, ve které platí Newtonovy zákony.
+    \vspace{-4pt}
+    \item[] Např. klidná soustava nebo soustava pohybující se rovnoměrně přímočaře.
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Neinerciální soustava:}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Pohybuje se zrychleně - Newtonovy zákony zde neplatí bez úpravy.
+    \vspace{-4pt}
+    \item[] Musí se zavádět zdánlivé síly (např. odstředivá síla v autě při zatáčení).
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Skládání sil}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Pokud na těleso působí více sil, vypočítáme výslednici sil: $\overrightarrow{F_{vysl}}=\sum\overrightarrow{F_i}$, vektorový součet všech působících sil.
+    \vspace{-4pt}
+    \item[] Výslednice určuje, jak se bude těleso pohybovat.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Hybnost}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Fyzikální veličina popisující "pohybovou zásobu" tělesa.
+    \vspace{-4pt}
+    \item[] Značka: $\overrightarrow{p}$
+    \vspace{-4pt}
+    \item[] Vztah: $\overrightarrow{p}=m\cdot\overrightarrow{v}$
+    \vspace{-4pt}
+    \item[] Vektorová veličina, stejný směr jako rychlost.
+    \vspace{-4pt}
+    \item[] Jednotka: $kg\cdot m/s$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Zákon zachování hybnosti}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Celková hybnost izolované soustavy těles se nemění.
+    \vspace{-4pt}
+    \item[] Platí, když na soustavu nepůsobí žádná vnější síla.
+    \vspace{-4pt}
+    \item[] Často se používá při srážkách: $m_1\cdot\overrightarrow{v_1}+m_2\cdot\overrightarrow{v_2}=m_1\cdot\overrightarrow{v_1'}+m_2\cdot\overrightarrow{v_2'}$
+    \vspace{-4pt}
+    \item[] Hybnost před srážkou = hybnost po srážce.
+    \vspace{-8pt} 
+\end{itemize}
+
+\section*{3. Gravitační pole}
+
+Gravitační pole je prostor, kde na hmotné těleso působí \textbf{gravitační síla}. Existují dva typy: \textbf{homogenní} a \textbf{radiální}.
+
+\subsection*{Newtonův gravitační zákon}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Každá dvě tělesa se přitahují \textbf{silou přímo úměrnou součinu jejich hmotností} a \textbf{nepřímo úměrnou druhé mocnině jejich vzdálenosti}: $F=G\cdot\frac{m_1\cdot m_2}{r^2}$, $F$ gravitační síla, $G\approx6.674\cdot10^{-11}\ Nm^2/kg^2$ gravitační konstanta, $m_1,\ m_2$ hmotnosti těles, $r$ vzdálenost mezi tělesy.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Intenzita a potenciál v gravitačním poli}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Intenzita vyjadřuje "sílu působící na jednotkovou hmotnost": $\overrightarrow{g}=\frac{\overrightarrow{F}}{m}=G\cdot\frac{M}{r^2}$
+    \vspace{-4pt}
+    \item[] Vektorová veličina, směřuje ke středu přitahujícího tělesa.
+    \vspace{-4pt}
+    \item[] Jednotka: $N/kg=m/s^2$
+    \vspace{-8pt}
+\end{itemize}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Gravitační potenciál určuje \textbf{potenciální energii jednotkové hmotnosti} v daném bodě: $\varphi=-G\cdot\frac{M}{r}$
+    \vspace{-4pt}
+    \item[] Záporný, protože tělesa mají nižší potenciál blíže ke středu planety.
+    \vspace{-4pt}
+    \item[] Potenciální energie pak je: $E_p=m\cdot\varphi=-G\cdot\frac{M\cdot m}{r}$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Homogenní gravitační pole}
+
+Gravitační zrychlení $g\approx9.81\ m\cdot s^{-2}$ je považováno za \textbf{konstantní}.
+
+Síla působící na těleso: $F=m\cdot g$
+
+\textbf{Volný pád}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Pohyb pouze pod vlivem gravitace.
+    \vspace{-4pt}
+    \item[] Rovnoměrně zrychlený pohyb: $v=g\cdot t$ a $s=\frac{1}{2}\cdot g\cdot t^2$
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Vrh svislý}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Těleso je vrženo nahoru, brzdí ho gravitace: rychlost se snižuje ($v=v_0-g\cdot t$), maximální výška ($v=0$).
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Vrh vodorovný}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Kombinace vodorovného rovnoměrného pohybu a volného pádu: $x=v_0\cdot t$ a $y=\frac{1}{2}\cdot g\cdot t^2$.
+    \vspace{-4pt}
+    \item[] Trajektorie: \textbf{parabola}
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Vrh šikmý}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Kombinace svislé a vodorovné složky: vodorovná složka ($v_x=v_0\cdot\cos{\alpha}$), svislá složka ($v_y=v_0\cdot\sin{\alpha}-g\cdot t$).
+    \vspace{-4pt}
+    \item[] Dráha: \textbf{parabola}
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Radiální gravitační pole}
+
+Okolo tělesa (např. Země) sférické - intenzita a síla klesá s druhou mocninou vzdálenosti.
+
+\subsection*{Kruhová rychlost}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Minimální rychlost, kterou musí mít těleso na oběžné dráze, aby nespadlo: $v_k=\sqrt{\frac{G\cdot M}{r}}$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Úniková rychlost}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Minimální rychlost, kterou musí mít těleso, aby \textbf{uniklo gravitačnímu poli} Země (tzn. nedopadlo zpět): $v_u=\sqrt{\frac{2G\cdot M}{r}}=\sqrt{2}\cdot v_k$
+    \vspace{-4pt}
+    \item[] Pro Zemi: cca 11,2 km/s
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{4. Mechanická práce, výkon, energie}
+
+Mechanika se zde zabývá \textbf{přenosem a přeměnami energie}, kdy síla působí na těleso a mění jeho pohyb nebo polohu.
+
+\subsection*{Mechanická práce $W$}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Práce je vykonána, když \textbf{síla působí na těleso a způsobí jeho posun}: $W=F\cdot s\cdot\cos{\alpha}$, $F$ síla, $s$ dráha, $\alpha$ úhel mezi směrem síly a směrem pohybu.
+    \vspace{-4pt}
+    \item[] Jednotka: joule ($J$)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Výkon $P$}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Vyjadřuje, \textbf{jak rychle} je práce vykonána: $P=\frac{W}{t}$, $W$ práce, $t$ čas.
+    \vspace{-4pt}
+    \item[] Jednotka: watt ($W$)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Příkon $P_0$}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Udává, kolik \textbf{energie zařízení přijme za jednotku času}: $P_0=\frac{E}{t}$
+    \vspace{-4pt}
+    \item[] Příkon je vyšší než výkon kvůli ztrátám.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Účinnost $\eta$}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Vyjadřuje, \textbf{jak velká část přijaté energie byla využita na užitečnou práci}: $\eta=\frac{P}{P_0}=\frac{W_{uzitkova}}{W_{dodana}}$
+    \vspace{-4pt}
+    \item[] Udává se v \textbf{procentech}: $\eta=\frac{P}{P_0}\cdot100\%$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Energie}
+
+\textbf{1. Kinetická energie (pohybová)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Energie tělesa v pohybu: $E_k=\frac{1}{2}\cdot m \cdot v^2$
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{2. Potenciální energie (polohová)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Energie tělesa vzhledem k jeho výšce: $E_p=m\cdot g\cdot h$
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{3. Zákon zachování mechanické energie}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] V izolované soustavě (bez odporu apod.) platí: $E_k+E_p=konst$
+    \vspace{-4pt}
+    \item[] Energie se \textbf{nevytrácí}, pouze přeměňuje (např. při pádu se $E_p$ mění na $E_k$)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Jednoduché stroje}
+
+Zvětšují sílu, ale \textbf{nikdy nezvyšují energii} - usnadňují práci změnou směru nebo rozložením síly.
+
+\textbf{Páka}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Pevná tyč otáčivá kolem osy: $F_1\cdot r_1=F_2\cdot r_2$
+    \vspace{-4pt}
+    \item[] Rovnováha - momenty sil jsou stejné
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Kladka}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Pevná kladka} - mění směr síly, ale nezvětšuje ji
+    \vspace{-4pt}
+    \item[] \textbf{Volná kladka} - zmenšuje potřebnou sílu na polovinu: $F=\frac{F_g}{2}$
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Nakloněná rovina}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Usnadňuje zvedání tělesa do výšky - prodlužuje dráhu, ale snižuje sílu: $F=F_g\cdot\sin{\alpha}=mg\cdot\frac{h}{s}$, $h$ výška, $s$ délka roviny
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{5. Mechanika tuhého tělesa}
+
+Tuhé těleso = ideální model tělesa, jehož části se vůči sobe \textbf{nepohybují} - tedy \textbf{nemění tvar} a \textbf{objem} ani při působení sil.
+
+\subsection*{Těžiště}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Bod, ve kterém jako by byla soustředěná celá tíha tělesa
+    \vspace{-4pt}
+    \item[] V homogenních tělesech pravidelného tvaru je těžiště v geometrickém středu
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Stabilita tělesa}
+
+Závisí na \textbf{poloze těžiště} vůči podstavě. Platí, že čím níž je těžiště a čím širší podstava, tím větší stabilita.
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Stabilní - těleso se po vychýlení vrací do původní polohy - kužel, pyramida
+    \vspace{-4pt}
+    \item[] Labilní - těleso se převrátí - obrácený kužel
+    \vspace{-4pt}
+    \item[] Indiferentní - zůstává v nové poloze - koule na rovině
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Moment síly ($M$)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Určuje, jak silně daná síla působí na otáčení kolem osy: $M=F\cdot r$, $r$ rameno síly (kolmá vzdálenost od osy otáčení)
+    \vspace{-4pt}
+    \item[] Jednotka: newtonmetr ($N\cdot m$)
+    \vspace{-4pt}
+    \item[] Moment síly je kladný, pokud způsobuje otáčení ve směru otáčení hodinových ručiček
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Moment setrvačnosti ($J$)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Vyjadřuje, jak moc těleso odporuje změně rotačního pohybu: $J=\sum m_i\cdot r_i^2$
+    \vspace{-4pt}
+    \item[] Čím více hmoty je dál od osy otáčení, tím větší moment setrvačnosti
+    \vspace{-8pt} 
+\end{itemize}
+
+\subsection*{Moment hybnosti ($L$)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Rotační obdoba hybnosti - říká, jak velkou rotační zásobu pohybu těleso má: $L=J\cdot\omega$, $\omega$ úhlová rychlost ($rad/s$)
+    \vspace{-4pt}
+    \item[] Zákon zachování momentu hybnosti: Pokud na těleso nepůsobí žádný \textbf{vnější moment síly}, pak platí, že $L=konst.$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Kinetická energie rotujícího tělesa}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Rotační obdoba kinetické energie: $E_k=\frac{1}{2}J\cdot\omega^2$
+    \vspace{-4pt}
+    \item[] Tedy závisí na tom, jak moc je těleso roztočené a jak má hmotu rozloženou
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{6. Mechanika tekutin}
+
+Zabývá se chováním \textbf{kapalin a plynů}, a to jak v klidu (hydrostatika), tak v pohybu (hydrodynamika)
+
+\subsection*{Ideální a reálná kapalina/plyn}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Ideální kapalina - je nestlačitelný, bez viskozity, dokonale přenáší tlak
+    \vspace{-4pt}
+    \item[] Reálná kapalina - má viskozitu, odpor při proudění
+    \vspace{-4pt}
+    \item[] Plyn - je stlačitelný, vyplňuje celý objem nádoby, může téct i se stlačením
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Hydrostatika}
+
+\textbf{1. Pascalův zákon}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Tlak vyvolaný v uzavřené kapalině se síří do všech směrů stejně
+    \vspace{-4pt}
+    \item[] Praktické využití: hydraulické zařízení: $p=\frac{F}{S}\rightarrow\frac{F_1}{S_1}=\frac{F_2}{S_2}$
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{2. Hydrostatický tlak}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Tlak vyvolaný tíhou kapaliny: $p=\rho\cdot g\cdot h$, $\rho$ hustota kapaliny, $h$ hloubka
+    \vspace{-4pt}
+    \item[] Nezávisí na množství vody, jen na hloubce a hustotě
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{3. Atmosférický tlak}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Tlak vzduchu, který působí na všechna tělesa při povrchu Země
+    \vspace{-4pt}
+    \item[] Standardní atmosféra: $p_{atm}\approx101\ 325\ kPa$
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{4. Archimédův zákon}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Na těleso ponořené do kapaliny působí \textbf{vztlaková síla} směrem vzhůru, která je rovna tíže kapaliny tělesem vytlačené
+    \vspace{-4pt}
+    \item[] $F_v=\rho\cdot g\cdot V$, V objem ponořené části tělesa
+    \vspace{-4pt}
+    \item[] Pokud $F_v>F_g$: těleso vyplave
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Hydrodynamika}
+
+\textbf{1. Rovnice kontinuity}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] $S_1v_1=S_2v_2$, $S$ průřez trubice, $v$ rychlost kapaliny
+    \vspace{-4pt}
+    \item[] Zúžení trubky $\rightarrow$ zvýšení rychlosti
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{2. Bernoulliho rovnice}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] V ideální kapalině (bez tření) platí: $p+\frac{1}{2}\rho v^2+\rho gh=konst.$
+    \vspace{-4pt}
+    \item[] Součet tlaku, dynamického tlaku a hydrostatického tlaku zůstává konstantní
+    \vspace{-4pt}
+    \item[] Když kapalina teče rychleji $\rightarrow$ tlak klesá 
+\end{itemize}
+
+\textbf{3. Pohyb reálné kapaliny - odporová síla}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] U reálných kapalin hraje roli viskozita - brzdí pohyb $\rightarrow$ vzniká odporová síla: $F_{odpor}=\eta\cdot S\cdot\frac{dv}{dx}$, $\eta$ dynamická viskozita
+    \vspace{-4pt}
+    \item[] Přesný vztah závisí na typu proudění (laminární vs turbulentní)
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{7. Mechanické kmitání a vlnění}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Mechanické kmitání} - pohyb sem a tam kolem rovnovážné polohy
+    \vspace{-4pt}
+    \item[] \textbf{Mechanické vlnění} - šíření tohoto pohybu prostorem
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Mechanické kmitání}
+
+\textbf{Základní pojmy}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Amplituda ($A$) - Maximální výchylka z rovnovážné polohy
+    \vspace{-4pt}
+    \item[] Perioda ($T$) - Doba jednoho kmitu (v sekundách)
+    \vspace{-4pt}
+    \item[] Frekvence ($f$) - Počet kmitů za sekundu: $f=\frac{1}{T}$ (v $Hz$)
+\end{itemize}
+
+\textbf{Rovnice harmonického kmitání} (př. pružina)
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] $y(t)=A\cdot\sin{\left(\omega t+\varphi\right)}$, $y(t)$ výchylka v čase $t$, $\omega$ úhlová frekvence ($\omega=2\pi f=\frac{2\pi}{T}$), $\varphi$ počáteční fáze
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Kmitání pružiny} (mechanický oscilátor)
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Těleso na pružině koná harmonický pohyb
+    \vspace{-4pt}
+    \item[] $T=2\pi\sqrt{\frac{l}{g}}$
+    \vspace{-4pt}
+    \item[] Nezávisí na hmotnosti, jen na délce a tíhovém zrychlení
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Mechanické vlnění}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Šíření kmitání látkovým prostředím (voda, vzduch, pevné látky)
+    \vspace{-4pt}
+    \item[] Nešíří se hmota, ale \textbf{energie}
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Typy vlnění}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Příčné, kolmý směr kmitání vůči směru šíření, vlna na vodní hladině/světlo
+    \vspace{-4pt}
+    \item[] Podélné, rovnoběžný směr kmitání vůči směru šíření, zvuk/tlaková vlna
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Základní rovnice vlnění}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] $v=\lambda\cdot f$, $v$ rychlost šíření vlny, $\lambda$ vlnová délka, $f$ frekvence
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Rovnice postupného vlnění (příčné)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] $y(x,t)=A\cdot\sin{\left(2\pi\left(\frac{t}{T}-\frac{x}{\lambda}\right)\right)}$
+    \vspace{-4pt}
+    \item[] Popisuje tvar vlny v čase a prostoru
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Odraz, lom, interference, rezonance}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Odraz} - vlna se odráží od překážky
+    \vspace{-4pt}
+    \item[] \textbf{Lom} - změna směru při přechodu do jiného prostředí (změna rychlosti)
+    \vspace{-4pt}
+    \item[] \textbf{Interference} - skládání vln (mohou se zesílit nebo zeslabit)
+    \vspace{-4pt}
+    \item[] \textbf{Rezonance} - dojde, když frekvence vnějšího buzení odpovídá vlastní frekvenci soustavy $\rightarrow$ amplituda roste
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{8. Zvukové vlnění}
+
+Zvuk je \textbf{mechanické podélné vlnění}, které se šíří \textbf{látkovým prostředím} (vzduchem, vodou, pevnými látkami). \textbf{Nevzniká ani se nešíří ve vakuu}.
+
+\subsection*{Popis zvukového vlnění}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Tvořen \textbf{střídáním zhuštění a zředění molekul vzduchu} - \textbf{podélné vlnění}
+    \vspace{-4pt}
+    \item[] Vzniká kmitáním zdroje (hlasivky, struna, reproduktor)
+    \vspace{-4pt}
+    \item[] Člověk vnímá zvuk v rozsahu cca 20 Hz - 20 kHz
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Způsob šíření zvuku}
+
+\textbf{Huygensův princip}: každý bod, kterého dosáhne vlna, se stává \textbf{novým zdrojem elementárních vln}, a výsledná vlna je jejich obálkou.
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Šíření vln} do všech směrů
+    \vspace{-4pt}
+    \item[] \textbf{Lomy a ohyby} vln
+    \vspace{-4pt}
+    \item[] \textbf{Difrakce zvuku za roh}
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Odraz zvuku}:
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Zvuk se \textbf{odráží}, když narazí na překážku - vzniká \textbf{ozvěna}
+    \vspace{-4pt}
+    \item[] Využití: sonar, ultrazvukové měření, akustika místností 
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Vlastnosti zvukového vlnění}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Frekvence ($f$) - počet kmitů za sekundu, Hz
+    \vspace{-4pt}
+    \item[] Vlnová délka ($\lambda$) - vzdálenost mezi dvěma stejnými body vlny, $\lambda=\frac{v}{f}$, $m$
+    \vspace{-4pt}
+    \item[] Rychlost šíření ($v$) - závisí na prostředí, $m/s$
+    \vspace{-4pt}
+    \item[] Intenzita zvuku ($I$) - výkon na jednotku plochy, $I=\frac{P}{S}$, $W/m^2$
+    \vspace{-4pt}
+    \item[] Hladina intenzity ($L$) - logaritmická míra hlasitosti, $L=10\cdot\log_{10}\left(\frac{I}{I_0}\right)$, $dB$
+    \vspace{-4pt}
+    \item[] Prahová intenzita $I_0=10^{-12}\ W/m^2$ 
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Využití v hudbě}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Hudební tóny} jsou \textbf{periodické zvuky} - přesně daná frekvence
+    \vspace{-4pt}
+    \item[] \textbf{Výška tónu} - dána frekvencí
+    \vspace{-4pt}
+    \item[] \textbf{Hlasitost tónu} - dána intenzitou
+    \vspace{-4pt}
+    \item[] \textbf{Barva tónu} - určena složením vyšších harmonických tónů 
+\end{itemize}
+
+\textbf{Akustické nástroje}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Strunné nástroje - příčné kmitání struny (vytváří stojaté vlny)
+    \vspace{-4pt}
+    \item[] Dechové nástroje - kmitání vzduchového sloupce
+    \vspace{-4pt}
+    \item[] Bicí nástroje - kmitání membrány nebo celé plochy
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Ladička}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Vydává \textbf{čistý tón} s frekvencí $440 \ Hz$ (tón $A_1$)
+\end{itemize}
+
+\subsection*{Infrazvuk a ultrazvuk}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Infrazvuk, $f<20\ Hz$
+    \vspace{-4pt}
+    \item[] Zvuk, $20\ Hz-20\ kHz$
+    \vspace{-4pt}
+    \item[] Ultrazvuk $f>20\ kHz$ 
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{9. Vnitřní energie, práce, teplo}
+
+\subsection*{Vnitřní energie ($U$)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Součet kinetické a potenciální energie částic tělesa
+    \vspace{-4pt}
+    \item[] Závisí na: teplotě (rychlost částic), skupenství (vazby mezi částicemi), množství látky
+    \vspace{-4pt}
+    \item[] Vnitřní energie se nemůže přímo měřit, ale lze ji měnit pomocí tepla nebo mechanické práce
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Souvislost vnitřní energie a teploty}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Teplota je míra průměrné kinetické energie částic
+    \vspace{-4pt}
+    \item[] Zvýšení teploty $\rightarrow$ zvýšení kinetické složky $\rightarrow$ zvýšení vnitřní energie
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Změna vnitřní energie}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] $\Delta U=Q+W$, $\Delta U$ změna vnitřní energie, $Q$ teplo přijaté nebo odevzdané tělesem, $W$ práce vykonaná na tělese nebo tělesem
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Přenos energie teplem}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Tepelná výměna = změna vnitřní energie bez mechanické energie
+    \vspace{-4pt}
+    \item[] Množství tepla: $Q=mc\Delta t$, $Q$ přijaté/odevzdané teplo ($J$), $m$ hmotnost látky ($kg$), $c$ měrná tepelná kapacita ($J\cdot kg^{-1}\cdot K^{-1}$), $\Delta t$ změna teploty ($^{\circ}C$ nebo $K$)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Kalorimetrická rovnice}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Používá se při tepelné výměně bez změny skupenství: $m_1c_1(t_1-t)=m_2c_2(t-t_2)$
+    \vspace{-4pt}
+    \item[] Teplo odevzadné = teplo přijaté
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{První věta termodynamiky}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] $\Delta U=Q+W$
+    \vspace{-4pt}
+    \item[] Energie nemůže vzniknout ani zaniknout, pouze se přeměňuje. Změna vnitřní energie = přijaté teplo + vykonaná práce
+    \vspace{-4pt}
+    \item[] Plyn se stlačí $\rightarrow$ koná se práce na plynu $\rightarrow$ $U$ roste. Plyn se rozpíná $\rightarrow$ koná práci $\rightarrow$ $U$ klesá. Zahříváme plyn $\rightarrow$ $Q>0$ $\rightarrow$ $U$ roste.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Druhá věta termodynamiky}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Tepelná energie samovolně přechází z teplejšího tělesa na chladnější
+    \vspace{-4pt}
+    \item[] Neexistuje \textbf{dokonalý stroj}, který by přeměnil \textbf{veškeré teplo na práci}
+    \vspace{-4pt}
+    \item[] Zavedeno pojem \textbf{entropie} - míra neuspořádanosti
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{10. Struktura a tepelné vlastnosti plynů}
+
+\subsection*{Ideální a reálný plyn}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Ideální plyn - neexistují síly mezi částicemi, objem částic je zanedbatelný, podřízen stavové rovnici
+    \vspace{-4pt}
+    \item[] Reálný plyn - skutečný plyn, kde částice mají objem a vzájemně se ovlivňují (př. přitažlivé síly)
+    \vspace{-4pt}
+    \item[] Ideální plyn je model, který ale dobře popisuje chování plynů při běžných podmínkách (nízký tlak, vysoká teplota)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Tlak plynu}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Tlak plynu vzniká nárazy molekul na stěny nádoby: $p=\frac{1}{3}\rho\overline{v}^2$, $\rho$ hustota plynu, $\overline{v}^2$ střední kvadratická rychlost částic
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{střední kvadratická rychlost}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] $\overline{v}=\sqrt{\frac{3kT}{m}}$, $k$ Boltzmannova konstanta, $T$ termodynamická teplota, $m$ hmotnost jedné molekuly
+    \vspace{-4pt}
+    \item[] Čím vyšší teplota, tím rychleji se částice pohybují
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Stavová rovnice ideálního plynu}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] $pV=nRT$ nebo $pV=NkT$, $p$ tlak, $V$ objem, $T$ termodynamická teplota (v kelvinech), $n$ látkové množství (mol), $R$ molární plynová konstanta $8.31\ J\cdot mol^{-1}\cdot K^{-1}$, $N$ počet částic, $k$ Boltzmannova konstanta $1.38\cdot10^{-23}\ J\cdot K^{-1}$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Děje s ideálním plynem}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Při těchto dějích, je jedna veličina konstantní, ostatní dvě se mění
+    \vspace{-4pt}
+    \item[] Izotermický děj - $T-konst$ - $pV=konst$
+    \vspace{-4pt}
+    \item[] Izochorický děj - $V-konst$ - $\frac{p}{T}=konst$
+    \vspace{-4pt}
+    \item[] Izobarický děj - $p-konst$ - $\frac{V}{T}=konst$
+    \vspace{-4pt}
+    \item[] Adiabatický děj - $pV^{\kappa}=konst$, $\kappa=\frac{C_p}{C_v}$ Poissonova konstanta
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Cyklický děj}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Série stavových změn, při nichž se systém vrátí do původního stavu
+    \vspace{-4pt}
+    \item[] Na $p-V$ diagramu tvoří uzavřenou smyčku
+    \vspace{-4pt}
+    \item[] Obsah této smyčky = práce vykonaná plynem
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{11. Struktura a vlastnosti kapalin}
+
+\subsection*{Ideální a reálná kapalina}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Vnitřní tření} - není v ideální kapalině, existuje (viskozita) v reálné kapalině
+    \vspace{-4pt}
+    \item[] \textbf{Stlačitelnost} - nestlačitelná pro ideální kapalinu, téměř nestlačitelná pro reálnou kapalinu
+    \vspace{-4pt}
+    \item[] \textbf{Proudění} - bez odporu v ideální kapalině, odporová síla a turbulence v reálné kapalině
+    \vspace{-4pt}
+    \item[] \textbf{Vztah molekul} - neřeší se v ideální kapalině, koheze, adheze, povrchové napětí v reálné kapalině
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Tepelná roztažnost kapalin}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Při zahřívání se \textbf{zvětšuje objem} kapaliny - částice se více pohybují
+    \vspace{-4pt}
+    \item[] Výjimka: \textbf{voda má maximum hustoty při $4^{\circ}\ C$} - důležité pro život ve vodě v zimě
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Koheze a adheze}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Koheze} - přitažlivost mezi molekulami \textbf{téže} látky, kapka vody drží pohromadě
+    \vspace{-4pt}
+    \item[] \textbf{Adheze} - přitažlivost mezi molekulami \textbf{různých látek}, voda na skle, rtuť na plastu
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Povrchové napětí}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Molekuly uvnitř kapaliny jsou \textbf{přitahovány ze všech stran} $\rightarrow$ v rovnováze
+    \vspace{-4pt}
+    \item[] Molekuly na povrchu jsou \textbf{přitahovány dovnitř} $\rightarrow$ vzniká \textbf{povrchová síla}
+    \vspace{-4pt}
+    \item[] $\sigma=\frac{F}{l}$, $\sigma$ povrchové napětí ($N/m$), $F$ síla potřebná k přerušení povrchu, $l$ délka hrany kapaliny
+    \vspace{-4pt}
+    \item[] Povrchové napětí se snaží \textbf{minimalizovat povrch kapaliny} - kapka je kulatá
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Kapilární jevy}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Kombinace koheze a adheze
+    \vspace{-4pt}
+    \item[] Kapalina v úzké trubici (kapiláře) \textbf{vzlíná nebo klesá} podle vztahu koheze vs. adheze
+    \vspace{-4pt}
+    \item[] $h=\frac{2\sigma\cos{\theta}}{\rho gr}$, $h$ výška sloupce kapaliny, $\sigma$ povrchové napětí, $\theta$ smáčivost (úhel kontaktu), $\rho$ hustota kapaliny, $r$ poloměr kapiláry
+    \vspace{-4pt}
+    \item[] Voda ve skle - dochází ke smáčení stěny (adheze $>$ koheze), vzlíná
+    \vspace{-4pt}
+    \item[] Rtuť ve skle - nedochází ke smáčení stěny (koheze $>$ adheze), klesá
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{12. Struktura a vlastnosti pevných látek}
+
+\subsection*{Krystalické a amorfní látky}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Krystalické} - pravidelně uspořádané částice (krystalová mřížka), mají ostré body taní, anizotropní (vlastnosti závistí na směru)
+    \vspace{-4pt}
+    \item[] Krystalické: sůl, diamant, kov 
+    \vspace{-4pt}
+    \item[] \textbf{Amorfní} - neuspořádané částice (jako kapalina "zmražená"), nemají přesný bod tání (měknou), izotropní
+    \vspace{-4pt}
+    \item[] Amorfní: sklo, vosk, plast
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Krystalová mřížka a mřížková konstanta}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Krystalová mřížka} je geometrické uspořádání částic v pevných látkách
+    \vspace{-4pt}
+    \item[] \textbf{Mřížková konstanta} je vzdálenost mezi sousedními částicemi v mřížce (řádově nanometry)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Tepelná roztažnost pevných látek}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Při zahřívání se částice více rozkmitají $\rightarrow$ látka se \textbf{roztahuje}
+    \vspace{-4pt}
+    \item[] $l=l_0(1+\alpha\Delta t)$, $l$ prodloužení, $\alpha$ součinitel délkové roztažnosti, $l_0$ původní délka, $\Delta t$ změna teploty
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Deformace pevných látek}
+
+Pevná látka se může při působení síly \textbf{deformovat:}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Pružně (elasticky)} - po odstranění síly se vrátí do původního tvaru
+    \vspace{-4pt}
+    \item[] \textbf{Pružně (plasticky)} - částečně trvalá deformace
+    \vspace{-4pt}
+    \item[] \textbf{Plasticky} - zůstane trvale deformovaná
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Hookův zákon}
+
+Popisuje \textbf{lineární pružnou deformaci}: $\sigma=E\cdot\varepsilon$ nebo $F=k\cdot\Delta l$, $\sigma$ napětí ($Pa$), $\varepsilon$ relativní prodloužení ($\frac{\Delta l}{l_0}$), $E$ Youngův modul pružnosti ($Pa$) - závisí na materiálu, $k$ tuhost ($N/m$), pokud jde o pružinu, $F$ síla působící na těleso, $\Delta l$ prodloužení
+
+Hookův zákon platí jen do \textbf{mezi pružnosti}. Po překročení se těleso deformuje trvale (plasticky)
+
+\section*{13. Změny skupenství látek}
+
+\subsection*{Jednotlivé typy skupenských změn}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Tání}: pevná $\rightarrow$ kapalná
+    \vspace{-4pt}
+    \item[] \textbf{Tuhnutí}: kapalná $\rightarrow$ pevná
+    \vspace{-4pt}
+    \item[] \textbf{Vypařování}: kapalná $\rightarrow$ plynná (pomalu, z povrchu)
+    \vspace{-4pt}
+    \item[] \textbf{Var}: kapalná $\rightarrow$ plynná (rychle, v celém objemu)
+    \vspace{-4pt}
+    \item[] \textbf{Kondenzace}: plynná $\rightarrow$ kapalná
+    \vspace{-4pt}
+    \item[] \textbf{Sublimace}: pevná $\rightarrow$ plynná
+    \vspace{-4pt}
+    \item[] \textbf{Desublimace}: plynná $\rightarrow$ pevná
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Fázový diagram}
+
+Fázový diagram zobrazuje skupenství látky v závislosti na \textbf{tlaku a teplotě}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Křivky oddělují oblasti} různých skupenství
+    \vspace{-4pt}
+    \item[] \textbf{Trojný bod} - teplota a tlak, kde existují \textbf{všechna tři skupenství zároveň}
+    \vspace{-4pt}
+    \item[] \textbf{Kritický bod} - nad ním už není rozdíl mezi kapalinou a plynem
+    \vspace{-8pt} 
+\end{itemize}
+
+Pro vodu:
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Trojný bod: $t=0.01\ ^{\circ}C,\ p=661\ Pa$
+    \vspace{-4pt}
+    \item[] Kritický bod: $t=347\ ^{\circ}C,\ p=22.1\ MPa$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Tlak syté páry}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Je to tlak páry, která je v \textbf{rovnováze se svou kapalinou}
+    \vspace{-4pt}
+    \item[] Závisí \textbf{pouze na teplotě} - vyšší teplota $\rightarrow$ vyšší tlak syté páry
+    \vspace{-4pt}
+    \item[] Pokud je tlak páry vyšší než tlak syté páry $\rightarrow$ pára kondenzuje
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Relativní vlhkost vzduchu}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] $\varphi=\frac{p}{p_s}\cdot100\%$, $\varphi$ relativní vlhkost ($\%$), $p$ aktuální tlak vodní páry ve vzduchu, $p_s$ tlak syté páry vodní páry při dané teplotě
+    \vspace{-4pt}
+    \item[] Při $100\%$ vlhkosti začíná \textbf{kondenzace} (mlha, rosa)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Kalorimetrická rovnice při změně skupenství}
+
+Při skupenské změně se \textbf{nemění teplota}, ale spotřebovává se teplo na překonání vazeb mezi částicemi.
+
+\textbf{1. Tání a tuhnutí}
+
+$Q=m\cdot l_t$, $l_t$ měrné skupenské teplo tání ($J/kg$)
+
+\textbf{2. Var a kondenzace}
+
+$Q=m\cdot l_v$ $l_v$ měrné skupenské teplo varu ($J/kg$)
+
+\section*{14. Elektrický náboj a elektrický proud}
+
+\subsection*{Elektrostatika - elektrické jevy v klidu}
+
+\subsubsection*{Elektrický náboj}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Značka: \textbf{$Q$}, jednotka: \textbf{coulomb} ($C$)
+    \vspace{-4pt}
+    \item[] Existují \textbf{dva druhy} náboje: kladný a záporný
+    \vspace{-4pt}
+    \item[] \textbf{Stejné náboje se odpuzují}, opačné přitahují
+    \vspace{-4pt}
+    \item[] Základní jednotkový náboj: \textbf{náboj elektronu} $e^-=-1.602\cdot10^{-19}\ C$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection*{Coulombův zákon (elektrická síla)}
+
+Popisuje sílu mezi dvěma bodovými náboji: $F=k\cdot\frac{Q_1Q_2}{r^2}$, $k=\frac{1}{4\pi\varepsilon_0}\approx9\cdot10^9\ N\cdot m^2/C^2$, $r$ vzdálenost mezi náboji
+
+\subsubsection*{Elektrické pole}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Prostor, kde působí elektrické síly na náboj
+    \vspace{-4pt}
+    \item[] Zobrazujeme pomocí \textbf{siločar} (od + k -)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection*{Intenzita elektrického pole}
+
+$E=\frac{F}{Q}=\frac{k\cdot Q}{r^2}$
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Jednotka: $N/C$ nebo $V/m$
+    \vspace{-4pt}
+    \item[] Popisuje \textbf{sílu působící na jednotkový náboj}
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection*{Elektrický potenciál a napětí}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Elektrický potenciál} $\varphi$: "elektrický výška" bodu v poli
+    \vspace{-4pt}
+    \item[]\textbf{Elektrické napětí} $U$: rozdíl potenciálů mezi dvěma body
+    \vspace{-4pt}
+    \item[] $U=\varphi_1-\varphi_2=\frac{W}{Q}$, jednotka: volt $V$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Elektrodynamika - elektrické jevy v pohybu}
+
+\subsubsection*{Elektrický proud}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Směr proud}: od + k - (směr pohybu kladného náboje)
+    \vspace{-4pt}
+    \item[] \textbf{Skutečný směr}: elektrony tečou od - k +
+    \vspace{-4pt}
+    \item[] $I=\frac{Q}{t}$, $I$ proud [$A$], $Q$ náboj [$C$], $t$ čas [$s$]
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Ohmův zákon pro kovy}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] $U=R\cdot I$, $U$ napětí [$V$], $R$ odpor [$\Omega$], $I$ proud [$A$]
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection*{Elektrický odpor}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] $R=\rho\cdot\frac{l}{S}$, $\rho$ měrný odpor (vlastnost materiálu), $l$ délka vodiče, $S$ průřez vodiče
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection*{Sériové zapojení}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Proud \textbf{stejný} ve všech prvcích: $I=I_1=I_2=...$
+    \vspace{-4pt}
+    \item[] Napětí se \textbf{sčítá}: $U=U_1+U_2+...$
+    \vspace{-4pt}
+    \item[] Celkový odpor: $R=R_1+R_2+...$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection*{Paralelní zapojení}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Napětí \textbf{stejné} ve všech prvcích: $U=U_1=U_2=...$
+    \vspace{-4pt}
+    \item[] Proud se \textbf{sčítá}: $I=I_1+I_2+...$
+    \vspace{-4pt}
+    \item[] Celkový odpor: $\frac{1}{R}=\frac{1}{R_1}+\frac{1}{R_2}+...$
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{15. Elektrický proud v kapalinách, plynech a polovodičích}
+
+\textbf{Obecné podmínky pro vedení proudu}
+
+Elektrický proud je \textbf{usměrněný pohyb nabitých částic} (elektronů, iontů). Aby mohl téct proud, musí být splněny tyto podmínky:
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Volně pohyblivé nosiče náboje (elektrony, ionty)
+    \vspace{-4pt}
+    \item[] Elektrické pole (napětí)
+    \vspace{-4pt}
+    \item[] Uzavřený elektrický obvod
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Elektrický proud v kapalinách (elektrolyt)}
+
+\subsubsection*{Elektrolýza}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Proud vedou \textbf{inoty} (kladné kationty a záporné anionty)
+    \vspace{-4pt}
+    \item[] Kationty jdou ke \textbf{katodě} (-), anionty ke katodě (+)
+    \vspace{-4pt}
+    \item[] Dochází k \textbf{chemickým změnám} na elektrodách (vylučování látek) 
+\end{itemize}
+
+\subsubsection*{Faradayovy zákony elektrolýzy}
+
+\textbf{1. Množství vyloučené látky} je úměrné procházejícímu náboji: $m=k\cdot Q=k\cdot I\cdot t$, $m$ hmotnost látky ($kg$), $k$ elektrochemický ekvivalent ($kg/C$), $Q$ náboj ($C$), $I$ proud, $t$ čas
+
+\textbf{2. Hmotnost je úměrná molární hmotnosti a nepřímo úměrná náboji iontu}
+
+\subsubsection*{Příklady elektrolytických dějů}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Elektrolýza vody - vznik $H_2$ a $O_2$
+    \vspace{-4pt}
+    \item[] Pochromování, galvanické pokovování
+    \vspace{-4pt}
+    \item[] Nabíjení a vybíjení akumulátoru
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Elektrický proud v plynech}
+
+\subsubsection*{Podmínky}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Plyn za normálních podmínek \textbf{nevede proud} - není dost volných částic
+    \vspace{-4pt}
+    \item[] Proud vzniká až po \textbf{ionizaci} (např. vysokým napětím, UV zářením, radioaktivitou)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection*{Typy výbojů}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Jiskrový výboj} - velmi krátký, např. blesk
+    \vspace{-4pt}
+    \item[] \textbf{Korónový výboj} - klidné svícení u špičatých vodičů
+    \vspace{-4pt}
+    \item[] \textbf{Obloukový výboj} - intenzivní svit a teplo, např svářečka
+    \vspace{-4pt}
+    \item[] \textbf{Žhavený oblouk} - v plynových výbojkách, např. neony
+    \vspace{-4pt}
+\end{itemize}
+
+\subsubsection*{Blesk a ochrana}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Blesk je \textbf{jiskrový výboj} mezi mrakem a zemí
+    \vspace{-4pt}
+    \item[] Vzniká velké napětí (milióny voltů)
+    \vspace{-4pt}
+    \item[] \textbf{Hromosvod} - vede výboj do země, chrání před zásahem
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Elektrický proud v polovodičích}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Materiál, který za určitých podmínek \textbf{vede proud}, jinak ne
+    \vspace{-4pt}
+    \item[] Nejčastěji: \textbf{křemík} (Si), \textbf{germanium} (Ge)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection*{Typy polovodičů}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Vlastní - elektrony a díry nosí proud, získáno z čistého materiálu
+    \vspace{-4pt}
+    \item[] Nevlastní typ $N$ - elektrony (-) nosí proud, získáno z příměsi s více valenčními elektrony (např. fosfor)
+    \vspace{-4pt}
+    \item[] Nevlastní typ $P$ - díry (+) nosí proud, získáno z příměsi s méně elektrony (např. bór)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection*{$PN$ přechod}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Spojení $P$ a $N$ přechodu
+    \vspace{-4pt}
+    \item[] Vzniká \textbf{depleční vrstva} - bez volných nosičů
+    \vspace{-4pt}
+    \item[] Propouští proud jen \textbf{jedním směrem}: \textbf{přímá polarizace} - proud teče; \textbf{zpětná polarizace} - proud neteče
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection*{Dioda}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Základní součástka využívající $PN$ přechod
+    \vspace{-4pt}
+    \item[] využití: \textbf{usměrňovač} - přeměňuje střídavý proud na stejnosměrný; \textbf{svítivá dioda (LED)} - vyzařuje světlo při průchodu proudu
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection*{Tranzistor}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Součástka složená z \textbf{dvou $PN$ přechodů} (typ $PNP$ nebo $NPN$)
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{16. Magnetické pole}
+
+\subsection*{Tyčový magnet a jeho orientace}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Tyčový magnet má \textbf{severní ($N$)} a \textbf{jižní ($S$)} pól
+    \vspace{-4pt}
+    \item[] Magnetické pole je nejsilnější u \textbf{pólů}
+    \vspace{-4pt}
+    \item[] \textbf{Magnetické síly} se projevují pouze na jiné magnety nebo na pohybující se náboje
+    \vspace{-4pt}
+    \item[] \textbf{Zákon}: stejné magnetické póly se odpuzují, opačné přitahují
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Indukční čáry (siločáry magnetického pole)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Ukazují \textbf{směr a tvar} magnetického pole
+    \vspace{-4pt}
+    \item[] Vedou \textbf{od severního k jižnímu pólu magnetu} (mimo magnet)
+    \vspace{-4pt}
+    \item[] Uvnitř cívky vedou \textbf{opačným směrem} (uzavřená smyčka)
+    \vspace{-4pt}
+    \item[] Tam, kde jsou čáry \textbf{husté}, je pole \textbf{silné}, kde \textbf{řídké}, pole \textbf{slabé}
+    \vspace{-4pt}
+    \item[] U permanentního magnetu vytváří vytváří indukční čáry charakteristický vzor
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Látky podle chování v magnetickém poli}
+
+Látky dělíme podle jejich \textbf{magnetické permeability} $\mu$:
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Diamagnetické} - velmi slabě odpuzovány - měď, bismut, voda
+    \vspace{-4pt}
+    \item[] \textbf{Paramagnetické} - velmi slabě přitahovány - hliník, platina
+    \vspace{-4pt}
+    \item[] \textbf{Feromagnetické} - silně přitahovány, zmagnetovatelné -  železo, nikl, kobalt
+    \vspace{-4pt}
+    \item[] \textbf{Feromagnetika} se dají \textbf{zmagnetovat} - vytvoří trvalý magnet
+    \vspace{-4pt}
+    \item[] \textbf{Přechod do nasycení} - při určitém magnetickém poli už nelze látku více zmagnetovat
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Magnetické pole vodiče a cívky}
+
+\textbf{1. Přímý vodič s proudem}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Vzniká \textbf{magnetické pole} kolem vodiče (podle \textbf{Ampérova pravidla pravé ruky}): palec - směr proudu; prsty - směr magnetických indukčních čar
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{2. Cívka (solenoid)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Cívka s proudem tvoří \textbf{magnet jako tyčový magnet}
+    \vspace{-4pt}
+    \item[] \textbf{Uvnitř cívky}: téměř \textbf{homogenní pole}
+    \vspace{-4pt}
+    \item[] \textbf{Zesílení} magnetického pole pomocí \textbf{železného jádra} $\rightarrow$ \textbf{elektromagnet}
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{3. Magnetická indukce $B$}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] $B=\mu\cdot\frac{I}{2\pi r}$ (přímý vodič)
+    \vspace{-4pt}
+    \item[] Jednotka: tesla $T$
+    \vspace{-4pt}
+    \item[] Popisuje "hustotu" magnetického pole
+    \vspace{-4pt}
+\end{itemize}
+
+\subsection*{Elektromagnetická indukce}
+
+Objev Michaela Faradaye: \textbf{měnící se magnetické pole indikuje napětí}
+
+\textbf{Faradayův zákon elektromagnetické indukce}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] $U_{ind}=-\frac{d\Phi}{dt}$
+    \vspace{-4pt}
+    \item[] $\Phi=B\cdot S\cdot\cos{\alpha}$, $\Phi$ magnetický tok
+    \vspace{-4pt}
+    \item[] Indukované napětí vzniká jen při \textbf{změně toku} (změna $B$, plochy, úhlu nebo pohybu vodiče)
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Lenzův zákon}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Směr indukovaného proudu} je takový, že \textbf{brání změně, která jej vyvolala}
+    \vspace{-4pt}
+    \item[] Záporné znaménko ve Faradayově zákoně je právě pro vyjádření \textbf{principu zpětné vazby}
+    \vspace{-8pt}
+\end{itemize}
+
+\textbf{Využití elektromagnetické indukce}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Alternátory} - výroba střídavého proudu
+    \vspace{-4pt}
+    \item[] \textbf{Transformátory} - přenos el. energie
+    \vspace{-4pt}
+    \item[] \textbf{Indukční varné desky}, bezdrátové nabíjení
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{17. Střídavá elektrický proud}
+
+\subsection*{Střídavé napětí a proud}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Střídavý proud} (AC): proud, který \textbf{periodicky mění směr a velikost}
+    \vspace{-4pt}
+    \item[] Typický průběh: \textbf{sinusový}
+    \vspace{-4pt}
+    \item[] $i(t)=I_m\cdot\sin{\left(\omega t\right)}$, $u(t)=U_m\cdot\sin{\left(\omega t\right)}$
+    \vspace{-4pt}
+    \item[] $I_m,\ U_m$: \textbf{maximální (amplitudové)} hodnoty proudu/napětí
+    \vspace{-4pt}
+    \item[] $\omega$: kruhová frekvence, $\omega=2\pi f$, kde $f$ je frekvence
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Efektivní hodnota}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Udává \textbf{stejnosměrný ekvivalent} střídavého proudu, tj. takovou hodnotu DC, který by vydal stejné teplo: $I_{ef}=\frac{I_m}{\sqrt{2}},\ U_{ef}=\frac{U_m}{\sqrt{2}}$
+    \vspace{-4pt}
+    \item[] V ČR: $230\ V$ efektivně, tedy $U_M\approx325\ V$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Fázový posuv a impedance}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Fázový posuv $\varphi$} - časový rozdíl mezi napětím a proudem (např. u cívky proud zaostává)
+    \vspace{-4pt}
+    \item[] \textbf{Impedance $Z$} - odpor střídavého proudu; zahrnuje odpor, kapacitanci a induktanci: $Z=\sqrt{R^2+(X_L-X_C)^2}$
+    \vspace{-15pt}
+    \item[] \textbf{Induktance $X_L = \omega L$} - odpor cívky ve střídavém obvodu
+    \vspace{-4pt}
+    \item[] \textbf{Kapacitance $X_C=\frac{1}{\omega C}$} - odpor kondenzátoru ve střídavém obvodu
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Výroba, rozvod a využití střídavého proudu}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Střídavý proud se snadněji transformuje} (změna napětí pomocí transformátorů)
+    \vspace{-4pt}
+    \item[] V elektrárnách vyráběn \textbf{alternátory} - mechanická energie $\rightarrow$ elektrická
+    \vspace{-4pt}
+    \item[] \textbf{Vysoké napětí} pro přenos (menší ztráty), \textbf{nižší napětí} pro spotřebitele
+    \vspace{-4pt}
+    \item[] Běžná frekvence: $f=50\ Hz$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Transformátor}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Dvě cívky na společném železném jádře
+    \vspace{-4pt}
+    \item[] Na principu \textbf{elektromagnetické indukce}: střídavý proud v primární cívce $\rightarrow$ časově proměnné magnetické pole $\rightarrow$ indukuje napětí ve druhé
+    \vspace{-4pt}
+    \item[] \textbf{Převod napětí}: $\frac{U_1}{U_2}=\frac{N_1}{N_2}$, kde $N$ je počet závitů
+    \vspace{-4pt}
+    \item[] \textbf{Ideální transformátor:} $P_1=P_2$, tedy $U_1I_1=U_2I_2$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{RLC a LC obvody}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{RLC obvod} - rezistor, cívka a kondenzátor v sérii
+    \vspace{-4pt}
+    \item[] Dochází ke \textbf{rezonanci} - při určité frekvenci se $X_L=X_C$ a impedance je minimální ($Z=R$)
+    \vspace{-4pt}
+    \item[] \textbf{Rezonanční frekvence:} $f_0=\frac{1}{2\pi\sqrt{LC}}$
+    \vspace{-4pt}
+    \item[] \textbf{LC obvod} - kmitavý obvod, kde energie střídavě přechází mezi elektrickou (v $C$) a magnetickou (v $L$)
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{18. Základy geometrické optiky}
+
+\subsection*{Rovinné zrcadlo}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Vzniká \textbf{zdánlivý}, \textbf{stejně velký}, \textbf{přímý} a \textbf{souměrný} obraz
+    \vspace{-4pt}
+    \item[] Paprsky se odráží podle \textbf{zákona odrazu}: úhel dopadu = úhel odrazu
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Kulová zrcadla}
+
+\textbf{Duté (konkávní)} a \textbf{vypuklé (konvexní)} zrcadlo
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Obraz závisí na poloze předmětu vůči ohnisku $F$ a poloměru $r$
+    \vspace{-4pt}
+    \item[] Charakteristické paprsky:
+    \vspace{-4pt}
+	\begin{itemize}
+		\vspace{-4pt}
+		\item[] 1) rovnoběžně se hlavní osou $\rightarrow$ po odrazu prochází ohniskem $F$
+		\vspace{-4pt}
+		\item[] 2) přes ohnisko $\rightarrow$ odrazí se rovnoběžně s osou
+		\vspace{-4pt}
+		\item[] 3) přes střed křivosti $\rightarrow$ odrazí se zpět
+		\vspace{-4pt}
+	\end{itemize}
+    \vspace{-4pt}
+    \item[] Zobrazovací rovnice: $\frac{1}{a}+\frac{1}{a'}=\frac{2}{r}=\frac{1}{f}$
+    \vspace{-4pt}
+    \item[] Zvětšení: $Z=\frac{y'}{y}=\frac{a'}{a}$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Čočky - spojky a rozptylky}
+
+\textbf{Spojka} = vypuklá čočka 
+
+\textbf{Rozptylka} = dutá čočka
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Zobrazovací rovnice: $\frac{1}{a}+\frac{1}{a'}=\frac{1}{f}$
+    \vspace{-4pt}
+    \item[] Zvětšení: $Z=\frac{y'}{y}=\frac{a'}{a}$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection*{Charakteristické paprsky (spojka)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] 1) rovnoběžně s optickou osou $\rightarrow$ po průchodu jde skrz ohnisko
+    \vspace{-4pt}
+    \item[] 2) přes střed čočky $\rightarrow$ nemění směr
+    \vspace{-4pt}
+    \item[] 3) skrz ohnisko $\rightarrow$ vychází rovnoběžně s osou
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection*{Charakteristické paprsky (rozptylka)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] 1) rovnoběžně s optickou osou $\rightarrow$ jako by vycházel z ohniska
+    \vspace{-4pt}
+    \item[] 2) přes střed čočky $\rightarrow$ nemění směr
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{19. Vlnové vlastnosti světla}
+
+\subsection*{Huygensův princip}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Každý bod na vlnoploše je zdrojem elementárních kulových vln
+    \vspace{-4pt}
+    \item[] Nová vlnoplocha vzniká obálkou těchto elementárních vln
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Index lomu}
+
+\begin{itemize}
+ \vspace{-4pt}
+ \item[] $n=\frac{c}{v}$, kde $c$ je rychlost světla ve vakuu a $v$ v prostředí
+ \vspace{-4pt}
+ \item[] Čím větší $n$, tím víc se světlo v látce zpomaluje
+ \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Odraz světla}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Úhel dopadu = úhel odrazu ($\alpha=\beta$)
+    \vspace{-4pt}
+    \item[] Paprsek, normála a odražený paprsek leží v jedné rovině
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Lom světla (Snellův zákon)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] $n_1\sin\alpha=n_2\sin\beta$
+    \vspace{-4pt}
+    \item[] Směr se mění na rozhraní dvou prostředí (zpomalení nebo zrychlení)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Ohyb (difrakce) světla}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Vzniká, když světlo narazí na překážku/štěrbinu srovnatelnou s $\lambda$
+    \vspace{-4pt}
+    \item[] Nelze vysvětlit paprskovou optikou
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Interference světla}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Skládání dvou koherentních vln $\rightarrow$ vznikají interferenční maxima a minima
+    \vspace{-4pt}
+    \item[] \textbf{Na štěrbině:} štěrbinový experiment (Young)  
+    \vspace{-4pt}
+    \item[] \textbf{Na mřížce:} $d\sin\varphi=k\lambda$  
+    \vspace{-4pt}
+    \item[] \textbf{Na tenké vrstvě:} odrazy od horní a dolní plochy $\rightarrow$ duhové barvy
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Rozklad světla na spektrum}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Lom závisí na vlnové délce $\rightarrow$ různé barvy se lámou různě
+    \vspace{-4pt}
+    \item[] V hranolu vzniká spojité spektrum
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Polarizace světla}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Příčné vlnění $\rightarrow$ lze polarizovat (např. odrazem, filtrem)
+    \vspace{-4pt}
+    \item[] Polarizované světlo kmitá jen v jedné rovině
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{20. Elektromagnetické záření}
+
+\subsection*{Spektrum elektromagnetického záření}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Elektromagnetické vlnění se liší podle vlnové délky / frekvence
+    \vspace{-4pt}
+    \item[] Od nejdelších: radiové vlny, mikrovlny, infračervené, \textbf{viditelné světlo}, UV, rentgenové, gama záření
+    \vspace{-4pt}
+    \item[] Viditelné světlo: přibližně 400-750 nm (fialová až červená)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Barvy světla a jejich vlnové délky}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Červená: $\sim$ 700 nm, Fialová: $\sim$ 400 nm
+    \vspace{-4pt}
+    \item[] Různé vlnové délky světla odpovídají různým barvám
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Dualita částice a vlny}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Světlo se chová jako vlna (interference, ohyb), ale i jako částice (foton)
+    \vspace{-4pt}
+    \item[] Platí i pro částice hmoty (např. elektrony)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Energie fotonu}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] $E=hf$, kde $h$ je Planckova konstanta ($\approx 6.626\cdot10^{-34}\ Js$)
+    \vspace{-4pt}
+    \item[] Vyšší frekvence $\Rightarrow$ vyšší energie
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Fotoelektrický jev}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Při dopadu světla na kov se uvolňují elektrony (fotoelektrony)
+    \vspace{-4pt}
+    \item[] Závisí na frekvenci, ne na intenzitě světla
+    \vspace{-4pt}
+    \item[] Einstein: $E_{fotonu}=W+E_k$, kde $W$ je výstupní práce
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Comptonův jev}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Rozptyl fotonů na elektronech $\rightarrow$ změna vlnové délky
+    \vspace{-4pt}
+    \item[] Důkaz částicového chování světla
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{de Broglieho vlny}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Každá částice s hybností $p$ má vlnovou délku: $\lambda=\frac{h}{p}$
+    \vspace{-4pt}
+    \item[] Důkaz vlnových vlastností hmotných částic (difrakce elektronů)
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{21. Fotometrie a optické soustavy}
+
+\subsection*{Základní fotometrické a radiometrické veličiny}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Radiometrie: měří veškeré elektromagnetické záření (ve wattech)
+    \vspace{-4pt}
+    \item[] Fotometrie: měří světlo podle citlivosti lidského oka
+    \vspace{-4pt}
+    \item[] Světelný tok $\Phi$ [lm] - celkové vyzařované světlo
+    \vspace{-4pt}
+    \item[] Svítivost $I$ [cd] - světelný tok na jednotkový prostorový úhel
+    \vspace{-4pt}
+    \item[] Osvětlení $E$ [lx] - světelný tok dopadající na plochu
+    \vspace{-4pt}
+    \item[] Jas $L$ [cd/m²] - svítivost z určité plochy v daném směru
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Světelná účinnost a osvětlovací technika}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Světelná účinnost $\eta=\frac{\Phi}{P}$ [lm/W] - kolik světla se vyrobí z 1 W energie
+    \vspace{-4pt}
+    \item[] Maximum pro lidské oko: $\sim683\ lm/W$ při 555 nm (zelená)
+    \vspace{-4pt}
+    \item[] Moderní zdroje: LED (účinnost až 200 lm/W), výbojky, žárovky (nízká účinnost)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Stefan-Boltzmannův zákon}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] $P = \sigma S T^4$ - vyzařovaný výkon absolutně černého tělesa
+    \vspace{-4pt}
+    \item[] $\sigma=5.67\cdot10^{-8}\ W\cdot m^{-2}\cdot K^{-4}$
+    \vspace{-4pt}
+    \item[] Čím vyšší teplota, tím více vyzařovaného záření a kratší vlnová délka
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Optické přístroje}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Lupa}: spojka, obraz je zvětšený, zdánlivý, vzpřímený
+    \vspace{-4pt}
+    \item[] \textbf{Mikroskop}: dvě spojky (objektiv a okulár), dává převrácený, zvětšený obraz
+    \vspace{-4pt}
+    \item[] \textbf{Dalekohled}: objektiv + okulár; Keplerův (spojky, převrácený), Galileův (rozptylka, přímý)
+    \vspace{-4pt}
+    \item[] \textbf{Lidské oko}: přirozená optická soustava s čočkou, obraz je převrácený na sítnici
+    \vspace{-4pt}
+    \item[] Akomodace: změna zakřivení čočky pro ostření
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{22. Speciální teorie relativity}
+
+\subsection*{Základní principy STR}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Princip relativity: fyzikální zákony platí ve všech inerciálních soustavách
+    \vspace{-4pt}
+    \item[] Rychlost světla ve vakuu je ve všech soustavách stejná ($c=3\cdot10^8\ m/s$)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Galileovy a Lorentzovy transformace}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Galileova transformace (klasická): $x'=x-vt$, $t'=t$
+    \vspace{-4pt}
+    \item[] Neplatí pro vysoké rychlosti $\rightarrow$ porušení konstantnosti rychlosti světla
+    \vspace{-4pt}
+    \item[] Lorentzova transformace: $x'=\gamma(x-vt)$, $t'=\gamma(t-\frac{vx}{c^2})$, kde $\gamma=\frac{1}{\sqrt{1-\frac{v^2}{c^2}}}$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Dilatace času a kontrakce délek}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Dilatace času}: pohybující se hodiny jdou pomaleji: $\Delta t = \gamma \Delta t_0$
+    \vspace{-4pt}
+    \item[] \textbf{Kontrakce délek}: pohybující se těleso je kratší ve směru pohybu: $L = \frac{L_0}{\gamma}$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Relativistická hmotnost a energie}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Klidová hmotnost $m_0$ - hmotnost tělesa v klidu
+    \vspace{-4pt}
+    \item[] Relativistická hmotnost $m=\gamma m_0$
+    \vspace{-4pt}
+    \item[] Celková energie: $E=\gamma m_0c^2$
+    \vspace{-4pt}
+    \item[] Klidová energie: $E_0=m_0c^2$ - Einsteinův vztah
+    \vspace{-4pt}
+    \item[] Relativistická hybnost: $\vec{p}=\gamma m_0\vec{v}$
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{23. Jaderná fyzika}
+
+\subsection*{Základní pojmy}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Subatomární částice: protony ($p^+$), neutrony ($n$), elektrony ($e^-$)
+    \vspace{-4pt}
+    \item[] Protonové číslo $Z$ - počet protonů v jádře, určuje prvek
+    \vspace{-4pt}
+    \item[] Nukleonové číslo $A$ - počet protonů a neutronů (nukleonů)
+    \vspace{-4pt}
+    \item[] Neutronové číslo $N=A-Z$
+    \vspace{-4pt}
+    \item[] Izotop - atom se stejným $Z$, ale jiným $A$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Silná jaderná interakce}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Drží protony a neutrony pohromadě v jádře
+    \vspace{-4pt}
+    \item[] Krátkého dosahu (do $\approx10^{-15}\ m$), ale velmi silná
+    \vspace{-4pt}
+    \item[] Překonává elektrostatické odpuzování protonů
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Radioaktivita a jaderný rozpad}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Spontánní rozpad nestabilních jader $\rightarrow$ emise částic a energie
+    \vspace{-4pt}
+    \item[] Druhy rozpadů:
+    \begin{itemize}
+        \vspace{-4pt}
+        \item[] $\alpha$-rozpad: emise helia ($^4_2$He), snížení $A$ o 4, $Z$ o 2
+        \vspace{-4pt}
+        \item[] $\beta^-$-rozpad: neutron $\rightarrow$ proton + elektron + antineutrino
+        \vspace{-4pt}
+        \item[] $\beta^+$-rozpad: proton $\rightarrow$ neutron + pozitron + neutrino
+        \vspace{-4pt}
+        \item[] $\gamma$-záření: energetická emise bez změny složení jádra
+    \end{itemize}
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Využití jaderné energie}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Štěpení (fúze)}: těžké jádro (např. $^{235}$U) se štěpí $\rightarrow$ energie + neutrony
+    \vspace{-4pt}
+    \item[] Reakce udržována v jaderném reaktoru (moderátor, regulační tyče, chladivo)
+    \vspace{-4pt}
+    \item[] Výroba elektřiny, medicína (ozařování, diagnostika), průmysl
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Jaderná syntéza (fúze)}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Slučování lehkých jader (např. deuterium + tritium) $\rightarrow$ těžší jádro + energie
+    \vspace{-4pt}
+    \item[] Vyskytuje se přirozeně na Slunci a hvězdách
+    \vspace{-4pt}
+    \item[] Potenciální zdroj čisté energie, technicky velmi náročné (vysoké teploty)
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{24. Elektronový obal atomu}
+
+\subsection*{Modely atomu}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] Thomsonův model - "pudinkový" model: kladně nabitá koule s rozptýlenými elektrony
+    \vspace{-4pt}
+    \item[] Rutherfordův model - jádro a elektrony obíhající kolem (nestabilní dle klasické fyziky)
+    \vspace{-4pt}
+    \item[] Bohrova teorie - kvantované energetické hladiny, elektron nevyzařuje energii při oběhu
+    \vspace{-4pt}
+    \item[] Kvantově-mechanický model - orbitaly, pravděpodobnost výskytu elektronu
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Kvantová čísla elektronu}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Hlavní kvantové číslo} $n$ - energie orbitalu, $n=1,\ 2,\ 3,\dots$
+    \vspace{-4pt}
+    \item[] \textbf{Vedlejší kvantové číslo} $l$ - tvar orbitalu, $l=0\dots(n-1)$ - $s$ ($l=0$), $p$ ($l=1$), $d$ ($l=2$), $f$ ($l=3$)
+    \vspace{-4pt}
+    \item[] \textbf{Magnetické kvantové číslo} $m$ - orientace orbitalu, $m=-l\dots+l$
+    \vspace{-4pt}
+    \item[] \textbf{Spinové kvantové číslo} $s$ - rotace elektronu, $s=+\frac{1}{2}$ nebo $-\frac{1}{2}$
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Orbital a energetické hladiny}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Orbital} - oblast s nejvyšší pravděpodobností výskytu elektronu
+    \vspace{-4pt}
+    \item[] Orbitaly s vyšším $n$ mají vyšší energii a jsou dále od jádra
+    \vspace{-4pt}
+    \item[] Energetické hladiny se dále dělí na podhladiny podle $l$ ($s$, $p$, $d$, $f$)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Principy uspořádání elektronů}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Pauliho vylučovací princip}: každý elektron v atomu musí mít unikátní čtveřici kvantových čísel
+    \vspace{-4pt}
+    \item[] \textbf{Výstavbový princip (aufbau)}: orbitaly se zaplňují od nejnižší energetické hladiny nahoru
+    \vspace{-4pt}
+    \item[] \textbf{Hundovo pravidlo}: degenerované orbitaly se nejprve zaplňují jednotlivě elektrony se stejným spinem
+    \vspace{-8pt}
+\end{itemize}
+
+\section*{25. Astrofyzika}
+
+\subsection*{Soustavy a pohyby}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Geocentrická soustava} - Země ve středu vesmíru, historický model (Ptolemaios)
+    \vspace{-4pt}
+    \item[] \textbf{Heliocentrická soustava} - Slunce ve středu sluneční soustavy (Koperník)
+    \vspace{-4pt}
+    \item[] \textbf{Pohyby Země} - rotace (den a noc), oběh kolem Slunce (roční období)
+    \vspace{-4pt}
+    \item[] \textbf{Fáze Měsíce} - mění se podle vzájemné polohy Země, Měsíce a Slunce
+    \vspace{-4pt}
+    \item[] \textbf{Zatmění Slunce} - Měsíc mezi Zemí a Sluncem
+    \vspace{-4pt}
+    \item[] \textbf{Zatmění Měsíce} - Země mezi Sluncem a Měsícem
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Keplerovy zákony}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] 1. zákon - planety se pohybují po elipsách, Slunce v jednom ohnisku
+    \vspace{-4pt}
+    \item[] 2. zákon - průvodič planety opíše za stejný čas stejnou plochu
+    \vspace{-4pt}
+    \item[] 3. zákon - $T^2 \sim a^3$ (doba oběhu a velikost hlavní poloosy)
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Sluneční soustava}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] 8 planet, trpasličí planety (např. Pluto), měsíce, planetky, komety
+    \vspace{-4pt}
+    \item[] Planety: vnitřní (kamenné) - Merkur až Mars, vnější (plynné) - Jupiter až Neptun
+    \vspace{-4pt}
+    \item[] Slunce - hvězda hlavní posloupnosti, zdroj záření a gravitačního vlivu
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Hvězdy a jejich vývoj}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Teplota a spektrum} - horké hvězdy modré, chladné červené (Wienův zákon)
+    \vspace{-4pt}
+    \item[] \textbf{Hlavní posloupnost} - fáze, kde hvězdy spalují vodík na helium
+    \vspace{-4pt}
+    \item[] \textbf{Vývoj hvězd} - mlhovina $\rightarrow$ protihvězda $\rightarrow$ hlavní posloupnost $\rightarrow$ červený obr $\rightarrow$ bílý trpaslík / neutronová hvězda / černá díra
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Galaxie a mezihvězdný prostor}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Galaxie} - shluky miliard hvězd, naše galaxie = Mléčná dráha
+    \vspace{-4pt}
+    \item[] \textbf{Typy galaxií} - spirální, eliptické, nepravidelné
+    \vspace{-4pt}
+    \item[] \textbf{Mlhoviny, hvězdokupy}, prach a plyn mezi hvězdami
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection*{Orientace na obloze}
+
+\begin{itemize}
+    \vspace{-4pt}
+    \item[] \textbf{Hvězdná obloha} - souhvězdí, denní pohyb hvězd (důsledkem rotace Země)
+    \vspace{-4pt}
+    \item[] \textbf{Polárka} - hvězda blízko severního nebeského pólu
+    \vspace{-4pt}
+    \item[] Orientace pomocí hvězd, kompasu a aplikací (Stellarium apod.)
+    \vspace{-8pt}
+\end{itemize}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

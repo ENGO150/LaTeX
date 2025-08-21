@@ -1,0 +1,158 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+\usepackage{url}
+
+\begin{document}
+
+\section*{23. Jaderná fyzika}
+
+\textbf{Atomová fyzika} – zabývá se atomy, částicemi, ze kterých se skládá
+
+\textbf{Jaderná fyzika} – řeší specificky atomové jádro (tedy je to podmnožina atomové fyziky)
+
+\textbf{Kvantová mechanika} – vnáší do fyziky specifické kvantové jevy, které jsou založeny na dualitě částice/vlna (bude jí věnována samostatná kapitola ve fyzice) 
+
+\vspace{-6pt}
+\subsection*{Základní stavba atomu}
+
+Atom obsahuje atomové jádro, které je tvořeno protony a neutrony, a elektronový obal, který obsahuje elektrony. Protony a neutrony se souhrnně označují jako nukleony.
+
+\textbf{Velikost atomů} (a tedy i obalu) – řádově $10^{-10}\ m$
+
+\textbf{Velikost jádra} – řádově $10^{-15}$ až $10^{-14}\ m$, tedy $10\ 000\times$ až $100\ 000\times$ menší než obal.
+
+\textbf{Hmotnost} – neutron je o trošičku těžší než proton, hmotnost je cca $1.67\cdot10^{-27} kg$, elektron je cca $1\ 830\times$ lehčí než proton či neutron, jeho hmotnost je cca $9.11\cdot10^{-31}\ kg$. Hmotnost atomu je tedy v podstatě hmotnost atomového jádra (obal je přibližně $4\ 000\times$ lehčí než jádro).
+
+Existuje celá řada dalších elementárních částic, než je proton, neutron a elektron.
+
+\vspace{-6pt}
+\subsection*{Historické představy o stavbě atomu}
+
+1) \textbf{Demokritos} – atomisté (starověké Řecko, 4. století př n.l.):
+
+Jako první formuloval, že látky se skládají z atomů, které jsou nedělitelnými stavebními jednotkami hmoty. Různé vlastnosti látek jsou dány tím, že se skládají z různých typů atomů.
+
+2) \textbf{J. Dalton} 1808 
+
+Atomy jsou nedělitelné, je jich ovšem omezený počet typů, odpovídají prvkům. Tyto prvky se slučují dohromady a tvoří molekuly. Později byly prvky uspořádávány do tabulek, z nich nejznámější a dodnes používaná je Mendělejevova (uspořádala atomy původně podle atomových vah, nikoliv počtu protonů)
+
+3) \textbf{J.J. Thompson} 1898 – pudinkový model atomu
+
+Objev elektronu – atom není nedělitelný. Elektrony jsou záporně nabité a poletují volně v kladně nabité polévce. V roce 1904 objeveno nedělitelné kladné jádro.
+
+\begin{center}
+    \includegraphics[scale=0.4]{Foto/pud_mod_atm.png}
+\end{center}
+
+4) \textbf{E. Rutherford} 1911 – planetární model atomu
+
+Jádro je tvořeno velmi vysokým kladným nábojem vyvažujícím všechny elektrony. Jádro je jako Slunce, elektrony obíhají kolem jádra po kruhových drahách jako planety. Posléze objev protonu – jádro je tvořeno počtem protonů odpovídajícím atomovému číslu.
+
+\begin{center}
+    \includegraphics[scale=0.4]{Foto/plan_mod_atm.png}
+\end{center}
+
+5) \textbf{N. Bohr} 1913 – Bohrův model atomu
+
+Rutherfordův model nemůže fungovat – při kruhovém pohybu elektronu kolem jádra by se tvořilo magnetické pole, jehož vyzařovaná energie by způsobila pád elektronu do jádra ve velmi krátkém čase. Bohrův model tak povoluje jen určité konkrétní diskrétní dráhy, mezi nimiž může elektron přeskakovat, přičemž vyzáří nebo přijme energii ve formě elektromagnetického záření (fotonu).
+
+\begin{center}
+    \includegraphics[scale=0.4]{Foto/bohr_mod_atm.png}
+\end{center}
+
+6) 1924 - Kvantově-mechanický model atomu
+
+Je dílem většího počtu fyziků, jedná se o dnes uznávaný model atomu. Jedná se o úpravu Bohrova modelu tak, aby odpovídal moderním teoriím kvantové mechaniky.
+
+\vspace{-6pt}
+\subsection*{Kvantově-mechanický model atomu}
+
+\textbf{Atomové jádro}
+
+Podle současných představ o atomu se jádro skládá z nukleonů – protonů a neutronů, které jsou sobě velmi blízko a působí mezi nimi tzv. silná jaderná interakce, která je silnější než elektrická odpudivá síla (jinak by ty kladně nabité protony u sebe nedržely, protože dva kladné náboje se odpuzují). Počet nukleonů udává \textbf{nukleonové číslo} $A$. Počet protonů \textbf{protonové číslo} $Z$. Počet neutronů je tedy $N=A-Z$. Př. atom $^{238}_{92}U$ je atom uranu, obsahující $92$ protonů a $146$ neutronů ($238-92=146$). 
+
+Protonové číslo určuje, o jaký jde \textbf{prvek}. Všechny atomy jednoho prvku mají tedy stejný počet protonů.
+
+Nukleonové číslo určuje, o jaký jde \textbf{izotop}. Některé prvky jsou tvořeny jedním izotopem, jiné (většina) více izotopy. Izotopy mají stejné chemické vlastnosti (stejně reagují), ale mohou se lišit svými vlastnostmi fyzikálními, např. některé jsou \textbf{radioaktivní} (samovolně se rozpadají) a jiné stabilní apod.
+
+\textbf{Elektronový obal}
+
+Počet elektronů v obalu je stejný jako počet protonů, pak mluvíme o elektroneutrálním atomu. Pakliže je elektronů více, jde o aniont, pokud je jich méně, kationt. Vznik iontů popisuje podrobně chemie, protože souvisí s reaktivitou a my se jím tady zabývat nebudeme. Poloha elektronů v obalu není libovolná, ale je určena pomocí tzv. \textbf{kvantových čísel}. Kvantová čísla jsou 4. Polohu elektronu v souladu s pravidly kvantové mechaniky nelze určit přesně, ale jen pomocí pravděpodobnosti. Oblast, v níž se elektron nachází s pravděpodobností 95 \%, se nazývá \textbf{orbital}.
+
+Kvantová čísla určují jednoznačně hodnotu energie elektronu. Všechny hodnoty, které nejsou dány kvantovými čísly, jsou zakázané, takže pokud elektron přeskakuje mezi různými orbitaly (= tedy i hodnotami kvantových čísel), je to vždy spojeno s přesně určeným kvantem energie, tedy i fotonem určité konkrétní vlnové délky (viz otázka 20 – elektromagnetické kmitání, vlnění a záření).
+
+\vspace{-6pt}
+\subsection*{Silná jaderná interakce}
+
+Je to zvláštní síla, působící mezi elementárními částicemi složenými z kvarků, tedy v případě atomu jde o nukleony. Na rozdíl od elektromagnetické nebo gravitační interakce nezávisí na náboji či hmotnosti, ale jen na tom, zda je částice složená z kvarků.
+
+\textit{Nedělitelnost atomu byla narušena na přelomu 19. a 20. století objevem elektronu, následně protonu a v roce 1930 pak i objevem neutronu. Navíc v 70. letech bylo zjištěno, že i proton a neutron jsou dělitelné, a to konkrétně na kvarky. Ty jsou pravděpodobně spolu s elektrony už opravdu tou nejelementárnější částicí hmoty, tedy dále by již jít dělit neměly. Možná ale ani to není pravda, budoucnost ukáže.}
+
+\textbf{Vlastnosti silné interakce}
+
+Působí na částice složené z kvarků, na ostatní nepůsobí. Je extrémně krátkodosahová, tedy jen na vzdálenost max. $10^{-14}\ m$ (na grafu vpravo jsou femtometry, $1\ fm=10^{-15}\ m$). Na krátkou vzdálenost je odpudivá, na o něco delší vzdálenost přitažlivá a v ještě delší vzdálenosti je prakticky nulová. Tam, kde přechází odpudivá síla v přitažlivou, je rovnovážná vzdálenost, která odpovídá vzdálenosti nukleonů v běžném jádře. Na grafu je vyjádřena minimem potenciální energie – v tuto chvíli i při přiblížení, i při oddálení částice musíte energii dodat. 
+
+V krátkých vzdálenostech, kdy silná interakce působí, je nejsilnější ze všech interakcí (asi $10\ 000\times$ více přitahuje k sobě protony, než by na ně působila elektrická odpudivá síla).
+
+\begin{center}
+    \includegraphics[scale=0.45]{Foto/vaz_sil_int.jpg}
+\end{center}
+
+\textbf{Vazebná energie}
+
+Protože je silná interakce skutečně velmi silná, jsou jádra poměrně pevná. O procesech, které je mohou za určitých okolností rozbít, bude řeč později, obecně je označujeme jako \textbf{radioaktivita}. 
+
+Vazebná energie $E_j$ je název pro energii, která se uvolní, pokud spojíte původně volné nukleony do jádra. Protože její hodnoty jsou poměrně vysoké, vyjadřuje se v $MeV$ (megaelektronvoltech, platí přitom $1\ MeV=1\cdot10^6\ eV$, $1\ eV=1.6\cdot10^{-19}\ J$). Pro porovnání stability různých atomů se pak volí vazebná energie na nukleon, která se značí jako $\varepsilon_j$ a platí  $\varepsilon_j=\frac{E_j}{A}$ ($A$ – nukleonové číslo).
+
+Vazebná energie na nukleon se také udává v $MeV$, někdy se též označuje jako separační energie.  
+
+Graf vazebné energie na nukleon pro jednotlivá atomová jádra.
+
+\begin{center}
+    \includegraphics[scale=0.4]{Foto/vaz_en.png}
+\end{center}
+
+\vspace{-6pt}
+\subsection*{Hmotnostní úbytek}
+
+\textbf{Einsteinův vztah} $E=m\cdot c^2$ ukazuje souvislost mezi energií a hmotou. Pokud tedy vznikne atomové jádro, uvolní se vazebná energie a hmotnost jádra je tak o určitý díl menší, než kdyby se sečetla hmotnost volných jednotlivých protonů a neutronů, které ho tvoří. Tento díl se nazývá hmotnostní úbytek (značí se $\Delta m$, někdy také $B$), jednotkou je tedy kilogram.
+
+Hmotnostní úbytek lze vyjádřit z Einsteinova vztahu jako $\Delta m=\frac{E_j}{c^2}$.
+
+Také samozřejmě ho lze z původní definice vyjádřit jako rozdíl ve hmotnosti jednotlivých protonů a neutronů, a hmotnosti jádra.
+
+\[\Delta m=Z\cdot m_p+\left(A-Z\right)\cdot m_n-m_j\]
+
+$Z$ – protonové číslo; $A$ – nukleonové číslo, tedy $A-Z$ je počet neutronů; $m_p$ – hmotnost protonu; $m_n$ – hmotnost neutronu; $m_j$ – hmotnost celého jádra
+
+\textbf{Hmotnost jádra} pak lze spočítat z \textbf{relativní atomové hmotnosti} $A_r$ (číselně jako molární hmotnosti, jen nemá svůj fyzikální rozměr – jednotku, protože je relativní)  vynásobené \textbf{atomovou hmotnostní jednotkou} $m_u=1.660 5\cdot10^{-27} kg$. Tedy platí:
+
+\[m_j=A_r\cdot m_u\]
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

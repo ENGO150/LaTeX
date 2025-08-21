@@ -1,0 +1,217 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+
+\begin{document}
+
+\section*{15. Elektrický proud v kapalinách a plynech}
+
+\section*{Vedení elektrického proudu v kapalinách}
+
+Podmínkou pro vedení elektrického proudu je přítomnost volně pohyblivých nabitých části. V kapalinách se jedná o ionty – kladně nabité kationty nebo záporně nabité anionty. Kapalina je tak tím lepším vodičem, čím více iontů obsahuje.
+
+Destilovaná voda, jak možná víte z chemie, je poměrně špatným vodičem. Jen malá část molekul $H_2O$ je disociována na ionty - \textbf{kationty} $H^+$ (respektive $H_3O^+$) a \textbf{anionty} $OH^-$. (Viz pH vody 7 – znamená to, že tyto ionty mají koncentraci pouhých 10-7 mol/l). Vodivost vody je tedy dána tím, že nejde o vodu destilovanou, ale že je v ní rozpuštěná celá řada různých látek. Nejlepším vodičem je tak voda minerální, znečištěná a tvrdá, které mají obecně větší obsah iontů, naopak voda měkká a dešťová jsou vodiči horšími. Měření měrné vodivosti se tak užívá jako způsob hrubého odhadu koncentrace iontů ve vodě, včetně znečišťujících příměsí.
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/mereni_ph.png}
+\end{center}
+
+\subsection*{Elektrolýza}
+
+Elektrolýza je proces, který využívá vedení elektrického proudu v roztocích (tzv. elektrolytech). Do roztoku jsou ponořeny dvě elektrody připojené na zdroj stejnosměrného elektrického napětí. Kladně nabitá elektroda se nazývá anoda a přitahuje anionty. Záporně nabitá elektroda je katoda a přitahuje kationty.
+
+Elektrolýza se používá v řadě chemických výrob a také při galvanizaci (pokovování – např. pozinkování plechu, který se využívá jako katoda v roztoku zinečnaté soli, pokryje se tak tenkou souvislou vrstvou zinku, podobně funguje postříbření, pozlacení atd.).
+
+Na obrázku vpravo je jako konkrétní příklad elektrolýza roztoku $NaCl$. Chloridové anionty se vylučují na anodě, kde odevzdají nadbytečný elektron a vznikne tak plynný chlor. Sodíkové kationty se vylučují na katodě, přijmou chybějící elektron, tím sice vznikne kovový sodík, ale ten je vysoce reaktivní a s vodou vytvoří hydroxid sodný NaOH a plynný vodík. Elektrolýza $NaCl$ je tak jedna z metod výroby NaOH a vodíku.
+
+\begin{center}
+    \includegraphics[scale=0.3]{Foto/elektrolyza.png}
+\end{center}
+
+\subsection*{Faradayovy zákony}
+
+Vedení elektrického proudu v kapalinách (roztocích) popisují Faradayovy zákony elektrolýzy.
+
+\subsection*{1. Faradayův zákon}
+
+Hmotnost látky vyloučené na elektrodě závisí přímo úměrně na elektrickém proudu, procházejícím roztokem, a na čase, po který elektrický proud procházel.
+
+\[m=A\cdot Q=A\cdot I\cdot t\]
+
+kde $m$ je hmotnost vyloučené látky, $A$ je elektrochemický ekvivalent látky, $Q$ je náboj prošlý elektrolytem, $I$ je elektrický proud, $t$ je čas
+
+Elektrochemický ekvivalent vyjadřuje, kolik kilogramů váží ionty s nábojem jeden coulomb. Jednotka je tedy $kg\cdot C^{-1}$.
+
+\subsection*{2. Faradayův zákon}
+
+Látková množství vyloučená stejným nábojem jsou pro všechny látky chemicky ekvivalentní, neboli elektrochemický ekvivalent $A$ závisí přímo úměrně na molární hmotnosti látky $M$.
+
+\[A=\frac{M}{F\cdot z}\]
+
+kde $F$ je tzv. Faradayova konstanta $F=96\ 485\ C\cdot mol^{-1}$ a z je mocnost iontu - počet elektronů, které jsou potřeba při vyloučení jedné molekuly (např. pro $Cu^{2+}\rightarrow Cu$ je $z=2$, pro $Ag^+\rightarrow Ag$ je $z=1$).
+
+Faradayova konstanta je náboj 1 molu jednomocných iontů, tedy platí $F=N_A\cdot e$ (Avogadrova konstanta násobená elementárním nábojem). Součin $F\cdot z$ pak tedy představuje náboj 1 molu daných iontů. Pozor, molární hmotnost je nutné do vztahu dosazovat v $kg\cdot mol^{-1}$ (kombinace základních jednotek), nikoliv v $g\cdot mol^{-1}$ (obvykle užívaných v chemii).
+
+\section*{Vedení elektrického proudu v plynech}
+
+Za běžných podmínek je plyn (např. vzduch) izolantem. Aby mohl vést proud, je nutné v něm vytvořit volné částice s nábojem – ionty. Tomuto procesu se říká \textbf{ionizace}. Kladně nabité ionty vznikají vytržením elektronů z obalu, záporně nabité přijetím volných elektronů. Kromě ionizace probíhá také \textbf{rekombinace} – kdy se ionty mění na nenabité částice (buď přijdou o nadbytečné elektrony nebo naopak ty chybějící přijmou). Převládá-li ionizace, plyn vede proud stále lépe, převládá-li rekombinace, naopak stále hůře. 
+
+Proces vedení elektrického proudu v plynech nazýváme \textbf{výboj}.
+
+\subsection*{Ionizace}
+
+Ionizaci provádí zařízení, tzv. \textbf{ionizátor}. Může probíhat nárazem, zvýšením teploty (a tím pohyblivosti částic), nebo zvýšením napětí (kdy dochází k častějším srážkám s elektrony/ionty).  Nejmenší energie nutná k uvolnění elektronu se nazývá ionizační energie (odpovídá rozdílu mezi energií vázaného a volného elektronu a je rozdílná pro různé prvky).
+
+\subsection*{Samostatný a nesamostatný výboj}
+
+Nesamostatný výboj je slabý a vyžaduje trvalou aktivitu ionizátoru. Pokud se aktivita přeruší, výboj je okamžitě ukončen.
+
+Samostatný výboj je živen vlastní ionizací v plynu – výboj má takovou energii, že ionizuje nové částice a tím trvá.
+
+\subsection*{Druhy samostatného výboje}
+
+\textbf{Doutnavý výboj}: při malé hodnotě proudu, světélkování plynu (doutnavky, pouliční osvětlení)
+
+\textbf{Obloukový výboj}: při velkém proudu, hustě dopadající ionty rozžhaví elektrody a ty samy tepelně ionizují, teplota okolo 600 K (dříve obloukové lampy, dnes především obloukové sváření)
+
+\textbf{Jiskrový výboj}: krátkodobý, elektronová a iontová lavina v jiskrových kanálcích, tlak řádově 10 MPa, teplota řádově 100 000 K (blesk, vybití naindukované elektřiny) 
+
+\textbf{Korona}: v okolí vodiče ve vzduchu pod vysokým napětím v zakřivených, ostrých místech (např. jízda trolejbusu, tramvaje, vlaku při námraze)
+
+\textbf{Katodové záření}: zředěný vzduch při tlaku okolo 670 Pa. U katody prudká změna potenciálu – urychluje kladné ionty, ty vytrhávají elektrony, které postupují k anodě a ionizují přitom plyn. Od anody obdobně anodové záření. Při dalším zřeďování plynu se rozšiřuje katodové záření a klesá anodové.  
+
+\begin{center}
+    \includegraphics[scale=0.8]{Foto/katod_zareni.png}
+\end{center}
+
+\section*{Vedení elektrického proudu v polovodičích}
+
+\subsection*{Pojem polovodič}
+
+Polovodič je látka, která se svým měrným elektrickým odporem nachází mezi kovy a izolanty. Vede tedy elektřinu o dost lépe než izolant, ale o dost hůř než kov. 
+
+Vodivost polovodičů výrazně závisí na vnějších nebo vnitřních podmínkách. 
+
+Vnější podmínky jsou teplota (s rostoucí teplotou díky vyšší pohyblivosti částic měrný elektrický odpor výrazně klesá, na rozdíl od vodičů, kde roste), světlo (např. fotodioda) nebo elektrické napětí (pro polovodiče neplatí Ohmův zákon, pro nízké hodnoty napětí prakticky nevedou).
+
+Vnitřní podmínky jsou různé příměsi (viz dále – příměsový polovodič).
+
+\subsection*{Dělení polovodičů}
+
+Přirozenými (vlastními) polovodiči jsou především polokovy – křemík, germanium, selen a jejich sloučeniny (např. arsenid galia).
+
+V praxi se používají především příměsové polovodiče, v nichž je vodivost vylepšena použitím příměsi jiného prvku (v řádu setin procent). Těmto polovodičům se také říká nevlastní.
+
+Podle toho, co je příměsí a jak se zvyšuje nevlastní vodivost, rozeznáváme polovodiče typu $N$ (elektronová vodivost) a typu $P$ (děrová vodivost)
+
+\subsection*{Polovodič typu $N$}
+
+\begin{center}
+    \includegraphics[scale=0.55]{Foto/silikon_vodic.png}
+    \includegraphics[scale=0.45]{Foto/silikon_stribro_vodic.png}
+\end{center}
+
+Na obrázku vlevo je klasický přirozený polovodič, tedy krystal křemíku. Každý atom křemíku má přitom 4 valenční elektrony ($IV.A$ skupina v periodické tabulce), krystal má tedy pravidelnou strukturu. Na obrázku vpravo je do křemíku přidána příměs arsenu - prvku s 5 valenčními elektrony ($V.A$ skupina). Jeden elektron je tedy nadbytečný a může tak při připojení na zdroj elektrického napětí být nosičem náboje a vést tak elektrický proud. Proto arsen označujeme jako \textbf{donor} (dárce elektronu) a mluvíme o elektronové vodivosti.
+
+\subsection*{Polovodič typu P}
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/silikon_indium.png}
+    \includegraphics[scale=0.5]{Foto/silikon_indium2.png}
+\end{center}
+
+Na obrázku vlevo je příměs india, které má pouze 3 valenční elektrony ($III.A$ skupina). Indium v krystalové mřížce přijme elektron od křemíku (obrázek vpravo), čímž po tomto elektronu vznikne v krystalu "díra" - označená červeným symbolem $d$. Tato díra je dána nedostatkem elektronů, čímž se chová de facto jako kladný náboj, který se při připojení na zdroj elektrického napětí chová jako nosič náboje a vede tak opět elektrický proud. Proto indium označujeme jako \textbf{akceptor} (příjemce elektronu) a mluvíme o děrové vodivosti.
+
+\subsection*{Využití}
+
+Samozřejmě nemusí jít o křemík (používá se třeba germanium) a příměsi mohou být i jiné prvky $III.A$ skupiny (např. bor, galium) nebo $V.A$ skupiny (fosfor, antimon).
+
+Samotné polovodiče typu $N$ a $P$ mají využití malé, hlavní využití tkví v tzv. polovodičovém přechodu (viz další kapitola), který je součástí většiny elektronických součástek (dioda, tranzistor, termistor, tyristor, integrované obvody...) - užívaných v televizích, počítačích, mobilech, měřících přístroje.
+
+\subsection*{Polovodičový PN přechod - dioda}
+
+Nejčastějším využitím příměsových polovodičů je jejich zapojení za sebe do PN přechodu – tvořeného jednou částí z polovodiče typu $P$ a jednou z polovodiče typu $N$. Jedná se de facto o princip diody.
+
+\textbf{Dioda bez napětí}
+
+Pokud není dioda zapojena do elektrického obvodu se zdrojem napětí, dojde k tomu, že z části $N$ se uvolní nadbytečné záporné elektrony a "zapadnou" do kladných děr v části $P$ (to je dáno tím, že mínus a plus se v elektřině přitahuje) – viz obrázek vlevo. Tím na rozhraní zmiznou volné částice schopné přenášet náboj a vytvoří se tam tak nevodivá hradlová vrstva (zůstanou jen nabité atomy, ale ty jsou vázány v krystalové mřížce, a tudíž vést proud nemohou) – viz obrázek vpravo.
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/pn_otevreny.png}
+    \includegraphics[scale=0.5]{Foto/pn_zavreny.png}
+\end{center}
+
+\textbf{Dioda v propustném směru}
+
+Připojím-li na část $P$ kladný pól a na část $N$ záporný pól zdroje, díry z $P$ části jsou odpuzovány a pohybují se směrem k zápornému pólu, elektrony z $N$ části jsou odpuzovány a pohybují se směrem ke kladnému pólu. Tím se hradlová vrstva zužuje a pokud se přesáhne určité minimální, tzv. propustné napětí (u diody standardní konstrukce asi $0.6-0.7\ V$), hradlová vrstva zanikne a dioda vede proud.
+
+\begin{center}
+    \includegraphics[scale=0.4]{Foto/otevrena_dioda.png}
+\end{center}
+
+\textbf{Dioda v závěrném směru}
+
+Naopak, Připojím-li na část $N$ kladný pól a na část $P$ záporný pól zdroje, díry z $P$ části jsou přitahovány směrem k zápornému pólu, elektrony z $N$ části jsou přitahovány a pohybují se směrem ke kladnému pólu. Tím se hradlová vrstva rozšiřuje, dioda nevede proud (dokud u napětí řádově stovky voltů nedojde k úplnému zničení diody – tzv. průrazu). 
+
+\begin{center}
+    \includegraphics[scale=0.4]{Foto/zavrena_dioda.png}
+\end{center}
+
+\textbf{Značka a využití diody}
+
+Značka diody vychází z její vlastnosti – schopnosti propouštět proud jedním směrem. 
+
+Tím je dáno i její nejčastější využití – usměrňovač střídavého proudu na stejnosměrný (je součástí např. nabíječek na notebooky, mobily, akumulátory apod.). Další využití je jako LED (light emitting diode – světlo emitující dioda), která nachází široké uplatnění od různých kontrolních a signalizačních panelů až po regulérní světelné zdroje, které v posledních letech z velké části nahradily nepříliš úsporné wolframové žárovky a jedovaté rtuťové kompaktní zářivky (více pak v příslušné kapitole optiky o světelných zdrojích).
+
+\begin{center}
+    \includegraphics[scale=0.4]{Foto/dioda.png}
+\end{center}
+
+\textbf{Voltampérová charakteristika diody}
+
+Závislost proudu na napětí. Není přímka, protože dioda se neřídí Ohmovým zákonem – v propustném směru nejprve neprochází proud vůbec, pak se propustnost (tedy vodivost) výrazně zvyšuje. V závěrném směru proud neprochází až do okamžiku průrazu, pak skokově naroste. Ukázka viz graf – skutečné hodnoty prahového a závěrného napětí jsou velmi rozdílné pro různé konstrukce diod.
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/dioda_graf.png}
+\end{center}
+
+\subsection*{Tranzistor}
+
+Dioda obsahuje jeden $PN$ přechod. Tranzistor obsahuje tyto přechody dva, tedy celkem jde o tři různé polovodičové části – buď v uspořádání $NPN$ nebo $PNP$. Části tranzistoru se nazývají postupně kolektor ($C$ nebo $K$), báze ($B$), emitor ($E$) a ke každé z nich je zapojen vývod.
+
+\textbf{Tranzistorový jev}
+
+Emitor je příměsí dotován o několik řádů více než báze, má tedy mnohem víc volných nosičů náboje – v případě $NPN$ tranzistoru elektronů. Ty pak zaplaví i tenkou bázi. Zvyšováním kladného napětí mezi bází a emitorem $UBE$ (tj. kladný pól zdroje na bázi a záporný na emitoru) se ztenčuje oblast bez volných nosičů na rozhraní báze a emitoru. Okolo napětí 0,7 V začíná $PN$ přechod báze-emitor vést elektrický proud. Tato část tranzistoru se chová jako klasická dioda, a to z důvodu, že má v této části naprosto totožnou konstrukci ($PN$ přechod).
+
+Přivedením kladného napětí mezi kolektor a emitor UCE začnou být přebytečné elektrony odsávány z báze směrem ke kolektoru. Přechod báze-kolektor je tedy polarizován v závěrném směru. Přebytek elektronů je následně posbírán ve vyprázdněné oblasti přechodu kolektor-báze.
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/tranzistor1.png}
+    \includegraphics[scale=0.6]{Foto/tranzistor2.png}
+\end{center}
+
+
+\textbf{Značka a použití tranzistoru}
+
+Značka se liší pro $NPN$ tranzistor (šipka směřuje ven, ve směru báze-emitor je přechod PN propustný) a $PNP$ tranzistor (šipka směřuje dovnitř, ve směru báze-emitor je přechod NP nepropustný).
+
+Tranzistor se hodí především jako zesilovač – malá změna proudu na bázi způsobí velkou změnu proudu na emitoru. Dále se používá jako spínač a jako prvek integrovaných obvodů (pro úsporu místa se zde ovšem více používají unipolární tranzistory, jejichž technologie a princip jsou složitější).
+
+\begin{center}
+    \includegraphics[scale=1]{Foto/tranzistor3.png}
+\end{center}
+
+\end{document}

@@ -1,0 +1,191 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+
+\begin{document}
+
+\section*{13. Změny skupenství látek}
+
+\subsection*{Kalorimetrická rovnice – se změnou skupenství}
+
+Pokud dochází v průběhu tepelné výměny ke skupenské změně, je nutné teplo na tuto změnu připočítat na příslušnou stranu kalorimetrické rovnice.
+
+Máme-li např. led o teplotě tání $t_t$, který celý roztaje a ještě se jako kapalina ohřeje na výslednou teplotu $t$, bude teplo přijaté (levá strana rovnice) znít:
+
+\[Q=m_1\cdot l_t+m_1\cdot c_1\cdot\left(t-t_t\right)\]
+
+kde $l_t$ je měrné skupenské teplo tání.
+
+Pokud by výchozí teplota ledu byla nižší než teplota tání ledu, musí napřed dojít k jeho ohřevu na teplotu tání, takže sčítance budou celkem 3 (pozor, měrná tepelná kapacita ledu je jiná než kapalné vody!)
+
+\[Q=m_1\cdot c_p\cdot\left(t_t-t_1\right)+m_1\cdot l_t+m_1\cdot c_v\cdot\left(t-t_t\right)\]
+
+kde $t_1$ je počáteční teplota ledu, $c_p$ je měrná tepelná kapacita v pevném skupenství, $c_v$ v kapalném
+
+Analogicky by to mohlo fungovat v případě, že skupenská změna nastane u odebíraného tepla (pak budou tytéž dva nebo tři sčítance na pravé straně rovnice, jen pozor, aby teplotní změna v závorce byla vždy kladná).
+
+A také analogická by byla situace, když by skupenská změna byla nikoliv tání, ale var, jen by místo měrného skupenského tepla tání bylo použito měrné skupenské teplo varu. Takže např. pokud mám vodu o výchozí teplotě $t$, zahřeji ji k teplotě varu $t_v$ a poté všechnu uvařím, bude přijaté teplo (levá strana rovnice)
+
+\[Q=m_1\cdot c_1\cdot\left(t_v-t\right)+m_1\cdot l_v\]
+
+kde $l_v$ je měrné skupenské teplo varu.
+
+Pokud by se uvařila např. jen polovina vody, bude nahrazena hmotnost v druhém sčítanci jinou, menší (místo $m_1$ např. $m_2$), tedy:
+
+\[Q=m_1\cdot c_1\cdot\left(t_v-t\right)+m_2\cdot l_v\]
+
+\subsection{Fázový diagram}
+
+Jedná se o grafické zakreslení skupenských přeměn. Jednotlivá skupenství se v případě, že se vyskytují společně, nazývají rovněž fáze (tento termín je obvyklý zejména v chemii).
+
+Jedná se o tzv. $pT$ diagram – na ose $y$ je vynesen tlak $p$, na ose $x$ pak termodynamická teplota $T$ (v Kelvinech). Jde tedy o závislost tlaku na teplotě.
+
+Fázový diagram se skládá ze tří křivek:
+
+\begin{itemize}
+    \item $k_p$ - \textbf{křivka syté} páry znázorňuje rovnovážné stavy mezi kapalinou a její sytou párou; 
+    \item $k_t$ - \textbf{křivka tání} znázorňuje rovnovážný stav mezi pevným a kapalným tělesem téže látky, křivka není ukončena;
+    \item $k_s$ - \textbf{křivka sublimační} znázorňuje rovnovážný stav mezi pevným tělesem a sytou párou z téže látky. 
+\end{itemize}
+
+Všechny tři tyto křivky se potkávají v jednom bodě $A$, který se nazývá \textbf{trojný bod}.
+
+\begin{center}
+    \includegraphics[scale=0.65]{Foto/fazovy_diagram.png}
+\end{center}
+
+\subsection*{Měření vlhkosti vzduchu}
+
+Pro vyjádření množství vodních par ve vzduchu slouží hned několik charakteristik: zejména tlak páry, absolutní vlhkost vzduchu, relativní vlhkost vzduchu a rosný bod. 
+
+\vspace{-6pt}
+\subsection*{Tlak vodní páry}
+
+Je to parciální tlak páry obsažené ve vzduchu. Tedy je to hodnota tlaku, který by měla samotná vodní pára (bez ostatních složek vzduchu). Udává se v běžných tlakových jednotkách, tedy dnes nejčastěji hektopascalech (hPa), dříve se udával v milibarech (mbar) nebo torrech.
+
+\vspace{-6pt}
+\subsection*{Absolutní vlhkost vzduchu}
+
+Absolutní vlhkost vzduchu $\Phi$ (velké písmeno fí, též hustota vodní páry nebo měrná hmotnost vodní páry) vyjadřuje hmotnost vodní páry obsažené v jednotce objemu vzduchu. Jednotka a výpočet jsou tedy stejné jako u "klasické" hustoty. V meteorologii se vyjadřuje nejčastěji v gramech vodní páry na metr krychlový vzduchu. 
+
+Je-li $m$ hmotnost vodní páry v daném objemu $V$, pak absolutní vlhkost vzduchu lze vyjádřit jako 
+
+\[\Phi=m/V\ [g\cdot m^{-3}]\]
+
+\vspace{-6pt}
+\subsection*{Relativní (poměrná) vlhkost vzduchu}
+
+Relativní vlhkost vzduchu $\Phi$ udává poměr mezi okamžitým množstvím vodních par ve vzduchu a množstvím par, které by měl vzduch o stejném tlaku a teplotě při plném nasycení. Plné nasycení znamená, že se do vzduchu už další páry "nevejdou", odpovídá to křivce v $pT$ fázovém diagramu (pro teploty vyšší než $0\ ^{\circ}C$ jde o křivku vypařování, pro nižší teploty o křivku sublimace). Udává se v procentech (\%). Relativní vlhkost se též někdy označuje jako poměrná vlhkost. 
+
+Je-li $m$ hmotnost a $\Phi$ absolutní vlhkost vodní páry, která je ve vzduchu obsažena, a $m_s$ hmotnost a $\Phi_s$ absolutní vlhkost vodní páry, kterou by obsahoval stejný objem vzduchu, kdyby byl při stejné teplotě a tlaku vodními parami nasycen, lze relativní vlhkost vzduchu vyjádřit jako
+
+\[\Phi=100\cdot\frac{m}{m_s}=100\cdot\frac{\Phi}{\Phi_s}\ [\%]\]
+
+Hodnoty $\Phi_s$ pro jednotlivé teploty bývají uvedeny v tabulkách.
+
+Vzhledem k tomu, že množství sytých par závisí především na teplotě vzduchu, mění se relativní vlhkost vzduchu s jeho teplotou i přesto, že absolutní množství vodních par zůstává stejné. Tato vlastnost má velký význam při vzniku oblačnosti, mlhy, rosy, jinovatky, námrazy apod.
+
+\subsection*{Rosný bod}
+
+Rosný bod je teplota, při které je vzduch maximálně nasycen vodními parami (relativní vlhkost vzduchu dosáhne 100 \%). Pro dané množství vodní páry ve vzduchu tedy platí, že je rosný bod vždy nižší než aktuální teplota (pokud je relativní vlhkost menší než 100 \%), případně je roven aktuální teplotě (pokud je relativní vlhkost rovna 100 \%) – v tomto případě se začíná srážet rosa či jinovatka (při teplotách nižších než $0\ ^{\circ}C$), což je dáno tím, že se do vzduchu více páry "nevejde".
+
+\subsection*{Meteorologie}
+
+\textbf{Meteorologie jako vědní obor}
+
+Meteorologie je věda zabývající se počasím, tedy aktuálním stavem atmosféry. Jako taková využívá především fyzikálních metod, proto se standardně (stejně jako např. astronomie) považuje za podmnožinu fyziky. Vliv počasí na živou přírodu včetně člověka popisuje \textbf{biometeorologie}, v případě zemědělské produkce mluvíme o \textbf{agrometeorologii}. Koloběh vody a s tím související jevy (včetně např. akumulace vody v nádržích nebo sněhové pokrývce, průtoky vody v řekách…) studuje \textbf{hydrometeorologie}.
+
+Příbuzná meteorologii je \textbf{klimatologie}. Klima neboli podnebí je přitom dlouhodobý ráz počasí, tedy celkové úhrny srážek za rok a jejich typické rozložení během roku, průměrné teploty a jejich typické rozložení během roku apod. Pojmy počasí a podnebí jsou často zaměňovány, ačkoliv mají odlišný význam a i metody meteorologie a klimatologie jsou odlišné, klimatologie spoléhá především na matematické modelování a statistické analýzy historických dat, kdežto meteorologie studuje velké množství aktuálních hodnot různých atmosférických parametrů.
+
+\textbf{Předpovědi}
+
+Významným výsledkem práce meteorologa jsou předpovědi počasí. Protože atmosféra je velmi složitý a chaotický systém (blíží se ideálnímu plynu, kde jak víme, se každá částice chová tak, že neinteraguje s ostatními a pohybuje se "sama za sebe"), je nemožné zhotovit něco jako absolutně přesnou předpověď jejího chování. Předpověď počasí tedy nutně musí být jen přibližná a její přesnost klesá s rostoucím časem do budoucnosti. Je prakticky nesmyslné vydávat nějaké přesně vypadající předpovědi na více než měsíc dopředu, jedná se spíš o odhady trendů.
+
+Meteorologie používá tři základní typy předpovědí:
+
+\begin{itemize}
+    \item Krátkodobá – na max. 3 dny, přesnost přes 90 \%
+    \item Střednědobá – na období 3 – 8 dní (někdy i  10 dní), přesnost 70 \%
+    \item Dlouhodobá – na max. 14 dní, výjimečně až  1 měsíc 
+\end{itemize}
+
+Kromě toho se mluví o výhledech, a to na měsíc, nebo na určité roční období (zimu, léto…). To ale již není předpověď v pravém slova smyslu.
+
+Následuje přehled měřených meteorologických veličin:
+
+\subsection*{1. Teplota}
+
+V meteorologii patří teplota mezi základní sledované parametry. Měří se přitom několik druhů teplot:
+
+a) teplota vzduchu ve $2 m$ nad zemí, a to ve stínu (\textbf{standardní meteorologická budka}, nebo teploměr s krytem proti slunečnímu záření). Nic jako teplota na slunci neexistuje – takový teploměr neměří teplotu vzduchu, ale teplotu, na kterou přímo ten teploměr ohřálo sluneční záření. Teplota se měří primárně v hodinových intervalech, na dobrovolných stanicích pak v 7:00, 14:00 a 21:00. \textbf{Průměrná} denní teplota se buď vypočítá jako součet všech teplot v hodinových intervalech dělený 24 (standardní období je 7:00 daného dne až 7:00 následujícího dne), nebo jako součet teploty v 7, 14 a dvojnásobku teploty v 21 hodin, dělený 4.
+
+b) teplota vzduchu v 5 cm nad zemí, a to opět ve stínu, tzv. přízemní teplota. V případě sněhové pokrývky se teplota měří 5 cm nad jejím povrchem. Je-li tato teplota nižší než $0\ ^{\circ}C$, ale teplota ve 2 metrech je vyšší než $0\ ^{\circ}C$, mluvíme o tzv. přízemních mrazících. V případě, že jsou nižší než $0\ ^{\circ}C$ obě teploty, mluvíme o mrazu.
+
+c) \textbf{minimální teplota vzduchu} - v nočním intervalu 21-7, měří se buď automaticky, nebo pomocí minimálního teploměru
+
+d) \textbf{maximální teplota vzduchu} - v intervalu 7-7, měří se buď automaticky, nebo pomocí maximálního teploměru
+
+e) \textbf{teplota půdy} - měří se půdními teploměry, v hloubkách 5 cm, 10 cm, 20 cm a 50 cm (někdy i 100 cm). Je důležitá např. pro stanovení nezámrzné hloubky nebo promrzlosti zemského povrchu.
+
+\vspace{-6pt}
+\subsection*{2. Tlak vzduchu}
+
+Měří se pomocí \textbf{barometru}, případně grafický záznam (po dobu několika dní) se provádí \textbf{barografem}. Důležité jsou především změny v tlaku, které souvisí se změnami počasí – tlaková níže (cyklóna, nižší tlak než v okolí, zpravidla velké množství oblačnosti) nebo výše (anticyklóna, vyšší tlak než v okolí, zpravidla jasné nebo inverzní počasí – nízká oblačnost). Tlak se udává v meteorologii v hektopascalech (hPa) nebo milibarech (mbar), platí $1\ hPa=1\ mbar=100\ Pa=3/4\ torr$ (mm Hg).
+
+Používají se dvě hodnoty tlaku:
+
+a) \textbf{Absolutní tlak} – tedy ten skutečně na daném místě naměřený. Je silně ovlivněn nadmořskou výškou, čím vyšší nadmořská výška, tím nižší tlak.
+
+b) \textbf{Tlak přepočtený na hladinu moře} – dle vzorce barometrické rovnice (viz příslušná kapitola o tlaku v hydrostatice). Ten se dá porovnávat mezi stanicemi různých nadmořských výšek, proto se používá mnohem více. Spojením míst se stejným přepočítaným tlakem vzniká mapa s izobarami, která je základem předpovědních synoptických map. Jejich aktuální stav pro Evropu najdete na tomto odkazu.
+
+\vspace{-6pt}
+\subsection*{3. Vlhkost vzduchu}
+
+Vlhkost vzduchu se měří ve stejných časech a výškách jako teplota vzduchu. K měření se používá vlhkoměr (\textbf{hygro\-metr}), standardem je vlasový, který je založen na kroucení lidského vlasu vlivem rostoucí vlhkosti vzduchu. Kromě toho se dá použít psychrometr, který určuje vlhkost porovnáním teploty obyčejného ("suchého") teploměru a teploměru s navlhčenou punčoškou ("vlhkého"). O měření vlhkosti pojednává samostatná kapitola výše.
+
+\vspace{-6pt}
+\subsection*{4. Vítr}
+
+Vítr se měří zpravidla v desetiminutových intervalech, a to ve výšce 10 m mimo zástavbu (standardně na tyči nebo na střeše meteorologické stanice). Měří se \textbf{anemometrem}. Určuje se průměrná \textbf{rychlost větru} (v m/s nebo v km/h), \textbf{nárazy větru} (tedy nejvyšší krátkodobá rychlost v daném intervalu) a \textbf{směr větru}. Směr větru odpovídá, odkud vítr fouká, určuje se světovou stranou nebo azimutem ($0^{\circ}$= sever, $90^{\circ}$= východ, $180^{\circ}$= jih, $270^{\circ}$= západ). Vítr je silný zejména při přechodu frontálních systémů, při bouřkách a také když je velký rozdíl v tlaku ("hodně izobar vedle sebe").
+
+\vspace{-6pt}
+\subsection*{5. Srážky}
+
+Srážky se měří nádobou zvanou srážkoměr. Může být automatický – měření $1\times$ za hodinu, při intenzivnějších srážkách $1\times$ za 10 minut nebo i každou minutu. Nebo manuální, tam se srážky odebírají $1\times$ za den vždy v 7 hodin ráno. Srážkoměr může být klasický (měří jen kapalné srážky) nebo vyhřívaný (měří i pevné srážky tím, že je rozpustí). Srážky se udávají v mm, kdy 1 mm odpovídá 1 litru na plochu $m^2$. Změří se tedy objem vody ve srážkoměru a ten se vydělí plochou nádoby. Srážky jsou velmi důležité pro vodní bilanci (zásoby vody v půdě, odtokové poměry, riziko povodní a sucha).
+
+\vspace{-6pt}
+\subsection*{6. Sněhová pokrývka}
+
+Sněhová pokrývka se měří \textbf{sněhoměrnými latěmi}, buď jednou umístěnou trvale na nějakém reprezentativním místě, nebo na deseti různě rozmístěných latích (jako průměrná hodnota). Udává se v cm. Měří se celková (aktuální) sněhová pokrývka a nový sníh za posledních 24 hodin. Na vybraných stanovištích se (zpravidla v týdenním intervalu) stanovuje i \textbf{vodní hodnota} sněhu – sníh se odebere speciální trubkou a zváží. Tento údaj je důležitý pro stanovení zásob vody ve sněhu a tím zjištění potenciálních rizik tání pro povodně, ale také prospěšného uvolňování vody ze sněhu v jarních měsících pro zemědělství.
+
+\vspace{-6pt}
+\subsection*{7. Sluneční svit}
+
+Zjišťuje se pomocí \textbf{heliografu} – přístroje, který v klasickém provedení je tvořen koulí vypalující záznam do speciální pásky (která sice nechytne, ale vytvoří se v ní při přímém slunečním záření díra). Díky pohybu slunce po obloze se vypaluje v každý časový okamžik jinde, a tak je možné stanovit, kdy slunce svítilo a také po jakou dobu v daném dni. Sluneční svit se měří v hodinách. Kromě toho je pomocí \textbf{pyranometru} možno stanovit energii přicházejícího záření v $kWh/m^2$ (nebo $MJ/m^2$).
+
+\vspace{-6pt}
+\subsection*{8. Oblačnost}
+
+Oblačnost se poměrně špatně zjišťuje automatickými přístroji, takže většinou je doplňována ručně přímo meteorologickým pozorovatelem. Zjišťuje se jak \textbf{stupeň pokrytí} oblohy mraky (známé jasno, skoro jasno, polojasno, oblačno, skoro zataženo, zataženo), tak \textbf{typ} oblačnosti (je důležitý z hlediska frontálních systémů a posuzování pravdě\-podobnosti srážek). Také se stanovuje \textbf{spodní základna mraků} (v metrech) – odhadem nebo přístrojově. Pokud je mlha, zvířený sníh nebo jiné jevy znemožňující určit oblačnost, jsou tyto jevy zapisovány pomocí speciálních symbolů.
+
+\vspace{-6pt}
+\subsection*{9. Dohlednost}
+
+Určuje se v kilometrech, jak daleko je z daného místa vidět. Stejně jako oblačnost bývá doplňována ručně přímo meteorologickým pozorovatelem.
+
+
+
+\end{document}

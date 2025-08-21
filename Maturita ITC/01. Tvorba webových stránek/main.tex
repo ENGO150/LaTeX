@@ -1,0 +1,95 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+
+\begin{document}
+
+\section{HTML – HyperText Markup Language}
+HTML (HyperText Markup Language) je značkovací jazyk sloužící k vytváření webových stránek. Na rozdíl od programovacích jazyků (např. Python, Java) není HTML určeno k vykonávání logických operací, ale k popisu struktury dokumentu.
+
+\subsection{Základní struktura HTML dokumentu}
+Každý HTML dokument začíná deklarací typu:
+\begin{verbatim}
+<!DOCTYPE html>
+\end{verbatim}
+Hlavní struktura stránky:
+\begin{verbatim}
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Název stránky</title>
+</head>
+<body>
+    <h1>Nadpis stránky</h1>
+    <p>Toto je odstavec textu.</p>
+</body>
+</html>
+\end{verbatim}
+
+\subsection{Hlavní HTML značky}
+\begin{itemize}
+    \item \textbf{\textless h1 \textgreater až \textless h6 \textgreater} – Nadpisy různé úrovně
+    \item \textbf{\textless p\textgreater} – Odstavec textu
+    \item \textbf{\textless a href="URL"\textgreater} – Odkaz na jinou stránku
+    \item \textbf{\textless img src="soubor.jpg" alt="Popis"\textgreater} – Obrázek
+    \item \textbf{\textless ul\textgreater} a \textbf{\textless ol\textgreater} – Seznamy (neuspořádaný a uspořádaný)
+    \item \textbf{\textless table\textgreater} – Tabulky
+\end{itemize}
+
+\subsection{Propojení více stránek}
+HTML umožňuje propojit více stránek pomocí odkazů:
+\begin{verbatim}
+<a href="stranka2.html">Odkaz na druhou stránku</a>
+\end{verbatim}
+
+\section{CSS – Cascading Style Sheets}
+CSS slouží ke stylování HTML dokumentu. Pomocí CSS lze měnit barvy, písma, rozložení a další vizuální vlastnosti prvků.
+
+\subsection{Způsoby přidání CSS}
+Existují tři hlavní způsoby použití CSS:
+\begin{enumerate}
+    \item \textbf{Inline} – přímo u prvku
+    \begin{verbatim}
+    <p style="color: red;">Červený text</p>
+    \end{verbatim}
+    \item \textbf{Interní styl} – uvnitř HTML dokumentu v sekci \texttt{\textless style\textgreater}
+    \begin{verbatim}
+    <style>
+        p { color: blue; }
+    </style>
+    \end{verbatim}
+    \item \textbf{Externí soubor} – propojení s HTML pomocí \texttt{\textless link\textgreater}
+    \begin{verbatim}
+    <link rel="stylesheet" href="style.css">
+    \end{verbatim}
+\end{enumerate}
+
+\subsection{Základní vlastnosti CSS}
+\begin{itemize}
+    \item \textbf{Selektory} – výběr prvků (\texttt{body, h1, p})
+    \item \textbf{Barvy} – \texttt{color: red;} nebo \texttt{background-color: \#000;}
+    \item \textbf{Fonty} – \texttt{font-family: Arial, sans-serif;}
+    \item \textbf{Rozložení} – \texttt{margin, padding, width, height}
+\end{itemize}
+
+\subsection{Příklad CSS}
+\begin{verbatim}
+body {
+    background-color: rgb(27, 39, 51);
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: orange;
+    text-align: center;
+}
+\end{verbatim}
+
+\section{Shrnutí}
+HTML je základní kostra webové stránky, zatímco CSS zajišťuje její vizuální podobu. Kombinací těchto technologií lze vytvořit moderní a responzivní webové stránky.
+
+\end{document}

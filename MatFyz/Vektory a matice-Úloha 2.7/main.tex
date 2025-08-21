@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice - Úloha 2.7
+
+Hledáme inverzní matice $A^{-1}$ pro matici $A$, což znamená, že $AA^{-1}=I$, kde $I$ je jednotková matice.
+
+Při řešení si matici $A$ rozšíříme na levou stranu o jednotkovou matice $I$, čímž vytvoříme rozšířenou matici:
+
+\vspace{-20pt}
+\begin{align*}
+    \left[A | I\right]
+\end{align*}
+\vspace{-20pt}
+
+Cílem je transformovat $A$ na jednotkovou matici pomocí elementárních řádkových úprav. Pokud nám vznikne na levé straně jednotková matice, pak se pravá strana stane inverzní maticí $A^{-1}$:
+
+\vspace{-20pt}
+\begin{align*}
+    \left[I | A^{-1}\right]
+\end{align*}
+\vspace{-20pt}
+
+Proč to funguje.
+
+Elementární řádkové úpravy odpovídají násobené zleva maticí úpravy
+
+Každá elementární řádková úprava odpovídá násobení celé matice zleva maticí úpravy. Tímto násobením přetváříme levou část rozšířené matice $A$, ale tyto úpravy se stejným způsobem aplikují i na jednotkovou matici na pravé straně.
+
+Přetvoření $A$ na $I$ je ekvivalentní hledání inverzní matice
+
+Transformací $A$ na $I$ pomocí elementárních řádkových úprav provádíme přesně ty operace, které jsou potřebné k vyjádření $A^{-1}$. Protože každá regulární matice $A$ je inverzibilní, můžeme vždy postupně odstranit všechny nenulové hodnoty mimo diagonálu a převést diagonální prvky na jedničky.
+
+Pravá strana obsahuje hledanou inverzní matici
+
+Během úprav je jednotková matice na pravé straně transformována stejně jako $A$ na levé straně. Když je $A$ převedena na $I$, pravá strana obsahuje přesně sekvenci operací, které transformují $I$ na $A^{-1}$. Tím získáme hledanou inverzní matici.
+
+\end{document}

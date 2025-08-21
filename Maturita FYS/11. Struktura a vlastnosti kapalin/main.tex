@@ -1,0 +1,113 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+
+\begin{document}
+
+\section*{11. Struktura a vlastnosti kapalin}
+
+\subsection*{Koheze a adheze}
+
+Ideální kapalina je nestlačitelná a dokonale tekutá, tvoří vodorovnou hladinu, reálná však má několik odchylek ve svém chování. Vyplývá to z existence koheze a adheze, kdy koheze je soudržnost molekul a adheze přilnavost molekul ke stěnám nádoby.
+
+\begin{center}
+    \includegraphics[scale=0.8]{Foto/koheze_adheze.jpg}
+\end{center}
+
+\subsection*{Povrchová síla a energie}
+
+Uprostřed nádoby (obrázek a,b) je výslednice kohezních sil nulová – na každou stranu od dané molekuly je stejné množství molekul. Pokud se blížíme k hladině (obrázek c), je molekul nahoře méně a méně, výsledkem čehož je, že se výsledná síla stává nenulovou. Na hladině už působí kohezní síly jen do dolní poloviny prostoru (obrázek d). Výslednice těchto sil směřuje tedy dolů (ve směru gravitace).
+
+Síla $F_1$ na obrázku ukazuje, že nad hladinou se nachází vzduch, tedy jde o působení molekul plynu. Těch je ovšem řádově $1\ 000\times$ méně než molekul kapaliny, jejich působení je tedy prakticky zanedbatelné. Síla $F$ je tedy výrazně vyšší než $F_1$ a nazýváme ji povrchovou silou.
+
+\begin{center}
+    \includegraphics[scale=0.8]{Foto/povrch_energ.jpg}
+\end{center}
+
+S existencí povrchové síly je spojena \textbf{povrchová energie} – práce, která je nutná na překonání povrchové síly, tedy posunutí libovolné molekuly ze středu nádoby na povrch hladiny.
+
+Platí pro tuto energii: $E=\sigma\cdot S$, kde $S$ je plocha hladiny a $\sigma$ povrchové napětí. Analogicky pak povrchová síla $F_p=\sigma\cdot l$, kde $l$ je délka povrchové blány
+
+Povrchové napětí se udává v $N\cdot m^{-1}$ (prakticky spíše v $mN\cdot m^{-1}$) a je to materiálová konstanta dané kapaliny. (Pozor, napětí značené rovněž $\sigma$ u deformací pevných látek bylo v $Pa$, což je $N\cdot m^{-2}$, je nutné tyto dvě veličiny odlišovat!)
+
+\subsection*{Jevy na rozhraní pevné látky a kapaliny}
+
+Zde se kromě koheze uplatňuje také adheze. Pakliže je adheze větší než koheze (takže částice kapaliny se radši "druží" s částicemi stěny nádoby než s jinými částicemi kapaliny), mluvíme o \textbf{kapalině smáčivé}, je-li menší (takže částice kapaliny se radši "druží" s jinými částicemi kapaliny než s částicemi stěny nádoby), mluvíme o \textbf{kapalině nesmáčivé}. Adhezní síla je na obrázku označena jako $F_N$, kohezní jako $F_K$, jejich výslednice pak $F$. Kapalina a je smáčivá, kapalina $b$ nesmáčivá.
+
+\begin{center}
+    \includegraphics[scale=1]{Foto/kap_tlak.png}
+    \includegraphics[scale=1]{Foto/kap_tlak_sipky.png}
+\end{center}
+
+Zakřivení povrchu kapaliny způsobuje vznik tzv. \textbf{kapilárního tlaku}.  Termín kapilára odkazuje na tenké vlásečnice, v nichž krev proudí právě na principu kapilárního tlaku.
+
+Důsledky kapilárního tlaku jsou na následujícím obrázku (opět a je smáčivá kapalina a b nesmáčivá):
+
+\begin{center}
+    \includegraphics[scale=1]{Foto/kap_tlak_sipky2.png}
+\end{center}
+
+Pro kapilární tlak platí, že je jako každý tlak roven síle (zde povrchové síle) na plochu (zde průřezu kapiláry), tedy:
+
+\[p_k=\frac{F_p}{S}=\frac{\sigma\cdot l}{S}\]
+
+Dále platí, že délka $l$ je obvod kapiláry (kapalina se dotýká stěny nádoby právě na obvodu), tedy $l=2\cdot\pi\cdot r$, plocha $S$ je pak průřez, tedy $S=\pi\cdot r^2$. Po dosazení:
+
+\[p_k=\frac{\sigma\cdot2\cdot\pi\cdot r}{\pi\cdot r^2}=\frac{2\sigma}{r}\]
+
+Pro mýdlovou bublinu jsou pak povrchy dva (horní a dolní), takže platí $p_k=\frac{4\sigma}{r}$
+
+\subsection*{Kapilární elevace a deprese}
+
+Kapilární tlak se v úzké trubičce vyrovnává s tlakem hydrostatickým, takže celá hladina kapaliny se v kapiláře zvedne (smáčivá kapalina, kapilární elevace) nebo naopak poklesne (nesmáčivá kapalina, kapilární deprese)
+
+Platí tedy rovnost $p_k=p_h$
+
+Po dosazení za $p_k$ i $p_h$ tedy: $\frac{2\sigma}{r}=h\cdot\rho\cdot g$
+
+Pro výšku kapilární elevace (deprese) $h$ lze tedy psát: $h=\frac{2\sigma}{r\cdot\rho\cdot g}$
+
+\subsection*{Teplotní roztažnost kapalin}
+
+Funguje podobně jako u pevných látek. Zpravidla mluvíme jen o objemové roztažnosti, délková má ovšem praktický význam při čtení sloupce kapalinových teploměrů.
+
+Platí stejný vzorec jako u pevných látek. Protože hmotnost se nemění, hustota stejnou rychlostí klesá.
+
+\[V=V_0\cdot\left(1+\beta\cdot\Delta t\right)\ \ \ \rho=\rho_0\cdot\left(1-\beta\cdot\Delta t\right)\]
+
+$V_0$, $\rho_0$ – původní objem, resp. hustota
+
+$l$, $\rho$ – objem, resp. hustota při dané teplotě
+
+$\beta$ – součinitel objemové teplotní roztažnosti, jednotka $K^{-1}$, je to konstanta daná příslušnou látkou. Platí $\beta=3\alpha$
+
+Pozor, u vody není součinitel roztažnosti rozumně konstantní při změně teploty, nejvyšší hustotu má voda při $4\ ^{\circ}C$ a při ochlazování i ohřívání pak hustota klesá. Tomuto jevu, pro jiné kapaliny netypickému, se říká \textbf{anomálie vody} a souvisí se schopností vody tvořit při nižších teplotách mezimolekulové clustery, propojené vodíkovými můstky (jejich význam klesá, pokud je kinetická energie molekul a tedy i teplota větší). 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

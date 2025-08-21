@@ -1,0 +1,161 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+
+\begin{document}
+
+\section{Podmíněné příkazy}
+Podmíněné příkazy slouží k větvení programu podle splnění určité podmínky.
+
+\subsection{Syntaxe příkazu \texttt{if}}
+V Pythonu se používá příkaz \texttt{if} následovaný podmínkou a tělem příkazu.
+
+\begin{verbatim}
+if podmínka:
+    # blok kódu, který se provede, pokud je podmínka splněna
+\end{verbatim}
+
+Příklad:
+
+\begin{verbatim}
+x = 10
+if x > 5:
+    print("x je větší než 5")
+\end{verbatim}
+
+\subsection{Neúplný a úplný podmíněný příkaz}
+\textbf{Neúplný podmíněný příkaz} obsahuje pouze \texttt{if} bez \texttt{else}.
+
+\begin{verbatim}
+if podmínka:
+    # blok kódu, který se provede, pokud je podmínka splněna
+\end{verbatim}
+
+\textbf{Úplný podmíněný příkaz} obsahuje \texttt{if} a \texttt{else}, což umožňuje provedení alternativní větve, pokud podmínka není splněna.
+
+\begin{verbatim}
+if podmínka:
+    # blok kódu, který se provede, pokud je podmínka splněna
+else:
+    # blok kódu, který se provede, pokud podmínka splněna není
+\end{verbatim}
+
+Příklad:
+
+\begin{verbatim}
+x = 10
+if x > 5:
+    print("x je větší než 5")
+else:
+    print("x není větší než 5")
+\end{verbatim}
+
+\subsection{Více podmínek pomocí \texttt{elif}}
+Python umožňuje kontrolovat více podmínek pomocí příkazu \texttt{elif}.
+
+\begin{verbatim}
+if podmínka1:
+    # blok kódu, pokud podmínka1 je splněna
+elif podmínka2:
+    # blok kódu, pokud podmínka1 není splněna, ale podmínka2 je splněna
+else:
+    # blok kódu, pokud ani jedna z podmínek není splněna
+\end{verbatim}
+
+Příklad:
+
+\begin{verbatim}
+x = 10
+if x > 10:
+    print("x je větší než 10")
+elif x == 10:
+    print("x je rovno 10")
+else:
+    print("x je menší než 10")
+\end{verbatim}
+
+\subsection{Podmíněný příkaz \texttt{case} (Python 3.10 a vyšší)}
+Od verze Python 3.10 existuje konstrukce \texttt{match-case}, která se používá podobně jako \texttt{switch} v jiných jazycích. Umožňuje porovnávání s různými hodnotami.
+
+\begin{verbatim}
+match hodnota:
+    case 1:
+        print("Jedna")
+    case 2:
+        print("Dva")
+    case _:
+        print("Něco jiného")
+\end{verbatim}
+
+\section{Cykly v Pythonu}
+V Pythonu existují dva hlavní typy cyklů: \texttt{for} a \texttt{while}.
+
+\subsection{Cykly \texttt{for}}
+Cyklus \texttt{for} prochází iterovatelným objektem (např. seznamem, řetězcem).
+
+\begin{verbatim}
+for prvek in sekvence:
+    # blok kódu, který se provede pro každý prvek v sekvenci
+\end{verbatim}
+
+Příklad:
+
+\begin{verbatim}
+for i in range(5):
+    print(i)
+\end{verbatim}
+
+Tento kód vypíše čísla od 0 do 4.
+
+\subsection{Cykly \texttt{while}}
+Cyklus \texttt{while} se opakuje, dokud je podmínka splněna.
+
+\begin{verbatim}
+while podmínka:
+    # blok kódu, který se provede, dokud je podmínka splněna
+\end{verbatim}
+
+Příklad:
+
+\begin{verbatim}
+x = 0
+while x < 5:
+    print(x)
+    x += 1
+\end{verbatim}
+
+Tento kód vypíše čísla od 0 do 4.
+
+\section{Přerušení cyklu: \texttt{break} a \texttt{continue}}
+\begin{itemize}
+    \item \textbf{break} – ukončí cyklus okamžitě
+    \item \textbf{continue} – přeskočí aktuální iteraci cyklu a pokračuje na další
+\end{itemize}
+
+Příklad \texttt{break}:
+
+\begin{verbatim}
+for i in range(10):
+    if i == 5:
+        break
+    print(i)
+\end{verbatim}
+
+Tento kód vypíše čísla od 0 do 4 a pak cyklus skončí.
+
+Příklad \texttt{continue}:
+
+\begin{verbatim}
+for i in range(5):
+    if i == 2:
+        continue
+    print(i)
+\end{verbatim}
+
+Tento kód vypíše čísla 0, 1, 3, 4 (dvě se přeskočí).
+
+\end{document}

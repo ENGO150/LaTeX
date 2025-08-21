@@ -1,0 +1,133 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice - Úloha 2.8
+
+Každá regulární matice má nejvýše jednu inverzní matici
+
+Důkaz:
+
+Nechť $A$ je regulární matice a předpokládejme, že existují dvě inverzní matice $B$ a $C$, tedy:
+
+\vspace{-20pt}
+\begin{align*}
+    AB=I \ a \ AC=I
+\end{align*}
+\vspace{-20pt}
+
+Ukážeme, že $B=C$. Použijeme vlastnost asociativity maticového násobení:
+
+\vspace{-20pt}
+\begin{align*}
+    B=BI
+\end{align*}
+\vspace{-20pt}
+
+Dosadíme $I=AC$:
+
+\vspace{-20pt}
+\begin{align*}
+    B=B(AC)
+\end{align*}
+\vspace{-20pt}
+
+Použijeme asociativitu:
+
+\vspace{-20pt}
+\begin{align*}
+    B=(BA)C
+\end{align*}
+\vspace{-20pt}
+
+Protože $AB=I$, máme:
+
+\vspace{-20pt}
+\begin{align*}
+    BA=I
+\end{align*}
+\vspace{-20pt}
+
+Dosadíme do předchozí rovnice:
+
+\vspace{-20pt}
+\begin{align*}
+    B=IC=C
+\end{align*}
+\vspace{-20pt}
+
+Tím jsme dokázali, že $B=C$. Tedy regulární matice $A$ má nejvýše jednu inverzní matici.
+
+Matice může být inverzní k nejvýše jedné matici
+
+Důkaz:
+
+Nechť $A$ je regulární matice a předpokládejme, že $A$ je inverzní k dvěma různým maticím $B$ a $C$, tedy:
+
+\vspace{-20pt}
+\begin{align*}
+    BA=I \ a \ CA=I
+\end{align*}
+\vspace{-20pt}
+
+Ukážeme, že $B=C$. Použijeme stejný postup jako v předchozím důkaze, ale s přeházeným pořadím:
+
+\vspace{-20pt}
+\begin{align*}
+    B=IB
+\end{align*}
+\vspace{-20pt}
+
+Dosadíme $I=CA$:
+
+\vspace{-20pt}
+\begin{align*}
+    B=(CA)B
+\end{align*}
+\vspace{-20pt}
+
+Použijeme asociativitu:
+
+\vspace{-20pt}
+\begin{align*}
+    B=C(AB)
+\end{align*}
+\vspace{-20pt}
+
+Protože $AB=I$, máme:
+
+\vspace{-20pt}
+\begin{align*}
+    B=CI=C
+\end{align*}
+\vspace{-20pt}
+
+Tím jsme dokázali, že $B=C$. Tedy matice může být inverzní k nejvýše jedné matici.
+
+Inverzní matice k inverzní matici je původní matice
+
+Důkaz:
+
+Nechť $A$ je regulární matice s inverzní maticí $B$, tedy:
+
+\vspace{-20pt}
+\begin{align*}
+    AB=I \ a \ BA=I
+\end{align*}
+\vspace{-20pt}
+
+Ukážeme, že inverzní matice $B$ má inverzní matici $A$. Z definice matice stačí ověřit:
+
+\vspace{-20pt}
+\begin{align*}
+    BA=I \ a \ AB=I
+\end{align*}
+\vspace{-20pt}
+
+Tato rovnost už je dána předpokladem. Proto $A$ je inverzní matice k $B$.
+
+\end{document}

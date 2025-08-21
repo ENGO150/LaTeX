@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice - Úloha 2.1
+
+Důkaz asociativity pro násobení matic $A, B, C$: $\left(A \cdot B\right) \cdot C=A \cdot \left(B \cdot C\right)$.
+
+Předpokládejme, že $A$ je matice typu $m \times n$, $B$ je matice typu $n \times p$ a $C$ je matice typu $p \times q$. Tím pádem:
+
+\begin{itemize}
+    \vspace{-10pt}
+    \item Součin $A \cdot B$ bude matice typu $m \times p$,
+    \vspace{-8pt}
+    \item Součin $B \cdot c$ bude matice typu $n \times q$, 
+    \vspace{-8pt}
+    \item Součin $\left(A \cdot B\right) \cdot C$ i $A \cdot \left(B \cdot C\right)$ budou matice typu $m \times q$.
+    \vspace{-8pt}
+\end{itemize}
+
+Dokážeme, že prvek na pozici $(i,j)$ v matici $\left(A \cdot B\right) \cdot C$ je stejný jako prvek na pozici $(i,j)$ v matici $A \cdot \left(B \cdot C\right)$ pro libovolné $i$ a $j$.
+
+\textbf{Výpočet prvku $(i,j)$ v matici $\left(A \cdot B\right) \cdot C$}
+
+Prvek na pozici $(i,j)$ v matici $\left(A \cdot B\right) \cdot C$ se spočítá jako skalární součin $i$-tého řádku matice $A \cdot B$ a $j$-tého sloupce matice $C$. Označíme tento prvek jako $\left(\left(A \cdot B\right) \cdot C\right)_{ij}$:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(\left(A \cdot B\right) \cdot C\right)_{ij}=\sum_{k=1}^{p}\left(A \cdot B\right)_{ik} \cdot C_{kj}
+\end{align*}
+\vspace{-5pt}
+
+Zde $\left(A \cdot B\right)_{ik}$ je prvek na pozici $(i,k)$ v matici $A \cdot B$, který lze vyjádřit jako skalární součin $i$-tého řádku matice $A$ a $k$-tého sloupce matice $B$:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(A \cdot B\right)_{ik}=\sum_{l=1}^{n} A_{il} \cdot B_{lk}
+\end{align*}
+\vspace{-5pt}
+
+Dosadíme tento výraz za $\left(A \cdot B\right)_{ik}$ zpět do výrazu pro $\left(\left(A \cdot B\right) \cdot C\right)_{ij}$:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(\left(A \cdot B\right) \cdot C\right)_{ij}=\sum_{k=1}^{p}\left(\sum_{l=1}^{n} A_{il} \cdot B_{lk}\right) \cdot C_{kj}
+\end{align*}
+
+\textbf{Výpočet prvku $(i,j)$ v matici $A \cdot \left(B \cdot C\right)$}
+
+Nyní spočítáme prvek na pozici $(i,j)$ v matici $A \cdot \left(B \cdot C\right)$. Označíme jako $\left(A \cdot \left(B cdot C\right)\right)_{ij}$:
+
+\vspace{-15pt}
+\begin{align*}
+        \left(A \cdot \left(B \cdot C\right)\right)_{ij}=\sum_{l=1}^{n} A_{il} \left(B \cdot C\right)_{lj}
+\end{align*}
+\vspace{-5pt}
+
+Zde $\left(B \cdot C\right)_{lj}$ je prvek na pozici $(l,j)$ v matici $B \cdot C$, který lze vyjádřit jako skalární součin $l$-tého řádku matice $B$ a $j$-tého sloupce matice $C$:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(B \cdot C\right)_{lj}=\sum_{k=1}^{p} B_{lk} \cdot C_{kj}    
+\end{align*}
+\vspace{-5pt}
+
+Dosadíme tento výraz za $\left(B \cdot C\right)_{lj}$ zpět do výrazu pro $\left(A \cdot \left(B cdot C\right)\right)_{ij}$:
+
+\vspace{-15pt}
+\begin{align*}
+    \left(A \cdot \left(B \cdot C\right)\right)_{ij}=\sum_{l=1}^{n} A_{il} \cdot \left(\sum_{k=1}^{p} B_{lk} \cdot C_{kj}\right)
+\end{align*}
+
+\textbf{Porovnání výsledků}
+
+Porovnáme výsledné výrazy pro $\left(\left(A \cdot B\right) \cdot C\right)_{ij}$ a $\left(A \cdot \left(B \cdot C\right)\right)_{ij}$
+
+\vspace{-15pt}
+\begin{align*}
+    \left(\left(A \cdot B\right) \cdot C\right)_{ij}=\sum_{k=1}^{p} \sum_{i=1}^{n} A_{il} \cdot B_{lk} \cdot C_{kj}
+    \\
+    \left(A \cdot \left(B \cdot C\right)\right)_{ij}=\sum_{l=1}^{n} \sum_{k=1}^{p} A_{il} \cdot B_{lk} \cdot C_{kj}
+\end{align*}
+
+Vidíme, že oba výrazy jsou stejné, protože součet přes $l$ a $k$ je asociativní operace a můžeme měnit pořadí těchto součtů.
+
+\textbf{Závěr}
+
+Pro libovolné indexy $i$ a $j$ platí, že prvek na pozici $(i,j)$ v matici $\left(A \cdot B\right) \cdot C$ je stejný jako prvek na pozici $(i,j)$ v matici $A \cdot \left(B \cdot C\right)$.
+
+\end{document}

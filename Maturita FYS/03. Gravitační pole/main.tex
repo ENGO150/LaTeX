@@ -1,0 +1,340 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+
+\begin{document}
+
+\section*{03. Gravitační pole}
+
+\subsection*{Newtonův gravitační zákon}
+
+Mezi libovolnými dvěma tělesy působí gravitační přitažlivá síla, jejíž velikost je přímo úměrná hmotnostem těles a nepřímo úměrná druhé mocnině vzdáleností těles.
+
+Pomocí vzorce zapsáno: $F_g=\kappa\cdot\frac{m_1\cdot m_2}{r^2}$
+
+kde $m_1$, $m_2$ jsou hmotnosti těles, $r$ je vzdálenost jejich těžišť (hmotných středů), $\kappa$ [kappa] je gravitační konstanta, platí $\kappa=6,672.10-11\ N\cdot m^{-2}\cdot kg^{-2}$.
+
+Hodnota gravitační konstanty je velice nízká (nezapomeňte, že ten zápis čísla znamená hodnotu 0,000 000 000 066 72), což znamená, že gravitační síla mezi dvěma "běžnými“ tělesy je velmi nízká. Proto významné efekty má gravitace až u těles v astronomickém měřítku.
+
+Gravitační síla je na rozdíl od jiných podobných (elektrická, magnetická...) interakcí nezávislá na prostředí.
+
+\subsection{Gravitační pole}
+
+Je oblast působení gravitační síly. Jelikož gravitační síla klesá s druhou mocninou vzdálenosti, sice teoreticky působí libovolně daleko, v praxi ale gravitační pole už má ve velké vzdálenosti nepozorovatelné efekty. Pole je popsáno veličinou \textbf{intenzita gravitačního pole}, která je závislá na rozdíl od síly pouze na hmotnosti tělesa, které pole vytváří. Protože těleso vytvářející pole je zpravidla mnohem větší než to, na němž silové účinky pozorujeme (např. pole vytváří zeměkoule, silové účinky pozorujeme na člověku), značíme pak hmotnost tělesa vytvářejícího pole $M$ a hmotnost menšího tělesa $m$.
+
+Vztah pro gravitační sílu je pak
+
+\[F_g=\kappa\cdot\frac{m\cdot M}{r^2}\]
+
+a pro intenzitu gravitačního pole Kg
+
+\[K_g=\frac{F_g}{m}=\kappa\cdot\frac{M}{r^2}\]
+
+Jednotka intenzity gravitačního pole je $N\cdot kg^{-1}$.
+
+Základní gravitační pole v astrofyzice je pole \textbf{radiální} (centrální), kde intenzita gravitačního pole klesá s druhou mocninou vzdálenosti a její vektor směřuje vždy do středu tělesa (obrázek vlevo). Toto pole funguje všude, po celém vesmíru. Pokud se ale nacházím pouze na povrchu velmi hmotného tělesa (třeba mezi body A a B na povrchu zeměkoule nebo Měsíce – viz obrázek vpravo), lze složité výpočty s radiálním polem nahradit polem \textbf{homogenním}, kde intenzita gravitačního pole je konstantní co do směru i vzdálenosti. (Když vylezu do třetího patra, bude směřovat gravitace pořád stejným směrem jako v přízemí a její velikost bude také prakticky pořád stejná). 
+
+\includegraphics[scale=0.65]{Foto/rad_pole_hom_pole.png}
+
+($R_z$ – poloměr Země, $h$ – výška nad povrchem Země)
+
+\subsection*{Tíhové a gravitační zrychlení}
+
+Gravitační zrychlení $a_g$ je de facto rovno intenzitě gravitačního pole (platí, že síla je dle 2. Newtonova zákona rovna součinu $F_g=m\cdot a_g$, stejně jako součinu $F_g=m\cdot K_g$). Gravitační zrychlení na povrchu Země je dáno čistě působením gravitační síly a lze jej tato spočítat dle Newtonova gravitačního zákona. Prakticky se ovšem při působení gravitace setkáváme s tíhovým zrychlením $g$. To v sobě zahrnuje kromě gravitace i odstředivou sílu způsobenou rotací Země kolem osy. Jeho velikost je tak nižší než zrychlení gravitačního, kromě pólu (tam se odstředivá síla rotace neprojevuje). Nejmenší je jeho hodnota na rovníku. Navíc nesměřuje přesně do středu Země, viz obrázek, protože odstředivá síla je kolmá na osu Země (nesměřuje tedy kromě rovníku od středu Země).
+
+Na pólu je tak velikost tíhového zrychlení (i gravitačního) cca $9,83\ m\cdot s^{-2}$, na rovníku $9,78\ m\cdot s^{-2}$ a u nás se užívá hodnota $9,81\ m\cdot s^{-2}$.
+
+\begin{center}
+    \includegraphics[scale=0.7]{Foto/grav_pol.png}
+\end{center}
+
+\subsection*{Práce v gravitačním poli}
+
+Práce v gravitačním poli se vynakládá na dodání potenciální energie tělesu. V homogenním poli, kde je intenzita gravitačního pole konstantní, je výpočet jednoduchý, jedná se o v minulém semináři zmíněný součin $W=E_p=m\cdot g\cdot h$. Horší je to v poli radiálním, kde se velikost síly mění se vzdáleností. Pak je práce z bodu o vzdálenosti $r_1$ do bodu o vzdálenosti $r_2$, tedy změna potenciální energie rovna integrálu:
+
+\[E_p=\int_{r_1}^{r_2}F_g\ dr\]
+
+Dosadím-li za gravitační sílu vztah pro radiální pole (z Newtonova gravitačního zákona), lze psát
+
+\[E_p=\int_{r_1}^{r_2}\frac{\kappa\cdot m\cdot M}{r^2}\ dr\]
+
+Stručně – to, co je v čitateli, je konstanta, to se s rostoucí vzdáleností nemění, takže to jde vytknout před integrál. Čili jde o to spočítat určitý integrál ze zlomku $\frac{dr}{r^2}$ Tedy vlastně ze součinu$r^{-2}\cdot dr$. Jeho velikost je dána dle vzorce $\int x^n\ dx=\frac{x^{n+1}}{n+1}$ kde $n=-2$. Takže výsledek integrálu je $\frac{r^{-1}}{-1}=\frac{-1}{r}$.
+
+Po dosazení mezí a přehození zlomků v rozdílu (aby nebylo před vzorcem mínus) vyjde výsledný vzorec:
+
+\[W=\Delta E_p=\kappa\cdot m\cdot M\cdot\left(\frac{1}{r_1}-\frac{1}{r_2}\right)\]
+
+Pro případ (viz např. výpočet únikové rychlosti), kdy mne zajímá práce na úplné opuštění gravitačního pole, volím horní mez určitého integrálu rovnou nekonečnu a ve výsledném vzorci pak bude $r_2=\infty$, tedy $\frac{1}{r_2}=0$. Tento člen pak ze vzorce vypadne a výsledek je
+
+\[W=\Delta E_p=\kappa\cdot m\cdot M\cdot\frac{1}{r_1}\]
+
+Kromě potenciální energie se používá ještě gravitační potenciál, značka $\phi_g$. Platí pro něj podobně jako pro intenzitu gravitačního pole, že jde o energii vydělenou "malou“ hmotností $m$. Tedy
+
+\[\phi_g=\kappa\cdot m\cdot M\cdot\left(\frac{1}{r_1}-\frac{1}{r_2}\right)\]
+
+Jednotka potenciálu je $J\cdot kg^{-1}$.
+
+\subsection*{Pohyby těles v homogenním poli}
+
+Nazývají se vrhy.
+
+\textbf{Volný pád}
+
+Nejjednodušším případem je volný pád, tedy rovnoměrně zrychlený pohyb "kolmo dolů“ ve směru osy $y$, s nulovou počáteční rychlostí. Ten lze zapsat velmi jednoduchými rovnicemi, tedy
+
+\[h=\frac{1}{2}\cdot g\cdot t^2\]
+\vspace{-15pt}
+\[v=g\cdot t\]
+
+Ve volném pádu zároveň platí přeměna energie potenciální na kinetickou, kdy kinetická je nulová na počátku (vše je tedy potenciální) a potenciální nulová na konci (vše je tedy kinetická). Z rovnosti potenciální energie na začátku lze např. odvodit vzorec pro rychlost volného pádu.
+
+\textbf{Vrh svislý}
+
+Je obdobný případ (tedy pohyb rovnoměrně zrychlený ve směru osy $y$), jen na začátku nemá těleso nulovou rychlost. Pokud je počáteční rychlost směrem vzhůru, je svislý vrh složen z části vzestupné, která je rovnoměrně zpomaleným pohybem, a části sestupné, která je rovnoměrně zrychleným pohybem od nulové rychlosti (a tedy vlastně volným pádem).
+
+Pro aktuální výšku pak platí, že je rovna:
+
+\[h=v_0\cdot t-\frac{1}{2}\cdot g\cdot t^2\]
+
+A pro aktuální rychlost
+
+\[v=v_0-g\cdot t\]
+
+Maximální výška výstupu je dána okamžikem, kdy je rychlost nulová – z toho můžete z druhé rovnice stanovit čas výstupu. Lze si ale také uvědomit, že je to vlastně obrácený volný pád, takže pak je jednoduše uražená dráha rovna maximální výšce a platí, že $h_{max}=\frac{1}{2}\cdot v_0\cdot t$ (Je to průměrná rychlost vynásobená časem a průměrná rychlost, pokud je konečná rovna nule, je přesně polovina počáteční.)
+
+\begin{center}
+    \includegraphics[scale=0.45]{Foto/vrh_mic_svisl.png}
+\end{center}
+
+\textbf{Vrh vodorovný}
+
+Jedná se o vrh, v němž má těleso počáteční rychlost, ale tentokrát ve vodorovném směru (tedy ve směru osy $x$).
+
+Odehrává se v obou osách:
+
+Osa vodorovná $x$, kde na těleso nepůsobí žádná síla, takže jde o rovnoměrný pohyb
+
+Osy svislá $y$, kde na těleso působí síla tíhová, takže jde o rovnoměrně zrychlený pohyb s nulovou počáteční rychlostí (de facto volný pád).
+
+Pro pohyb v ose $x$ tedy platí:
+
+\[v_x=v_0=konst.\]
+\vspace{-15pt}
+\[x=v_0\cdot t\]
+
+Pro pohyb v ose $y$ platí:
+
+\[v_y=g\cdot t\]
+\vspace{-15pt}
+\[y=h_0-\frac{1}{2}\cdot g\cdot t^2\]
+
+kde $h_0$ je počáteční výška, ze které je těleso vrženo.
+
+Pro celkovou aktuální rychlost pak podle Pythagorovy věty platí $v^2=\sqrt{v_x^2+v_y^2}$
+
+Lze tak podle výšky určit dle vzorce pro osu $y$ čas letu $t_d$ a tím délku vrhu $d$ (tedy $d=x_d=v_0\cdot t_d$), nebo naopak z délky vrhu určit dle vzorce pro osu $x$ čas letu $t_d$ a tím výšku $h_0$.
+
+\textbf{Vrh šikmý}
+
+Jedná se o vrh, v němž má těleso počáteční rychlost, ale tentokrát v obecném směru (tedy ve směru osy $x$ i $y$)
+
+Odehrává se opět v obou osách:
+Osa vodorovná $x$, kde na těleso nepůsobí žádná síla, takže jde o rovnoměrný pohyb
+
+Osy svislá $y$, kde na těleso působí síla tíhová, takže jde o rovnoměrně zrychlený pohyb s nenulovou počáteční rychlostí (nejprve zpomalený do nulové rychlosti, pak zrychlený - de facto svislý vrh).
+
+\begin{center}
+    \includegraphics[scale=0.6]{Foto/vrh_sikmy.png}
+\end{center}
+
+Počáteční rychlost je tak potřeba rozdělit na složky:
+
+v ose $x$: $v_{0x}=v_0\cdot\cos{\alpha}$
+
+v ose $y$: $v_{0y}=v_0\cdot\sin{\alpha}$
+
+Pro pohyb v ose $x$ tedy platí:
+
+\[v_x=v_{0x}=v_0\cdot\cos{\alpha}=konst\]
+\vspace{-15pt}
+\[x=v_0\cdot\cos{\alpha}\cdot t\]
+
+Pro pohyb v ose y platí:
+
+\[v_y=v_{0y}-g\cdot t=v_0\cdot\sin{\alpha}-g\cdot t\]
+\vspace{-15pt}
+\[y=h_0+v_0\cdot\sin{\alpha}\cdot t-\frac{1}{2}\cdot g\cdot t^2\]
+
+kde $h_0$ je počáteční výška, ze které je těleso vrženo.
+
+Pokud je vrženo z nuly, lze vzorec psát ve tvaru: $y=v_0\cdot\sin{\alpha}\cdot t-\frac{1}{2}\cdot g\cdot t^2$
+
+U vrhu šikmého je zajímavým údajem \textbf{výška výstupu} $h_m{ax}$ (počítá se podobně jako u vrhu svislého, tedy pro nulovou aktuální rychlostí v ose $y$) a \textbf{délka vrhu} $d=x_d$. Tu jde stanovit jako okamžik, kdy je aktuální ypsilonová souřadnice rovna nule, tedy
+
+\[0=h_0+v_0\cdot\sin{\alpha}\cdot t_d-\frac{1}{2}\cdot g\cdot t_d^2\]
+
+Jedná se o kvadratickou rovnici pro čas, pro čas jsou tedy dvě řešení. Pokud beru jednodušší případ, kdy počáteční výška je nulová, je $h_0=0$ a lze pak čas vytknout, čímž vyjdou dvě řešení:
+
+a) $t_d=0$ (odpovídá okamžiku, kdy jsem těleso vrhnul – zjevně má nulovou výšku, pro fyziku je ale toto řešení nezajímavé)
+
+b) $t_D=\frac{2\cdot v_0\cdot\sin{\alpha}}{g}$
+
+Když toto řešení dosadíme do vztahu pro souřadnici $x$, tedy $x=v_0\cdot\cos{\alpha}\cdot t$, lze psát
+
+\[x_d=v_0\cdot\cos{\alpha}\cdot t_d=c_0\cdot\cos{\alpha}\cdot\frac{2\cdot v_0\cdot\sin{\alpha}}{g}=\frac{v_0^2\cdot\sin{2\alpha}}{g}\]
+
+Využívá se zde matematického vztahu, že $\sin{2\alpha}=2\cdot\sin{\alpha}\cdot\cos{\alpha}$
+
+Z tohoto vztahu plyne, že největší délka vrhu je pro $\sin{2\alpha}=1$, tedy pro $2\alpha=90^{\circ}$, tedy pro $\alpha=45^{\circ}$.
+
+Křivka svislého vrhu je částí paraboly (viz obrázek vlevo). V praxi ovšem vlivem působení odporu vzduchu je druhá polovina křivky více zakřivená než první, takže tvar paraboly je narušen (viz obrázek vpravo), délka vrhu je vždy menší a navíc je optimální délka vrhu při nižším úhlu, asi $42^{\circ}$. Tato reálná křivka se nazývá balistická a úhel vrhu elevační úhel.
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/vrh_sikmy2.png}
+\end{center}
+
+\subsection*{Pohyby těles v radiálním poli}
+
+\textbf{Kruhová rychlost}
+
+Těleso obíhající nebeské těleso po kružnici se pohybuje tzv. kruhovou rychlostí. Pro kruhový pohyb platí, že dostředivá síla je zároveň silou gravitační (neboť právě gravitační síla způsobuje, že pohyb se děje po kružnici a ne přímočaře), tedy:
+
+\[F_g=F_o\]
+\[\kappa\cdot\frac{m\cdot M}{r^2}=\frac{m\cdot v^2}{r}\]
+
+Z obou stran rovnice lze odstranit $m$ a $r$ v první mocnině, tedy: $\kappa\cdot\frac{M}{r}=v^2$ a po odmocnění výsledný vztah pro kruhovou rychlost:
+
+\[v_k=\sqrt{\frac{\kappa\cdot M}{r}}\]
+
+Kruhová rychlost se značí $v_k$ nebo také jako 1. kosmická rychlost $v_I$ ($I$ = římská 1)
+
+Při řešení úloh pozor, že $r$ značí vzdálenost od středu gravitačního pole, tedy v případě Země jde o součet poloměru Země a výšky nad zemským povrchem $r=R_z+h$. Pozor, že je nutné dosazovat vzdálenost v metrech, ne v obvyklejších kilometrech.
+
+\textbf{Eliptická rychlost}
+
+Těleso pohybující se vyšší než kruhovou rychlostí nezakřivuje svůj pohyb tak výrazně, a proto je jeho trajektorií různě protáhlá elipsa. V bližší vzdálenosti od vesmírného tělesa se pohybuje rychleji, ve větší vzdálenosti pak pomaleji. (Viz též 2. Keplerův zákon, týkající se primárně pohybu planet kolem Slunce, využitelný je ovšem pro libovolný eliptický pohyb v radiálním poli.)
+
+\textbf{Parabolická rychlost}
+
+Je taková rychlost $v_p$ (nebo též 2. kosmická rychlost $v_{II}$), při které již těleso zvládne opustit gravitační pole. Trajektorií je parabola. Pokud si vzpomenete na vzorec pro potenciální energii pro oddálení do nekonečna, tedy:
+
+\[W=\Delta E_p=\kappa\cdot m\cdot M\cdot\frac{1}{r_1}\]
+
+Pak tahle potenciální energie musí být rovna kinetické energii na začátku pohybu, tedy:
+
+\[\kappa\cdot m\cdot M\cdot\frac{1}{r_1}=\frac{1}{2}\cdot m\cdot v^2\]
+
+Po úpravě (zkrácení m, vynásobení 2) a odmocnění je
+
+\[v_p=\sqrt{\frac{2\cdot\kappa\cdot M}{r}}\]
+
+Vidíme, že vzorec je velmi podobný kruhové rychlosti, je zde navíc jen odmocnina ze 2, tedy lze psát: $v_p=\sqrt{2}\cdot v_k$
+
+Tento poměr přitom platí zcela nezávisle na tom, kolik kruhová rychlost činí (tedy nezávisle např. na hmotnosti nebeského tělesa $M$).
+
+\textbf{Hyperbolická rychlost}
+
+Je vyšší než parabolická. Trajektorií je tedy hyperbola. Různé případy počátečních rychlostí lze sledovat na obrázku vpravo. Je-li rychlost menší než kruhová $v_0<v_k$, těleso spadne (teoreticky jeho trajektorie by protnula zemský povrch, ale v reálu samozřejmě po dopadu na zem je pohyb ukončen). Je-li rychlost přesně kruhová (1. kosmická) $v_0=v_k$, těleso opisuje kružnici. Je-li rychlost větší než kruhová, ale menší než parabolická $v_k<v_0<v_p$, tedy eliptická, těleso opisuje elipsu. Je-li rychlost přesně parabolická (2. kosmická) $v_0=v_p$, těleso se pohybuje po parabole. Je-li rychlost ještě větší, tedy hyperbolická $v_0=v_h$, těleso se pohybuje po hyperbole.
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/hyperbol.png}
+\end{center}
+
+\subsection*{Keplerovy zákony}
+
+Byly formulovány německým astronomem působícím v Praze na dvoře Rudolfa II., Johannesem Keplerem, v letech 1609-1611. Ve skutečnosti platí pro libovolná tělesa pohybují se kolem centrálního tělesa o výrazně vyšší hmotnosti (tedy nejen planety kolem Slunce či exoplanety kolem jiných hvězd, ale také pro pohyb komet a planetek kolem Slunce, měsíců či umělých družic kolem planet apod.)
+
+\textbf{1. Keplerův zákon}
+
+\textit{Planety se pohybují po elipsách málo odlišných od kružnic, v jejichž společném ohnisku je Slunce.}
+
+K tomu \textbf{matematický popis elipsy}:
+
+Elipsa je množina bodů $X$, které mají konstantní součet vzdáleností od dvou zvolených bodů, zvaných \textbf{ohniska} $F_1$ a $F_2$. Zde tedy $|F_1X|=x$, $|F_2X|=y$, přičemž platí pro všechna $X$ náležící elipse, že součet $x+y=konst=2a$. Uprostřed mezi body $F_1$ a $F_2$ je \textbf{střed} elipsy $S$. Body $A$ a $B$ jsou \textbf{hlavní vrcholy} elipsy (jsou od sebe vzdáleny právě $2a$), body $C$ a $D$ \textbf{vedlejší vrcholy} elipsy (jsou od sebe vzdáleny $2b$). Vzdálenost ohnisek od středu, tedy $|F_1S|=|F_2S|=e$ Vzdálenost $a$ – \textbf{velká poloosa} elipsy, $b$ – \textbf{malá poloosa} elipsy, $e$ –  \textbf{excentricita} elipsy. Platí dle Pythagorovy věty $a^2=b^2+e^2$
+
+Parametr [epsílon] $\epsilon=\frac{e}{a}$ je tzv. \textbf{numerická excentricita}. Ta může nabývat hodnot od 0 (kružnice) po 1 (extrémně protáhlá elipsa, v podstatě přímka).
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/elipsa.png}
+\end{center}
+
+\textbf{Astronomický popis eliptické trajektorie}
+
+V jednom z ohnisek (např. $F_1$) je Slunce. Bod $A$ trajektorie, který je Slunci nejblíž, se nazývá \textbf{perihelium} (přísluní), bod $B$ (nejdál od Slunce) pak \textbf{afélium} (odsluní). V případě pohybu kolem hvězdy mluvíme o periastru a apoastru, v případě pohybu např. Měsíce okolo Země pak o \textbf{perigeu} (přízemí) a \textbf{apogeu} (odzemí).
+
+Vzdálenost bodu $A$ od Slunce (hvězdy, Země...) je pak $a-e$, bodu $B$ pak $a+e$.
+
+\textbf{2. Keplerův zákon}
+
+\textit{Obsahy ploch opsaných průvodičem planety za jednotku času jsou konstantní.}
+
+Vysvětlení poskytuje obrázek. Plyne z něj, že rychlost v periheliu je větší než rychlost v afeliu. Rychlost ve vzdálenosti $a$ (velké poloosy, také jde o střední vzdálenost) je rovna kruhové rychlosti $v_k$. V periheliu je pak rychlost $v_{ph}=\sqrt{1+\epsilon}\cdot v_k$. V aféliu $v_{af}=\frac{v_k}{\sqrt{1+\epsilon}}$.
+
+\begin{center}
+    \includegraphics[scale=0.5]{Foto/2kepler_zak.png}
+\end{center}
+
+\textbf{3. Keplerův zákon}
+
+\textit{Poměr druhých mocnin oběžných dob dvou planet se rovná poměru třetích mocnin hlavních poloos jejich trajektorií}
+
+Odvození vychází z toho, že známe již vzorec pro kruhovou rychlost, jen $r$ ve vzorci nahradíme velkou poloosou $a$ (viz výše). Dále víme, že perioda pohybu je rovna době, kdy planeta opíše vzdálenost rovnou obvodu kružnice o poloměru rovném velké poloose, tedy $2\cdot\pi\cdot a$. Tedy platí obecně pro čas pohybu $t=\frac{s}{v}$, tedy zde $T=\frac{2\cdot\pi\cdot a}{v_k}$. Dosadíme za kruhovou rychlost
+
+\[v_k=\sqrt{\frac{\kappa\cdot M}{a}}\]
+
+tedy
+
+\[T=2\cdot\pi\cdot a\cdot\sqrt{\frac{a}{\kappa\cdot M}}\]
+
+Pokud vzorec umocníme, dostaneme:
+
+\[T^2=\frac{4\cdot\pi^2\cdot a^3}{\kappa\cdot M}\]
+
+A zde tedy máme výsledek, že druhá mocnina periody je přímo úměrná třetí mocnině velké poloosy, což lze psát i jako 
+
+\[\frac{T_1^2}{T_2^2}=\frac{a_1^3}{a_2^3}\]
+
+Kde $T_1$, $a_1$ jsou perioda a velká poloosa jedné planety, $T_2$, $a_2$ jsou perioda a velká poloosa druhé planety. (Lze použít i např. pro planetu a kometu, nebo planetu a planetku, zkrátka pro libovolná tělesa obíhající kolem společného centrálního tělesa.)
+
+Pokud zvolíme za jednu z planet Zemi obíhající okolo Slunce, platí $T_1=1$ rok, $a_1=1$ au, při dosazení do vzorce za oběžnou dobu druhé planety v letech pak snadno vypočteme její střední vzdálenost v au a obráceně.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

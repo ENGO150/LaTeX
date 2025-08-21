@@ -1,0 +1,136 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements
+
+\begin{document}
+
+\section*{09. Vnitřní energie, práce, teplo}
+
+\textbf{Termodynamika} – nauka o teple, tepelných pohybech částic a jejich důsledcích
+
+\textbf{Molekulová fyzika} – nauka o částicové struktuře látek (je potřeba rozlišit od atomové fyziky, která se zabývá jednotlivými atomy a jejich stavbou, molekulová fyzika se zabývá částicemi jako takovými a interakcemi mezi nimi, ne jejich stavbou)
+
+\subsection*{Teplota}
+
+Fyzikální veličina, popisující míru samovolného (chaotického či kmitavého) pohybu částic. Čím rychleji se částice pohybují, tím vyšší je teplota. Teplota patří mezi základní fyzikální veličiny. Můžeme ji udávat jako:
+
+\begin{itemize}
+    \item \textbf{termodynamickou} (absolutní) teplotu, pak se značí $T$ a jednotkou je \textbf{Kelvin}. Neexistují stejně jako u jiných veličin záporné hodnoty (nemůžete mít zápornou hmotnost, délku, tak ani zápornou termodynamickou teplotu). Teplota 0 K, nejnižší teoreticky možná, se označuje jako absolutní nula a zcela by při ní ustal tepelný pohyb částic. Této teploty dosáhnout nejde.
+    \item teplotní stupnici, pak se značí $t$ a jednotkami mohou být zejména $^{\circ}C$ (stupně Celsia) a $^{\circ}F$ (stupně Fahrenheita). Existují pak kladné i záporné hodnoty.
+\end{itemize}
+
+\subsection*{Převody jednotek teploty}
+
+Platí, že co se týká rozdílu teplot, je rozdíl teploty v Kelvinech a ve $^{\circ}C$ stejný, Fahrenheitova stupnice má pak dílky menší, tedy
+
+\[\Delta T\ [K]=\Delta t\ [^{\circ}C]=\frac{9}{5}\cdot \Delta t\ [^{\circ}F]\]
+
+Hodnoty teplot (tedy ne rozdíly) jsou pak posunuty o 273,15 K:
+
+\[T\ [K]=t\ [^{\circ}C]+273.15\]
+
+Proti Fahrenheitově stupnici je přepočet složitější tím, že má jinak velké dílky, takže:
+
+\[t\ [^{\circ}F]=\frac{9}{5}\cdot t\ [^{\circ}C]+32\]
+
+\[t\ [^{\circ}C]=\frac{5}{9}\cdot t\ [^{\circ}F]-32\]
+
+\subsection*{Teplo}
+
+Teplo je forma energie (pozor, neplést s teplotou!), která se předává mezi dvěma tělesy. Přenos tepla je možné uskutečnit tepelnou výměnou, kdy jedno těleso teplo odevzdá a druhé těleso stejné teplo přijme. Na teplo se mohou také změnit jiné formy energie, a to beze zbytku (zatímco opačná změna bez zbytku možná není, viz 2. věta termodynamiky). Příkladem je např. tření (mechanické energie se mění na teplo) nebo zahřívání spirály varné konvice (elektrická energie se mění na teplo).
+
+Značka tepla je $Q$ a jednotkou jsou $J$ (Joule) – stejně jako u jiných forem energie.
+
+\subsection*{Vnitřní energie}
+
+Jedná se o souhrn mechanické energie všech jednotlivých částic, tedy ne soustavy jako celku. Značí se $U$ (jednotka Joule – je to opět energie). Má dvě základní složky – \textbf{potenciální} a \textbf{kinetickou}. Platí tedy $U=E_k+E_p$. Kinetická složka souvisí s teplotou tělesa. Potenciální s vzájemným působením částic.
+
+Podle skupenství platí, že u plynů je potenciální energie prakticky nulová (u ideálního plynu přesně nulová) a platí tedy $U=E_k$
+
+Naopak pevné látky mají mnohem významnější složku potenciální než kinetickou (částice bývají přesně lokalizované a nemohou se samovolně pohybovat). U kapalin jsou důležité obě složky.
+
+\subsection*{Kalorimetrická rovnice – jednoduchá varianta}
+
+Jak už bylo řečeno u popisu veličiny teplo, to se vždy předává z jednoho tělesa na druhé, a to tak, že jedno těleso příslušné množství tepelné energie přijme (teplo přijaté, označme ho $Q_1$) a druhé naopak stejné množství tepla odevzdá (teplo odevzdané $Q_2$).
+
+Podstata kalorimetrické rovnice je právě rovnost těchto dvou tepel (znaménka se zde neřeší), tedy:
+
+\[Q_1=Q_2\]
+
+\textbf{Na čem hodnota tepla záleží?}
+
+Je jasné, že záleží na rozdílu teplot, o který se těleso ohřeje (při přijímání tepla) nebo naopak ochladí (při odevzdávání tepla).
+
+Také záleží na hmotnosti. Čím větší hmotnost tělesa, tím více tepla je pro jeho ohřev či ochlazení potřeba.
+
+A za třetí závisí na látce, ze které je těleso zhotoveno. Tuto vlastnost popisuje veličina měrná tepelná kapacita.
+
+Takže platí pro teplo:
+
+\[Q=m\cdot c\cdot \Delta t=m\cdot c\cdot (t-t_0)\]
+
+kde $m$ je hmotnost tělesa v kg
+
+$c$ je měrná tepelná kapacita, tedy materiálová konstanta ukazující, kolik Joule je potřeba na ohřev 1 kg dané látky o 1 $^{\circ}C$ (1 K)
+
+$\Delta t$ je rozdíl teplot konečné ($t$) a počáteční ($t_0$), přičemž jelikož v kalorimetrii jde vždy o rozdíl teplot a velikost dílku je stejná v Kelvinech i ve $^{\circ}C$, je možné dosazovat teploty v obou těchto jednotkách (samozřejmě vždy stejných, tedy buď všechny teploty ve $^{\circ}C$, nebo všechny v Kelvinech).
+
+\textbf{Tepelná výměna}
+
+Procesu předávání tepla z jednoho tělesa na druhé říkáme tepelná výměna. Probíhá vždy do vyrovnání teplot, vždy přechází teplo z teplejšího tělesa na chladnější. (Opačný proces v praxi nepozorujeme, přesto že by energeticky zakázaný nebyl. Souvisí to s veličinou entropie, o které bude řeč později.)
+
+Lze tedy psát základní kalorimetrickou rovnici $Q_1=Q_2$ ve tvaru:
+
+\[m_1\cdot c_1\cdot\left(t-t_1\right)=m_2\cdot c_2\cdot\left(t_2-t\right)\]
+
+kde parametry s indexem 1 se vztahují k tělesu, které teplo přijímá (ohřívá se), parametry s indexem 2 pak k tělesu, které teplo odevzdává (ochlazuje se). Opačné pořadí v závorce je dáno právě tím, že jedno těleso ohříváme a druhé ochlazujeme, rozdíl teplot v závorce by měl být tedy vždy kladný (pokud není, udělali jste chybu v dosazování).
+
+Podmínky použití této rovnice:
+
+\begin{itemize}
+    \item Žádné tepelné ztráty (tedy teplo se předává jen z jednoho tělesa na druhé, neúčastní se toho žádná jiná tělesa, např. nádoba, v níž výměna probíhá).
+    \item Nedochází ke změně skupenství.
+\end{itemize}
+
+\subsection*{Kalorimetrická rovnice – s uvažováním nádoby}
+
+Jednoduchou kalorimetrickou rovnici nyní doplníme o tepelnou výměnu s nádobou.
+
+Je zřejmé, že nádoba má počáteční teplotu stejnou jako ta látka, která se v ní už nachází a bude tedy procházet stejnými změnami teploty. Pokud tedy je v nádobě studená kapalina, která se bude v průběhu tepelné výměny ohřívat, přijde nádoba na levou stranu kalorimetrické rovnice, protože se bude také ohřívat. Pokud je naopak v nádobě teplá kapalina, která se bude ochlazovat, přijde nádoba na pravou stranu kalorimetri$c_k$é rovnice, protože $s$e bude také $ochlazovat. $
+
+Tvar rovnice tedy záleží na tom, jestli se nádoba ohřívá nebo ochlazuje. Pokud se ohřívá:
+
+\[m_1\cdot c_1\cdot\left(t-t_1\right)+m_k\cdot c_k\cdot\left(t-t_1\right)=m_2\cdot c_2\cdot\left(t_2-t\right)\]
+
+kde parametry s indexem 1 se vztahují k tělesu, které teplo přijímá (ohřívá se), parametry s indexem 2 k tělesu, které teplo odevzdává (ochlazuje se) a parametry s indexem k se vztahují k nádobě (kalorimetru). 
+
+Pokud se ochlazuje, platí
+
+\[m_1\cdot c_1\cdot\left(t-t_1\right)=m_2\cdot c_2\cdot\left(t_2-t\right)+m_k\cdot c_k\cdot\left(t_2-t\right)\]
+
+Místo součinu $m_k\cdot c_k$ se někdy používá konstanta charakterizující přímo danou nádobu, tedy tepelná kapacita kalorimetru (ne měrná kapacita!). Značí se $C_k$ (velké písmeno $C$) a jednotka je $J/K$, tedy v sobě zohledňuje materiál i hmotnost dané nádoby.
+
+\subsection*{Kalorimetrická rovnice – tři a více těles v tepelné výměně}
+
+Obecně postupujeme tak, že všechna tělesa, která se ohřívají, dáme na levou stranu kalorimetrické rovnice, všechna tělesa, která se ochlazují, pak na pravou stranu kalorimetrické rovnice.
+
+Pokud se tepelná výměna týká více těles s různými počátečními teplotami a neznáme teplotu konečnou (nebo dokonce počáteční teplotu jednoho z těles), je zpravidla obtížné určit, která tělesa se ochlazují a která ohřívají. Pak je vhodné řešit tepelnou výměnu postupně, tedy nejprve určit výslednou teplotu pro dvě z těles a pak teprve přidat další. Příklady tohoto typu už jsou ovšem obtížné a spíš patří někam do fyzikálních olympiád. 
+
+Pro všechny ty rovnice nadále platí, že nesmí docházet ke změně skupenství. O změnách skupenství bude řeč až v dalších hodinách.
+
+
+
+\end{document}

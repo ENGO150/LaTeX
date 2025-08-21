@@ -1,0 +1,204 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+
+\begin{document}
+
+1. Válcovou cívkou se 100 závity prochází proud 6 A. Magnetický indukční tok v dutině cívky je 6,4 mWb. Vypočítejte energii magnetického pole cívky.
+
+$N=100,\ I=6\ A,\ \Phi=6.4\ mWb$
+
+Spočítáme indukčnost: $L=\frac{\Phi}{I}=\frac{0.0064}{6}=1.067\cdot10^{-3}\ H$
+
+Energie magnetického pole cívky: $E_m=\frac{1}{2}LI^2=\frac{1}{2}\cdot1.067\cdot10^{-3}\cdot6^2=0.0192\ J$
+
+\vspace{8pt}
+
+2. Tlumivka s vlastní indukčností 0,4 H a odporem vinutí 20 $\Omega$ byla napřed připojena ke zdroji stejnosměrného napětí 24 V a posléze ke zdroji střídavého napětí 24 V s frekvencí 50 Hz. Určete elektrický proud v obou případech.
+
+$L=0.4\ H,\ R=20\ \Omega,\ U\simeq24\ V, f=50\ Hz$
+
+Pro stejnosměrný proud: $I=\frac{U}{R}=\frac{24}{20}=1.2\ A$
+
+Pro střídavý proud, nejdříve musíme spočítat impedanci: $Z=\sqrt{R^2+X_L^2}\rightarrow X_L=\omega L=2\pi f\cdot L=2\pi\cdot50\cdot0.4=125.66\ \Omega\rightarrow Z=\sqrt{20^2+125.66^2}=127.25\ \Omega$
+
+Proud střídavého proudu: $I=\frac{U}{Z}=0.189\ A$
+
+\vspace{8pt}
+
+3. Určete maximální a efektivní hodnotu proudu v obvodu s frekvencí 500 Hz, ve kterém je efektivní hodnota napětí na kondenzátoru o kapacitě 16 µF rovna 24 V.  
+
+$f=500\ Hz,\ C=16\ \mu F,\ U=24\ V$
+
+Kapacitní reaktance: $X_C=\frac{1}{\omega C}=\frac{1}{2\pi r\cdot C}=\frac{1}{2\pi\cdot500\cdot(16\cdot10^{-6})}=19.89\ \Omega$
+
+Efektivní hodnota proudu: $I_{ef}=\frac{U_{ef}}{X_C}=\frac{24}{19.89}=1.206\ A$
+
+Maximální hodnota proudu: $I_m=I_{ef}\cdot\sqrt{2}=1.706\ A$
+
+\vspace{8pt}
+
+4. Určete účiník a hodnotu fázového posuvu v obvodu, kde je napětí 48 V, proud 5 A a činný výkon 175 W.
+
+$U=48\ V,\ I=5\ A,\ P=175\ W$
+
+Účiník: $\cos{\varphi}=\frac{P}{UI}=\frac{175}{240}=0.729$
+
+Fázový posuv: $\varphi=\cos^{-1}{0.729}=43.18^{\circ}$
+
+\vspace{8pt}
+
+5. Na primárním vinutí transformátoru je napětí 2 kV a prochází jím proud 1,2 A. Na sekundární cívku je napojen elektromotor, který pracuje při napětí 220 V s účiníkem 0,82. Určete proud, který elektromotor odebírá, a také jeho skutečný (činný) příkon.
+
+$U_1=2\ kV,\ I_1=1.2\ A, U_2=220\ V, \cos{\varphi}=0.82$
+
+$k=\frac{U_2}{U_1}=0.11\rightarrow \frac{I_2}{I_1}=\frac{1}{k}\rightarrow I_2=\frac{I_1}{k}=\frac{1.2}{0.11}=10.91\ A$
+
+Příkon: $P=UI\cos{\varphi}=220\cdot10.91\cdot0.82=1968.164\ W$
+
+\vspace{8pt}
+
+6. Oscilační obvod, jehož kapacita je 4 µF, má frekvenci 200 Hz. Určete indukčnost cívky. Dále určete, jak se změní kapacita (cívka zůstane stejná), pokud frekvence obvodu poklesla na 100 Hz.
+
+$C=4\ \mu F,\ f_1=200\ Hz,\ f_2=100\ Hz$
+
+Výpočet indukčnosti: $\omega_0=\frac{1}{\sqrt{LC}}\rightarrow L=\frac{1}{\omega^2C}=\frac{1}{(2\pi f)^2\cdot C}=\frac{1}{(2\pi\cdot200)^2\cdot(4\cdot10^{-6})}=0.158\ H$
+
+Výpočet kapacity: $\omega_0=\frac{1}{\sqrt{LC}}\rightarrow C=\frac{1}{\omega^2L}=\frac{1}{(2\pi\cdot100)^2\cdot0.158}=16.03\cdot10^{-6}\ C$
+
+\vspace{8pt}
+
+7. Předmět vysoký 1 cm stojí před dutým zrcadlem ve vzdálenosti 10 cm. Zrcadlo vytvoří přímý obraz vysoký 3 cm. Určete vzdálenost obrazu a poloměr zrcadla.
+
+
+$y=1\ cm,\ a=10\ cm,\ y'=3\ cm$
+
+Vzdálenost obrazu: $\frac{y'}{y}=-\frac{a'}{a}\rightarrow a'=\frac{y'}{y}\cdot-a=3\cdot-10=-30\ cm$
+
+Poloměr zrcadla: $\frac{1}{a}+\frac{1}{a'}=\frac{2}{r}\rightarrow\frac{1}{10}+\frac{1}{-30}=\frac{1}{15}\rightarrow\frac{1}{15}=\frac{2}{r}\rightarrow r=30\ cm$
+
+\vspace{8pt}
+
+8. Ohnisko kulového zrcadla je ve vzdálenosti 24 cm od svítícího předmětu a 54 cm od jeho obrazu. Určete zvětšení obrazu a ohniskovou vzdálenost zrcadla.
+
+$|a-f|=24\ cm,\ |a'-f|=54\ cm$
+
+U kulového zrcadla zpravidla platí, že:
+
+\begin{itemize}
+    \vspace{-5pt}
+    \item předmět je \textbf{před zrcadlem} $\rightarrow a>0$
+    \vspace{-5pt}
+    \item skutečný obraz je \textbf{před zrcadlem} $\rightarrow a'>0$
+    \vspace{-5pt}
+    \item zdánlivý obraz by měl $a'<0$
+    \vspace{-5pt}
+\end{itemize}
+
+Zkusíme $a=f+24$ a $a'=f-54$
+
+$\frac{1}{a}+\frac{1}{a'}=\frac{1}{f}\rightarrow\frac{1}{f+24}+\frac{1}{f-54}=\frac{1}{f}$
+
+Levá strana: $\frac{1}{f+24}+\frac{1}{f-54}=\frac{(f-54)+(f+24)}
+{(f+24)(f-54)}=\frac{2f-30}{f^2-30f-1296}$
+
+Dostáváme: $\frac{2f-30}{f^2-30f-1296}=\frac{1}{f}$ vynásobíme $f(f^2-30f-1296)\rightarrow f(2f-30)=f^2-30f-1296$ upravíme $f^2=1296\rightarrow f=\sqrt{1296}=36\ cm$
+
+Dopočítáme vzdálenosti $a$ a $a'$: $a=f+24=36+24=60\ cm$ a $a'=f-54=36-54=-18\ cm$
+
+Zvětšení: $Z=-\frac{a'}{a}=-\frac{-18}{60}=0.3$
+
+\vspace{8pt}
+
+9. V jaké vzdálenosti od rozptylky s optickou mohutností -5D je třeba umístit předmět, abychom získali 4x zmenšený obraz?
+
+$\Phi=-5\ D, Z=\frac{1}{4}$
+
+Ohnisko: $\Phi=\frac{1}{f}\rightarrow f=\frac{1}{-5}=-0.2\ m$
+
+Zvětšení: $Z=-\frac{a'}{a}\rightarrow\frac{1}{4}=-\frac{a'}{a}$ vyjádříme $a'$ v závislosti na $a$ $a'=-\frac{a}{4}$
+
+Dosadíme do zobrazovací rovnice: $\frac{1}{a}+\frac{1}{-\frac{a}{4}}=\frac{1}{-0.2}$
+
+Vypočítáme levou stranu rovnice: $\frac{1}{a}+\frac{1}{-\frac{a}{4}}=\frac{1}{a}-\frac{4}{a}=-\frac{3}{a}$
+
+Dosadíme zpátky do rovnice: $-\frac{3}{a}=-5\rightarrow a=\frac{3}{5}=0.6\ m$
+
+\vspace{8pt}
+
+10.	Ploskovypuklá čočka má poloměr kulové plochy 15 cm a index lomu 1,5. Určete její ohniskovou vzdálenost a vlastnosti obrazu předmětu, který je umístěn 30 cm před čočkou.
+
+$r=15\ cm,\ n=1.5,\ a=30\ cm$
+
+Ohnisková vzdálenost: $\frac{1}{f}=\left(\frac{n_2}{n_1}-1\right)\left(\frac{1}{r_1}+\frac{1}{r_2}\right)=\left(\frac{1.5}{1}-1\right)\left(\frac{1}{0.15}+0\right)=(1.5-1)\cdot\frac{1}{0.15}=\frac{0.5}{0.15}=\frac{1}{0.3}\rightarrow f=0.3\ m$
+
+Jelikož $\frac{1}{f}=\frac{1}{a}+\frac{1}{a'}\rightarrow\frac{1}{30}=\frac{1}{30}+\frac{1}{a'}\rightarrow a'=\infty$, tak to znamená, že obraz vzniká v nekonečnu.
+
+Obraz předmětu:
+
+\begin{itemize}
+    \vspace{-5pt}
+    \item Vzniká v nekonečnu
+    \vspace{-5pt}
+    \item Je skutečný, převrácený, nekonečně vzdálený
+    \vspace{-5pt}
+    \item Čočka vytváří rovnoběžné paprsky
+    \vspace{-5pt}
+\end{itemize}
+
+\vspace{8pt}
+
+11.	Světlo dopadá ze vzduchu (n = 1) na stěnu diamantu pod úhlem 68°. Lomený paprsek je kolmý na dopadající. Vypočítejte index lomu diamantu pro použité světlo a rychlost světla v diamantu.
+
+$\alpha=68^{\circ},\ n_1=1$
+
+Úhel lomu: $\beta=90^{\circ}-68^{\circ}=22^{\circ}$
+
+Index lomu diamantu: $\frac{\sin{\alpha}}{\sin{\beta}}=\frac{n_2}{n_1}\rightarrow n_2=\frac{\sin{\alpha}\cdot n_1}{\sin{\beta}}=2.48$
+
+Rychlost světla v diamantu: $\frac{v_1}{v_2}=\frac{n_2}{n_1}\rightarrow v_2=\frac{n_1\cdot v_1}{n_2}=\frac{3\cdot10^8}{2.48}=120\ 967\ 741.9\ m\cdot s^{-1}$
+
+\vspace{8pt}
+
+12.	Kolik vrypů na mm má optická mřížka, jestliže se světlo s vlnovou délkou 589 nm v druhém maximu odchyluje od směru kolmého na rovinu mřížky o 4° 15´ ?
+
+$\lambda=589\ nm,\ k=2,\ \alpha_k=4^{\circ}15'$
+
+Vzdálenost mezi vrypy: $b\cdot\sin{\alpha_k}=k\lambda\rightarrow b=\frac{k\lambda}{\sin{\alpha_k}}=\frac{2\cdot(589\cdot10^{-9})}{\sin{4^{\circ}15'}}=15.89\cdot10^{-6}\ m=0.0158\ 9\ mm$
+
+Počet vrypů na $mm$: $N=\frac{1}{b}=\frac{1}{0.0158\ 9}=62.58$
+
+\vspace{8pt}
+
+13.	Určete tloušťku stěny mýdlové bubliny (n = 1,33), jestliže na ni dopadá bílé světlo a interferenční maximum 1. řádu je zelené světlo o frekvenci $5.8\cdot10^{14}\ Hz$.
+
+$n=1.33,\ k=0,\ f=5.8\cdot10^{14}\ Hz$
+
+Vlnová délka: $\lambda_0=\frac{c}{f}=\frac{3\cdot10^8}{5.8\cdot10^{14}}=517.24\ nm$
+
+Vlnová délka v prostředí mýdla: $\lambda=\frac{\lambda_0}{n}=\frac{517.24\cdot10^{-9}}{1.33}=388.9\ nm$
+
+Určení tloušťky stěny: $2nd+\frac{\lambda}{2}=k\lambda\rightarrow2d=\left(k+\frac{1}{2}\right)\lambda\rightarrow2d=\frac{\lambda}{2}\rightarrow d=\frac{\lambda}{4}=97.2\ nm$
+
+\vspace{8pt}
+
+14.	Vlnová délka čáry spektra vodíku ve vzduchu je 656,4 nm. Určete vlnovou délku a frekvenci této čáry ve vodě (n = 1,33) 
+
+$\lambda_H=656.4\ nm,\ n=1.33$
+
+Vlnová délka vodíku ve vodě: $\frac{\lambda_H}{n}=\frac{656.4\cdot10^{-9}}{1.33}=493.53\ nm$
+
+\end{document}

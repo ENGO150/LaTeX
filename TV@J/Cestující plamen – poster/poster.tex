@@ -1,0 +1,258 @@
+% Unofficial University of Cambridge Poster Template
+% https://github.com/andiac/gemini-cam
+% a fork of https://github.com/anishathalye/gemini
+% also refer to https://github.com/k4rtik/uchicago-poster
+
+\documentclass[final]{beamer}
+
+% ====================
+% Packages
+% ====================
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[orientation=portrait,size=a2,scale=1.15]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{nott}
+\usepackage{graphicx}
+\graphicspath{foto}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{calc} 
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{anyfontsize}
+
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\fontsize{10}{12}\ttfamily,
+    keywordstyle=\color{blue}\bfseries,
+    stringstyle=\color{orange},
+    commentstyle=\color{gray},
+    numberstyle=\tiny\color{gray},
+    identifierstyle=\color{black},
+    emphstyle=\color{teal},
+    showstringspaces=false,
+    frame=single,
+    breaklines=true,
+    backgroundcolor=\color{white}
+}
+
+
+% ====================
+% Lengths
+% ====================
+
+% If you have N columns, choose \sepwidth and \colwidth such that
+% (N+1)*\sepwidth + N*\colwidth = \paperwidth
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.025\paperwidth}
+\setlength{\colwidth}{0.45\paperwidth}
+
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+
+
+\title{CESTUJÍCÍ PLAMEN \\ Studium excitabilních médii}
+
+\author{S. Řezníčková \inst{1} \and R. Petit \inst{2}}
+
+\institute[shortinst]{\inst{1} Gymnázium Tachov \samelineand \inst{2} Gymnázium Prachatice}
+
+\footercontent{}
+
+\addtobeamertemplate{footline}{}{
+  \begin{tikzpicture}[remember picture,overlay]
+    % Parametry
+    \def\imgwidth{5cm} % horizontální krok = efektivní šířka jednoho opakování
+    \foreach \i in {-2,...,10} { % posun i doleva i doprava (doladíš podle délky plakátu a obrázku)
+      \node[anchor=south west] at ($(current page.south west) + (\i*\imgwidth,0)$) {
+        \includegraphics[height=2.5cm]{foto/fire.png}
+      };
+    }
+  \end{tikzpicture}
+}
+
+\begin{document}
+
+
+\begin{frame}[t]
+\begin{columns}[t]
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{block}{Co jsou to excitabilní média?}
+
+    Excitabilní média jsou dynamické systémy.
+
+    Typickým rysem je, že každé místo může být aktivováno (excitováno) pouze po určité době zotavení $\rightarrow$ komplexní prostorově-časové chování.
+
+    Excitabilní systémy dělíme na tři stavy:
+
+    \begin{enumerate}
+        \item \textbf{Relaxovaný}: připraven k šíření signálu
+        \item \textbf{Excitovaný}: aktuálně signál šíří
+        \item \textbf{Refrakterní}: předal signál a nastává doba regenerace před přijetím nového signálu
+    \end{enumerate}
+
+    Excitabilní média nalezneme v mnoha oblastech přírodních věd - od šíření akčního potenciálu v nervové tkáni až po šíření požáru v krajině.
+
+  \end{block}
+
+  \begin{block}{Numerický model}
+
+    Simulace šíření lesního požáru v Pythonu pomocí PyGame
+
+    \begin{figure}[h!]
+        \centering
+        \begin{minipage}{0.3\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{foto/simulace1.PNG}
+            \caption{Simulace v Pythonu - snímek 1}
+            \label{ref:simulace1}
+        \end{minipage}
+        \hspace{6pt}
+        \begin{minipage}{0.3\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{foto/simulace2.PNG}
+            \caption{Simulace v Pythonu - snímek 2}
+            \label{ref:simulace2}
+        \end{minipage}
+
+        \vspace{10pt}
+    \end{figure}
+
+    \lstinputlisting[style=pythonstyle]{fire_sim.py}
+
+
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{block}{Experimenty}
+
+    Experiment spočíval v zapalování lehkého benzinu (pro "bezpečnost" v digestoři), který je vhodný pro své hořlavé páry, v kruhových nebo smyčkových kanálech různých 3D modelů.
+
+    \begin{enumerate}
+      \item \textbf{Plechový kruh}:
+        \begin{itemize}
+            \item Sloužilo k měření rychlosti šíření plamene
+            \item Vždy vznikly dva plameny, které se v polovině kruhu srazily a vyrušily
+        \end{itemize}
+      \item \textbf{Spirála}: 
+        \begin{itemize}
+            \item Kvůli jasně uzavřenému konci se modelem šířil vždy jen jeden plamen
+            \item Ve středu spirály docházelo k akumulování hořlavých par kvůli blízkosti drah $\rightarrow$ vznícení středové části
+        \end{itemize}
+      \item \textbf{Paprskovitý kruh}:
+        \begin{itemize}
+            \item Kvůli nedokonalému modelu docházelo k vsakování benzinu $\rightarrow$ málo hořlavých par
+            \item Blízké postavení paprsků $\rightarrow$ časté vznícení celého modelu
+        \end{itemize}
+      \item \textbf{Smyčka}:
+        \begin{itemize}
+            \item Ve víceúrovňovém překrytí docházelo k akumulaci par $\rightarrow$ vznícení můstku
+        \end{itemize}
+      \item \textbf{Rovina s rozdvojením}:
+        \begin{itemize}
+            \item Nejlepší pozorování opakujícího se chování šíření plamenu
+            \item V modelu byla nečistota, která se začala chovat jako knot $\rightarrow$ chaotické chování se zajímavým výstupem
+        \end{itemize}
+    \end{enumerate}
+    
+    \begin{figure}[h!]
+        \centering
+        \begin{minipage}{0.35\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{foto/plamen_kruh.png}
+            \caption{Plechový kruh}
+            \label{ref:plech}
+        \end{minipage}
+        \hspace{6pt}
+        \begin{minipage}{0.35\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{foto/spirala.png}
+            \caption{Spirála}
+            \label{ref:spirala}
+        \end{minipage}
+
+        \vspace{10pt}
+
+        \begin{minipage}{0.35\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{foto/rovinka.png}
+            \caption{Rovinka}
+            \label{ref:rovinka}
+        \end{minipage}
+        \hspace{6pt}
+        \begin{minipage}{0.35\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{foto/smycka.png}
+            \caption{Smyčka}
+            \label{ref:smycka}
+        \end{minipage}
+    
+        \vspace{10pt}
+
+        \begin{minipage}{0.35\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{foto/paprsky1.png}
+            \caption{Kruh s paprsky 1}
+            \label{ref:paprsky1}
+        \end{minipage}
+        \hspace{6pt}
+        \begin{minipage}{0.35\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{foto/paprsky3.png}
+            \caption{Kruh s paprsky 2}
+            \label{ref:paprsky3}
+        \end{minipage}
+    
+        \vspace{10pt}
+    \end{figure}
+
+  \end{block}
+
+ 
+
+  
+  \begin{exampleblock}{Co říci na závěr?}
+
+    V projektu se nám podařilo propojit jednoduchý numerický model s fyzickým experimentem a demonstrovat tak základní chování excitabilních médií.
+    
+    Model pomocí buněčného automatu dobře vystihl klíčové rysy, jako je šíření vzruchu a nutná doba regenerace. Experimentálně jsme ověřili, že podobné chování lze pozorovat i u plamene v cyklické geometrii. 
+    
+    Tento přístup nabízí dobrý výchozí bod pro hlubší studium nelineárních systémů a šíření vln v různých prostředích - od chemických reakcí až po biologické tkáně. Do budoucna by bylo možné model rozšířit o více stavů nebo pracovat s reálnými parametry fyzikálních systémů.
+
+   
+
+
+  \end{exampleblock}
+
+ 
+
+  \begin{block}{Reference }
+
+    \nocite{*}
+    \footnotesize{\bibliographystyle{plain}\bibliography{poster}}
+
+  \end{block}
+
+\end{column}
+\separatorcolumn
+
+
+
+\end{columns}
+\end{frame}
+
+\end{document}

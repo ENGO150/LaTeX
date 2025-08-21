@@ -1,0 +1,155 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage{xcolor}
+\usepackage{subcaption}
+
+\begin{document}
+
+\section{Operační systémy}
+Operační systém (OS) je základní software, který zajišťuje spojení mezi uživatelem, hardwarem a aplikacemi. Umožňuje spouštění programů, správu souborů, přístup k hardwarovým prostředkům a zajištění bezpečnosti a stability systému.
+
+\subsection{Funkce operačního systému}
+Operační systém vykonává několik klíčových funkcí:
+\begin{itemize}
+	\item \textbf{Správa procesů} – řízení běžících programů (procesů), jejich plánování a přepínání.
+	\item \textbf{Správa paměti} – přidělování a uvolňování paměti pro jednotlivé procesy.
+	\item \textbf{Správa souborového systému} – organizace a správa dat na discích.
+	\item \textbf{Správa zařízení (I/O)} – komunikace s periferiemi (klávesnice, tiskárny, disky...).
+	\item \textbf{Uživatelské rozhraní} – poskytuje grafické (GUI) nebo textové (CLI) rozhraní pro ovládání systému.
+	\item \textbf{Bezpečnost a ochrana} – řízení přístupových práv a ochrana proti škodlivému softwaru.
+\end{itemize}
+
+\subsection{Typy operačních systémů}
+Operační systémy lze dělit podle různých kritérií:
+\begin{itemize}
+    \item \textbf{Podle uživatelů:}
+    \begin{itemize}
+        \item \textit{Jednouživatelské} – např. starší verze MS-DOS.
+        \item \textit{Víceuživatelské} – umožňují práci více uživatelům zároveň, např. UNIX, Linux.
+    \end{itemize}
+    \item \textbf{Podle úkolů:}
+    \begin{itemize}
+        \item \textit{Jednoúlohové} – v danou chvíli může běžet pouze jeden program.
+        \item \textit{Víceúlohové (multitasking)} – více procesů současně (např. Windows, Linux).
+    \end{itemize}
+    \item \textbf{Podle použitého rozhraní:}
+    \begin{itemize}
+        \item \textit{Textové (CLI)} – ovládání pomocí příkazového řádku.
+        \item \textit{Grafické (GUI)} – přívětivé prostředí s ikonami a okny.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Příklady operačních systémů a jejich implementace}
+\begin{itemize}
+    \item \textbf{Microsoft Windows}
+    \begin{itemize}
+        \item Použití: nejrozšířenější OS pro osobní počítače.
+        \item Jazyk: převážně \textbf{C}, části v \textbf{C++} a \textbf{Assembleru}.
+    \end{itemize}
+
+    \item \textbf{Linux}
+    \begin{itemize}
+        \item Použití: open-source systém s mnoha distribucemi (Ubuntu, Fedora, Debian...).
+        \item Jazyk: jádro je téměř celé napsané v \textbf{C}, s minimem \textbf{Assembleru}.
+    \end{itemize}
+
+    \item \textbf{macOS}
+    \begin{itemize}
+        \item Použití: systém od firmy Apple pro jejich počítače.
+        \item Jazyk: jádro \textbf{XNU} je kombinací \textbf{C}, \textbf{C++} a \textbf{Objective-C}, některé části v \textbf{Assembleru}.
+    \end{itemize}
+
+    \item \textbf{Android}
+    \begin{itemize}
+        \item Použití: mobilní OS postavený na Linuxovém jádře.
+        \item Jazyk: jádro v \textbf{C} (Linux), aplikační vrstva v \textbf{Java} a \textbf{Kotlin}, s komponentami v \textbf{C++} (např. Android Runtime).
+    \end{itemize}
+
+    \item \textbf{iOS}
+    \begin{itemize}
+        \item Použití: mobilní systém pro zařízení Apple (iPhone, iPad).
+        \item Jazyk: podobně jako macOS – jádro v \textbf{C}, \textbf{C++}, \textbf{Objective-C}, aplikace v \textbf{Swift} a \textbf{Objective-C}.
+    \end{itemize}
+
+    \item \textbf{FreeBSD}
+    \begin{itemize}
+	\item Použití: Unix-like systém vhodný pro servery a síťová řešení.
+	\item Jazyk: téměř celé v \textbf{C}, s komponentami v \textbf{Assembleru}.
+    \end{itemize}
+
+    \item \textbf{MINIX}
+    \begin{itemize}
+	\item Použití: mikrojádrový systém používaný hlavně pro výuku a výzkum.
+	\item Jazyk: kompletně napsaný v \textbf{C}.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Jádro operačního systému}
+\textbf{Jádro (kernel)} je základní komponenta operačního systému:
+\begin{itemize}
+    \item Zajišťuje přímý přístup k hardwaru.
+    \item Řídí nízkoúrovňové funkce (správa paměti, procesů, přerušení).
+    \item Typy jader:
+    \begin{itemize}
+        \item \textbf{Monolitické jádro} – veškeré funkce v jednom bloku (např. Linux).
+        \item \textbf{Mikrojádro} – základní funkce jsou oddělené do modulů (např. MINIX).
+    \end{itemize}
+\end{itemize}
+
+\subsection{Správa procesů}
+Operační systém musí řídit běžící procesy:
+\begin{itemize}
+    \item \textbf{Vytváření a ukončení procesů}.
+    \item \textbf{Plánování (scheduler)} – určuje, který proces bude prováděn kdy.
+    \item \textbf{Přepínání kontextu} – přechod mezi běžícími procesy.
+    \item \textbf{Synchronizace a komunikace mezi procesy} (IPC).
+\end{itemize}
+
+\subsection{Údržba operačního systému}
+Správná údržba zajišťuje výkon, stabilitu a bezpečnost:
+\begin{itemize}
+    \item \textbf{Aktualizace systému} – opravy chyb, bezpečnostní záplaty, nové funkce.
+    \item \textbf{Správa diskového prostoru} – defragmentace (u HDD), čištění nepotřebných souborů.
+    \item \textbf{Zálohování dat} – ochrana před ztrátou při havárii.
+    \item \textbf{Antivirová ochrana} – zejména u Windows, ochrana před škodlivým softwarem.
+    \item \textbf{Monitorování systémových prostředků} – sledování využití CPU, RAM, disku.
+\end{itemize}
+
+\subsection{Zabezpečení a přístupová práva}
+Operační systém řídí přístup k datům a zdrojům:
+\begin{itemize}
+    \item \textbf{Přístupová práva} – kdo může číst, zapisovat, spouštět soubory.
+    \item \textbf{Uživatelské účty a skupiny}.
+    \item \textbf{Firewall} – kontrola síťového provozu.
+    \item \textbf{Šifrování dat} – ochrana důvěrných informací.
+\end{itemize}
+
+\subsection{Virtualizace a správa více OS}
+Operační systém může běžet i uvnitř jiného systému:
+\begin{itemize}
+    \item \textbf{Virtualizace} – spuštění více operačních systémů na jednom zařízení pomocí nástrojů jako VMware, VirtualBox.
+    \item \textbf{Dual boot} – možnost výběru mezi dvěma operačními systémy při startu počítače.
+\end{itemize}
+
+\subsection{Souborové systémy}
+Zajišťují způsob ukládání a čtení dat:
+\begin{itemize}
+    \item \textbf{FAT32} – starší souborový systém, kompatibilní napříč OS.
+    \item \textbf{NTFS} – moderní souborový systém Windows.
+    \item \textbf{ext4} – běžný souborový systém v Linuxu.
+    \item \textbf{APFS} – používaný v macOS.
+\end{itemize}
+
+\subsection{Ovladače zařízení}
+Ovladače zprostředkovávají komunikaci mezi OS a hardwarem:
+\begin{itemize}
+    \item \textbf{Tiskárny, grafické karty, síťové adaptéry} apod.
+    \item Bez ovladačů by zařízení nefungovalo nebo mělo omezenou funkcionalitu.
+\end{itemize}
+
+\end{document}

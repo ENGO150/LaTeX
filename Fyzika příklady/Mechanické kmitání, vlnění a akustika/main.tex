@@ -1,0 +1,138 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+
+\begin{document}
+
+1. Amplituda kmitu je 5 cm, frekvence 5 Hz. a) Sestavte rovnici kmitání b) Určete okamžitou výchylku v časech t1 = 0,005 s, t2 = 0,01 s, t3 = 0,125 s a t4 = 0,75 s. 
+
+$A=5 \ cm, \ f=5 \ Hz$
+
+a) Obecná rovnice kmitání: $y(t)=A\cdot \sin{(\omega t + \varphi)}$, $A=5 \ cm=0.05 \ m$ je amplituda, $\omega=2\pi f$ je úhlová frekvence, $f=5 \ Hz$ je frekvence.
+
+$\omega=2\pi f=2\pi \cdot 5=10 \pi \ rad/s$. Dosadíme do rovnice kmitání: $y(t)=0.05 \cdot \sin{(10\pi t)}$.
+
+b)
+
+
+\begin{enumerate}
+    \vspace{-8pt}
+    \item Pro $t_1=0.005 \ s$: $y(0.005)=0.05 \cdot \sin{(10\pi\cdot 0.005)}=0.05\cdot \sin{(0.05\pi)}\approx0.0078\ m$.
+    \vspace{-8pt}
+    \item Pro $t_2=0.01 \ s$: $y(0.01)=0.05 \cdot \sin{(10\pi\cdot 0.01)}=0.05\cdot \sin{(0.1\pi)}\approx0.0154 \ m$.
+    \vspace{-8pt}
+    \item Pro $t_3=0.125 \ s$: $y(0.125)=0.05 \cdot \sin{(10\pi\cdot0.125)}=0.05\cdot \sin{(\frac{5\pi}{4})}\approx-0.0354 \ m$.
+    \vspace{-8pt}
+    \item Pro $t_4=0.75 \ s$: $y(0.75)=0.05 \cdot \sin{(10\pi\cdot0.75)}=0.05\cdot \sin{(7.5\pi)}=-0.05 \ m$.
+    \vspace{-8pt}
+\end{enumerate}
+
+\vspace{8pt}
+
+2. Tuhost pružiny je 20 N/m. O jakou délku se prodlouží zavěšením tělesa o hmotnosti 200 g? Jakou periodu bude mít její kmitání se stejným tělesem?
+
+$k=20 \ N/m, \ m=200 \ g=0.2 \ kg$
+
+a) Prodloužení pružiny. Síla působící na pružinu: $F_g=m\cdot g=0.2 \cdot 9,81=1.962 \ N$. Podle Hookeova zákona platí: $F_g=k\cdot\Delta x\rightarrow\Delta x=\frac{F_g}{k}=\frac{1.962}{20}=0.0981 \ m=9.81 \ cm$.
+
+b) Perioda kmitání: $T=2\sqrt{\frac{m}{k}}$, dosadíme hmotnost a tuhost $T=2\pi\sqrt{\frac{0.2}{20}}=0.2\pi\approx0.628 \ s$.
+
+\vspace{8pt}
+
+3. Jakou délku bude mít sekundové kyvadlo, tedy kyvadlo s dobou kyvu (= polovina periody) 1 sekunda?
+
+$t=1 \ s$
+
+Perioda kyvadla: $T=2\pi\sqrt{\frac{l}{g}}$, $T=2t$, dosadíme do vzorce: $2t=2\pi\sqrt{\frac{l}{g}}\rightarrow t=\pi\sqrt{\frac{l}{g}}\rightarrow l=\frac{g}{\pi^2}t^2$.Dosadíme hodnoty za $g, t$: $l=\frac{9.81}{\pi^2}\cdot 1^2=0.994\ m=99.4 \ cm$.
+
+\vspace{8pt}
+
+4. Matematické kyvadlo o délce 35 cm má ve výtahu periodu 1,1 s. Určete, kterým směrem působí a jak je velké zrychlení výtahu.
+
+$l=35 \ cm= 0.35 \ m, \ T=1.1 \ s$
+
+$T=2\pi\sqrt{\frac{l}{g_{ef}}}$, kde $g_{ef}$ je efektivní zrychlen, skutečné gravitační zrychlení upravené o zrychlení výtahu.
+
+Vyjádříme $g_{ef}$ ze vzorce: $g_{ef}=\frac{4\pi^2l}{T^2}$. Dosadíme hodnoty $l, T$: $g_{ef}=\frac{4\pi^2\cdot0.35}{1.1^2}=11.42 \ m\cdot s^{-2}$.
+
+Zrychlení výtahu: může být zrychlení nahoru nebo dolů. Pokud výtah zrychluje nahoru, efektivní gravitace je větší než $g$: $g_{ef}=g+a$. Pokud výtah zrychluje delů efektivní zrychlení je menší než $g$: $g_{ef}=g-a$. Jelikož $g_{ef}=11.42 \ m \cdot s^{-2}$, což znamená že je vetší než $g$, takže výtah zrychluje nahoru. $a=g_{ef}=g=1.61 \ m\cdot s^{-2}$.
+
+\vspace{8pt}
+
+5. Rovnice vlny je y = 0,02 . sin 2 pi (x / 0,5 – t / 0,001). Určete vlnovou délku, frekvenci, rychlost vlny. Určete okamžitou výchylku v čase 0,4 ms. 
+
+Porovnáme obecnou rovnici vlny se zadanou rovnicí $A \cdot \sin2\pi{(\frac{x}{\lambda}-\frac{1}{T})}=0.02\cdot\sin2\pi{(\frac{x}{0.5}-\frac{t}{0.001})}$.
+
+Vlnová délka je $\lambda=0.5 \ m$. Frekvence je $f=\frac{1}{T}=\frac{1}{0.001}=1\ 000\ Hz$. Rychlost vlny je $v=\lambda\cdot f=0.5 \cdot 1\ 000=500\ m\cdot s^{-1}$.
+
+Okamžitá výchylka v čase $t=0.4 \ ms=0.000 \ 4 \ s$ dosadíme do rovnice: $y=0.02\cdot\sin2\pi{(\frac{0}{0.5}-\frac{0.000 \ 4}{0.001})}=0.02\cdot\sin2\pi{(-0.4)}=0.02\cdot\sin{(=0.8\pi)}\approx-0.0118 \ m=-1.18 \ cm$.
+
+\vspace{8pt}
+
+6. Rychlost šíření zvuku závisí na teplotě dle vzorce: v = 331,46 + 0,61 . t (hodnota t je ve °C). a) Určete rychlost zvuku při 20 °C b) Určete, za jak dlouho zvuk při teplotě 30 °C urazí 1 km.
+
+a) Rychlost zvuku při teplotě $t=20^{\circ}C$. Dosadíme do vzorce $v=331.46 + 0.61t=331.46 + 12.2=343.66 \ m \cdot s^{-1}$.
+
+b) Rychlost zvuku při teplotě $t=30^{\circ}C\rightarrow v=331.46 + 0.61t=331.46 + 18.3=349.76 \ m \cdot s^{-1}$. $s=1 \ km=1 \ 000 \ m\rightarrow t=\frac{1\ 000}{349.76}\approx2.86 \ s$.
+
+\vspace{8pt}
+
+7. Frekvence tónu komorní a (a1) odpovídá 440 Hz. Pokud se zvuk při dané teplotě pohybuje rychlostí 340 m/s, jakou vlnovou délku tento tón má? Jak dlouhá musí být struna, jejíž základní tón odpovídá komornímu a?
+
+$f(a1)=440 \ Hz, \ v=340 \ m \cdot s^{-1}$
+
+Vlnová délka $\lambda=\frac{v}{f}=\frac{340}{440}=0.773 \ m=77.3 \ cm$.
+
+Délka struny $L=\frac{\lambda}{2}=\frac{0.773}{2}=0.387 \ m=38.7 \ cm$.
+
+\vspace{8pt}
+
+8. Reproduktor o akustickém výkonu 2 W je vzdálen 5 m od posluchače. Jaká je intenzita zvuku a hladina intenzity zvuku, pokud předpokládáme, že zvuk se šíří všemi směry stejně a nic jej cestou nepohlcuje?
+
+$P=2 \ W, \ r=5 \ m$
+
+Intenzita zvuku $I=\frac{P}{S}$, $S=4\pi r^2$, jelikož se zvuk šíří všemi směry stejně, $S=314.16 \ m^2$. $I=\frac{P}{S}=\frac{2}{314.16}=0.006 \ 37 \ W\cdot m^{-2}$
+
+Hladina intenzity zvuku $L=10\log{(\frac{I}{I_0})}$, kde $I_0=10^{-12} \ W\cdot m^{-2}$, což je práh slyšení. Dosadíme: $L=10\log{(\frac{0.006 \ 37}{10^{-12}})}=98.04 dB$
+
+\vspace{8pt}
+
+9. Jedna včela vydává bzučení o hladině intenzity zvuku 25 dB. Pokud na daném místě se bude vyskytovat 100 včel, jakou hladinu intenzity zvuku budou produkovat?
+
+$I=25 \ dB$
+
+$L_{celk}=10\log{(100\cdot10^{25/10})}=45 \ dB$
+
+\vspace{8pt}
+
+10.	Sanitka jede rychlostí 108 km/h, zvuk se při dané teplotě šíří rychlostí 340 m/s. Pokud sanitka vydává zvuk o frekvenci 800 Hz, jaká bude frekvence pro stojícího pozorovatele a) když se k němu sanitka blíží b) když se od něj sanitka vzdaluje.
+
+$f=800\ Hz, \ v=340 \ m\cdot s^{-1}, \ v_s=30 \ m \cdot s^{-1}$
+
+Pro výpočet frekvencí použijeme Dopplerův vzorec pro frekvenci zvuku, protože popisujeme změnu frekvence při pohybu zdroje zvuku vzhledem k pozorovateli. Vzorec: $f'=f\left(\frac{v+v_0}{v-v_s}\right)$, kde $f'$ je frekvence vnímaná pozorovatelem, $f$ je frekvence vydávaná zdrojem, $v$ je rychlost zvuku ve vzduchu, $v_0$ je rychlost pozorovatele (v tomto případě 0), $v_s$ je rychlost zdroje.
+
+a) Sanitka se blíží k pozorovateli: $f'=f\left(\frac{v}{v-v_s}\right)=800\cdot\left(\frac{340}{340-30}\right)=877.42 \ Hz$
+
+b) Sanitka se vzdaluje od pozorovatele: $f'=f\left(\frac{v}{v+v_s}\right)=800\cdot\left(\frac{340}{340+30}\right)=735.14 \ Hz$.
+
+
+
+
+
+
+
+
+\end{document}

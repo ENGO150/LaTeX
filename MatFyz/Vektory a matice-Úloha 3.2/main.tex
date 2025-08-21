@@ -1,0 +1,69 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice - Úloha 3.2
+
+Abychom dokázali tvrzení, že pokud je množina generátorů $G$ lineárně závislá, pak lze každý vektor v span$(G)$ vyjádřit více různými kombinacemi, postupujeme takto:
+
+Definice množiny generátorů
+
+Množina $G=\{v_1,v_2,...,v_n\}$ generuje vektorový prostor span$(G)$, což znamená, že každý vektor $w\in$ span$(G)$ lze vyjádřit jako lineární kombinace prvků $G$:
+
+\vspace{-20pt}
+\begin{align*}
+    w=c_1v_1+c_2v_2+...+c_nv_n,
+\end{align*}
+\vspace{-20pt}
+
+kde $c_1,c_2,...,c_n\in\mathbb{R}$.
+
+Definice lineární závislosti
+
+Pokud je $G$ lineárně závislá, existují koeficienty $d_1,d_2,...,d_n$, ne všechna nulová, taková, že:
+
+\vspace{-20pt}
+\begin{align*}
+    d_1v_1+d_2v_2+...+d_nv_n=0.
+\end{align*}
+\vspace{-20pt}
+
+Důkaz
+
+Základní rovnost pro lineární závislost:
+
+Pokud je $G$ lineárně závislá, můžeme libovolný vektor $w\in$ span$(G)$ vyjádřit takto:
+
+\vspace{-20pt}
+\begin{align*}
+    w=c_1v_1+c_2v_2+...+c_nv_n.
+\end{align*}
+\vspace{-20pt}
+
+Využití vztahů pro lineární závislost:
+
+Přidáme k této kombinaci vztah pro lineární závislost, násobený libovolnou konstantou $k$:
+
+\vspace{-20pt}
+\begin{align*}
+    w=c_1v_1+c_2v_2+...+c_nv_n+k\left(d_1v_1+d_2v_2+...+d_nv_n\right).
+\end{align*}
+\vspace{-20pt}
+
+Sloučení koeficientů:
+
+Kombinujeme členy odpovídající stejným vektorům:
+
+\vspace{-20pt}
+\begin{align*}
+    w=\left(c_1+kd_1\right)v_1+\left(c_2+kd_2\right)v_2+...+ \left(c_n+kd_n\right)v_n.
+\end{align*}
+\vspace{-20pt}
+
+Protože $k$ je libovolné, můžeme pro každý vektor $w\in$ span$(G)$ najít nekonečně mnoho kombinací koeficientů $c_1,c_2,...,c_n$, které vedou ke stejnému výsledku.
+
+\end{document}

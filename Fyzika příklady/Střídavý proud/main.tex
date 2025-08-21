@@ -1,0 +1,137 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+
+\begin{document}
+\\
+1. \\
+a) \\
+$
+U_{max}=200 \ V \\
+U_{ef}=\frac{U_{max}}{\sqrt{2}}=\frac{200}{\sqrt{2}}=\underline{141,42 \ V} \\
+$ \\
+b) \\
+$
+U_{sdruž}=U_{max} \cdot \sqrt{3} \\
+U_{sdruž}=\underline{346,41 \ V} \\
+$ \\
+2. \\
+a) \\
+$
+R=100 \ \Omega \ \ L=0,2 \ H \ \ U=12 \ V \\
+I=\frac{U}{R}=\frac{12}{100}=\underline{0,12 \ A} \\
+$ \\
+b) \\
+$
+R=100 \ \Omega \ \ L=0,2 \ H \ \ U_{max}=12 \ V \ \ f=50 \ Hz \\
+\omega=2\pi f=314,16 \ rad \cdot s^{-1} \\
+X_{L}=\omega \cdot L=62,83 \ \Omega \\
+Z=\sqrt{X_{R}^2+X_{L}^2}=\sqrt{100^2+62,83^2}=117,86 \\Omega \\
+I_{max}=\frac{U_{max}}{Z}=\frac{12}{117,86}=\underline{0,102 \ A} \\
+$ \\
+3. \\
+$
+L=\Phi \cdot I \\
+L=1,4 \cdot 2 \\
+L=\underline{2,8 \ H} \\
+$ \\
+4. \\
+a) \\
+$
+R=100 \ \Omega \ \ C=10 \ \mu F \ \ U=12 \ V \\
+\underline{I=0 \ A}\\
+$ \\
+b) \\
+$
+R=100 \ \Omega \ \ C=10 \ \mu F \ \ U_{max}=12 \ V \ \ f=50 \ Hz \\
+\omega=2\pi \cdot f=314,16 \ rad \cdot s^{-1} \\
+X_{C}=\frac{1}{\omega C}=\frac{1}{314,16 \cdot (10 \cdot 10^{-6})}=318,31 \ \Omega \\
+Z=\sqrt{X_{R}^2+X_{C}^2}=\sqrt{100^2+318,31^2}=333,65 \ \Omega \\
+I_{max}=\frac{U{max}}{Z}=\frac{12}{333,65}=\underline{0,036 \ A}
+$ \\
+\\
+5. \\
+a) \\
+$
+P=U \cdot I \cdot \cos \varphi \\
+P=230 \cdot 6 \cdot \cos(0) \\
+P=\underline{1380 \ W} \\
+\\
+Q=U \cdot I \cdot \sin \varphi \\
+Q=230 \cdot 6 \sin(0) \\
+Q=\underline{0 \ W}
+$ \\
+\\
+\\
+\\
+b) \\
+$
+P=230 \cdot 6 \cdot \cos(30) \\
+P=\underline{1195,1 \ W} \\
+\\
+Q=230 \cdot 6 \sin(30) \\
+Q=\underline{690 \ W}
+$ \\
+c) \\
+$
+P=230 \cdot 6 \cdot \cos(45) \\
+P=\underline{975,8 \ W} \\
+\\
+Q=230 \cdot 6 \cdot \sin (45) \\
+Q=\underline{975,8 \ W} \\
+$ \\
+6. \\
+$
+R=100 \ \Omega \ \ L=0,2 \ H \ \ f=100 \ Hz \\
+\omega=2\pi \cdot f=628,32 \ rad \cdot s^{-1}
+X_{L}=\omega \cdot L=125,67 \ \Omega \\
+\tan \varphi=\frac{125,67}{100} \rightarrow \varphi=\underline{51,49^{\circ}}
+$ \\
+\\
+7. \\
+$
+C=1 \ \mu F \ \ L=0,1 \ H \\
+\frac{1}{\omega C}=\omega L \\
+\omega=\frac{1}{\sqrt{LC}}=3162,28 \ rad \cdot s^{-1} \\
+2\pi \cdot f=3162,28
+f=\underline{503,29 \ Hz} \\
+$ \\
+8. \\
+$
+R=50 \ \Omega \ \ L=0,3 \ H \ \ C=15 \ \mu F \ \ U_{ef}=25 \ V \ \ f=50 \ Hz \\
+\omega=2\pi \cdot f=314,16 \ rad \cdot s^{-1} \\
+X_{L}=\omega \cdot L= 94,25 \ \Omega \\
+X_{C}=\frac{1}{\omega C}=\frac{1}{314,16 \cdot (15 \cdot 10^{-6})}=212,2 \ \Omega \\
+Z=\sqrt{X_{R}^2+(X_{L}-X_{C})^2}=\sqrt{50^2+(94,25-212,2)^2}=128,1 \ \Omega \\
+I_{max}=\frac{U_{max}}{Z}=\frac{25}{128,1}=\underline{0,2 \ A} \\
+\tan \varphi=\frac{X_{L}-X_{C}}{R}=\frac{94,25-212,2}{50} \rightarrow \varphi=\underline{-67^{\circ}}
+$ \\
+\\
+9. \\
+$
+Z= 2000 \ \Omega \ \ U=1000 \ W \ \ P=250 \ W \\
+I=\frac{U}{Z}=\frac{1000}{2000}=\underline{0,5 \ A} \\
+P=U \cdot I \cdot \cos \varphi \\
+250=1000 \cdot 0,5 \cdot \cos \varphi \\
+0,5=\cos \varphi \\
+\varphi=\underline{60^{\circ}}
+$ \\
+\\
+10. \\
+$
+X=\frac{10 \cdot 230}{20}=\underline{115 \ \text{závitů}} \\
+$ \\
+\end{document}

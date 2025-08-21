@@ -1,0 +1,76 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice - Úloha 2.5
+
+Důkaz násobícího pořadí regulární matice $A$ pro $AB=I$ a $BA=I$
+
+Předpoklad
+
+Máme regulární matici $A$ a existuje matice $B$ taková, že:
+
+\vspace{-15pt}
+\begin{align*}
+    AB=I
+\end{align*}
+\vspace{-5pt}
+
+, kde $I$ jednotková matice.
+
+Existence inverzní matice
+
+Protože $A$ je regulární matice, existuje její inverzní matice $A^{-1}$, která splňuje:
+
+\vspace{-15pt}
+\begin{align*}
+    AA^{-1}=I
+\end{align*}
+\vspace{-5pt}
+
+Násobení obou stran rovnice
+
+Následně provedeme násobení obou stran rovnice $AB=I$ maticí $A^{-1}$ zleva:
+
+\vspace{-15pt}
+\begin{align*}
+    A^{-1}\left(AB\right)=A^{-1}I    
+\end{align*}
+\vspace{-5pt}
+
+Zjednodušení
+
+Protože $A^{-1}A=I$, můžeme zjednodušit:
+
+\vspace{-15pt}
+\begin{align*}
+    IB=A^{-1} \Rightarrow B=A^{-1}
+\end{align*}
+\vspace{-5pt}
+
+Prokázání $BA=I$
+
+Víme, že $B=A^{-1}$. Nyní můžeme vypočítat $BA$:
+
+\vspace{-15pt}
+\begin{align*}
+    BA=A^{-1}A
+\end{align*}
+\vspace{-5pt}
+
+Znovu použijeme vlastnost inverzní matice:
+
+\vspace{-15pt}
+\begin{align*}
+    A^{-1}A=I
+\end{align*}
+
+Shrnutí
+
+Ukázali jsme, že pokud $AB=I$, pak $BA=I$ také platí. Tímto jsme dokázali, že pro regulární matici $A$ a matici $B$ splňující $AB=I$ je také $BA=I$
+
+\end{document}

@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Programování v TeXu a LaTeXu - Úloha 1.1: \textit{Proč nejde při předefinování makra s použitím původního významu vždy použít} $\verb|\edef|$?
+
+Jelikož $\verb|\edef|$ se makro okamžitě expanduje v definici do konečné podoby. To znamená, že všechny příkazy a makra použité v definic se okamžitě expandují, nikoliv až při jejich "volání".
+
+Například kdybychom měli:
+
+$\verb|\def\pozdrav{Ahoj}|$
+
+$\verb|\edef\novePozdraveni{\pozdrav svete}|$
+
+$\verb|\def\pozdrav{Nazdar}|$
+
+$\verb|\hbox{\novePozdraveni}|$  
+
+$\verb|\bye|$
+
+Výstupem bude "Ahoj svete". Kdybychom místo $\verb|\edef|$ měli pouze $\verb|\def|$:
+
+$\verb|\def\pozdrav{Ahoj}|$
+
+$\verb|\def\novePozdraveni{\pozdrav svete}|$
+
+$\verb|\def\pozdrav{Nazdar}|$
+
+$\verb|\hbox{\novePozdraveni}|$  
+
+$\verb|\bye|$
+
+Výstupem bude "Nazdar svete", jelikož se $\verb|\pozdrav|$ expanduje až v okamžiku volání makra $\verb|\novePozdraveni|$, takže výsledný text se změní na "Nazdar svete" podle nové definice $\verb|pozdrav|$.
+
+\end{document}

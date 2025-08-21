@@ -1,0 +1,195 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice-Úloha 4.6
+
+
+\section*{1. Hledání transformační matice}
+
+Fibonacciho posloupnost je definována rekurentně:
+
+\[
+F_i = F_{i-1} + F_{i-2}
+\]
+
+Hledáme matici \( A \), která umožní vyjádřit Fibonacciho čísla maticovým způsobem. Chceme najít \( A \) takovou, že platí:
+
+\[
+A \begin{pmatrix} F_{i-1} \\ F_i \end{pmatrix} =
+\begin{pmatrix} F_i \\ F_{i+1} \end{pmatrix}.
+\]
+
+Z rovnice Fibonacciho posloupnosti vidíme, že platí:
+
+\[
+\begin{pmatrix} F_i \\ F_{i+1} \end{pmatrix} =
+\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}
+\begin{pmatrix} F_{i-1} \\ F_i \end{pmatrix}.
+\]
+
+Tedy transformační matice je:
+
+\[
+A = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}.
+\]
+
+\section*{2. Vlastní čísla matice \( A \)}
+
+Vlastní čísla matice \( A \) najdeme řešením charakteristické rovnice:
+
+\[
+\det(A - \lambda I) = 0.
+\]
+
+To znamená:
+
+\[
+\begin{vmatrix} -\lambda & 1 \\ 1 & 1 - \lambda \end{vmatrix} = 0.
+\]
+
+Rozvineme determinant:
+
+\[
+(-\lambda)(1-\lambda) - (1 \cdot 1) = \lambda^2 - \lambda - 1 = 0.
+\]
+
+Řešíme kvadratickou rovnici:
+
+\[
+\lambda = \frac{1 \pm \sqrt{5}}{2}.
+\]
+
+Označíme:
+
+\[
+\lambda_1 = \frac{1 + \sqrt{5}}{2}, \quad \lambda_2 = \frac{1 - \sqrt{5}}{2}.
+\]
+
+\section*{3. Vlastní vektory}
+
+Najdeme vlastní vektory pro vlastní čísla \( \lambda_1 \) a \( \lambda_2 \).
+
+Řešíme soustavu rovnic:
+
+\[
+A \mathbf{v} = \lambda \mathbf{v}.
+\]
+
+Pro vlastní číslo \( \lambda_1 \):
+
+\[
+\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} =
+\lambda_1 \begin{pmatrix} x \\ y \end{pmatrix}.
+\]
+
+Získáme soustavu:
+
+\[
+0x + 1y = \lambda_1 x,
+\]
+\[
+1x + 1y = \lambda_1 y.
+\]
+
+Z první rovnice \( y = \lambda_1 x \), dosadíme do druhé:
+
+\[
+x + \lambda_1 x = \lambda_1 (\lambda_1 x).
+\]
+
+Protože \( \lambda_1^2 = \lambda_1 + 1 \), dostáváme:
+
+\[
+x + \lambda_1 x = (\lambda_1 + 1)x.
+\]
+
+To je splněno pro jakékoli \( x \), takže můžeme vzít libovolný \( x \), například \( x = 1 \), a dostaneme:
+
+\[
+\mathbf{v}_1 = \begin{pmatrix} 1 \\ \lambda_1 \end{pmatrix}.
+\]
+
+Analogicky pro \( \lambda_2 \) dostáváme vlastní vektor:
+
+\[
+\mathbf{v}_2 = \begin{pmatrix} 1 \\ \lambda_2 \end{pmatrix}.
+\]
+
+\section*{4. Diagonalizace matice \( A \)}
+
+Sestavíme matici vlastních vektorů:
+
+\[
+S = \begin{pmatrix} 1 & 1 \\ \lambda_1 & \lambda_2 \end{pmatrix}.
+\]
+
+A její inverzi:
+
+\[
+S^{-1} = \frac{1}{\lambda_1 - \lambda_2} \begin{pmatrix} \lambda_2 & -1 \\ -\lambda_1 & 1 \end{pmatrix}.
+\]
+
+Matice \( A \) je diagonální v bázi vlastních vektorů:
+
+\[
+D = S^{-1} A S = \begin{pmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{pmatrix}.
+\]
+
+\section*{5. Výpočet \( A^i \)}
+
+Použijeme vzorec:
+
+\[
+A^i = S D^i S^{-1}.
+\]
+
+Proto:
+
+\[
+A^i \begin{pmatrix} 0 \\ 1 \end{pmatrix} =
+S D^i S^{-1} \begin{pmatrix} 0 \\ 1 \end{pmatrix}.
+\]
+
+Vypočítáme \( S^{-1} \begin{pmatrix} 0 \\ 1 \end{pmatrix} \):
+
+\[
+S^{-1} \begin{pmatrix} 0 \\ 1 \end{pmatrix} =
+\frac{1}{\lambda_1 - \lambda_2} \begin{pmatrix} -1 \\ 1 \end{pmatrix}.
+\]
+
+Potom:
+
+\[
+D^i S^{-1} \begin{pmatrix} 0 \\ 1 \end{pmatrix} =
+\frac{1}{\lambda_1 - \lambda_2} \begin{pmatrix} -\lambda_1^i \\ \lambda_2^i \end{pmatrix}.
+\]
+
+A vynásobíme \( S \):
+
+\[
+S D^i S^{-1} \begin{pmatrix} 0 \\ 1 \end{pmatrix} =
+\frac{1}{\lambda_1 - \lambda_2}
+\begin{pmatrix} 1 & 1 \\ \lambda_1 & \lambda_2 \end{pmatrix}
+\begin{pmatrix} -\lambda_1^i \\ \lambda_2^i \end{pmatrix}.
+\]
+
+Vypočítáme první složku výsledného vektoru:
+
+\[
+F_i = \frac{\lambda_1^i - \lambda_2^i}{\lambda_1 - \lambda_2}.
+\]
+
+\section*{6. Závěr}
+
+Explicitní vzorec pro Fibonacciho číslo \( F_i \) je:
+
+\[
+F_i = \frac{\lambda_1^i - \lambda_2^i}{\sqrt{5}} = \frac{1}{\sqrt{5}} \left( \frac{1+\sqrt{5}}{2} \right)^i - \frac{1}{\sqrt{5}} \left( \frac{1-\sqrt{5}}{2} \right)^i.
+\]
+
+\end{document}

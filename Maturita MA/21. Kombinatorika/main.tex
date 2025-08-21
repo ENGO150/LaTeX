@@ -1,0 +1,429 @@
+\documentclass{article}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\usepackage[textwidth=15cm, textheight=25cm]{geometry} %edditing the width of the text
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+\usetikzlibrary{positioning} %when drawing diagrams needed for location positioning
+\usepackage{pgfplots} %drawing graphs
+\pgfplotsset{compat=1.18}
+
+\usepackage{tocloft}
+\usepackage{caption}
+\setlength{\intextsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\textfloatsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\abovecaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a popiskem
+\setlength{\belowcaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a textem
+
+\title{Maturitní otázka: 21. Kombinatorika}
+\author{Rémi Petit}
+
+\begin{document}
+\maketitle
+
+
+\renewcommand{\contentsname}{}
+\tableofcontents
+
+\section{Kombinatorika}
+
+\subsection{Základní kombinatorická pravidla}
+
+\textbf{Kombinatorika} je součástí \textbf{finitní matematiky}, která studuje konečné soubory (množiny a uspořádané $k$-tice, $k \in \mathbb{N}$).
+
+\textit{základními větami kombinatoriky} jsou tzv. kombinatorické pravidlo součtu a kombinatorické pravidlo součinu.
+
+První kombinatorické pravidlo je založeno na \textit{větě o počtu prvků sjednocení k konečných disjunktních množin}:
+
+Jsou-li $A_1, A_2,...,A_k$ konečné množiny, které mají po řadě $n_1,n_2,...,n_k$ prvků a jsou-li každé dvě těchto množin disjunktní (tj. $A_i \cap A_j=\emptyset$ pro každé $i \neq j$), pak jejích sjednocení $A_1 \cup A_2 \cup ... \cup A_k$ má $n_1+n_2+...+n_k$ prvků.
+
+\textbf{Kombinatorické pravidlo součtu} (kombinatorické vyjádření předchozí věty): Počet všech možných způsobů výběru právě jednoho prvku ze sjednocení $A_1 \cup A_2 \cup ... \cup A_k$, po dvou disjunktních množin $A_1, A_2,...,A_k$ o $n_1,n_2,...,n_k$ prvcích je roven $n_1+n_2+...+n_k$.
+
+\vspace{5pt}
+Druhé kombinatorické pravidlo je založeno na \textit{větě o počtu kartézského součinu k konečných množin}:
+
+Jsou-li $A_1, A_2,...,A_k$ konečné množiny, které mají po řadě $n_1,n_2,...,n_k$ prvků, pak jejich kartézský součin (tj. množina všech uspořádaných $k$-tic $(x_1, x_2,..., x_k)$ takových, že $x_1 \in A_1,x_2 \in A_2,...,x_k \in A_k$) má $n_1 \cdot n_2 \cdot ... \cdot n_k$ prvků.
+
+\textbf{Kombinatorické pravidlo součinu} (kombinatorické vyjádření předchozí věty): Počet všech množin možných způsobů výběru uspořádané $k$-tice $(x_1, x_2,..., x_k)$ prvků $x_1 \in A_1,x_2 \in A_2,...,x_k \in A_k$ z množiny $A_1, A_2,...,A_k$ o $n_1,n_2,...,n_k$ prvcích je roven $n_1 \cdot n_2 \cdot ... \cdot n_k$.
+
+\vspace{5pt}
+V tomto základním kombinatorickém pravidle součinu se předpokládá, že výběr prvků $x_1 \in A_1,x_2 \in A_2,...,x_k \in A_k$ je na sobě nezávislý. Kombinatorické pravidlo součinu je však možné \textit{zobecnit} i pro případy, kdy výběry následujících členů uspořádaných $k$-tic prvků $(x_1, x_2,..., x_k)$ budou závislé na výběrech předchozích členů.
+
+\textbf{Kombinatorické pravidlo součinu (zobecněné)}: Jestliže z prvků dané množiny vytváříme uspořádané $k$-tice prvků $(x_1, x_2,..., x_k)$ tak, že první člen $x_1$ lze vybrat $n_1$ způsoby, druhý člen $x_2$ lze vybrat po výběru prvních členu $n_2$ způsoby atd., až $k$-tý člen $x_k$ lze vybrat po výběru všech předcházejících členů $n_k$ způsoby, pak počet všech možných uspořádaných $k$-tic $(x_1, x_2,..., x_k)$ je roven $n_1 \cdot n_2 \cdot ... \cdot n_k$.
+
+\textbf{Příklady užití kombinatorických pravidel součtu a součinu}
+
+\begin{enumerate}
+    \item  Čtverec o straně 4cm je rozdělen rovnoběžkami s jeho stranami na 16 jednotlivých čtverců. Určete, kolik lze v něm nalézt všech možných čtverců.
+
+    \textit{Řešení}
+
+    \vspace{-5pt}
+    Všechny čtverce rozdělíme do čtyř množin $A_1,A_2,A_3,A_4$ tak, že v množině $A_i$ jsou všechny čtverce o straně délky $i$ ($i=1,2,3,4$). Počet čtverců v $n_1=|A_1|=16,n_2=|A_2|=9,n_3=|A_3|=4,n_4=|A_4|=1$. Podle kombinatorického pravidla součtu je proto celkový počet čtverců roven $n_1+n_2+n_3+n_4=16+9+4+1=30$.
+
+    \item Určete počet všech možných tanečních párů z 15 chlapců a 10 děvčat.
+
+    \textit{Řešení}
+
+    \vspace{-5pt}
+    Každý z možných tanečních párů lze z kombinatorického hlediska reprezentovat uspořádanou dvojicí $(x_1,x_2)$, kde $x_1$ je kterýkoliv z uvažovaných 15 chlapců a $x_2$ je kterákoliv z uvažova\-ných 10 dívek. Podle kombinatorického pravidla součinu je proto celkový počet možných tanečních párů roven $15 \cdot 10=150$
+
+    \item Na vrchol hory vedou čtyři turistické cesty a lanovka. Určete počet všech způsobů, kterými je možné se dostat
+
+    \vspace{-10pt}
+    \begin{enumerate}
+        \item[a)] na vrchol a zpět,
+
+        \item[b)] na vrchol a zpět, tak aby zpáteční cesta byla jiná než cesta na vrchol,
+
+        \item[c)] na vrchol a zpět, tak aby alespoň jednou byla použita lanovka,
+
+        \item[d)] na vrchol a zpět, tak aby lanovka byla použita právě jednou.
+    \end{enumerate}
+
+    \textit{Řešení}
+
+    Z kombinatorického hlediska představují jednotlivé způsoby, jak se dostat na vrchol hory a zpět, uspořádané dvojice $(x_1,x_2)$, kde $x_1$ je realizovaná cesta na vrchol a $x_2$ cesta zpět. Jejich hledané počty jsou:
+    
+    \vspace{-10pt}
+    \begin{enumerate}
+        \item[a)] $5 \cdot 5=25$ podle kombinatorického pravidla součinu,
+
+        \item[b)] $5 \cdot 4=2$ podle zobecněného kombinatorického pravidla součinu,
+
+        \item[c)] $1+2 \cdot 4=9$ podle kombinatorického pravidla součinu aplikovaného na množinu uspořáda\-ných dvojic $(x_1,x_2)$ takových, že alespoň jeden z členů $x_1,x_2$ je lanovka,
+
+        \item[d)] $2 \cdot 4=8$ podle kombinatorického pravidla součtu aplikovaného na množinu uspořádaných dvojic $(x_1,x_2)$ takových, že právě jeden z členů $x_1,x_2$ je lanovka.
+    \end{enumerate}
+    \vspace{-10pt}
+\end{enumerate}
+
+\subsection{Variace, permutace}
+
+\textbf{Symbol $n$ faktoriál}
+
+Ke stručnému označení všech přirozených čísel od 1 do $n, (n \in \mathbb{N})$ se zavádí symbol $n!$, který se čte $n$ \textbf{faktoriál}. \textit{Definuje} se tedy: $n!=1 \cdot 2 \cdot ... \cdot n$ pro každé $n \in \mathbb{N}$.
+
+Dále je účelné \textit{definovat} též: $0!=1$.
+
+\textbf{Příklady}
+
+\begin{enumerate}
+    \item[a)] $\frac{(n+2)!}{n!}=\frac{n!(n-1)(n-2)}{n!}=(n-1)(n-2)=n^2+3n+2$
+
+    \item[b)] $\frac{(n+4)!}{(n+2)!}-\frac{(n+2)!}{(n+1)!}-\frac{(n-1)!}{(n-3)!}=\frac{(n+4)(n+3)(n+2)!}{(n+2)!}-\frac{(n+2)(n+1)!}{(n+1)!}-\frac{(n-1)(n-2)(n-3)!}{(n-3)!}=(n+4)(n+3)-(n+2)-(n-1)(n-2)=n^2+7n+12-n-2-n^2+3n-2=9n+8$
+\end{enumerate}
+
+\textbf{Variace a permutace}
+
+\color{blue}
+$k$\textbf{-členná variace z $n$ prvků} $(k,n \in \mathbb{N}, k \leq n)$ je každá uspořádaná $k$-tice sestavená z těchto prvků tak, že každý prvek se v ní vyskytuje nejvýše jednou.
+
+\textbf{Permutace z $n$ prvků} je každá $n$-členná variace z daných $n$ prvků neboli každá uspořádaná $n$-tice sestavená z těchto prvků tak, že každý prvek se v ní vyskytuje právě jednou.
+
+\color{black}
+Počet všech $k$-členných variací z $n$ prvků se značí $V(k,n)$, počet permutací z $n$ prvků se značí $P(n)$. Lze je učit podle vzorců z následujících \textit{vět}:
+
+\textit{Věty o počtu variací a permutací}
+
+Pro počet $V(k,n)$ všech $k$-členných variací z $n$ prvků $(k,n \in \mathbb{N}, k \leq n)$ platí vzorec: $V(k,n)=n(n-1)(n-2)...(n-k+1)$ neboli $V(k,n)=\frac{n!}{(n-k)!}$
+
+Pro počet $P(n)$ všech permutací $n$ prvků platí vzorec: $P(n)=n!$
+
+\textbf{Příklady variací a permutací, určení jejich hodnot}
+
+Všechny 2členné variace ze tří prvků $a, b, c$ jsou uspořádané dvojice prvků
+\[(a,b),(a,c,)(b,a),(b,c),(c,a),(c,b).\]
+Jejich počet podle vzorce pro $V(k,n)$ je $V(2,3)=3 \cdot 2=6$.
+
+Všechny permutace tří prvků $a, b, c$ jsou uspořádané trojice prvků
+\[(a,b,c),(a,c,b),(b,a,c,)(b,c,a),(c,a,b),(c,b,a).\]
+Jejich počet podle vzorce pro $P(n)$ je $P(3)=3!=3 \cdot 2 \cdot 1=6$.
+
+\textbf{Příklady užití variací a permutací}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item Kolika způsoby může 36 členů organizace zvolit ze svého středu předsedu, místopředsedu, kulturního referenta a sportovního referenta?
+
+    \textit{Řešení}
+
+    \vspace{-5pt}
+    Z 36 prvků lze vybrat 4 prvky, přičemž záleží na pořadí (první zvolený bude předsedou, druhý místopředsedou atd.), tolika způsoby, kolik je 4členných variací z 36 prvků: $V(4,36)=36 \cdot 35 \cdot 34 \cdot 33=1 \ 413 \ 720$ způsoby.
+
+    \vspace{-6pt}
+    \item V urně je šest lístků téhož tvaru, očíslované $1,2,...,6$. Kolika různými způsoby je lze postupně vytáhnout, jestliže se tažený lístek do urny nevrací a přihlíží se k pořadí, v jakém byly taženy?
+
+    \textit{Řešení}
+
+    \vspace{-5pt}
+    V jednotlivých tazích dostaneme permutace šesti tažených lístků, počet všech těchto permutací je $P(6)=6!=720$.
+\end{enumerate}
+
+\textbf{Variace a permutace s opakováním}
+
+\color{blue}
+$k$\textbf{-členná variace s opakováním z $n$ prvků} $(k,n \in \mathbb{N})$ je každá uspořádaná $k$-tice sestavená z těchto prvků tak, že každý prvek se v ní vyskytuje nejvýše $k$-krát.
+
+\color{black}
+Počet všech $k$-členných variací s opakováním z $n$ prvků se značí $V'(k,n)$ a lze ho vyjádřit vzorcem v následující \textit{větě}:
+
+\textit{Věta o počtu variací s opakováním}
+
+Pro počet $V'(k,n)$ všech $k$-členných variací s opakováním z $n$ prvků $(k,n \in \mathbb{N})$ platí vzorec: $V'(k,n)=n^k$
+
+\textbf{Příklady variací s opakováním a  určení jejich počtu}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item Všechny 2členné variace s opakováním ze tří prvků $a, b, c$ jsou uspořádané dvojice prvků
+    \[(a,a),(a,b),(a,c),(b,a),(b,b),(b,c,)(c,a),(c,b),(c,c)\]
+    Jejich počet je $V'(2,3)=3^2=9$.
+
+    \vspace{-6pt}
+    \item Všechny 3členné variace s opakováním ze 2 prvků $a, b$ jsou
+    \[(a,a,a),(a,a,b),(a,b,a),(a,b,b),(b,a,a),(b,a,b),(b,b,a),(b,b,b)\]
+    Jejich počet je $V'(3,2)=2^3=8$.
+\end{enumerate}
+
+\color{blue}
+$k$\textbf{-členná permutace s opakováním z $n$ prvků} $(k,n \in \mathbb{N}, k \geq n)$ je každá uspořádaná $k$-tice sestavená z těchto $n$ prvků tak, že se v ní každý prvek vyskytuje alespoň jednou. Speciálně pro $k=n$ jde o permutace bez opakování a pro $k>n$ se některé prvky opakují.
+
+\color{black}
+Počet všech $k$-členných permutací s opakováním z $n$ prvků se značí $P'(k_1,k_2,...,k_n)$, kde $k_1,k_2,...,k_n$ označují počty opakování $1.,2.,...,k$-tého prvku a je dán vzorcem uvedeným v následu\-jící \textit{větě}:
+
+\textit{Věta o počtu permutací s opakováním}
+
+Pro počet $P'(k_1,k_2,...,k_n)$ všech permutací $k$ prvků s opakováním z $n$ daných prvků $(k>n)$, přičemž 1. prvek se opakuje $k_1$-krát, 2. prvek $k_2$-krát,..., $n$-tý prvek $k_n$-krát $(k_1+k_2+...k_n=k)$, platí vzorec: $P'(k_1,k_2,...,k_n)=\frac{k!}{k_1!k_2!...k_n!}$
+
+\textbf{Příklad permutací s opakováním a určení jejich počtu}
+
+Všechny permutace čtyř prvků $a,a,b,c$ ze tří daných prvků $a,b,c (k_1=2,k_2=1,k_3=1,k=4,n=3)$ jsou uspořádané čtveřice prvků
+\[(a,a,b,c),(a,a,c,b),(a,b,a,c),(a,b,c,a),(a,c,a,b),(a,c,b,a)\]
+\[(b,a,a,c),(b,a,c,a),(b,c,a,a),(c,a,a,b),(c,a,b,a),(c,b,a,a)\]
+Jejich počet je $P'(2,1,1)=\frac{4!}{2!1!1!}=\frac{24}{2}=12$.
+
+\textbf{Příklady užití variací a permutací s opakováním}
+
+\vspace{-8pt}
+\begin{enumerate}
+    \item Kolik různých hodů lze provést a) dvěma, b) třemi, je-li na každé ze šesti stran 1 až 6 teček?
+
+    \textit{Řešení}
+
+    \vspace{-10pt}
+    \begin{enumerate}
+        \item[a)] Jde o 2členné variace s opakováním ze šesti prvků, jejichž počet je $V'(2,6)=6^2=36$.
+
+        \item[b)] Obdobně dostáváme $V'(3,6)=6^3=216$.
+    \end{enumerate}
+
+    \vspace{-6pt}
+    \item Kolik je všech možných trojciferných přirozených čísel
+
+    \textit{Řešení}
+
+    \vspace{-5pt}
+    Trojciferná čísla jsou 3členné variace s opakováním (v čísle se číslice mohou opakovat) z 10 prvků (z číslic 0,1,2,...,9), jichž je $V'(3,10)=10^3=1000$; z nichž však čísla začínající nulou nejsou trojciferná, je jich $V'(2,10)=10^2=100$. Čísel trojciferných tedy je $V'(3,10)-V'(2,10)=900$; jsou to čísla od 100 do 999.
+\end{enumerate}
+
+\subsection{Kombinace, binomická věta}
+
+\textbf{Kombinace}
+
+\color{blue}
+$k$\textbf{-členná kombinace z $n$ prvků} $(k,n \in \mathbb{N}_0, k \leq n)$ je každá neuspořádaná $k$-tice sestavená z těchto prvků tak, že každý prvek se v ní vyskytuje nejvýše jednou, neboli každá $k$-prvková podmnožina množiny těchto $n$ prvků. Speciálně 0-členná kombinace z $n$ prvků je její prázdná podmnožina.
+
+\color{black}
+Počet všech $k$-členných kombinací z $n$ prvků se značí $K(k,n)$ a lze jej určit podle vzorců uvedených v následujících \textit{větách}:
+
+Počet $K(k,n)$ všech $k$-členných kombinací z $n$ prvků $(k,n \in \mathbb{N}, k \leq n)$ je dán vzorcem: $K(k,n)=\frac{V(k,n)}{k!}=\frac{n(n-1)...(n-k+1)}{1 \cdot 2 \cdot ... \cdot k}$.
+
+Počet $K(0,n)$ všech 0-členných kombinací z $n$ prvků $(n \in \mathbb{N}_0)$ je roven jedné (neboť každá $n$-prvková množina má právě jednu prázdnou podmnožinu): $K(0,n)=1$
+
+Oba tyto vzorce lze vyjádřit souhrnně (pro $k,n \in \mathbb{N}_0, k \leq n$) ve tvaru: $K(k,n)=\frac{n!}{k!(n-k)!}$
+
+\textbf{Příklad kombinací a určení jejich počtu}
+
+Všechny 2členné kombinace tří prvků $a,b,c$ jsou neuspořádané dvojice
+\[\{a,b\},\{a,c\},\{b,c\}\]
+Jejich počet je $K(2,3)=\frac{3 \cdot 2}{1 \cdot 2}=3$
+
+\textbf{Kombinační čísla, Pascalův trojúhelník}
+
+K označení zlomku $\frac{n!}{k!(n-k)!}$ ve vzorci $K(k,n)$ se používá symbol $\binom{n}{k}$, který se čte: "$n$ nad $k$" a nazývá se \textbf{kombinační 
+číslo}. \textit{Definuje se} tedy: $\forall n,k \in \mathbb{N}_0, k \leq n$, je: $\binom{n}{k}=\frac{n!}{k!(n-k)!}$
+
+\textbf{Základní vlastnosti kombinačních čísel} vyjadřují vzorec uvedené v následujících \textit{větách}:
+
+\textit{Věty o základních vlastnostech kombinačních čísel}
+
+$\forall n \in \mathbb{N}$ platí $\binom{n}{0}=\binom{n}{n}=1$, $\binom{n}{1}=1$, $\binom{0}{0}=1$.
+
+$\forall n,k \in \mathbb{N}_0, k \leq n$ platí $\binom{n}{n-k}=\binom{n}{k}$.
+
+$\forall n,k \in \mathbb{N}_0, k<n$ platí $\binom{n}{k}+\binom{n}{k+1}=\binom{n+1}{k+1}$.
+
+Uvedených vlastností kombinačních čísel lze užít k zjednodušení jejich postupného výpočtu pomocí trojúhelníkového schématu, tzv. \textbf{Pascalův trojúhelník}. V jeho řádcích jsou postupně kombinační čísla $\binom{n}{0},\binom{n}{1},...,\binom{n}{n}$ pro $n=0,1,2,3,4,...$
+
+\newcommand{\PascalTriangle}[1]{
+    \begin{array}{c}
+        \textbf{Pascalův trojúhelník}\\
+        \hline
+        \begin{array}{c@{}c@{}c@{}c@{}c@{}c@{}c@{}c@{}c}
+              &  &  &  & 1 &  &  &  &  \\
+              &  &  & 1 &  & 1 &  &  &  \\
+              &  & 1 &  & 2 &  & 1 &  &  \\
+              & 1 &  & 3 &  & 3 &  & 1 &  \\
+            1 &  & 4 &  & 6 &  & 4 &  & 1 \\
+              &  &  &  &  &  &  &  &  \\
+              &  &  &  &  &  &  &  &  \\
+        \end{array} 
+    \end{array}
+}
+
+\newcommand{\CombinationTriangle}[1]{
+    \begin{array}{c}
+        \textbf{Pascalův trojúhelník}\\
+        \hline
+        \begin{array}{c@{}c@{}c@{}c@{}c@{}c@{}c@{}c@{}c}
+              &  &  &  & \binom{0}{0} &  &  &  &  \\
+              &  &  & \binom{1}{0} &  & \binom{1}{1} &  &  &  \\
+              &  & \binom{2}{0} &  & \binom{2}{1} &  & \binom{2}{2} &  &  \\
+              & \binom{3}{0} &  & \binom{3}{1} &  & \binom{3}{2} &  & \binom{3}{3} &  \\
+            \binom{4}{0} &  & \binom{4}{1} &  & \binom{4}{2} &  & \binom{4}{3} &  & \binom{4}{4} \\
+        \end{array} 
+    \end{array}
+}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{c@{\hskip 1in}c}
+        $\CombinationTriangle{}$ & $\PascalTriangle{}$
+    \end{tabular}
+    \caption{Pascalův trojúhelník}
+    \label{table:Pascal}
+\end{table}
+
+Z vlastností kombinačních čísel vyplývá, že každý řádek Pascalova trojúhelníku začíná a končí číslem 1. V každém jeho řádku čísla stejně vzdálená od začátku a konce jsou si rovna, libovolné číslo uvnitř Pascalova trojúhelníku lze dostat sečtením dvojice čísel ležících bezprostředně nad ním.
+
+Dále platí, že součet kombinačních čísel v $n$-tém řádku Pascalova trojúhelníku je: $\binom{n}{0}+\binom{n}{1}+\binom{n}{2}+\binom{n}{n}=2^n$.
+
+\textbf{Příklady užití kombinací}
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item Ze šesti kandidátů je třeba vybrat do komise tři. Kolika způsoby je to možné?
+
+    \textit{Řešení}
+
+    \vspace{-5pt}
+    Ze šesti dané množiny kandidátů máme vybrat tři prvky, přičemž nezáleží na pořadí, takže jde o 3členné kombinace ze 6 prvků. Jejich počet je 
+    \[K(3,6)=\binom{3}{6}=\frac{6 \cdot 5 \cdot 4}{1 \cdot 2 \cdot 3}=20\]
+
+    \vspace{-6pt}
+    \item V sérii 12 výrobků jsou právě 3 vadné. Kolika způsoby z nich lze vybrat a) 6 libovolných výrobků, b) 6 výrobků bezvadných, c) 6 výrobků, z nichž právě 1 je vadný, d) 6 výrobků, z nichž právě 2 jsou vadné, e) 6 výrobků, z nichž právě 3 jsou vadné?
+
+    \textit{Řešení}
+
+    \vspace{-10pt}
+    \begin{enumerate}
+        \item[a)] Počet způsobů výběru kterýchkoli 6 výrobků ze všech 12 výrobků je: $K(6,12)=\binom{12}{6}=924$.
+
+        \vspace{-5pt}
+        \item[b)] Počet způsobů výběru 6 výrobků z 9 bezvadných je: $K(6,9)=\binom{9}{6}=\binom{9}{3}=84$.
+
+        \vspace{-5pt}
+        \item[c)] Počet způsobů výběru 1 vadného výrobku ze 3 vadných a 5 bezvadných z 9 bezvadných je roven: $K(1,3) \cdot K(5,9)=\binom{3}{1} \cdot \binom{9}{5}=3 \cdot 126=378$.
+
+        \vspace{-5pt}
+        \item[d)] Analogicky dostáváme: $K(2,3) \cdot K(4,9)=\binom{3}{2} \cdot \binom{9}{4}=3 \cdot 126=378$.
+
+        \vspace{-5pt}
+        \item[e)] A obdobně: $K(3,3) \cdot K(3,9)=\binom{3}{3} \cdot \binom{9}{3}=84$.
+    \end{enumerate}
+\end{enumerate}
+
+\vspace{-8pt}
+\textbf{Příklady užití vlastností kombinačních čísel}
+
+\begin{enumerate}
+    \item $s_a=\binom{18}{3}+\binom{18}{4}=\binom{18}{3}+\binom{18}{4}=\binom{19}{4}=\frac{19 \cdot 18 \cdot 17 \cdot 16}{1 \cdot 2 \cdot 3 \cdot 4}=19 \cdot 17 \cdot 12=8 \ 876$
+
+    \item $s_b=\binom{15}{8}+\binom{15}{7}=\binom{15}{7}+\binom{15}{8}=\binom{16}{8}=12 \ 870$
+\end{enumerate}
+
+\textbf{Binomická věta}
+
+Pro každé dvě komplexní čísla $a,b$ a pro každé přirozené číslo $n$ platí
+\[\left(a+b\right)^n=\binom{n}{0}a^n+\binom{n}{1}a^{n-1}b+\binom{n}{2}a^{n-2}b^2+...+\binom{n}{k}a^{n-k}b^{k}+..+\binom{n}{n-1}ab^{n-1}+\binom{n}{n}b^n\]
+neboli
+\[\left(a+b\right)^n=\sum_{k=0}^{n}\binom{n}{k}a^{n-k}b^k\]
+
+Na pravé straně \textbf{binomické formule} rostou exponenty mocnin se základem $b$ a klesají exponenty se základem $a$; přitom součet obou exponentů je v každém členu roven $n$. Celkem je v binomické formuli $n+1$ členů. Obecně člen stojící na $(k+1)$ním místě ($k=0,1,2,...,n$) binomické formule má tvar $\binom{n}{k}a^{n-k}b^k$.
+
+Vyjádříme-li výraz $\left(a+b\right)^n$ pomocí binomické věty, říkáme též, že jsme utvořili \textbf{binomický rozvoj} výrazu $\left(a+b\right)^n$. Jednotliví sčítanci v něm se nazývají \textbf{členy binomického rozvoje}. Protože koeficienty binomického rozvoje $\left(a+b\right)^n$ jsou \textbf{kombinační čísla}, říkáme těmto číslům také \textbf{binomické koeficienty}. Tvoří $n$-tý řádek Pascalova trojúhelníku.
+
+\textbf{Příklady užití binomické věty}
+
+\begin{enumerate}
+    \item Užitím binomické určete a) $\left(a+b\right)^4$, b) $\left(a+b\right)^5$ pro libovolná čísla $a,b \in \mathbb{C}$.
+
+    \textit{Řešení}
+
+    \vspace{-5pt}
+    Podle binomické formule je 
+    \begin{align*}
+        \left(a+b\right)^4&=a^4+\binom{4}{1}a^3b+\binom{4}{2}a^2b^2+\binom{4}{3}ab^3+b^4\\
+        &=a^4+4a^3b+6a^2b^2+4ab^3+b^4
+    \end{align*}
+    \begin{align*}
+        \left(a+b\right)^5&=a^5+\binom{5}{1}a^4b+\binom{5}{2}a^3b^2+\binom{5}{3}a^2b^3+\binom{5}{4}ab^4+b^5 \\
+        &=a^5+5a^4b+10a^3b^2+10a^2b^3-5ab^4+b^5
+    \end{align*}
+\end{enumerate}
+
+\textbf{Kombinace s opakováním}
+
+\color{blue}
+$k$\textbf{-členná kombinace s opakováním z $n$ prvků} $(k,n \in \mathbb{N})$ je každá neuspořádaná $k$-tice sestavená z těchto $n$ prvků tak, že každý prvek se v ní vyskytuje nejvýše $k$-krát.
+
+\color{black}
+Počet všech takových kombinací s opakováním se značí $K'(k,n)$ a lze ho vyjádřit vzorcem, který je uveden v následující \textit{větě}:
+
+\textit{Věta o počtu kombinací s opakováním}
+
+Pro počet $K'(k,n)$ všech $k$-členných kombinací s opakováním z $n$ prvků $(k,n \in \mathbb{N})$ platí vzorec: $K'(k,n)=\binom{n+k-1}{k}$
+
+\textbf{Příklad kombinací s opakováním a určení jejich počtu}
+
+Všechny 2členné kombinace s opakováním ze tří prvků $a,b,c$ jsou neuspořádané dvojice:
+\[(a,a),(a,b),(a,c),(b,b),(b,c),(c,c)\]
+Jejich počet podle vzorce pro $K'(k,n)$ je $K'(2,3)=\binom{4}{2}=\frac{4 \cdot 3}{1 \cdot 2}=6$.
+
+\textbf{Příklad užití kombinací s opakováním}
+
+V prodejně mají výběr 12 různých pohledů. Určete, kolika způsoby si lze z nich koupit a) 15 pohledů, b) 7 pohledů, c) 7 různých pohledů.
+
+\textit{Řešení}
+
+V případech a), b) jde o kombinace s opakováním, zatímco v případě c) jde o kombinace bez opakování. S užitím vzorců pro $K'(k,n)$ a $K(k,n)$ dostáváme pro počty uvažovaných způsobů výběru pohledů:
+
+\vspace{-10pt}
+\begin{enumerate}
+    \item[a)] $K'(15,12)=\binom{26}{12}=7 \ 726 \ 160$
+
+    \vspace{-6pt}
+    \item[b)] $K'(7,12)=\binom{18}{7}=31 \ 824$
+
+    \vspace{-6pt}
+    \item[c)] $K(7,12)=\binom{12}{7}=792$ 
+\end{enumerate}
+\end{document}

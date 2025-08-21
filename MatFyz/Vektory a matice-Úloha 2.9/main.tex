@@ -1,0 +1,80 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+
+\begin{document}
+
+Vektory a matice - Úloha 2.9
+
+\[
+\left[\begin{array}{ccc|c}
+2 & 6 & 5 & 0 \\
+3 & 5 & 18 & 33 \\
+1 & 2 & 5 & 8 \\
+\end{array}\right]
+\]
+
+Postupujeme krok za krokem:
+
+1. Vydělíme první řádek hodnotou \( 2 \):
+\[
+\left[\begin{array}{ccc|c}
+1 & 3 & 2.5 & 0 \\
+3 & 5 & 18 & 33 \\
+1 & 2 & 5 & 8 \\
+\end{array}\right]
+\]
+
+2. Nulujeme první sloupec v druhém a třetím řádku:
+\[
+\left[\begin{array}{ccc|c}
+1 & 3 & 2.5 & 0 \\
+0 & -4 & 10.5 & 33 \\
+0 & -1 & 2.5 & 8 \\
+\end{array}\right]
+\]
+
+3. Vydělíme druhý řádek hodnotou \( -4 \):
+\[
+\left[\begin{array}{ccc|c}
+1 & 3 & 2.5 & 0 \\
+0 & 1 & -2.625 & -8.25 \\
+0 & -1 & 2.5 & 8 \\
+\end{array}\right]
+\]
+
+4. Nulujeme druhý sloupec v prvním a třetím řádku:
+\[
+\left[\begin{array}{ccc|c}
+1 & 0 & 10.375 & 24.75 \\
+0 & 1 & -2.625 & -8.25 \\
+0 & 0 & 5.125 & -0.25 \\
+\end{array}\right]
+\]
+
+5. Vydělíme třetí řádek hodnotou \( 5.125 \):
+\[
+\left[\begin{array}{ccc|c}
+1 & 0 & 10.375 & 24.75 \\
+0 & 1 & -2.625 & -8.25 \\
+0 & 0 & 1 & -0.04878 \\
+\end{array}\right]
+\]
+
+6. Nulujeme třetí sloupec v prvním a druhém řádku:
+\[
+\left[\begin{array}{ccc|c}
+1 & 0 & 0 & 4 \\
+0 & 1 & 0 & -3 \\
+0 & 0 & 1 & 2 \\
+\end{array}\right]
+\]
+
+Výsledkem je:
+\[
+x_1 = 4, \quad x_2 = -3, \quad x_3 = 2.
+\]
+
+\end{document}

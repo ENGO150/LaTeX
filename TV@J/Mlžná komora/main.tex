@@ -1,0 +1,127 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[colorlinks=true]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage[czech]{babel}
+\usepackage{authblk}
+\usepackage[colorlinks=true]{hyperref} % Aktivní odkazy
+\usepackage{biblatex}
+\addbibresource{reference.bib}
+
+\textwidth 15,92cm \textheight 24.62cm
+\topmargin -2.2cm 
+\oddsidemargin 0cm \evensidemargin 0cm
+
+\begin{document}
+
+\pagestyle{empty}
+
+
+\title{Stavba mlžné komory}
+\author[1]{Tamal Fejt}
+\author[2]{Rémi Petit}
+\author[3]{Oliver Beer}
+
+\date{\small doc. Mgr. J. Bielčík, Ph.D.; FJFI ČVUT\vspace{-2em}}
+
+\affil[1]{Gymnázium, Plzeň, Mikulášské nám. 23, tamal.fejt@gmail.com}
+\affil[2]{Gymnázium Prachatice, remipetit@post.cz}
+\affil[3]{SŠ řemesel, Frýdek-Místek, hacktorxd@gmail.com\vspace{-1em}}
+
+\maketitle 
+
+\pagenumbering{gobble}
+
+\begin{abstract}
+\noindent
+Cílem tohoto miniprojektu bylo sestrojit vlastní mlžnou komoru z běžně dostupných materiálů a pomocí ní pozorovat různé druhy částic. Během projektu jsme se seznámili s principy fungování mlžné komory a základními charakteristikami kosmického záření, které produkuje částice viditelné v komoře. Postupně jsme analyzovali dráhy různých částic, identifikovali jsme například stopy elektronů, pozitronů a mionů.
+
+\noindent
+Alfa částice jsou nejběžnější a jejich dráha je krátká, rovná a tlustá. Dráha elektronů a pozitronů připomíná vlas, je tenká a kvůli malé hmotnosti elektronu často mění směr. Mion neinteraguje s většinou částic, a proto je jeho dráha rovná a protíná celou mlžnou komoru. 
+\end{abstract}
+
+\section{Úvod}
+Mlžná komora byla vynalezena Skotským meteorologem Charlesem Wilsonem na konci 19. století. Za tento vynález byla udělena Nobelova cena. Slouží k detekci a vizualizaci ionizujících záření. Princip mlžné komory spočívá v ochlazování přesycené páry alkoholu, která kondenzuje na ionizovaných částicích vytvořených průletem nabitých částic. Tím vznikají viditelné stopy, které umožňují sledovat pohyb a identifikovat různé druhy částic.
+
+\noindent 
+\section{Teorie}
+Kosmické záření je proud energetických částic pocházejících z vesmíru, pohybujících se vysokou rychlostí a dopadajících do zemské atmosféry. Skládá se z atomových jader, převážně protonů a alfa částic, elektronů a jiných částic.
+
+\noindent
+Lze jej rozdělit na primární, to jsou částice které vstupují do atmosféry, a sekundární ty jsou vyvolány interakcí primárních částic a molekul v atmosféře. Jedna primární částice dokáže vyvolat tisíce sekundárních. V mlžné komoře jsme z těchto částic pozorovali pouze miony, které vznikají při rozpadu pionů po jaderné interakci.
+\begin{center}
+    \begin{figure}
+        \centering
+        \includegraphics[scale=0.6]{kosmickézareni.png}
+        \caption{Schéma dopadu kosmického záření na zemi}
+        \label{fig:enter-label}
+    \end{figure}
+\end{center}
+\noindent
+Dalším druhem záření je přirozené pozadí, tedy radioaktivní atomy v našem prostředí. V komoře se pravděpodobně nacházely atomy radonu, které při rozpadu vytváří alfa částice a elektrony. Na našem pracovišti jsme Geiger-Müllerovým počítačem naměřili dávku 0,16 $\mu$Sv/h. Kosmické záření má řádově vyšší energii než záření z přirozeného pozadí.
+
+\noindent
+Jednou z metod pozorování záření je mlžná komora. V této komoře je plynný isopropanol ochlazen na teplotu pod rosný bod pomocí suchého ledu. Když elektricky nabitá částice proletí tímto plynem, ionizuje molekuly vzduchu podél své dráhy, což způsobí kondenzaci isopropanolu na iontech a vytvoření viditelných stop částic.
+\section{Stavba komory}
+Nejprve jsme zkusili použít již předpřipravenou komoru sestavenou z plastového faunária, které bylo otevřeným dnem položeno na černý hliníkový plech, pod kterým byl vyskládán suchý led. Suchý led byl umístěn v europřepravce, která byla vyskládána polystyrenem pro lepším izolaci. Na stropě faunária byl vylepen filc, který byl postříkán isopropylalkoholem. Následně jsme zkusili nový design, který se chladí pouze v mrazáku a není potřeba suchého ledu.
+\begin{enumerate}
+    \item Černý hliníkový chladič byl vyplněn modrým chladivým gelem a oblepen hliníkovou páskou tak, aby gel nemohl vytéct.
+    \item Z plexiskla byla sestavena krabice bez dna, která se dala nasadit na chladič. Strop byl vylepen zhruba deset centimetrů pod vrchní okraj stěn, což vytvořilo prostor kam lze nalít horkou vodu. Na strop byl zevnitř vylepen filc. Důležité je, aby krabice byla utěsněna tavnou pistolí a hliníkovou páskou, čímž zabráníme teplému vzduchu dostat se dovnitř.
+    \item Na vnitřní stěny může být vylepena LED páska.
+    \item Filc se padesátkrát postříkal sprejem isopropylalkoholu. Chladič byl zmražen na co nejnižší teplotu, nám se povedlo méně než -20$^\circ$ a nasadila se na něj krabice. Na krabici byla vylita horká voda.
+\end{enumerate}
+\begin{center}
+    \begin{figure}
+        \centering
+        \includegraphics[scale=0.07]{komory.png}
+        \caption{Dvě komory, chlazeny chladícím gelem}
+        \label{fig:enter-label}
+    \end{figure}
+\end{center}
+\section{Pozorování}
+Po zhasnutí světel a rozsvícení baterky jsme začali pozorovat kapičky isopropylalkoholu, po chvíli se začaly objevovat první dráhy částic. Na obrázku 3 je vidět dráhu připomínající vlas. Na obrázku 4 můžeme vidět dráhy dvou částic. Na obrázku 5 pozorujeme dlouhou dráhu protínající celou mlžnou komoru.
+\begin{center}
+
+        \begin{figure}
+        \centering
+        \includegraphics[scale=0.5]{vlas.png}
+        \caption{Dráha připomínající vlas}
+        \label{fig:enter-label}
+    \end{figure}
+    
+    \begin{figure}
+        \centering
+        \includegraphics{dvě částice.png}
+        \caption{Dvě částice}
+        \label{fig:enter-label}
+    \end{figure}
+    
+        \begin{figure}
+        \centering
+        \includegraphics[scale=0.5]{mion.png}
+        \caption{Dlouhá čára protínající celou mlžnou komoru}
+        \label{fig:enter-label}
+    \end{figure}
+\end{center}
+
+\section{Diskuze}
+\subsection{Typ komory}
+První způsob poskytuje stabilní výsledky po dobu několika hodin, nicméně pro jeho konstrukci je potřeba suchého ledu, tento způsob neposkytoval tak kvalitní výsledky, nebylo možné pozorovat tolik částic.
+
+\noindent
+Druhý způsob většinou fungoval, ale bylo nutné opravdu utěsnit komoru před teplým vzduchem zvenku. Několikrát se nám pomocí tohoto způsobu dokonce povedlo zachytit i dráhy mionů a částice byly pozorovatelné téměř neustále.
+\subsection{Dráhy částic}
+Z obrázku 3 je téměř jasné, že se jedná o elektron, nebo pozitron. Domníváme se, že na obrázku 4 je vidět nalevo beta částice a napravo alfa částice, která ale mění směr po srážce s jiným jádrem. Také je možné že se jedná o druhý elektron. Na obrázku 5 je pravděpodobně vidět dráha mionu.
+\section{Závěr}
+V rámci tohoto miniprojektu jsme úspěšně sestavili mlžnou komoru, což nám umožnilo následnou vizualizaci drah elektronů, alfa částic a mionů. Díky mlžné komoře jsme zjistili jak se různé částice chovají a jaké mají vlastnosti.
+\section{Poděkování}
+Děkujeme panu doc. Mgr. J. Bielčík, Ph.D. a organizátorům Týdne vědy na jaderce za příležitost vyzkoušet si pracovat s mlžnými komorami.
+\section{Reference}
+\nocite{Thoriová_rozpadová_řada}
+\nocite{Wilsonova_mlžná_komora}
+\printbibliography[heading=none]
+\end{document}
+
+%https://www.canva.com/design/DAGIX0-piOM/ntucIkPgKwuQnZc8oumXfw/edit?utm_content=DAGIX0-piOM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
+
+

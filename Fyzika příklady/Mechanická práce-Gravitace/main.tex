@@ -1,0 +1,168 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+
+\begin{document}
+
+1. Míč vržen svisle vzhůru se do původního bodu vrátil za čas 2,4 s. Jak vysoko vystoupil?
+
+Celkový čas stoupání: $t_{celkem}=2.4 \ s$. Čas stoupání: $t_{stoupani}=\frac{t_{celkem}}{2}=1.2 \ s$.
+
+Rychlost vrhu: $v_0=g \cdot t_{stoupani}=9.81 \cdot 1.2=11.77 \ m \cdot s^{-1}$.
+
+Maximální výška: $h_{max}=\frac{v_0^2}{2g}=7.06 \ m$.
+
+\vspace{8pt}
+
+2. Těleso bylo vrženo vodorovně s počáteční rychlostí 18 m.s-1 a dopadlo do vzdálenosti 54 m. Určete dobu letu, z jaké výšky bylo vrženo a rychlost dopadu.
+
+$v_0=18 \ m \cdot s^{-1}$, vzdálenost $x=58 \ m$.
+
+Doba letu: $x=v_0 \cdot t \rightarrow t=\frac{x}{v_0}=\frac{54}{18}=3 \ s$.
+
+Výška vrhu: $h=\frac{1}{2}gt^2=\frac{1}{2}\cdot 9.81 \cdot 9=44.15 \ m$.
+
+Rychlost dopadu: $v_y=g \cdot t=9.81 \cdot 3=29.43 \ m \cdot s^{-1}$. Výsledná rychlost: $v=\sqrt{v_0^2 + v_y^2}=\sqrt{18^2+29.43^2}=\sqrt{1190.12}=34.39 \ m \cdot s^2$.
+
+\vspace{8pt}
+
+3. Těleso bylo vrženo vodorovně a dopadlo po 4 s ve vzdálenosti 60 m. Určete počáteční rychlost, z jaké výšky bylo vrženo a rychlost dopadu.
+
+Počáteční rychlost: $x=v_0 \cdot t \rightarrow v_0=\frac{x}{t}=\frac{60}{4}=15 \ m\cdot s^{-1}$.
+
+Výška vrhu: $h=\frac{1}{2}gt^2=\frac{1}{2}\cdot 9.81 \cdot 16=78.48 \ m$.
+
+Rychlost dopadu: $v_y=g\cdot t=39.24 \ m \cdot s^{-1}$. Výsledná rychlost: $v=\sqrt{v_0^2 + v_y^2}=\sqrt{15^2+39.24^2}=\sqrt{1764.78}=42 \ m \cdot s^{-1}$.
+
+\vspace{8pt}
+
+4. Jakou silou je přitahován Měsíc o hmotnosti $7,38.10^22$ kg k Zemi o hmotnosti $5,97.10^24$ kg. Vzdálenost Země – Měsíc je 384 000 km.
+
+$F=G \cdot \frac{m_1 \cdot m_2}{r^2}=6.674\cdot10^{-11}\frac{5.97\cdot10^{24}\cdot7.38\cdot10^{22}}{(3.84\cdot10^8)^2}=1.994 \cdot 10^{20} \ N$.
+
+\vspace{8pt}
+
+5. Fotbalový míč byl vykopnut z povrchu hřiště pod elevačním úhlem 45° a dopadl na jeho povrch ve vzdálenosti 36 m od místa výkopu. Jaká byla jeho počáteční rychlost a do jaké maximální výšky míč vyletěl?
+
+ Počáteční rychlost: $x=\frac{v_0^2 \cdot \sin{(2\alpha)}}{g} \rightarrow v_0^2=\frac{x\cdot g}{\sin{(2\alpha)}}=\frac{36 \cdot 9.81}{1}=353.16 \rightarrow v_0=\sqrt{353.16}=18.8 \ m \cdot s^{-1}$.
+
+Maximální výška: $h_{max}=\frac{(v_0 \cdot \sin{\alpha})^2}{2g}=\frac{\left(18.8 \cdot \frac{\sqrt{2}}{2}\right)^2}{2\cdot 9.81}=\frac{176.72}{19.62}=9.01 \ m$.
+
+\vspace{8pt}
+
+6. Kosmická loď se pohybuje ve výšce 380 km nad Zemí. Určete a) gravitační zrychlení této lodi b) oběžnou rychlost kosmické lodi c) oběžnou dobu lodě kolem Země.
+
+Gravitační zrychlení: $g=G \cdot \frac{M}{r^2}=6.674\cdot10^{-11}\frac{5.97\cdot10^{24}}{(6.378\cdot10^6 + 380\cdot10^3)^2}=8.72 \ m \cdot s^{-2}$.
+
+Oběžná rychlost: $v=\sqrt{\frac{G\cdot M}{r}}=\sqrt{\frac{6.674\cdot10^{11} \cdot 5.97\dot10^{24}}{6.378\cdot10^6}}=7 \ 903.84 \ m\cdot s^{-1}$.
+
+Oběžná doba: $T=\frac{2\pi r}{v}=\frac{2\pi \cdot 6.378\cdot10^6}{7 \ 903.84}=5 \ 070.2 \ s=84.5 \ min$.
+
+\vspace{8pt}
+
+7. Letadlo shazuje bombu na loď. Letadlo letí ve výšce 320 metrů nad mořem rychlostí 216 km.h-1. Loď se pohybuje rychlostí 43,2 km.h-1. V jaké vzdálenosti od lodi musí posádka bombu uvolnit, aby tato trefila loď, pokud se letadlo pohybuje a) stejným směrem jako loď b) opačným směrem než loď.
+
+Doba pádu: $t=\sqrt{\frac{2h}{g}}=\sqrt{\frac{640}{9.81}}=8.07 \ s$.
+
+Relativní rychlost: pro stejný směr $v_{rel}=v_{let}-v_{lod}=60-12=48\ m \cdot s^{-1}$; pro opačný směr $v_{rel}=v_{let}+v_{lod}=60+12=72\ m \cdot s^{-1}$.
+
+Vzdálenost $x=v_{rel}\cdot t$: pro stejný směr $x=48 \cdot 8.07=387.36 \ m$; pro opačný směr $x=72 \cdot 8.07=581.04 \ m$.
+
+\vspace{8pt}
+
+8. Těleso se působením síly 500 N posunulo o 30 m. Pod jakým úhlem působila síla, pokud byla vykonána práce 14,1 kJ?
+
+$W=F\cdot s \cdot \cos{\alpha} \rightarrow \cos{\alpha}=\frac{W}{F\cdot s}=\frac{14\ 100}{500 \cdot 30}=\frac{14\ 100}{15 \ 000}=0.94 \rightarrow \alpha=cos^{-1}(0.94)=19.95^{\circ}$
+
+\vspace{8pt}
+
+9. Nákladní vlak o hmotnosti 1 000 tun vyjel ze stanice. Po 2,5 minutách rovnoměrně zrychleného pohybu po vodorovné trati dosáhnul rychlosti 54 km.h-1. Zároveň překonával třecí sílu, f = 0,01. Odpor vzduchu zanedbejte. Jakou práci vykonala lokomotiva?
+
+Tíhová síla vlaku: $F_g=m \cdot g=1 \ 000 \ 000 \cdot 9.81=9.81\cdot10^{6} \ N$.
+
+Třecí síla: $F_{tr}=f\cdot F_g=0.01 \cdot 9.81\cdot10^{6}=9.81\cdot10^{4} \ N$.
+
+Zrychlení vlaku: $a=\frac{v}{t}=\frac{15}{150}=0.1 \ m \cdot s^{-2}$.
+
+Pohybová síla: $F_{poh}=m \cdot a=1 \ 000 \ 000 \cdot 0.1=1\cdot 10^5 \ N$
+
+Celková síla: $F_{celk}=F_{poh}+F_{tr}=1\cdot10^5 \cdot 9.81\cdot10^4=1.981\cdot10^5 \ N$.
+
+Dráha vlaku: $s=\frac{1}{2}at^2=\frac{1}{2}\cdot0.1\cdot150^2=0.05 \cdot 22 \ 500=1125 \ m$.
+
+Práce vykonaná lokomotivou: $W=F_{celk}\cdot s=1.981\cdot10^5 \cdot 1125=2.228 \cdot 10^8 \ J=223 \ MJ$.
+
+\vspace{8pt}
+
+10.	Motor výtahu zvedne rovnoměrným pohybem náklad o hmotnosti 420 kg do výšky 36 m za 1 minutu. a) Jaký je výkon motoru? b) Jaký je příkon, je-li účinnost 0,96?
+
+Výkon motoru: $W=F\cdot h \rightarrow F=420 \cdot 9.81=4 \ 120.2 \ N \rightarrow W= 4120.2 \cdot 36=148 \ 327.2 \ J$ výkon: $P=\frac{W}{t}=\frac{148 \ 327.2}{60}=2472.12 \ W$.
+
+Příkon motoru: $P_{prikon}=\frac{P}{\eta}=\frac{2472.12}{0.96}=2575.13 \ W$.
+
+\vspace{8pt}
+
+11.	Autobus o hmotnosti 24 tun jde rychlostí 90 km.h-1.Koeficient tření je f = 0,04, odpor vzduchu je 2 kN. Určete výkon motoru autobusu. Jakou práci vykonal za 10 minut?
+
+Třecí síla: $F_{tr}=f\cdot F_g \rightarrow F_g=24 \ 000 \cdot 9.81=235 \ 440 \ N \rightarrow F_{tr}=0.04 \cdot 235 \ 440=9 \ 417.6 \ N$.
+
+Celková odporová síla: $F_{celk}=F_{tr}+F_{vzduch}=9 \ 417.6+2 \ 000=11 \ 417.6 \ N$.
+
+Výkon motoru: $P=F_{celk}\cdot v=11 \ 417.6 \cdot 25=285 \ 440 \ W=285 \ kW$.
+
+Práce motoru za 10 minut: $W=P\cdot t=285 \ 440 \cdot 600=171 \ 264 \ 000 \ J=171,3 \ MJ$.
+
+\vspace{8pt}
+
+12.	Jakou účinnost má elektromotor čerpadla, které při příkonu 600 W přečerpá 14,4 m3 vody za hodinu do výšky 12 metrů?
+
+Hmotnost přečerpané vody: $m=V\cdot \rho=14.4 \cdot 1000=14 \ 400 \ kg$.
+
+Práce vykonaná čerpadlem: $W=F \cdot h=m\cdot g \cdot h=14 \ 400 \cdot 9.81 \cdot 12=1 \ 692 \ 672 \ J$.
+
+Výkon čerpadla: $P_{vykon}=\frac{W}{t}=\frac{1 \ 692 \ 672}{3600}=470.2 \ W$.
+
+Účinnost čerpadla: $\eta=\frac{P_{vykon}}{P_{prikon}}=\frac{470.2}{600}=0.7836=78.36\%$
+
+\vspace{8pt}
+
+13.	Cyklista jede do kopce, průměrná síla na pedál je 150 N, délka kliky pedálu je 25 cm a čas jedné otáčky pedálu je 2 s. Určete průměrný výkon cyklisty.
+
+
+Práce za jednu otáčku: $W=F\cdot s=150 \cdot (2\pi \cdot 0.25)=235.62 \ J$.
+
+Výkon cyklisty: $P=\frac{W}{T}=\frac{235.62}{2}117.81 \ W$.
+
+\vspace{8pt}
+
+14.	Letadlo má hmotnost 4 000 kg. Za jednu minutu vystoupá do výšky 600 m a dosáhne rychlosti 216 km.h-1. Určete výkon motoru letadla.
+
+Práce na zvýšení potenciální energie: $W_{pot}=m\cdot g \cdot h=4\ 000 \cdot 9.81 \cdot 600=23 \ 544 \ 000 \ J$.
+
+Práce na zvýšení kinetické energie: $W_{kin}=\frac{1}{2}mv^2=\frac{1}{2}\cdot 4 \ 000 \cdot 60^2=2 \ 000 \cdot 3 \ 600=7 \ 200 \ 000 \ J$.
+
+Celková práce: $W_{celk}=W_{pot}+W_{kin}=23 \ 544 \ 000+7 \ 200 \ 000=30 \ 740 \ 000 \ J$.
+
+Výkon motoru: $P=\frac{W_{celk}}{t}=\frac{30 \ 740 \ 000}{60}=512 \ 400 \ W=512.4 \ kW$.
+
+
+
+
+
+
+
+
+\end{document}

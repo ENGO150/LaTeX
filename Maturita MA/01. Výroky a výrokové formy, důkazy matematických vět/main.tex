@@ -1,0 +1,603 @@
+\documentclass{article}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\usepackage[textwidth=15cm, textheight=25cm]{geometry} %edditing the width of the text
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+\usetikzlibrary{positioning} %when drawing diagrams needed for location positioning
+\usepackage{pgfplots} %drawing graphs
+\pgfplotsset{compat=1.18}
+
+\usepackage{tocloft}
+\usepackage{caption}
+\setlength{\intextsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\textfloatsep}{2pt} % Zmenšuje mezeru mezi textem a tabulkou/obrázkem
+\setlength{\abovecaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a popiskem
+\setlength{\belowcaptionskip}{2pt} % Zmenšuje mezeru mezi tabulkou/obrázkem a textem
+
+\title{Maturitní otázka: 01. Výroky a výrokové formy, důkazy matematických vět}
+\author{Rémi Petit}
+
+\begin{document}
+\maketitle
+
+
+\renewcommand{\contentsname}{}
+\tableofcontents
+
+\section{Výroky}
+
+\subsection{Výroky a jejich pravdivostní hodnoty}
+
+\color{blue}
+\textbf{Výrokem} nazýváme jazykový výraz, u něhož má smysl otázka, zda je \textbf{pravdivý}, anebo \textbf{nepravdivý}, přičemž může nastat jen jedna z těchto možností.
+
+\color{black}
+Jeli \textbf{výrok pravdivý}, říká se, že \textbf{výrok platí}, je-li \textbf{výrok nepravdivý}, říká se také, že \textbf{výrok neplatí}.
+
+Příklady výroků
+\begin{itemize}
+    \vspace{-5pt}
+    \item \textit{Pravdivé výroky}: Číslo 10 je sudé.
+    \vspace{-8pt}    
+    \item \textit{Nepravdivé výroky}: Číslo 12 je liché.
+\end{itemize}
+
+\subsection{Logické spojky, vložené výroky, logické operace}
+
+\color{blue}
+\textbf{Logické spojky} jsou jazykové částice, jimiž se v logice a v matematice vytvářejí z daných výroků tzv. \textbf{složené výroky}. Příslušné operace se nazývají \textbf{logické operace}.
+
+\color{black}
+\textbf{Nejdůležitější logické spojky} jsou v tabulce \ref{table:1}. V matematice se zpravidla označují symboly $\neg$, $\wedge$, $\vee$, $\underline{\vee}$, $\Rightarrow$, $\Leftrightarrow$.
+
+\vspace{5pt}
+
+\textbf{Významné logické spojky}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        Logická spojka & Čtení & Ekvivalentní čtení \\
+        \hline
+        $\neg$ & \textit{není pravda, že...} & \textit{neplatí, ne-}(předpona) \\
+        \hline
+        $\wedge$ & \textit{a} význam slučovací & \textit{a zároveň} (důraz sluč. významu) \\
+        \hline
+        $\vee$ & \textit{nebo} význam nevylučovacím & \textit{popřípadě} \\
+        \hline
+        \underline{$\vee$} & \textit{buď..., anebo} & \textit{jen..., nebo jen...} \\
+        \hline 
+        $\Rightarrow$ & \textit{jestliže..., pak(potom)...} & \textit{když..., pak...} \\
+        \hline  
+        $\Leftrightarrow$ & \textit{právě když} & \textit{tehdy a jen tehdy, když...} \\
+        \hline
+    \end{tabular}
+    \caption{Významné logické spojky}
+    \label{table:1}
+\end{table}
+
+\textbf{Základní typy složených výroků} vytvořené pomocí logických spojek z tabulky \ref{table:1} viz v tabulce \ref{table:2}.
+
+\color{blue}
+K přesnému pojetí logických spojek uvedených v tabule \ref{table:1} a příslušných složených výroků základních typů podle tabulky \ref{table:2} jsou v logice stanoveny \textbf{definiční podmínky pro pravdivost složených výroků základních typů}. Jejich slovní vyjádření je obsaženo v tabulce \ref{table:3}; příslušné vyjádření ve tvaru \textbf{tabulky pravdivostních hodnot složených výroků základních typů} je v tabulce \ref{table:4}.
+
+\color{black}
+\textbf{Složené výroky základních typů}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        Název složeného výroku & Jeho symbolické označení & Čtení(slovní vyjádření)) \\
+        \hline
+        \textbf{Negace výroku} \textit{p} & $\neg p$ & \textit{není pravda, že p} \\
+        \hline
+        \textbf{Konjunkce výroků} \textit{p, q} & $p \wedge q$ & \textit{p a q} \\
+        \hline
+        \textbf{Disjunkce výroků} \textit{p, q} & $p \vee q$ & \textit{p nebo q} \\
+        \hline
+        \textbf{Úplná disjunkce výroku} \textit{p, q} & $p \ \underline{\vee} \ q$ & \textit{buď p, anebo q} \\
+        \hline
+        \textbf{Implikace výroků} \textit{p, q} & $p \Rightarrow q$ & \textit{jestliže p, pak q} \\
+        \hline
+        \textbf{Ekvivalence výroků} \textit{p, q} & $p \Leftrightarrow q$ & \textit{p, právě když q} \\
+        \hline
+    \end{tabular}
+    \caption{Složené výroky základních typů}
+    \label{table:2}
+\end{table}
+
+\textbf{Definiční podmínky pravdivosti složených výroků základních typů}
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|p{3.5cm}|p{9cm}|}
+        \hline
+        \multicolumn{2}{|c|}{Složený výrok a jeho definiční podmínky pravdivosti}\\
+        \hline
+        Negace $\neg p$ & \textit{je pravdivý výrok}, právě když výrok \textit{p} je nepravdivý \\
+        \hline
+        Konjunkce $p \wedge q$ & \textit{je pravdivý výrok}, právě když oba výroky \textit{p, q} jsou pravdivé \\
+        \hline
+        Disjunkce $p \vee q$ & \textit{je pravdivý výrok}, právě když alespoň jeden z výroků \textit{p, q} je pravdivý \\
+        \hline
+        Úplná disjunkce $p \ \underline{\vee} \ q$ & \textit{je pravdivý výrok}, právě když jeden z výroků \textit{p, q} je pravdivý a druhý nepravdivý \\
+        \hline
+        Implikace $p \Rightarrow q$ & \textit{je pravdivý výrok}, právě když buď oba výroky \textit{p, q} jsou pravdivé, anebo výrok \textit{p} je nepravdivý a výrok \textit{q} je jakýkoliv \\
+        \hline
+        Ekvivalence $p \Leftrightarrow q$ & \textit{je pravdivý výrok}. právě když výroky \textit{p, q} jsou oba pravdivé, anebo oba nepravdivé \\
+        \hline
+    \end{tabular}
+    \caption{Definiční pod. pravdivosti slož. výr. zakl. typů}
+    \label{table:3}
+\end{table}
+
+\vspace{5pt}
+
+\textbf{Tabulka pravdivostních hodnot složených výroků základních typů}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline 
+        $p$ & $q$ & $\neg p$ & $p \wedge q$ & $p \vee q$ & $p \ \underline{\vee} \ q$ & $p \Rightarrow q$ & $p \Leftrightarrow q$ \\
+        \hline 
+        1 & 1 & 0 & 1 & 1 & 0 & 1 & 1 \\
+        1 & 0 & 0 & 0 & 1 & 1 & 0 & 0 \\
+        0 & 1 & 1 & 0 & 1 & 1 & 1 & 0 \\
+        0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 \\
+        \hline
+    \end{tabular}
+    \caption{Tabulka prav. hodn. slož. výr. zákl. typů}
+    \label{table:4}
+\end{table}
+
+\textbf{Příklad složených výroků a jejich pravdivostních hodnoty}
+
+Z daných pravdivých výroků \textit{p}: Číslo 12 je dělitelné čtyřmi, \textit{q}: Číslo 12 je sudé, vytvořte složené výroky $\neg p$, $p \wedge q$, $p \vee q$, $p \ \underline{\vee} \ q$, $p \Rightarrow q$, $p \Leftrightarrow q$ a určete jejich pravdivostní hodnoty.
+
+\vspace{-5pt}
+
+\begin{itemize}
+    \item $\neg p$: Číslo 12 není dělitelné čtyrmi (nepravdivý výrok)
+    \vspace{-5pt}
+    \item $p \wedge q$: Číslo 12 je dělitelné čtyřmi a je sudé (pravdivý výrok)
+    \vspace{-5pt}
+    \item $p \vee q$: číslo 12 je dělitelné čtyřmi nebo je sudé (pravdivý výrok)
+    \vspace{-5pt}
+    \item $p \ \underline{\vee} \ q$: Číslo 12 jed buď dělitelné čtyřmi, anebo je sudé (nepravdivý výrok)
+    \vspace{-5pt}
+    \item $p \Rightarrow q$: Jestliže je číslo 12 dělitelné čtyřmi, pak je sudé (pravdivý výrok)
+    \vspace{-5pt}
+    \item $p \Leftrightarrow q$: Číslo 12 jej dělitelné čtyřmi, právě když je sudé (pravdivý výrok)
+\end{itemize}
+
+\subsection{Výrokové formule, tautologie}
+
+\color{blue}
+Symboly \textit{p, q} apod. mohou představovat nejen určité výroky, ale obecně též \textbf{výrokové proměnné} zastupující výroky. Výrazy vytvořené z konečného počtu výrokových proměnných, logických spojek a popř. závorek se nazývají \textbf{výrokové formule}. Vyjadřuje sled logických operací.
+
+\color{black}
+
+\textbf{Příklad výrokových formulí}(s výrokovými proměnnými \textit{p, q, r})
+
+$p$, $q$, $r$, $\neg p$, $p \wedge q$, $p \vee q$, $p \ \underline{\vee} \ q$, $p \Rightarrow q$, $p \Leftrightarrow q$; $p \vee \neg q$, $(p \vee q) \wedge r$, $(p \Rightarrow q) \wedge (q \Rightarrow r)$.
+
+\textbf{Pravdivostním ohodnocením výrokové formule} se rozumí zjištění jejich pravdivostních hodnot v závislosti na zvolených pravdivostních hodnotách výrokových proměnných. Za užití \textbf{tabulky pravdivostních hodnot} dané formule.
+
+Jejím významným \textit{základním případem} je \textbf{tabulka pravdivostních hodnot výrokových formulí základních typů složených výroků} (viz tabulka \ref{table:4}), z níž se zpravidla vychází pří sestavování pravdivostních tabulek pro složitější výrokové formule.
+
+\vspace{5pt}
+
+Tři typy výrokových formulí
+\vspace{-2pt}
+\begin{enumerate}
+    \item \textbf{Někdy pravdivé výrokové formule} tj. výrokové formule, jež pro některé pravdivostní hodnoty výrokových proměnných nabývají pravdivostní hodnoty 1 a pro některé pravdivostní hodnoty 0.
+    
+    \vspace{-3pt}
+    
+    \textbf{Příklad}: Výrokové formule základních typů $\neg p$, $p \wedge q$, $p \vee q$, $p \ \underline{\vee} \ q$, $p \Rightarrow q$, $p \Leftrightarrow q$ (viz tabulka \ref{table:3}), $q \Rightarrow p$, $\neg q \Rightarrow \neg p$, $\neg q \vee p$.
+    
+    \vspace{-5pt}
+    
+    \item \textbf{Tautologicky pravdivé (vždy pravdivé) výrokové formule} 
+
+    \vspace{-4pt}
+
+    \color{blue}
+    \textbf{Tautologie} jsou výrokové formule, které pro libovolné pravdivostní hodnoty výrokových proměnných nabývají pravdivostní hodnoty 1. Tyto výrokové formule mají v logice zásadní význam - vyjadřují tzv. \textit{zákony výrokové logiky}.
+    \color{black}
+    
+    \vspace{-3pt}
+
+    \textbf{Příklad}: Tautologie $\neg (p \wedge q)$ vyjadřuje tzv. \textit{zákon sporu}, tautologie $p \vee \neg p$ vyjadřuje tzv. \textit{zákon vyloučeného třetího}, důsledkem obou je tautogie $p \ \underline{\vee} \ \neg p$. Také výrokové formule $(p \wedge q) \Leftrightarrow (q \wedge p)$, $(p \vee q) \Leftrightarrow (q \vee p)$, $(p \ \underline{\vee} \ q) \Leftrightarrow (q \ \underline{\vee} \ p)$ jsou zřejmě tautologie. Významné tautologie budou v tabulkách \ref{table:6} a \ref{table:7}.
+
+    \vspace{-5pt}
+    
+    \item \textbf{Kontradiktoricky nepravdivé (vždy nepravdivé) výrokové formule}, to jsou takové výrokové formule, které pro libovolné pravdivostní hodnoty výrokových proměnných nabývají pravdivostní hodnoty 0.
+
+    \vspace{-3pt}
+
+    \textbf{Příklad}: $p \wedge \neg p$, $(p \Rightarrow q) \wedge (p \wedge \neg q)$, $(q \Rightarrow p) \wedge (\neg p \wedge q)$.
+\end{enumerate}
+
+\vspace{-3pt}
+
+\textbf{Logicky ekvivalentní výrokové formule}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline
+        $p$ & $q$ & $p \Rightarrow q$ & $q \Rightarrow p$ & $\neg q$ & $\neg p$ & $\neg q \Rightarrow \neg p$ & $\neg p \vee q$ \\
+        \hline
+        1 & 1 & 1 & 1 & 0 & 0 & 1 & 1 \\
+        1 & 0 & 0 & 1 & 1 & 0 & 0 & 0 \\
+        0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+        0 & 0 & 1 & 1 & 1 & 1 & 1 & 1 \\
+        \hline
+    \end{tabular}
+    \caption{Logicky ekvivalentní výrokové formule}
+    \label{table:5}
+\end{table}
+
+Dvojice výrokových formulí $p \Rightarrow q$ a $q \Rightarrow p$ nemají stejná pravdivostní ohodnocení, a tedy \textit{nejsou logicky ekvivalentní}. Dvojice výrokových formulí $p \Rightarrow q$ a $\neg q \Rightarrow \neg p$, $p \Rightarrow q$ a $\neg p \vee q$ mají stejná pravdivostní ohodnocení, a tedy tyto dvojice výrokových formulí \textit{jsou logicky ekvivalentní}. Jejich ekvivalence mají pravdivostní hodnoty všechny rovny 1, tj. jsou tautologie (viz tabulka \ref{table:6}).
+
+\vspace{4pt}
+
+\textbf{Tautologie vyjadřující logickou ekvivalenci výrokových formulí}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \multicolumn{2}{|c|}{Logicky ekvivalentní výrokové formule}   & Tautologie \\
+        \hline
+        \multirow{2}{1.5cm}{$p \Rightarrow q$} & $\neg q \Rightarrow \neg p$ & $(p \Rightarrow q) \Leftrightarrow (\neg q \Rightarrow \neg p)$ \\
+        \cline{2-3}
+         & $\neg p \vee q$ & $(p \Rightarrow q) \Leftrightarrow (\neg p \vee q)$ \\
+        \hline
+    \end{tabular}
+    \caption{Tautologie vyjadřující logickou ekvivalenci výrokových formulí}
+    \label{table:6}
+\end{table}
+
+\textbf{Logicky ekvivalentní složených výroků}
+
+Pro výrokové formule $p \Rightarrow q$, $q \Rightarrow p$, $\neg q \Rightarrow \neg p$, $\neg p \vee q$ s výrokovými proměnnými $p$, $q$ a pro příslušné složené výroky s konstantními výroky $p$, $q$ se zavádějí názvy viz tabulka \ref{table:7}.
+
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|p{3cm}|p{4cm}|p{5cm}|}
+        \hline
+        Výtokový formule, resp. složený výrok & Název & Vlastnosti \\
+        \hline
+        $p \Rightarrow q$ & \textbf{Implikace} výroků \textit{p, q} & Viz tabulka \ref{table:1} a \ref{table:4} na stránkách \pageref{table:1} a \pageref{table:4} respektive \\
+        \hline
+        $q \Rightarrow p$ & \textbf{Obrácená implikace} k implikaci $p \Rightarrow q$ & Implikace $p \Rightarrow q$ a obrácená implikace $q \Rightarrow p$ nejsou logicky ekvivalentní \\
+        \hline
+        $\neg q \Rightarrow \neg p$ & \textbf{Obměněná implikace} k implikaci $p \Rightarrow q$ (\textbf{obměna implikace} $p \Rightarrow q$) & Implikace $p \Rightarrow q$ a obměněná implikace $\neg q \Rightarrow \neg p$ jsou logicky ekvivalentní \\
+        \hline
+        $\neg p \vee q$ & Vyjádření implikace $p \Rightarrow q$ disjunkcí & Implikace $p \Rightarrow q$ a disjunkce $\neg p \vee q$ jsou logicky ekvivalentní \\
+        \hline
+    \end{tabular}
+    \caption{Názvy a vlastnosti výrokových formulí}
+    \label{table:7}
+\end{table}
+
+\vspace{-5pt}
+
+\subsection{Negování jednoduchých výroků a složených výroků}
+
+\color{blue}
+\textbf{Negování výroků} $p$ se rozumí vytvoření jeho negace $\neg p$ (viz tabulka \ref{table:1} a \ref{table:2}. Podle definičních podmínek pro pravdivost negace výroku $p$ (viz tabulky \ref{table:3} a \ref{table:4} se pravdivosti výroků $p$ a $\neg p$ navzájem vylučují.
+
+\color{black}
+Platí proto následující \textit{základní pravidlo negování výroků}:
+
+Jestliže platnost výroků $p$ vyjadřuje, že nastane několik (jeden nebo více) z možných případů, pak jeho negace $\neg p$ musí vyjadřovat, že nastanou všechny ostatní možné případy a žádné jiné.
+
+\vspace{4pt}
+
+Každý výrok $p$ lze negovat užitím slovního spojení "není pravda", že $p$. Zpravidla se však využívají vhodnější tvary "neplatí $p$", resp. "ne $p$" apod.. Prakticky se ovšem tento základní postup negování výroků používá pouze při \textit{negování jednoduchých (nesložených) výroků}.
+
+Příklad: "Dané číslo $a \in \mathbb{R}$ je záporné", negací je výrok: "Dané 
+číslo $a \in \mathbb{R}$ je nezáporné". Pro výrok "Daný bod $A$, leží na dané přímce $m$", negací je výrok: "Daný bod $A$ neleží na přímce $m$".
+
+\textbf{Výrokové formule pro negování složených výroků základních typů}
+
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        Výroková formule & Logicky ekvivalentní výroková formule & Příslušná tautologie \\
+        \hline
+        $\neg (\neg p)$ & $p$ & $\neg (\neg p) \Leftrightarrow p$ \\
+        $\neg (p\wedge q)$ & $\neg p \vee \neg q$ & $\neg (p\wedge q) \Leftrightarrow (\neg p \vee \neg q)$ \\
+        $\neg(p \vee q)$ & $\neg p \wedge q$ & $\neg(p \vee q) \Leftrightarrow (\neg p \wedge \neg q)$ \\
+        $\neg (p \ \underline{\vee} \ q)$ & $p \Leftrightarrow q$ & $\neg (p \ \underline{\vee} \ q) \Leftrightarrow (p \Leftrightarrow q)$ \\
+        $\neg (p \Rightarrow q)$ & $p \wedge \neg q$ & $\neg (p \Rightarrow q) \Leftrightarrow (p \wedge \neg q)$ \\
+        $\neg (p \Leftrightarrow q)$ & $p \ \underline{\vee} \ q$ & $\neg (p \Leftrightarrow q) \Leftrightarrow (p \ \underline{\vee} \ q)$ \\
+        \hline
+    \end{tabular}
+    \caption{Výrokové formule pro negování složených výrok základních typů}
+    \label{table:8}
+\end{table}
+
+\section{Výrokové formy}
+
+\color{blue}
+\textbf{Výrokový forma} je jazykový výraz, který obsahuje jednu nebo více objektových (názvových) proměnných $x,y,...$ a který po dosazení konstant, tj. určitých objektů (jejich názvů) za proměnné, se stává výrokem (pravdivým, anebo nepravdivým).
+
+\color{black}
+Výroková forma o jedné proměnné $x$ se značí $v(x), p(x)$ apod. Vyjadřují se jí \textit{vlastnosti} prvků $x$ dané množiny $\textbf{M}$. Výroková forma o dvou proměnných $x, y$ se značí $x(x,y), p(x,y)$ apod. obecně výroková forma o $n$ proměnných $x_1,x_2,...,x_n$ se značí $v(x_1,x_2,...,x_n), p(x_1,x_2,...,x_n)$ apod. Výrokové formy o více proměnných vyjadřují \textit{vztahy} mezi prvky daných množin.
+
+Při zadávání výrokové formy jedné nebo více proměnných je nutnou součástí stanovení je nutnou součástí stanovení \textbf{oborů proměnných}, tj. množin, ze kterých lze dosazovat do výrokové formy za proměnné $x$ se množina všech přípustných hodnot proměnné $x$ nazývá též \textbf{definiční obor proměnné} $x$ a značí se $\textbf{D}$. Množina všech takových hodnot proměnné $x$, jejichž dosazením do výrokové formy $v(x)$ dostáváme pravdivé výroky, se nazývá \textbf{obor pravdivosti výrokové formy} $v(x)$ a značí se $\textbf{P}$. Tyto dva pojmy lze definovat i pro výrokové formy o dvou a více proměnných (viz tabulka \ref{table:2}).
+
+
+\textbf{Příklady výrokových forem o jedné proměnné}:
+\vspace{-5pt}
+\begin{itemize}
+    \item $v(x)$: Živočich $x$ je savec (obor proměnné $x$ je množina všech živočichů).
+    \vspace{-8pt}
+    \item $v(y)$: Naše spolužačka $y$ je blondýna (obor proměnné $y$ je množina všech spolužaček).
+    \vspace{-5pt}
+\end{itemize}
+
+\textbf{Příklady výrokových forem o více proměnných}:
+\vspace{-5pt}
+\begin{itemize}
+    \item $v(m, n)$: $m, n$ jsou přirozená čísla, pro která platí $m>n$ (oborem proměnných $m, n$ je množina všech přirozených čísel $\mathbb{N}$
+    \vspace{-8pt}
+    \item $v(x, y, z)$: $x, y, z$ jsou reálná čísla taková, že $x+y=z$ (oborem proměnných $x, y, z$ je množina všech reálných čísel $\mathbb{R}$)
+\end{itemize}
+
+\textbf{Složené výrokové formy základních typů}
+
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        Název složeného výroku & Jeho symbolické označení \\
+        \hline
+        \textbf{Negace výrokové formy} \textit{p(x)} & $\neg p(x)$ \\
+        \hline
+        \textbf{Konjunkce výrokových forem} \textit{p(x), q(x)} & $p(x) \wedge q(x)$ \\
+        \hline
+        \textbf{Disjunkce výrokových forem} \textit{p(x), q(x)} & $p(x) \vee q(x)$ \\
+        \hline
+        \textbf{Úplná disjunkce výrokových forem} \textit{p(x), q(x)} & $p(x) \ \underline{\vee} \ q(x)$ \\
+        \hline
+        \textbf{Implikace výrokových forem} \textit{p(x), q(x)} & $p(x) \Rightarrow q(x)$ \\
+        \hline
+        \textbf{Ekvivalence výrokových forem} \textit{p(x), q(x)} & $p(x) \Leftrightarrow q(x)$ \\
+        \hline
+    \end{tabular}
+    \caption{Složené výrokové formy základních typů}
+    \label{table:9}
+\end{table}
+
+\section{Kvantifikátory, kvantifikované výroky}
+
+\textbf{kvantifikátory}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        Slovní spojení & Význam (smysl) \\
+        \hline
+        \textit{každý} objekt (\textit{všechny} objekty) & libovolný z objektů (prvků dané množiny) \\
+        \textit{alespoň jeden} objekt & jeden nebo více objektů \\
+        \textit{nejvýše jeden} objekt & jeden nebo žádný objekt \\
+        \textit{právě jeden} objekt & jediný objekt (jeden a jen jeden objekt) \\
+        \textit{alespoň n} objektů ($n \in \mathbb{N}, n>1$) & $n$ nebo více objektů ($n+1, n+2,...$ objektů) \\
+        \textit{nejvýš n} objektů ($n \in \mathbb{N}, n>1$) & $n$ nebo méně objektů ($n-1,..., 0$ objektů) \\
+        \textit{právě n} objektů ($n \in \mathbb{N}, n>1$) & $n$ objektů a ne více ani méně \\
+        \textit{žádný} objekt & 0 objektů \\
+        \hline
+    \end{tabular}
+    \caption{Kvantifikátory}
+    \label{table:10}
+\end{table}
+
+Speciálně v logice a v matematice se především uplatňují tzv. \textbf{základní kvantifikátory}, jejíchž názvy, symbolická označení a jazykový význam jsou uvedeny v tabulce \ref{table:11}
+
+\textbf{Základní kvantifikátory}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|p{5cm}|p{1.5cm}|p{6.5cm}|}
+        \hline
+        Název kvantifikátoru & Označení & Čtení (jazykový význam) \\
+        \hline
+        \textbf{Obecný kvantifikátor} & $\forall$ & \textit{pro každé, pro všechna} \\
+        \hline
+        \textbf{Existenční kvantifikátor} & $\exists$ & \textit{existuje} (alespoň jedno), \textit{pro alespoň jedno} \\
+        \hline
+        \textbf{Kvantifikátor jednoznačné existence} & $\exists !$ & \textit{existuje právě jedno, pro právě jedno} \\
+        \hline
+    \end{tabular}
+    \caption{Základní kvantifikátory}
+    \label{table:11}
+\end{table}
+
+\color{blue}
+Výroky, ve kterých se vyskytují kvantifikátory, se nazývají \textbf{kvantifikované výroky (výroky s kvantifikátory)}
+
+\color{black}
+\textbf{Příklady kvantifikovaných výroků}
+\vspace{-5pt}
+\begin{itemize}
+    \item Každý z nás poznává v nouzi přítele
+    \vspace{-8pt}
+    \item Žádný z nás nepřišel pozdě
+    \vspace{-8pt}
+    \item Alespoň jeden z žáků má domácí cvičení správně
+\end{itemize}
+
+V matematické logice a v matematice se kvantifikované výroky vytvářejí zpravidla z daných výrokových forem tak, že se pomocí kvantifikátorů povede \textbf{kvantifikace proměnných}, neboli vymezení počtu hodnot proměnných (z oborů proměnných), pro něž daní výroková forma platí (tj. jejichž dosazením do ní dostáváme pravdivý výrok).
+
+\color{blue}
+Užitím základních kvantifikátorů ke kvantifikaci proměnné $x$ dané výrokové formy $v(x)$ do\-stáváme \textbf{základní kvantifikované výroky}, jejichž názvy, slovní a symbolické jsou uvedeny v tabulce \ref{table:12}
+
+\color{black}
+\textbf{Základní kvantifikované výroky s jednou kvantifikovanou proměnnou} $x \in \textbf{D}$, kde \textbf{D} je definiční obor výrokové formy $v(x)$)
+
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|p{5cm}|p{5cm}|p{2.8cm}|}
+        \hline
+        Název kvantifikovaného výroku & Slovní vyjádření & Symbolický zápis \\
+        \hline
+        \textbf{Obecný výrok} & Pro každé $x \in \textbf{D}$ platí $v(x)$ & $\forall x \in \textbf{D}: v(x)$ \\
+        \hline
+        \textbf{Existenční výrok} & Existuje (alespoň jedno) $x \in \textbf{D}$, pro které platí $v(x)$ & $\exists x \in \textbf{D}: v(x)$ \\
+        \hline 
+        \textbf{Výrok o existenci a unicitě (jednoznačnosti)} & Existuje právě jedno $x \in \textbf{D}$, pro které platí $v(x)$ & $\exists ! x \in \textbf{D}: v(x)$ \\
+        \hline
+    \end{tabular}
+    \caption{Základní kvantifikované výroky s jednou kvantifikovanou proměnnou}
+    \label{table:12}
+\end{table}
+
+\textbf{Příklady s jednou kvantifikovanou proměnnou}
+
+\begin{itemize}
+    \vspace{-5pt}
+    \item \textit{Obecný výrok} - Pro každé $x \in \mathbb{R}$ platí $x^2 \geq 0$ (pravdivý výrok). Jeho symbolický zápis je $\forall x \in \mathbb{R}: x^2 \geq 0$.
+    \vspace{-8pt}
+    \item \textit{Existenční výrok} - Existuje $x \in \mathbb{R}$, pro které platí $x^2=2$ (pravdivý výrok). Symbolicky zapsáno $\exists x \in \mathbb{R}: x^2=2$.
+    \vspace{-8pt}
+    \item \textit{Výrok o existenci a unicitě} - Existuje právě jedno $x \in \mathbb{R}$, pro které platí $x^2=2$ (nepravdivý výrok). Symbolicky zapsáno $\exists ! x \in \mathbb{R}: x^2=2$.
+\end{itemize}
+
+\vspace{-5pt}
+
+Obdobně jako při vytváření základních kvantifikovaných výroků z výrokové formy jedné pro\-měnné $x$ (viz tabulka \ref{table:12}) lze postupovat při vytváření základních kvantifikovaných výrokových forem s více proměnnými užitím kvantifikace těchto proměnných základními kvantifikátory. Přitom typ získaného základního kvantifikovaného výroku závisí na pořadí použitých základních kvantifikátorů: Je-li první kvantifikátor obecný, dostáváme \textit{obecný výrok}. Je-li první kvantifikátor existenční, dostáváme \textit{existenční výrok}.
+
+\textbf{Příklady se dvěma kvantifikovanými proměnnými}
+
+\begin{itemize}
+    \vspace{-5pt}
+    \item \textit{Obecný výrok} - Pro každé $x \in \mathbb{R}$ existuje takové $y \in \mathbb{R}$, že platí $x<y$ (pravdivý výrok). Symbolicky $\forall x \in \mathbb{R} \exists y \in \mathbb{R}:x<y$.
+    \vspace{-8pt}
+    \item \textit{Existenční výrok} - Existuje takové $y \in \mathbb{R}$, že pro každé $x \in \mathbb{R}$ platí $x<y$ (nepravdivý výrok). Symbolicky $\exists y \in \mathbb{R} \forall x \in \mathbb{R}:x<y$.
+\end{itemize}
+
+\subsection{Negování kvantifikovaných výroků}
+
+Jestliže platnost kvantifikovaného výroku $p$ vyjadřuje, že jistý počet objektů má danou vlastnost, pak jeho negace $\neg p$ musí být vyslovena jako takový kvantifikovaný výrok, jehož platnost zahrnuje všechny možné případy, kdy výrok $p$ neplatí.
+
+\textbf{Negace jednoduchých kvantifikovaných výroků}
+
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|p{5cm}|p{5cm}|}
+        \hline
+        Kvantifikovaný výrok & Jeho negace \\
+        \hline
+        \textit{Každý} prvek $x$ \textit{má} danou vlastnost $v(x)$ & \textit{Alespoň jeden} prvek $x$ \textit{nemá} danou vlastnost $v(x)$ \\
+        \hline
+        \textit{Alespoň} $n$ prvků $x$ \textit{má} danou vlastnost $v(x)$ & \textit{Nejvýše} $n-1$ prvků $x$ \textit{má} danou vlastnost $v(x)$ \\
+        \hline
+        \textit{Právě jeden} prvek $x$ \textit{má} danou vlastnost $v(x)$ & \textit{Žádný} prvek $x$ \textit{nemá} danou vlastnost $v(x)$ nebo \textit{alespoň dva} prvky $x$ mají vlastnost $v(x)$ \\
+        \hline
+    \end{tabular}
+    \caption{Negace jednoduchých kvantifikovaných výroků}
+    \label{table:13}
+\end{table}
+
+\textbf{Negace výroků s jediným kvantifikátorem}
+
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        Kvantifikovaný výrok & Jeho negace \\
+        \hline
+        \textit{Obecný výrok} $\forall x \in \mathbb{D}: v(x)$ & \textit{Existenční výrok} $\exists x \in \mathbb{D}:\neg v(x)$ \\
+        Pro každé $x \in \mathbb{D}$ platí $v(x)$ & Existuje $x \in \mathbb{D}$, pro které neplatí $v(x)$ \\
+        \hline
+        \textit{Existenční výrok} $\exists x \in \mathbb{D}:v(x)$ & \textit{Obecný výrok} $\forall x \in \mathbb{D}:\neg v(x)$ \\
+        Existuje $x \in \mathbb{D}$, pro které platí $v(x)$ & Pro každé $x \in \mathbb{D}$ neplatí $v(x)$ \\
+        \hline
+    \end{tabular}
+    \caption{Negace výroků s jediným kvantifikátorem}
+    \label{table:14}
+\end{table}
+
+Negování kvantifikovaných výroků podle tabulky \ref{table:14} lze zobecnit pro libovolný počet kvantifikátorů $\forall, \exists$. Řídí se následujícími pravidly.
+
+\color{blue}
+\vspace{-5pt}
+\begin{itemize}
+    \item V negovaném kvantifikovaném výroku zaměníme každý kvantifikátor $\forall$ kvantifikátorem $\exists$ a naopak každý kvantifikátor $\exists$ kvantifikátorem $\forall$.
+    \vspace{-8pt}
+    \item Výrokovou formu v negovaném kvantifikovaném výroku nahradíme její negací.
+\end{itemize}
+\color{black}
+
+
+\textbf{Negace výroků s kvantifikátory} $\forall, \exists$
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        $\forall x \in \mathbb{R}:x^2+x \geq 0$ & $\exists x \in \mathbb{R}: x^2+x \leq 0$ \\
+        \hline
+        $\exists x \in \mathbb{R}: x^2=-2$ & $\forall x \in \mathbb{R}:x^2 \neq -2$ \\
+        \hline
+        $\forall a, b, c \in \mathbb{R}, a \neq 0, \exists x \in \mathbb{R}:ax^2+bx+c=0$ & $\exists a, b, c \in \mathbb{R}, a \neq 0, \forall x \in \mathbb{R}:ax^2+bx+c \neq 0$ \\
+        \hline
+    \end{tabular}
+    \caption{Negace výroků s kvantifikátory}
+    \label{table:15}
+\end{table}
+
+\textbf{Příklad negování složeného kvantifikovaného výroku}
+
+Máme kvantifikovaný výrok: "Daná rovnice $f(x)=0$ má alespoň jeden kladný nebo záporný kořen", tj. symbolicky zapsáno: "Pro danou rovnici $f(x)=0$ platí, že $\exists x>0:f(x)=0 \vee \exists x<0:f(x)=0$". Negováním pomocí tabulek \ref{table:8} a \ref{table:9} dostáváme výrok: "Pro danou rovnici platí, že $\forall x>0: \neq (f(x)=0) \wedge \forall x<0: \neg (f(x)=0)$." Negací daného kvantifikovaného výroku je tedy výrok: "Daná rovnice $f(x)=0$ nemá žádný kladný a záporný kořen" neboli "Daná rovnice nemá žádný kladný a záporný kořen".
+
+\subsection{Logická výstavba matematiky (axiomy, definice, věty, důkazy)}
+
+\color{blue}
+
+Jedním z hlavních rysů soudobé matematiky je \textbf{axiomatická logická výstavba matematických teorií} v jednotlivých jejich disciplínách. Jejím zakladatelem jsou \textbf{axiomy} - výchozí matematické výroky, která se prohlásí za pravdivé bez dokazování. Obsahují \textbf{základní pojmy}, které se nedefinují, ale pokládají se za zavedené právě soustavou axiomů.
+
+\textbf{Definice} stanoví název zaváděného pojmu a vymezuje podstatné vlastnosti pojmu pomocí dříve definovaných nebo primitivních pojmů.
+
+\textbf{Matematická věta} je pravdivý matematický výrok, který má význam v matematické teorii nebo její aplikaci a dá se dokázat z axiomů, definic a dříve dokázaných vět. Věty, které obsahují návod k provedení výpočtu nebo konstrukce, se nazývají též \textbf{pravidla}. Pro pomocné věty se v matematické literatuře používá název \textbf{lemma}.
+
+\color{black}
+
+\subsection{Druhy matematických vět}
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

@@ -1,0 +1,735 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[left=3.5cm, right=1.5cm, top=3cm, bottom=2cm]{geometry}
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage{xcolor}
+\usepackage{subcaption}
+
+\begin{document}
+
+\section{Historie výpočetní techniky}
+Vývoj výpočetní techniky prošel několika fázemi, od mechanických počítadel až po moderní kvantové počítače.
+
+\subsection{Počátky výpočetní techniky}
+První výpočetní pomůcky zahrnovaly abakus a mechanické kalkulátory, jako byl Pascalův stroj nebo Leibnizovo kolo.
+
+\subsection{Elektronické počítače}
+S příchodem elektronky se objevila první generace počítačů, následovaná tranzistorovými a integrovanými obvody. Dnes dominují mikroprocesory s miliardami tranzistorů.
+
+\subsubsection{Nultá generace počítačů (1930-1940)}
+V období 30. – 40. let 20. století byly zkonstruovány první počítače pracující na principu elektromagnetického relé. Relé je elektrotechnická spínací součástka, která má dva stavy – sepnuto (1) a rozepnuto (0). Tyto počítače prováděly několik operací za sekundu, viz \ref{fig:mark_1}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\linewidth]{foto/mark 1.jpg}
+    \caption{Mark 1 - relé počítač}
+    \label{fig:mark_1}
+\end{figure}
+
+\subsubsection{První generace (1940–1956)}
+První generace počítačů byla založena na \textbf{elektronkách}, viz \ref{fig:elektronka}. Tyto stroje byly obrovské, spotřebovávaly velké množství energie a produkovaly značné množství tepla. Programovaly se především pomocí děrných štítků. Mezi významné stroje této éry patří:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{ENIAC} (1946) - první plně elektronický počítač, používal přes 17 000 elektronek, viz \ref{fig:eniac}.
+    \vspace{-8pt}
+    \item \textbf{UNIVAC I} (1951) - první komerční počítač, využívaný pro zpracování velkých dat.
+    \vspace{-8pt}
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[scale=0.2]{foto/elektronka.jpg}
+        \caption{Elektronka}
+        \label{fig:elektronka}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{foto/eniac.jpg}
+        \caption{ENIAC}
+        \label{fig:eniac}
+    \end{subfigure}
+\end{figure}
+
+\subsubsection{Druhá generace (1956–1963)}
+Druhá generace přinesla \textbf{tranzistory}, které nahradily elektronky, viz \ref{fig:tranzistor}. Počítače se staly menšími, spolehli\-vějšími a energeticky efektivnějšími. Programování se přesunulo k vyšším programovacím jazykům, například \textbf{Fortranu} a \textbf{COBOLu}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[scale=0.18]{foto/tranzistor.jpg}
+        \caption{Tranzistor}
+        \label{fig:tranzistor}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{foto/tesla 200.jpg}
+        \caption{Tranzistorový počítač Tesla 200}
+        \label{fig:tesla_200}
+    \end{subfigure}
+\end{figure}
+
+\subsubsection{Třetí generace (1964–1971)}
+S příchodem \textbf{integrovaných obvodů (IC)} došlo k dalšímu zmenšení a zvýšení výpočetního výkonu. Objevily se první operační systémy a uživatelsky přívětivější rozhraní. IBM 360 byla jedna z prvních univerzálních počítačových platforem.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[scale=0.26]{foto/IBM 360.jpg}
+    \caption{IBM 360}
+    \label{fig:IBM 360}
+\end{figure}
+
+\subsubsection{Čtvrtá generace (1971–současnost)}
+Klíčovým prvkem čtvrté generace se stal \textbf{mikroprocesor}, tedy celý procesor integrovaný na jednom čipu. Tento vývoj umožnil rozvoj osobních počítačů (PC). Mezi průlomové modely patří:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Intel 4004} (1971) - první mikroprocesory na světě, viz \ref{fig:mikroprocesor}.
+    \vspace{-8pt}
+    \item \textbf{IBM PC} (1981) - standardizovaný osobní počítač, který odstartoval éru masové dostupnosti PC, viz \ref{fig:IBM 360}.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[scale=0.26]{foto/mikroprocesor.jpg}
+    \caption{Mikroprocesor}
+    \label{fig:mikroprocesor}
+\end{figure}
+
+\subsubsection{Pátá generace a současný vývoj}
+Současné počítače využívají vícejádrové procesory, umělou inteligenci a specializované čipy (např. GPU a TPU). Významný pokrok nastal v oblasti kvantových počítačů a neuromorfních čipů, které mohou změnit budoucnost výpočetní techniky.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[scale=0.3]{foto/ryzen 7 7800X3D.jpg}
+        \caption{Osmi jádrový AMD Ryzen 7 7800X3D}
+        \label{fig:ryzen 7 7800X3D}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[scale=0.4]{foto/die ryzen 7 7800X3D.jpg}
+        \caption{Čip AMD Ryzen 7 7800X3D}
+        \label{fig:die ryzen 7 7800X3D}
+    \end{subfigure}
+\end{figure}
+
+\section{Periferní zařízení počítače}
+Periferie se dělí na vstupní, výstupní a hybridní.
+
+\subsection{Vstupní zařízení}
+Vstupní zařízení slouží k zadávání dat do počítače. Mezi nejběžnější patří:
+
+\subsubsection{Klávesnice}
+Klávesnice je základní vstupní zařízení umožňující zadávání textu a příkazů. Existují různé typy klávesnic:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Membránové} - levnější, méně odolné, běžně používané, viz \ref{fig:membránová klávesnice}.
+    \vspace{-8pt}
+    \item \textbf{Mechanické} - dražší, rychlejší odezva, oblíbené mezi hráči a programátory, viz \ref{fig:mechanická klávesnice}.
+    \vspace{-8pt}
+    \item \textbf{Ergonomické} - navržené pro snížení únavy rukou (např. rozdělené klávesnice), \ref{fig:ergonomická klávesnice}.
+    \vspace{-8pt}
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[scale=0.22]{foto/membránová klávesnice.jpg}
+        \caption{Membránová klávesnice}
+        \label{fig:membránová klávesnice}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[scale=0.22]{foto/mechanická klávesnice.jpg}
+        \caption{Mechanická klávesnice}
+        \label{fig:mechanická klávesnice}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[scale=0.22]{foto/ergonomická klávesnice.jpg}
+        \caption{Ergonomická klávesnice}
+        \label{fig:ergonomická klávesnice}
+    \end{subfigure}
+\end{figure}
+
+Mezi hlavní výrobce patří: Logitech, Corsair, Cooler Master, Gigabyte, Cherry GmbH.
+
+\subsubsection{Myš a polohovací zařízení}
+Počítačová myš umožňuje pohyb kurzoru a interakci s grafickým rozhraním. Další polohovací zařízení zahrnují:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Touchpad} - standardní součást notebooků.
+    \vspace{-8pt}
+    \item \textbf{Trackball} - používán pro speciální aplikace (CAD), viz \ref{fig:trackball myš}.
+    \vspace{-8pt}
+    \item \textbf{Grabfický tablet} - využíván grafiky a designéry, viz \ref{fig:grafický tablet}.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[scale=0.22]{foto/logitech G502.jpg}
+        \caption{Logitech G502}
+        \label{fig:logitech G502}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[scale=0.22]{foto/trackball myš.jpg}
+        \caption{Trackball}
+        \label{fig:trackball myš}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[scale=0.22]{foto/grafický tablet.jpg}
+        \caption{Grafický tablet}
+        \label{fig:grafický tablet}
+    \end{subfigure}
+\end{figure}
+
+Hlavní výrobci: Logitech, Razer, Wacom.
+
+Důležité vlastnosti pro myš:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Velikost} - myš by měla pohodlně sedět v ruce.
+    \vspace{-8pt}
+    \item \textbf{Váha}
+    \vspace{-8pt}
+    \item \textbf{Rozlišení snímání (DPI)} - čím vyšší DPI tím větší citlivost myši (od 100 do 25 000 DPI).
+    \vspace{-8pt}
+    \item \textbf{Odezva} - jak rychle myš zpracuje změnu, čím nižší tím lepší (1ms).
+    \vspace{-8pt}
+    \item \textbf{Připojení} - Bluetooth (popř. výdrž baterie)/kabelové.
+    \vspace{-8pt}
+    \item \textbf{Počet tlačítek}
+\end{itemize}
+
+\subsection{Výstupní zařízení}
+Výstupní zařízení slouží k zobrazování informací nebo k produkci zvuku.
+
+\subsubsection{Monitory}
+Základní vizuální výstupní zařízení. Důležité vlastnosti monitoru:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Rozlišení} - HD (720p), Full HD (1080p), Quad HD (1440p), 4K UHD. Čím vyšší rozlišení, tím vetší počet pixelů na monitoru a vetší ostrost obrazu.
+    \vspace{-8pt}
+    \item \textbf{Obnovovací frekvence} - v Hz, 60 Hz je standard, 120/16O Hz plynulejší zobrazení herní monitory, 240/340 Hz profesionální herní monitory.
+    \vspace{-8pt}
+    \item \textbf{Doba odezvy} - čas, za který pixel změní stav. 5 ms a více, běžné monitory, 1-4 ms herní monitory, \textless1 ms profesionální herní monitory.
+    \vspace{-8pt}
+    \item \textbf{Poměr stran} - 16:9 standardní poměr stran.
+    \vspace{-8pt}
+    \item \textbf{Připojení a porty} - HDMI běžné připojení, DisplayPort vyšší přenosová frekvence, podpora 144 Hz+.
+    \vspace{-8pt}
+    \item \textbf{Typ panelu} - LCD nejběžnější panely, IPS lepší barvy a doba odezvy, OLED výborný kontrast, QD-OLED lepší jas.
+    \vspace{-8pt}
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[scale=0.25]{foto/alienware monitor.jpg}
+        \caption{Alienware monitor}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[scale=0.2]{foto/lg monitor.jpg}
+        \caption{LG monitor}
+    \end{subfigure}
+\end{figure}
+
+Hlavní výrobci: LG Displays, Samsung, Dell, Acer.
+
+\subsubsection{Tiskárny}
+Zařízení pro převod digitálních dokumentů na papír:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Inkoustové tiskárny} – vhodné pro barevný tisk, ale pomalejší.
+    \vspace{-8pt}
+    \item \textbf{Laserové tiskárny} – rychlé, efektivní pro černobílý tisk.
+    \vspace{-8pt}
+    \item \textbf{3D tiskárny} – umožňují tisk fyzických objektů pomocí vrstev materiálu.
+    \vspace{-8pt}
+    \item \textbf{Plotter} - umožňují tisk velkoformátových obrázků.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Zvuková zařízení}
+Slouží k výstupu zvuku:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Reproduktory} – pro přehrávání zvuku v prostoru.
+    \vspace{-8pt}
+    \item \textbf{Sluchátka} - individuální poslech, často s aktivním potlačením hluku.
+    \vspace{-8pt}
+    \item \textbf{Zvukové karty} - externí nebo interní komponenty zlepšující kvalitu zvuku.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection{Hybridní zařízení}
+Hybridní periferní zařízení umožňují jak vstup, tak výstup dat.
+
+\subsubsection{Dotykové displeje}
+Spojují funkce monitoru a vstupního zařízení. Používají se v chytrých telefonech, tabletech a některých noteboocích.
+
+\subsubsection{Multifunkční tiskárny}
+Kombinují tiskárnu, skener a kopírku v jednom zařízení.
+
+\section{Vnitřní části PC}
+Mezi hlavní součásti patří \textbf{procesor, operační paměť, základní deska, napájecí zdroj a úložiště}. U serverových systémů jsou navíc důležité specializované prvky, jako je redundantní napájení, ECC paměti a výkonné chlazení.
+
+\subsection{Počítačová skříň (Case)}
+Počítačová skříň slouží k ochraně a uspořádání komponent. Kromě vzhledu ovlivňuje chlazení, hlučnost a možnosti rozšíření sestavy.
+
+Podle velikosti:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Full Tower} - největší skříně, pro workstationy, serverové pc. Podporuje až E-ATX.
+    \vspace{-8pt}
+    \item \textbf{Mid Tower} - nejčastější velikost. Podporuje ATX.
+    \vspace{-8pt}
+    \item \textbf{Mini Tower} - kompaktní velikost. Podporuje m-ATX.
+    \vspace{-8pt}
+    \item \textbf{Small Form Factor} - nejmenší velikost, Mini-PC. Podporuje pouze ITX.
+    \vspace{-8pt}
+\end{itemize}
+
+Hlavní výrobci: Lian Li, Corsair, Fractal Design, Cooler Master.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[scale=0.24]{foto/Fractal Design Terra.jpg}
+        \caption{Fractal Design Terra}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[scale=0.16]{foto/Corsair iCUE 500D.jpg}
+        \caption{Corsair iCUE 5000D}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[scale=0.18]{foto/Lian Li Lancool III.jpg}
+        \caption{Lian Li Lancool III}
+    \end{subfigure}
+\end{figure}
+
+\subsection{Procesor (CPU - Central Processing Unit)}
+\textbf{Centrální procesorová jednotka (CPU)} je srdcem počítače, zpracovává instrukce a provádí výpočty.
+
+\subsubsection{Hlavní architektury}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{x86-64} - dominantní architektura pro stolní a serverové počítače, používají ji Intel a AMD.
+    \vspace{-8pt}
+    \item \textbf{ARM} - úspornější procesory, využívané hlavně v mobilních zařízeních a moderních serverech. Apple zde vyvinul čipy řady M1/M2/M3. Nově se vyvíjí notebooky s ARM procesory značky Snapdragon pro Windows.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Důležité vlastnosti CPU}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Počet jader a vláken} – moderní procesory mají 4 až 128 jader, některé podporují hyper-threading (Intel) nebo SMT (AMD).
+    \vspace{-8pt}
+    \item \textbf{Frekvence (GHz)} – ovlivňuje rychlost provádění operací, ale důležitá je i efektivita architektury.
+    \vspace{-8pt}
+    \item \textbf{Cache paměť} – rychlá paměť uvnitř procesoru, minimalizující přístup k pomalejší RAM.
+    \vspace{-8pt}
+    \item \textbf{TDP (Thermal Design Power)} – tepelný výkon, důležitý pro chlazení.
+    \vspace{-8pt}
+    \item \textbf{Počet tranzistorů} - normální procesory mají cca 5-15 miliard tranzistorů, serverové procesory mají i přes 100 miliard tranzistorů. 
+\end{itemize}
+
+\subsubsection{Serverové procesory}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Intel Xeon} – určené pro servery a pracovní stanice, mají více jader a podporu ECC RAM.
+    \vspace{-8pt}
+    \item \textbf{AMD EPYC} – konkurenční serverová řada, často s vyšším počtem jader než Xeon.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Procesory řady Intel}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Intel Pentium
+    \vspace{-8pt}
+    \item Intel Celeron
+    \vspace{-8pt}
+    \item Intel Core 2
+    \vspace{-8pt}
+    \item Intel Core i3, i5, i7 - 1. až 14. generace; i9 - 9. až 14. generace.
+    \vspace{-8pt}
+    \item Intel Core Ultra 5, 7, 9 - nová ("15") řada.
+    \vspace{-8pt}
+    \item Intel Xeon - serverové procesory
+    \vspace{-8pt}
+\end{itemize}
+
+Schéma pojmenování: \textcolor{blue}{Intel Core} \textcolor{red}{i9} \textcolor{black}{14} \textcolor{green}{990} \textcolor{orange}{K} $\rightarrow$ \textcolor{blue}{Intel Core} je značka procesoru. \textcolor{red}{i9} je verze procesoru (i3/i5/i7/i9). \textcolor{black}{14} je generace procesoru. \textcolor{green}{990} je řada procesoru. \textcolor{orange}{K} je typ procesoru: K-může být přetaktován pro větší výkon; F-nemá integrovanou grafiku; T-nízko výkonné verze pro počítače; H/HK/HX-výkonné verze pro notebooky; U-nízko výkonné verze pro notebooky.
+
+\subsubsection{Procesory řady AMD}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Athlon
+    \vspace{-8pt}
+    \item Opteron
+    \vspace{-8pt}
+    \item AMD Ryzen 3, 5, 7, 9 - "Zen" architektura (+,1,2,3,4,5), normální počítačové procesory
+    \vspace{-8pt}
+    \item AMD Threadripper -  (1,2,3,5,7) Workstation počítače
+    \vspace{-8pt}
+    \item AMD EPYC - serverové procesory
+    \vspace{-8pt}
+\end{itemize}
+
+Schéma pojmenování: \textcolor{red}{AMD} \textcolor{blue}{Ryzen} \textcolor{black}{9} \textcolor{green}{5}\textcolor{orange}{9}\textcolor{black}{50}\textcolor{yellow}{X} $\rightarrow$ \textcolor{red}{AMD} je název firmy. \textcolor{blue}{Ryzen} je značka procesoru. \textcolor{black}{9} je verze procesoru. \textcolor{green}{5} je generace procesoru. \textcolor{orange}{9} je výkon procesoru. \textcolor{black}{50} je model procesoru. \textcolor{yellow}{X} je typ procesoru: U-nízko výkonné procesory pro notebooky; H/HS/HX-jsou výkonné verze pro notebooky; G-je méně výkonná verze pro počítače; X-je výkonná verze pro počítače; bez typu jsou procesory pro počítače; X3D-je nový typ, který má 3D architekturu s Cache memory.
+
+\subsection{Operační paměť (RAM - Random Access Memory)}
+Operační paměť (RAM) slouží jako dočasné úložiště pro běžící programy a data.
+
+\subsubsection{Typy RAM}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{DDR4} a \textbf{DDR5} – současné standardy pro stolní i serverové počítače. DDR5 nabízí vyšší propustnost a nižší spotřebu. DDR4 jsou nejběžnější paměti v systémech.
+    \vspace{-8pt}
+    \item \textbf{LPDDR (Low Power DDR)} – úsporná varianta používaná v noteboocích a mobilních zařízeních.
+    \vspace{-8pt}
+    \item \textbf{HBM (High Bandwidth Memory)} – extrémně rychlá VRAM využívaná v serverech a grafických kartách.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Serverová RAM}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{ECC (Error-Correcting Code) RAM} – opravuje chyby v paměti, důležitá pro servery a kritické aplikace.
+    \vspace{-8pt}
+    \item \textbf{Registered (RDIMM)} a \textbf{Load-Reduced (LRDIMM)} – umožňují vyšší kapacitu RAM v serverech.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Důležité vlastnosti RAM}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Generace} - DDR2 (400-1066 MHz), DDR3 (800–2133 MHz), DDR4 (2133-4266 MHz), DDR5 (4800-6400 MHz).
+    \vspace{-8pt}
+    \item \textbf{Kapacita} - do 8 GB pro méně výkonné počítače; 8-16 GB dostatek pro hraní her či grafické práce; 32-64 GB pro renderování, modelování a vizualizace; 64 GB a více pro grafické práce s vysokým rozlišením, náročné renderování a simulace.
+    \vspace{-8pt}
+    \item \textbf{Frekvence} - nově se začíná používat MT/s (Mega Transfers per second), MHz (Mega Hertz), MHz označují kolik cyklů je paměť schopná udělat během sekundy. MT/s označují kolik dat je paměť schopná přenést během sekundy. Platí MT/s = 2 * MHz $\rightarrow$ pokud paměť říká, že má frekvenci 3600 MT/s má ve skutečnosti frekvenci 1600 MHz. Používání MT/s je přesnější.
+    \vspace{-8pt}
+    \item \textbf{CL latency} - rychlost jak dlouho bude trvat první odpověď paměti.
+    \vspace{-8pt}
+    \item \textbf{Časování} - rychlost jak dlouho bude trvat než se informace v paměti zpracuje.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Schéma pojmenování}
+
+\textcolor{blue}{Kingston} \textcolor{red}{Fury Renegade} \textcolor{green}{DDR5} \textcolor{orange}{6400MT/s} \textcolor{black}{64GB} \textcolor{yellow}{32-39-39} $\rightarrow$ \textcolor{blue}{Kingston} je název firmy. \textcolor{red}{Fury Renegade} je název modelu paměti. \textcolor{green}{DDR5} je název generace. \textcolor{orange}{6400MT/s} je frekvence paměti. \textcolor{black}{64GB} je kapacita paměti. \textcolor{yellow}{32-39-39} je časování paměti.
+
+\subsubsection{Známé firmy}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Kingston - Fury
+    \vspace{-8pt}
+    \item Corsair - Vengeance
+    \vspace{-8pt}
+    \item G.Skill - Trident
+    \vspace{-8pt}
+    \item Crucial, Samsung
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection{Základní deska (Motherboard)}
+Základní deska propojuje všechny komponenty a určuje kompatibilitu systému.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[scale=0.5]{foto/popis základní desky.jpg}
+    \caption{Popis základní desky}
+\end{figure}
+
+\subsubsection{Důležité vlastnosti}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Čipová sada (chipset)} – určuje podporované procesory, porty a funkce.
+    \vspace{-8pt}
+    \item \textbf{Paměťové sloty} – určují maximální kapacitu RAM.
+    \vspace{-8pt}
+    \item \textbf{Rozšiřující sloty} – PCIe sloty pro grafické karty, zvukové karty nebo síťové adaptéry.
+    \vspace{-8pt}
+    \item \textbf{I/O porty} – USB, Ethernet, SATA, Thunderbolt apod.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Serverové základní desky}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item Podpora více procesorů – některé servery umožňují dvou- a čtyřprocesorové konfigurace.
+    \vspace{-8pt}
+    \item Více PCIe slotů – důležité pro připojení GPU akcelerátorů nebo NVMe diskových polí.
+    \vspace{-8pt}
+    \item IPMI (Intelligent Platform Management Interface) – vzdálená správa serveru bez potřeby operačního systému.
+    \vspace{-8pt}
+\end{itemize}
+
+Hlavní výrobci: GYGABITE AORUS, MSI MAG, ASUS ROG.
+
+\subsection{Úložiště (Storage)}
+Úložiště uchovává operační systém, programy a uživatelská data.
+
+\subsubsection{Typy úložišť}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{HDD (Hard Disk Drive)} – magnetické disky s vyšší kapacitou, ale nižší rychlostí než SSD.
+    \vspace{-8pt}
+    \item \textbf{SSD (Solid State Drive)} – rychlejší úložiště bez pohyblivých částí, využívá NAND flash paměť.
+    \vspace{-8pt}
+    \item \textbf{NVMe SSD} – připojené přes PCIe rozhraní, výrazně rychlejší než SATA SSD.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Serverové úložiště}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{RAID (Redundant Array of Independent Disks)} – technologie pro zvýšení výkonu a redundance dat.
+    \vspace{-8pt}
+    \item \textbf{NAS (Network Attached Storage)} – síťové úložiště pro sdílení dat.
+    \vspace{-8pt}
+    \item \textbf{SAN (Storage Area Network)} – vysokorychlostní disková síť využívaná v datacentrech.
+    \vspace{-8pt}
+    \item Klasické HDD nahrazují SSD disky využívající PCIe 4.0 a 5.0, čímž dramaticky zvyšují rychlost čtení a zápisu.
+    \vspace{-8pt}
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[scale=0.22]{foto/hdd.jpg}
+        \caption{HDD}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[scale=0.22]{foto/ssd.jpg}
+        \caption{SSD}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[scale=0.22]{foto/ssd nvme.jpg}
+        \caption{SSD NVMe}
+    \end{subfigure}
+\end{figure}
+
+Hlavní výrobci HDD: Seagate, Toshiba.
+
+Hlavní výrobci SSD: Crucial, Kingston.
+
+Hlavní výrobci SSD NVMe: Samsung, Sabrent.
+
+\subsection{Grafická karta (GPU)}
+GPU slouží k výpočtu grafiky, ale také akceleraci výpočtů v AI a vědeckých simulacích.
+
+\subsubsection{Hlavní výrobci GPU}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{NVIDIA (GeForce, RTX, Quadro, Tesla)} – dominuje trhu s AI akcelerací a herními GPU.
+    \vspace{-8pt}
+    \item \textbf{AMD (Radeon, Instinct)} – konkurence NVIDIA v hrách i výpočetních úlohách.
+    \vspace{-8pt}
+    \item \textbf{Intel (Arc, Data Center GPU)} – nováčci na trhu GPU, zaměřují se na integrovanou i dedikovanou grafiku.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Serverové GPU}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{NVIDIA A100, H100} – výpočetní GPU pro AI a datová centra.
+    \vspace{-8pt}
+    \item \textbf{AMD MI250} – konkurenční akcelerátor pro HPC výpočty.
+    \vspace{-8pt}
+    \item \textbf{Google TPU} – specializovaný čip pro strojové učení.
+    \vspace{-8pt}
+\end{itemize}
+
+Důležité parametry pro GPU:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Výkon} - počet CUDA jader (NVidia)/ Stream procesorů (AMD), taktovací frekvence (MHz/GHz), výpočetní výkon (TFLOPS).
+    \vspace{-8pt}
+    \item \textbf{Paměť} - velikost VRAM (8GB+ moderní hry, 24GB+ renderování, 40GB+ AI), typ paměti (GDDR6, 6X, HBM2e, 3e - nové generace), šířka sběrnice (128/256/384-bit).
+    \vspace{-8pt}
+    \item \textbf{Ray tracing, AI akcelerace} - ray tracing Tensor jádra (NVidia), AI upscalling (DLSS, FSR).
+    \vspace{-8pt}
+    \item \textbf{Spotřeba a chlazení} - TDP (W) maximální spotřeba energie, vzduchové/vodní chlazení, Dual BIOS.
+    \vspace{-20pt}
+    \item \textbf{Konektory a podpora výstupů} - PCIe rozhraní (PCIe 4.0 a 5.0 nejnovější), DisplayPort, HDMI, USB-C, NVLink a Crossfire (propojování jednotlivých karet pro vyšší výkon).
+    \vspace{-8pt}
+\end{itemize}
+
+Schéma pojmenování NVidia karty: \textcolor{green}{NVidia} \textcolor{red}{RTX} \textcolor{orange}{40}\textcolor{yellow}{80} \textcolor{black}{Ti} $\rightarrow$ \textcolor{green}{NVidia} je výrobce (NVidia, AMD, Intel). \textcolor{red}{RTX} je značka (GeForce/Titan). \textcolor{orange}{40} je generace (10/16/20/30/40/50). \textcolor{yellow}{80} je model karty (50/60/70/80/90). \textcolor{black}{Ti} je výkon modelu (bez je normální karta, Ti/Super).
+
+\subsection{Napájecí zdroj (PSU)}
+Napájecí zdroj (PSU) dodává energii všem komponentám počítače.
+
+\subsubsection{Důležité parametry PSU}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Výkon (Wattáž)} – musí odpovídat spotřebě komponent, do 1200 W standard, 2000+ nejvýkonnější konzmuní/serverové.
+    \vspace{-8pt}
+    \item \textbf{Certifikace účinnosti (80 PLUS)} – např. Bronze, Gold, Platinum, Titanium.
+    \vspace{-8pt}
+    \item \textbf{Modulární kabeláž} – umožňuje připojit jen potřebné kabely pro lepší organizaci.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Serverové napájení}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Redundantní zdroje (hot-swap PSU)} – umožňují výměnu bez vypnutí serveru.
+    \vspace{-8pt}
+    \item \textbf{Vysoká účinnost (80 PLUS Platinum/Titanium)} – minimalizuje energetické ztráty.
+    \vspace{-8pt}
+    \item \textbf{UPS (Uninterupted power source)} - záložní baterie umožňující provoz i během výpadku elektřiny.
+    \vspace{-8pt}
+\end{itemize}
+
+Hlavní výrobci: Seasonic, EVGA, Corsair.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[scale=0.4]{foto/EVGA psu.jpg}
+    \caption{EVGA zdroj}
+\end{figure}
+
+\section{Záznamová média}
+Historicky používaná média zahrnovala magnetické pásky, disketové mechaniky, CD/DVD, zatímco dnes dominují NVMe SSD a cloudová úložiště.
+
+\section{Jednotky informace}
+V informatice se informace měří v \textbf{bitech} a jejich násobcích. Tyto jednotky se používají k vyjádření velikosti paměti, rychlosti přenosu dat a kapacity úložišť.
+
+\subsection{Základní jednotka – Bit a Byte}
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Bit (b)} – nejmenší jednotka informace, může nabývat hodnoty 0 nebo 1.
+    \vspace{-8pt}
+    \item \textbf{Byte (B)} – složený z 8 bitů, nejmenší adresovatelná jednotka v paměti počítače.
+    \vspace{-8pt}
+\end{itemize}
+
+\subsection{Decimální a binární násobky}
+
+V informatice existují dva různé způsoby násobení jednotek:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{Decimální (SI) soustava} – založená na mocninách 10, používaná u úložišť (HDD, SSD).
+    \vspace{-8pt}
+    \item \textbf{Binární soustava} – založená na mocninách 2, používaná u operační paměti (RAM).
+    \vspace{-8pt}
+\end{itemize}
+
+\subsubsection{Decimální jednotky (SI)}
+
+Používají standardní násobky 1000:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{1 kB (kilobyte)} = $10^3$ = 1 000 B.
+    \vspace{-8pt}
+    \item \textbf{1 MB (megabyte)} = $10^6$ = 1 000 000 B.
+    \vspace{-8pt}
+    \item \textbf{1 GB (gigabyte)} = $10^9$ = 1 000 000 000 B.
+    \vspace{-8pt}
+    \item \textbf{1 TB (terabyte)} = $10^12$ = 1 000 000 000 000 B.
+    \vspace{-8pt}
+\end{itemize}
+
+Tento systém se používá především u operační paměti (RAM), protože počítače pracují v binární soustavě.
+
+\subsection{Rozdíly mezi SI a IEC jednotkami}
+
+Kvůli odlišnému základu číslování dochází k rozdílům ve skutečné velikosti:
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        Označení & SI & IEC \\
+        \hline
+        1 kB vs. 1 KiB & 1 000 B & 1 024 B \\
+        \hline
+        1 MB vs. 1 MiB & 1 000 000 B & 1 048 576 B \\
+        \hline
+        1 GB vs. 1 GiB & 1 000 000 000 B & 1 073 741 824 B \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Tento rozdíl je často matoucí – například 1 TB HDD má v praxi pouze přibližně 931 GiB v operačním systému.
+
+\subsection{Další jednotky používané v informatice}
+
+Kromě běžných jednotek existují další specifické jednotky:
+
+\begin{itemize}
+    \vspace{-8pt}
+    \item \textbf{bps (bit per second)} – jednotka rychlosti přenosu dat (např. 1 Gbps internet).
+    \vspace{-8pt}
+    \item \textbf{FLOPS (Floating Point Operations Per Second)} – výkon procesorů a superpočítačů.
+    \vspace{-8pt}
+    \item \textbf{IOPS (Input/Output Operations Per Second)} – výkon diskových úložišť (zejména SSD).
+    \vspace{-8pt}
+\end{itemize}
+
+\end{document}
