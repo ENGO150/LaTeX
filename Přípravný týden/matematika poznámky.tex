@@ -1,0 +1,153 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+
+\begin{document}
+
+\section*{Posloupnosti}
+
+\vspace{-10pt}
+\begin{align*}
+    a_n &= \frac{n+3}{2n+1} \\
+    a_{n+1} &= \frac{\left(n+1\right)+3}{2\left(n\right)+1} \\
+    a_{2n} &= \frac{\left(2n\right)+1}{2\left(2n\right)+1}\\
+\end{align*}
+\vspace{-40pt}
+\begin{align*}
+    \sum_{k=1}^{n} a_k &= a_1 + a_2 + a_3 + \dots + a_n \\
+    a_n &= a_{n+1} - d \\
+    \exists d\in\mathbb{N}, &\forall x\in\mathbb{R}, a_{n+1}-a_n=d \\
+    \forall x\in\mathbb{R}, &a_{n+1} - a_n = a_2 - a_1
+\end{align*}
+
+\vspace{-20pt}
+\begin{align*}
+    S = \sum_{n=1}^{512} \left(2n\right) = 2 + 4 + 8 + \dots + 1024 = \sum_{k=1}^{512} \left(1026 -2k\right)
+\end{align*}
+
+\subsubsection*{Distributivní zákon}
+
+\vspace{-20pt}
+\begin{align*}
+    \sum_{k=1}^{n} \alpha a_k = \alpha \sum_{k=1}^{n} a_k
+\end{align*}
+
+\subsubsection*{Komutativní zákon}
+
+\vspace{-20pt}
+\begin{align*}
+    \sum_{k=1}^{n} a_k + \sum_{k=1}^{n} b_k = \sum_{k=1}^{n} \left(a_k + b_k\right)
+\end{align*}
+
+\vspace{-10pt}
+\begin{align*}
+    S&=\sum_{k=1}^{512}2k = \sum_{k=1}^{512} 1026-2k \\
+    2S&=\sum_{k=1}^{512} \left(2k\right) + \sum_{k=1}^{512} \left(1026-2k\right) = \sum_{k=1}^{512} \left(2k + 1026 - 2k\right)=512\cdot1026 \\
+    S&=\frac{512\cdot1026}{2}
+\end{align*}
+
+Obecně aritmetická posloupnost: $a_n=a_1\left(n-1\right)d$
+
+Obecně geometrická posloupnost: $a_n=a_1\cdot q^{n-1}$
+
+\subsubsection*{Součet prvních $n$ členů aritmetické posloupnosti}
+
+\vspace{-10pt}
+\begin{align*}
+    \sum_{k=1}^{n} a_k=\sum_{k=1}^{n}\left(a_1+\left(k-1\right)d\right) &= \sum_{k=1}^{n} a_1 + \sum_{k=1}^{n}\left(k-1\right)d = na_1 [\text{Komut. zákon}] + d \sum_{k=1}^{n}\left(k-1\right) [\text{Distr. zákon}] = \\
+    &= na_1 + d\cdot \frac{n\left(n-1\right)}{2} = \frac{n}{2}\left(2a_1 + d\left(n-1\right)\right)=\frac{n}{2}\left(a_1+a_1+d\left(n-1\right)\right) = \\
+    &= \frac{n}{2}\left(a_1 + a_n\right)
+\end{align*}
+
+\newpage
+
+\begin{align*}
+    S=a_1+a_1\cdot q+a_1\cdot q^2+\dots+a_1q^{n-1} &=\sum_{i=0}^{n-1}a_1q^i \\
+    &=\sum_{j=5}^{n+4}a_1q^{j-5} = \sum_{l=-2}^{n-3}a_1q^{l+2} \\
+    &=\sum_{i=1}^{n}a_1q^{n-1} \ \text{Pozpátku}
+\end{align*}
+
+\vspace{-20pt}
+\begin{align*}
+    qS=\sum_{i=0}^{n-1}a_1q^{i+1} = \sum_{i=0}^{n-1}a_1q^i = \left(\sum_{i=0}^{n-1}a_1q^{i+1}\right) + a_1q^n
+\end{align*}
+
+\subsubsection*{Součin prvních $n$ členů geometrické posloupnosti}
+
+\vspace{-10pt}
+\begin{align*}
+    qS-S&=\left[\left(\sum_{i=0}^{n-1}a_1q^{i+1}\right) + a_1q^n\right] - \left[\sum_{i=0}^{n-1}a_1q^i\right] = a_1q^n-a_1=a_1\left(q^n-1\right) \\
+    S&=a_1\frac{q^n-1}{q-1}
+\end{align*}
+
+\vspace{-10pt}
+\begin{align*}
+    \sum_{k=1}^{m+n} a_k= \sum_{k=1}^{n} a_k + \sum_{k=m+1}^{n+m} a_k \\
+    \sum_{k=n}^{m}a_k = \begin{cases}
+        a_n +a_{n+1} +a_{n+2} +\dots+a_m & \text{pokud } n \leq m \\
+        0 & \text{pokud } m < n
+    \end{cases}
+\end{align*}
+
+\subsubsection*{Teleskopická suma}
+\vspace{-10pt}
+\begin{align*}
+    \sum_{k=1}^{n}a_k=\sum_{k=1}^{n}\left(b_{k+1}-b_k\right)&=\left(b_2-b_1\right)+\left(b_3-b_2\right)+\left(b_4-b_3\right)+\dots+\left(b_{k+1}-b_k\right)= \\
+    &=b_{k+1}-b_k
+\end{align*}
+
+Rozklad $A^3-B^3=\left(A-b\right)\left(A^2-AB-B^2\right)$. Pro $b_k=k^3$
+
+\vspace{-20pt}
+\begin{align*}
+    \sum_{k=1}^{n}\left(b_{k+1}-b_k\right)&= \sum_{k=1}^{n}\left[\left(k+1\right)^3-k^3\right]=\left(n+1\right)^3-1= \\
+    &=\sum_{k=1}^{n}\left(k+1-k\right) [A-B] \cdot\left(\left(k+1\right)^2[A^2] + \left(k+1\right)[AB]+k^2[B^2]\right)= \\
+    &=\sum_{k=1}^{n}\left(3k^2+3k+1\right)=\left(n+1\right)^3-1
+\end{align*}
+
+\vspace{-10pt}
+\begin{align*}
+    \sum_{k=1}^{n} 3k^2+3k+1&=\left(n+1\right)^3-1= \\
+    &=\sum_{k=1}^{n} 3k^2 + \sum_{k=1}^{n} 3k + \sum_{k=1}^{n} 1= \\
+    &=\sum_{k=1}^{n} 3k^2 +\frac{n\left(n-1\right)}{2}+n=\left(n+1\right)^3-1
+\end{align*}
+
+\newpage
+
+\begin{align*}
+    3S&=\left(n+1\right)^3-1-\frac{3}{2}n\left(n+1\right)-n /:3 \\
+    S&=\frac{1}{3}\left[\left(n+1\right)^3-1-\frac{3}{2}n\left(n+1\right)-n\right] \\
+    &=\frac{1}{3}n\left(n+\frac{1}{2}\right)\left(n+1\right)
+\end{align*}
+
+\subsubsection{Součin posloupností}
+
+\vspace{-20pt}
+\begin{align*}
+    a_1\cdot a_2\cdot a_3\cdot\dots\cdot a_n=\prod_{k=1}^{n} a_k
+\end{align*}
+
+\begin{align*}
+    \prod_{k=n}^{m} a_k= \begin{cases}
+        a_n\cdot a_{n+1}\cdot a_{n+2}\cdot\dots\cdot a_{n+m} & \text{pro } m \geq n \\
+        1 & \text{pro } m<n
+    \end{cases}
+\end{align*}
+
+
+
+
+\end{document}
