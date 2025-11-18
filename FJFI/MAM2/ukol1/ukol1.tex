@@ -1,0 +1,169 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} %font of text
+\usepackage{fancyhdr} %headers
+\usepackage{setspace}
+\usepackage{graphicx} %needed for photos
+\usepackage{amsmath} %math
+\usepackage{amssymb} %more math
+\graphicspath{foto} %to know from what folder to take the photos
+\usepackage{wrapfig} %needed for wraping figures around the text
+\usepackage{array} %set custom width to coloms in tables
+\usepackage{tabularx} %same as array, but this grants us the full control over the tables
+\usepackage{multirow} %can combine cells in tables
+\usepackage[pdftex]{pict2e} %able to show it in pdf form
+\usepackage[dvipsnames]{xcolor} %colors
+\usepackage{tikz} %most complex and powerfull tool for creating graphic elements 
+
+\begin{document}
+
+\begin{enumerate}
+
+    \item Na přednášce jsme si ukazovali De~Morganovy vztahy pro dvojici množin. Ukažte nyní silnější verzi! Tedy mějme množiny $A_1, A_2, \dots, A_n$, kde $n \in \mathbb{N}$. Pak platí:
+
+    \[
+    \left( \bigcup_{k=1}^n A_k \right)^C = \bigcap_{k=1}^n A_k^C
+    \qquad \text{a} \qquad
+    \left( \bigcap_{k=1}^n A_k \right)^C = \bigcup_{k=1}^n A_k^C.
+    \]
+
+    \item[Důkaz]
+
+    Nechť $x \in\left(\bigcup_{k=1}^n A_k\right)^c$. Tohle říká, že $x$ není ve sjednocení, nebo-li $x$ není v $A_k$. Takže pro všehcny $k:x\notin A_k$, tedy pro všechna $k:x\in A_k^C$. Z toho dostáváme, že $x \in \bigcap_{k=1}^n A_k^C$.
+
+    Obráceně, pro $x \in \bigcap_{k=1}^n A_k^C$. Pak pro všechna $k$ platí $x \in A_k^C$, což znamená $x \notin A_k$. Tím pádem $x$ nepatří do žádného $A_k$, takže $x \in \left(\bigcup_{k=1}^n A_k\right)^C$. Tím je první rovnost dokázána.
+
+    Druhá rovnost se dokazuje analogicky: $x \in \left(\bigcap_{k=1}^n A_k\right)^C$ právě tehdy, když existuje $k$, pro které $x \notin A_k$, tedy existuje $k$ s $x \in A_k^C$, což znamená $x \in \bigcup_{k=1}^n A_k^C$.
+
+    \item Mějme výroky \(p\) a \(q\). Ukažte, že
+    \[
+    p \Rightarrow (q \land \neg q)
+    \]
+    je logicky ekvivalentní výroku
+    \[
+    \neg p.
+    \]
+
+    \item[Důkaz]
+
+    \[
+    p \Rightarrow (q \land \neg q) \equiv \neg p \lor (q \land \neg q)
+    \]
+
+    Ale $q \land \neg q$ je vždy neprava, kvůli kontradikci, tedy můžeme napsat, že $q \land \neg q \equiv 0$. Tedy
+
+    \[
+    \neg p \lor (q \land \neg q) \equiv \neg q \lor 0 \equiv \neg p
+    \]
+
+    Proto $p \Rightarrow (q \land \neg q)$ a $\neg p$ mají stejnou pravdivostní hodnotu pro všechny možné hodnotry $p,q$ neboli jsou logickz ekvivalentní.
+
+    \item Dokažte, že pro všechna $n \in \mathbb{N}$ platí
+    \[
+    1^3 + 2^3 + 3^3 + \dots + n^3 = (1 + 2 + 3 + \dots + n)^2.
+    \]
+
+    \item[Důkaz]
+
+    Dokážeme indukcí podle $n$.
+
+    \textbf{Základ indukce:} Pro $n = 1$ platí $1^3 = 1 = (1)^2$.
+
+    \textbf{Indukční předpoklad:} Nechť pro nějaké $n \in \mathbb{N}$ platí
+    \[
+    \sum_{k=1}^n k^3 = \left(\sum_{k=1}^n k\right)^2.
+    \]
+    Označme $S_n = \sum_{k=1}^n k = \frac{n(n+1)}{2}$.
+
+    \textbf{Indukční krok:} Musíme dokázat, že
+    \[
+    \sum_{k=1}^{n+1} k^3 = \left(\sum_{k=1}^{n+1} k\right)^2.
+    \]
+    Tedy že $S_n^2 + (n+1)^3 = S_{n+1}^2$, kde $S_{n+1} = \frac{(n+1)(n+2)}{2}$.
+
+    Po dosazení dostaneme:
+    \[
+    S_n^2 + (n+1)^3 = \left(\frac{n(n+1)}{2}\right)^2 + (n+1)^3 = \frac{n^2(n+1)^2}{4} + (n+1)^3.
+    \]
+    Vyjmeme $(n+1)^2$:
+    \[
+    = (n+1)^2\left(\frac{n^2}{4} + (n+1)\right)
+    = (n+1)^2\left(\frac{n^2 + 4n + 4}{4}\right)
+    = (n+1)^2 \cdot \frac{(n+2)^2}{4}.
+    \]
+    Tedy
+    \[
+    S_n^2 + (n+1)^3 = \left(\frac{(n+1)(n+2)}{2}\right)^2 = S_{n+1}^2.
+    \]
+    Tím je indukce dokončena.
+
+    \item Naučme se nyní novou operaci na množinách, a to \emph{symetrický rozdíl}, označovaný pomocí symbolu $\Delta$. Pokud máme množiny $A$ a $B$, pak
+    
+    \[
+    A \Delta B = (A \setminus B) \cup (B \setminus A).
+    \]
+
+    Jedná se tedy o prvky, které leží právě v jedné množině $A$ nebo $B$.
+
+    Úkol: pro tuto operaci dokažte následující rovnost pomocí Vennových diagramů:
+
+    \[
+    (A \Delta B) \cup C = (A \cup C) \Delta (B \setminus C).
+    \]
+
+    \item[Důkaz]
+
+    Symetrický rozdíl $A \Delta B$ obsahuje všechny prvky, které leží právě v jedné z množin $A$ nebo $B$.
+
+    Na levé straně $(A \Delta B) \cup C$ přidáváme k této části množinu $C$ a obarvíme: části, kde je prvek pouze v $A$ nebo pouze v $B$, a celou množinu $C$.
+
+    Na pravé straně $(A \cup C) \Delta (B \setminus C)$ má být výsledek stejný: symetrický rozdíl mezi oblastí $A \cup C$ a oblastí $B \setminus C$ také vybarví přesně ty stejné části.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.2]
+        % Left diagram
+        \begin{scope}
+            \clip (-2,-2) rectangle (2,2);
+            \begin{scope}[fill opacity=0.4]
+                \fill[cyan!40] (0,0) circle (1);        % A
+                \fill[magenta!40] (1,0) circle (1);     % B
+                \fill[yellow!40] (0.5,0.8) circle (1);  % C
+            \end{scope}
+            % Borders
+            \draw (0,0) circle (1) node[left]{$A$};
+            \draw (1,0) circle (1) node[right]{$B$};
+            \draw (0.5,0.8) circle (1) node[above]{$C$};
+            \node at (0.5,-1.6) {$(A \Delta B)\cup C$};
+        \end{scope}
+
+        % Arrow
+        \draw[->, thick] (2.5,0) -- (3.5,0);
+
+        % Right diagram
+        \begin{scope}[shift={(6,0)}]
+            \clip (-2,-2) rectangle (2,2);
+            \begin{scope}[fill opacity=0.4]
+                \fill[cyan!40] (0,0) circle (1);        % A
+                \fill[yellow!40] (0.5,0.8) circle (1);  % C
+                \begin{scope}
+                    \clip (1,0) circle (1);             % B
+                    \fill[white] (0.5,0.8) circle (1);  % remove C from B
+                    \fill[magenta!40] (1,0) circle (1);
+                \end{scope}
+            \end{scope}
+            % Borders
+            \draw (0,0) circle (1) node[left]{$A$};
+            \draw (1,0) circle (1) node[right]{$B$};
+            \draw (0.5,0.8) circle (1) node[above]{$C$};
+            \node at (0.5,-1.6) {$(A \cup C)\Delta (B \setminus C)$};
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+
+    Je vidět, že vybarvené oblasti jsou stejné: tvoří sjednocení části, kde leží prvky právě v jedné z množin $A$, $B$, a navíc celou množinu $C$.  
+
+    Tím je rovnost ověřena že platí.
+
+\end{enumerate}
+
+\end{document}

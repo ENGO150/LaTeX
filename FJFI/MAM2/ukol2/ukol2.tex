@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} % font of text
+\usepackage{fancyhdr} % headers
+\usepackage{setspace}
+\usepackage{graphicx} % needed for photos
+\usepackage{amsmath, amssymb} % math
+\usepackage{wrapfig} % wrapping figures
+\usepackage{array, tabularx, multirow} % tables
+\usepackage[pdftex]{pict2e}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+
+\begin{document}
+
+\begin{enumerate}
+
+    \item[1)] V $\mathbb{R}$ řešte nerovnici
+    \begin{align*}
+        |x|-|x-5| &\geq 4(x-3)\\[2mm]
+        \text{Pro } x<0:\quad -x-(5-x)&\geq 4(x-3)\\
+        -5 &\geq 4x-12\\
+        7 &\geq 4x\\
+        x &\leq \frac{7}{4}\\[2mm]
+        \text{Pro } x\ge0:\quad x-(5-x)&\geq 4(x-3)\\
+        2x-5 &\geq 4x-12\\
+        7 &\geq 2x\\
+        x &\leq \frac{7}{2}\\[2mm]
+        \Rightarrow\;& x\in(-\infty,\tfrac{7}{2}]
+    \end{align*}
+
+    \item[2)] Určete všechny hodnoty $k\in\mathbb{R}$, pro které má rovnice
+    \[
+        x^{2}-2(k+4)x+k^{2}+6k=0
+    \]
+    alespoň jeden reálný kořen.
+    \begin{align*}
+        \Delta &= [-2(k+4)]^{2}-4(k^{2}+6k)
+                 =4\big[(k+4)^{2}-(k^{2}+6k)\big]
+                 =4(8+2k)=8(k+8)\\[2mm]
+        \Delta &\ge0 \;\Longrightarrow\; k\ge-8\\[2mm]
+        \Rightarrow\;&\text{pro }k\ge-8\text{ má rovnice alespoň jeden reálný kořen,}\\
+        &\text{pro }k=-8\text{ dvojitý, pro }k>-8\text{ dva různé.}
+    \end{align*}
+
+    \item[3)] V $\mathbb{R}$ řešte nerovnici
+    \begin{align*}
+        x^{4}-6x^{3}+2x^{2}-6x+1 &> 0\\[2mm]
+        (x^{2}+1)(x^{2}-6x+1) &> 0\\[2mm]
+        x^{2}+1 &>0\quad\text{pro všechny }x,\\[1mm]
+        \text{proto stačí }&\ x^{2}-6x+1>0\\[2mm]
+        x^{2}-6x+1 &=0 \quad\Longrightarrow\quad x=3\pm 2\sqrt{2}\\[2mm]
+        \Rightarrow\;& x\in(-\infty,\,3-2\sqrt{2})\cup(3+2\sqrt{2},\,\infty)
+    \end{align*}
+
+    \newpage
+
+    \item[4)] V $\mathbb{R}$ řešte soustavu
+    \[
+        \sqrt{\frac{3x-2}{x+2}}>2,\qquad \frac{1}{x}<1
+    \]
+    \begin{align*}
+        &\sqrt{\frac{3x-2}{x+2}}>2 \Longrightarrow \frac{3x-2}{x+2}>4\\
+        &\phantom{\sqrt{\frac{3x-2}{x+2}}>2}\Longrightarrow \frac{3x-2-4(x+2)}{x+2}>0
+            \Longrightarrow \frac{-x-10}{x+2}>0\\
+        &\phantom{\sqrt{\frac{3x-2}{x+2}}>2}\Longrightarrow \frac{x+10}{x+2}<0
+            \Longrightarrow x\in(-10,-2)\\[4pt]
+        &\frac{1}{x}<1 \Longrightarrow \frac{1-x}{x}<0 \Longrightarrow x\in(-\infty,0)\cup(1,\infty)\\[4pt]
+        &\Rightarrow\; x\in(-10,-2)
+    \end{align*}
+
+\end{enumerate}
+
+\end{document}
