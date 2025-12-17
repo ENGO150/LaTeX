@@ -1,0 +1,216 @@
+\documentclass{article}
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{times} % font of text
+\usepackage{fancyhdr} % headers
+\usepackage{setspace}
+\usepackage{graphicx} % needed for photos
+\usepackage{amsmath, amssymb} % math
+\usepackage{wrapfig} % wrapping figures
+\usepackage{array, tabularx, multirow} % tables
+\usepackage[pdftex]{pict2e}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+
+\begin{document}
+
+\begin{enumerate}
+
+    \item[1)] Určete $D_{f}$ funkce
+    \[
+    f(x)=\log\frac{x^{3}-x^{2}-x+1}{|x^{2}-6x+10|}+\log(12-5x-2x^{2}). \tag{1}
+    \]
+
+    \textbf{Podmínky pro definiční obor $D_f$:}
+    Funkce je definována pro všechna $x \in \mathbb{R}$, pro která jsou definovány oba logaritmy.
+
+    \begin{itemize}
+        \item Argument prvního logaritmu musí být kladný:
+        \[
+        \frac{x^{3}-x^{2}-x+1}{|x^{2}-6x+10|} > 0 \tag{2}
+        \]
+        \begin{itemize}
+            \item Jmenovatel $|x^{2}-6x+10|$ je vždy kladný. Diskriminant kvadratického trojčlenu $x^2-6x+10$ je $D = (-6)^2 - 4(1)(10) = 36 - 40 = -4 < 0$. Parabola je otevřená konvexní, leží nad osou $x$, a navíc je v absolutní hodnotě, takže $x^{2}-6x+10 > 0$ pro $\forall x \in \mathbb{R}$.
+            \item Nerovnost (2) je tedy ekvivalentní s podmínkou:
+            \[
+            x^{3}-x^{2}-x+1 > 0
+            \]
+            Rozklad na součin:
+            \[
+            x^2(x-1) - 1(x-1) > 0 \quad \Longrightarrow \quad (x^2-1)(x-1) > 0
+            \]
+            \[
+            (x-1)(x+1)(x-1) > 0 \quad \Longrightarrow \quad (x-1)^2(x+1) > 0
+            \]
+            Protože $(x-1)^2 \ge 0$, musí platit $x+1 > 0$ a zároveň $x-1 \neq 0$ (aby byl výraz $>0$).
+            \[
+            x > -1 \quad \land \quad x \neq 1 \quad \Longrightarrow \quad x \in (-1, 1) \cup (1, \infty) \tag{A}
+            \]
+        \end{itemize}
+    
+        \item Argument druhého logaritmu musí být kladný:
+        \[
+        12-5x-2x^{2} > 0 \tag{3}
+        \]
+        Kořeny kvadratické rovnice $-2x^2-5x+12=0$:
+        \[
+        x_{1,2} = \frac{-(-5) \pm \sqrt{(-5)^2 - 4(-2)(12)}}{2(-2)} = \frac{5 \pm \sqrt{25 + 96}}{-4} = \frac{5 \pm \sqrt{121}}{-4} = \frac{5 \pm 11}{-4}
+        \]
+        \[
+        x_1 = \frac{16}{-4} = -4, \quad x_2 = \frac{-6}{-4} = \frac{3}{2}
+        \]
+        Nerovnice $12-5x-2x^{2} > 0$ (parabola otevřená dolů) je splněna mezi kořeny:
+        \[
+        x \in \left(-4, \frac{3}{2}\right) \tag{B}
+        \]
+    \end{itemize}
+
+    \textbf{Průnik podmínek (A) a (B):}
+    Definiční obor $D_f$ je průnikem intervalů $D_f = \left((-1, 1) \cup (1, \infty)\right) \cap \left(-4, \frac{3}{2}\right)$.
+    \[
+    D_f = (-1, 1) \cup \left(1, \frac{3}{2}\right)
+    \]
+
+
+\newpage
+
+
+    \item[2)] Řešte nerovnici
+    \[
+    \log_{\frac{1}{2}}(3^{2x}-5\cdot3^{x}+5)<0. \tag{4}
+    \]
+
+    \textbf{1. Definiční obor (podmínka pro logaritmus):}
+    Argument logaritmu musí být kladný:
+    \[
+    3^{2x}-5\cdot3^{x}+5 > 0 \tag{A}
+    \]
+    Substituce: $t = 3^x$, kde $t>0$. Nerovnice se změní na $t^2 - 5t + 5 > 0$.
+    Kořeny kvadratické rovnice $t^2 - 5t + 5 = 0$:
+    \[
+    t_{1,2} = \frac{-(-5) \pm \sqrt{(-5)^2 - 4(1)(5)}}{2(1)} = \frac{5 \pm \sqrt{25 - 20}}{2} = \frac{5 \pm \sqrt{5}}{2}
+    \]
+    Nerovnice $t^2 - 5t + 5 > 0$ (konvexní) je splněna pro $t < t_1$ nebo $t > t_2$.
+    \[
+    t_1 = \frac{5 - \sqrt{5}}{2} \quad t_2 = \frac{5 + \sqrt{5}}{2} 
+    \]
+    vzhledem k substituci $3^x = t$ (a $t>0$):
+    \[
+    3^x < \frac{5 - \sqrt{5}}{2} \quad \text{nebo} \quad 3^x > \frac{5 + \sqrt{5}}{2}
+    \]
+    Protože $\log_3(x)$ je rostoucí funkce:
+    \[
+    x < \log_3\left(\frac{5 - \sqrt{5}}{2}\right) \quad \text{nebo} \quad x > \log_3\left(\frac{5 + \sqrt{5}}{2}\right) \tag{D}
+    \]
+
+    \textbf{2. Řešení vlastní nerovnice:}
+    Základ logaritmu je $a = \frac{1}{2} < 1$, proto při odlogaritmování musíme změnit směr nerovnosti:
+    \[
+    \log_{\frac{1}{2}}(3^{2x}-5\cdot3^{x}+5)<0 \quad \Longrightarrow \quad 3^{2x}-5\cdot3^{x}+5 > \left(\frac{1}{2}\right)^0
+    \]
+    \[
+    3^{2x}-5\cdot3^{x}+5 > 1
+    \]
+    \[
+    3^{2x}-5\cdot3^{x}+4 > 0 \tag{B}
+    \]
+
+    Opět substituce $t = 3^x$, kde $t>0$. Nerovnice bude $t^2 - 5t + 4 > 0$.
+    Kořeny kvadratické rovnice $t^2 - 5t + 4 = 0$ jsou $t_{3}=1$ a $t_{4}=4$ (ze součtu $t_3+t_4=5$ a součinu $t_3 t_4=4$).
+    Nerovnice $t^2 - 5t + 4 > 0$ je splněna pro $t < 1$ nebo $t > 4$.
+    Vzhledem k substituci $3^x = t$:
+    \[
+    3^x < 1 \quad \text{nebo} \quad 3^x > 4
+    \]
+    Protože $\log_3(x)$ je rostoucí funkce:
+    \[
+    x < \log_3(1) \quad \text{nebo} \quad x > \log_3(4)
+    \]
+    \[
+    x < 0 \quad \text{nebo} \quad x > \log_3(4) \tag{R}
+    \]
+
+    \textbf{3. Průnik podmínek (D) a (R):}
+    Množina řešení je průnikem definičního oboru (D) a výsledku řešení (R).Protože platí $0 < \log_3\left(\frac{5 - \sqrt{5}}{2}\right)$ a $\log_3(4) > \log_3\left(\frac{5 + \sqrt{5}}{2}\right)$,je množina řešení (R) podmnožinou definičního oboru (D).Tedy průnik $D \cap R = R\Rightarrow; x \in (-\infty, 0) \cup (\log_3(4), \infty)$
+
+
+
+    \item[3)] Najděte body ve kterých je derivace funkce
+    \[
+    f(x)=x^{2}e^{-x^{2}} \tag{5}
+    \]
+    nulová.
+
+    \textbf{1. Určení derivace $f'(x)$:}
+    \[
+    f'(x) = (x^2)'e^{-x^2} + x^2(e^{-x^2})'
+    \]
+    Derivace vnitřní složky $e^{-x^2}$ je $(e^{-x^2})' = e^{-x^2}(-x^2)' = e^{-x^2}(-2x) = -2xe^{-x^2}$.
+    \[
+    f'(x) = 2x e^{-x^2} + x^2 (-2xe^{-x^2}) = 2x e^{-x^2} - 2x^3 e^{-x^2}
+    \]
+    Vytknutím:
+    \[
+    f'(x) = 2x e^{-x^2} (1 - x^2) \tag{6}
+    \]
+
+    \textbf{2. Nalezení nulových bodů derivace:}
+    Položíme $f'(x) = 0$:
+    \[
+    2x e^{-x^2} (1 - x^2) = 0
+    \]
+    Protože exponenciální funkce $e^{-x^2}$ je vždy kladná, musí být nulový zbytek součinu:
+    \[
+    2x (1 - x^2) = 0
+    \]
+    Rozklad $(1 - x^2) = (1-x)(1+x)$:
+    \[
+    2x (1 - x)(1 + x) = 0
+    \]
+    Řešení jsou:
+    \[
+    x_1 = 0, \quad x_2 = 1, \quad x_3 = -1
+    \]
+    Derivace funkce je nulová v bodech $x \in \{-1, 0, 1\}$.
+
+
+\newpage
+
+
+    \item[4)] Najděte neurčitý integrál
+    \[
+    \int2x^{3}e^{x^{2}}\,\mathrm{d}x. \tag{7}
+    \]
+
+    \textbf{1. Příprava a substituce:}
+    Integrovanou funkci si upravíme do tvaru vhodného pro substituci:
+    \[
+    I = \int 2x \cdot x^2 e^{x^2} \,\mathrm{d}x
+    \]
+    Substituce $t = x^2$. Diferenciál je $\mathrm{d}t = (x^2)'\,\mathrm{d}x = 2x\,\mathrm{d}x$.
+    \[
+    I = \int t e^{t} \,\mathrm{d}t
+    \]
+
+    \textbf{2. Integrace per partes:}
+    \begin{itemize}
+        \item $u = t \quad \Longrightarrow \quad u' = 1$
+        \item $v' = e^t \quad \Longrightarrow \quad v = e^t$
+    \end{itemize}
+    Dosazení do vzorce:
+    \[
+    I = t e^t - \int 1 \cdot e^t \,\mathrm{d}t = t e^t - e^t + C
+    \]
+
+    \textbf{3. Návrat k původní proměnné:}
+    Dosadíme zpět $t = x^2$:
+    \[
+    I = x^2 e^{x^2} - e^{x^2} + C
+    \]
+    Výsledek upravíme vytknutím:
+    \[
+    I = e^{x^2} (x^2 - 1) + C
+    \]
+
+\end{enumerate}
+
+\end{document}
