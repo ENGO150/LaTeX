@@ -1,0 +1,258 @@
+% ============================================================
+%  Minimalist Beamer Template for Math & Physics
+%  Featuring miniframes navigation and colored blocks
+% ============================================================
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+% --- Compiler-Agnostic Font & Encoding Setup ----------------
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern} 
+\else
+  \usepackage{fontspec}
+\fi
+
+% --- Language -----------------------------------------------
+\usepackage[english]{babel} 
+
+% --- Math & Physics Packages --------------------------------
+\usepackage{amsmath, amssymb}
+\usepackage{mathtools}      
+\usepackage{bm}            
+\usepackage{physics}         
+\usepackage{siunitx}         
+\usepackage{mathrsfs}      
+
+\ExplSyntaxOn
+\msg_redirect_name:nnn { siunitx } { physics-pkg } { none }
+\ExplSyntaxOff
+
+% --- Graphics & Diagrams ------------------------------------
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, decorations.pathmorphing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ============================================================
+%  BEAMER THEME & CUSTOMISATION
+% ============================================================
+
+% Base theme
+\usetheme{default}
+\usecolortheme{default}
+
+% Use miniframes to get the navigation dots at the top
+\useoutertheme{miniframes}
+
+% --- Navigation Header Colors ---
+\setbeamercolor{section in head/foot}{fg=black, bg=white}
+\setbeamercolor{section in head/foot shaded}{fg=gray!50, bg=white}
+\setbeamercolor{subsection in head/foot}{fg=black, bg=white}
+\setbeamercolor{subsection in head/foot shaded}{fg=gray!50, bg=white}
+
+% This handles the dots
+\setbeamercolor{mini frame}{fg=black, bg=gray!30}      
+\setbeamercolor{mini frame shaded}{fg=gray!40, bg=white} 
+
+% --- Footer Setup (3 Columns) ---
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+    \usebeamerfont{author in head/foot}\insertshortauthor
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}\insertshorttitle
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}
+    % ONLY THE CURRENT FRAME NUMBER HERE
+    \insertframenumber{}\hspace*{2ex} 
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+\setbeamercolor{author in head/foot}{fg=black}
+\setbeamercolor{title in head/foot}{fg=black}
+\setbeamercolor{date in head/foot}{fg=black}
+
+% --- Frame Title ---
+\definecolor{accent}{RGB}{0, 90, 120} 
+\setbeamertemplate{frametitle}{
+  \vspace{0.5em}
+  \insertframetitle\par
+  \vspace{0.2em}
+  {\color{accent}\rule{\textwidth}{0.6pt}}
+}
+
+% --- Theorem & Definition Blocks ---
+% Make blocks rounded with shadows
+\setbeamertemplate{blocks}[rounded][shadow=true]
+
+% Standard Block (Violet)
+\setbeamercolor{block title}{bg=violet!15, fg=violet!80!black}
+\setbeamercolor{block body}{bg=violet!5, fg=black}
+
+% Example Block (Green)
+\setbeamercolor{block title example}{bg=green!15, fg=green!40!black}
+\setbeamercolor{block body example}{bg=green!5, fg=black}
+
+% Alert Block (Red)
+\setbeamercolor{block title alerted}{bg=red!15, fg=red!70!black}
+\setbeamercolor{block body alerted}{bg=red!5, fg=black}
+
+% Remove navigation symbols at the bottom right
+\setbeamertemplate{navigation symbols}{}
+
+% ============================================================
+%  TITLE METADATA
+% ============================================================
+\title[Short Title]{Presentation Title}
+\subtitle{Optional Subtitle}
+\author[Your Name]{Your Full Name}
+\institute[Institution]{Department of Physics \\ University Name}
+\date[Date]{Semester, Year}
+
+\begin{document}
+
+% --- Title Frame --------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% --- Outline -------------------------------------------------
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ============================================================
+\section{Introduction}
+% ============================================================
+
+\begin{frame}{Motivation}
+  \begin{itemize}
+    \item This template is designed for clarity and readability.
+    \item It uses the \texttt{default} theme with minimal customisation.
+    \item Math and physics packages are pre-loaded for convenience.
+    \item The colour scheme is subtle and professional.
+  \end{itemize}
+  
+  \vspace{1em}
+  \begin{block}{Key Principle}
+    Content should be the focus. The design should step back.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Theoretical Framework}
+  \begin{theorem}[Fundamental Theorem of Calculus]
+    If \(f\) is continuous on \([a,b]\) and \(F\) is an antiderivative of \(f\), then
+    \[
+      \int_a^b f(x) \,\mathrm{d}x = F(b) - F(a).
+    \]
+  \end{theorem}
+
+  \begin{definition}
+    A sequence \((a_n)\) converges to \(L\) if for every \(\varepsilon>0\) there exists \(N\in\mathbb{N}\) such that for all \(n\ge N\),
+    \[
+      |a_n - L| < \varepsilon.
+    \]
+  \end{definition}
+\end{frame}
+
+\begin{frame}{Mathematical Formalism}
+  The Schrödinger equation describes the wave function of a quantum system:
+  \begin{equation}
+    i\hbar \frac{\partial}{\partial t} \Psi(\mathbf{r},t) = \left[ -\frac{\hbar^2}{2m} \nabla^2 + V(\mathbf{r},t) \right] \Psi(\mathbf{r},t).
+  \end{equation}
+  
+  \vspace{1em}
+  We can also write systems of equations:
+  \begin{align}
+    \dot{x} &= \sigma(y - x), \\
+    \dot{y} &= x(\rho - z) - y, \\
+    \dot{z} &= xy - \beta z.
+  \end{align}
+\end{frame}
+
+% ============================================================
+\section{Visualizations}
+% ============================================================
+
+\begin{frame}{A Simple Plot}
+  \begin{center}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=0.75\textwidth,
+        height=0.65\textheight,
+        axis lines=middle,
+        xlabel={\(x\)},
+        ylabel={\(y\)},
+        domain=-3:3,
+        samples=100,
+        grid=major,
+        grid style={gray!30},
+      ]
+        \addplot[accent, thick] {exp(-x^2)};
+        \addlegendentry{\(e^{-x^2}\)}
+      \end{axis}
+    \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Two-Column Layout}
+  \begin{columns}[T] % The [T] aligns the columns at the top
+    \begin{column}{0.5\textwidth}
+      \textbf{Theory}
+      \begin{itemize}
+        \item First point goes here.
+        \item Second point goes here.
+        \item You can put equations inline like \(E=mc^2\).
+      \end{itemize}
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \textbf{Practice}
+      \begin{exampleblock}{Quick Example}
+        A block inside a column to highlight a specific case.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+\section{Examples and Applications}
+% ============================================================
+
+\begin{frame}{Worked Example}
+  \begin{example}
+    Calculate the derivative of \(f(x) = x^2 e^x\).
+    
+    \vspace{0.5em}
+    \textbf{Solution:} Using the product rule,
+    \[
+      f'(x) = 2x e^x + x^2 e^x = e^x(x^2 + 2x).
+    \]
+  \end{example}
+
+  \vspace{1em}
+  \begin{alertblock}{Common Mistake}
+    Don't forget to apply the chain rule when dealing with composite functions!
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Conclusion}
+  \begin{itemize}
+    \item A clean, dependency-light template for math/physics talks.
+    \item Pre-loaded with \texttt{physics}, \texttt{siunitx}, \texttt{amsmath}, etc.
+    \item Subtle colour accents for structure and emphasis.
+    \item Easily adaptable for Czech or English presentations.
+  \end{itemize}
+  
+  \vfill
+  \centering
+  \Large Thank you for your attention!
+\end{frame}
+
+\end{document}
