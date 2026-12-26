@@ -1,0 +1,2096 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- Kódování a čeština ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[czech]{babel}
+\usepackage{lmodern}
+
+% --- Rozvržení stránky ---
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% --- Matematika ---
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{wasysym} % pro symbol sporu \lightning
+\usepackage{array}
+\usepackage[nopatch=item]{microtype}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\allowdisplaybreaks
+
+% --- Číslování: sekce jako "Okruh #", podsekce jen (a), (b) ---
+\newcommand{\okruh}[1]{%
+    \phantomsection
+    \refstepcounter{section}%
+    \section*{Okruh #1}%
+    \addcontentsline{toc}{section}{Okruh #1}%
+}
+\renewcommand{\thesubsection}{(\alph{subsection})}
+
+% --- Prostředí pro věty, definice, poznámky ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Věta}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Důsledek}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definice}
+\newtheorem{example}[theorem]{Příklad}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Poznámka}
+
+\renewcommand{\proofname}{Důkaz}
+
+% --- Barevné boxy pro prostředí (tcolorbox) ---
+\newtcolorbox{zadani}{
+    breakable, enhanced,
+    colback=orange!6, colframe=orange!60!black,
+    boxrule=0.5pt, borderline west={2.5pt}{0pt}{orange!70!black},
+    arc=1.5mm, left=8pt, right=8pt, top=5pt, bottom=5pt,
+    before skip=4pt, after skip=8pt,
+    fontupper=\small,
+    before upper={\textbf{Zadání:}\ \itshape}
+}
+\tcolorboxenvironment{theorem}{
+    breakable, enhanced,
+    colback=blue!4, colframe=blue!55!black,
+    boxrule=0.5pt, borderline west={2.5pt}{0pt}{blue!65!black},
+    arc=1.5mm, left=8pt, right=8pt, top=5pt, bottom=5pt,
+    before skip=8pt, after skip=8pt
+}
+\tcolorboxenvironment{lemma}{
+    breakable, enhanced,
+    colback=blue!4, colframe=blue!55!black,
+    boxrule=0.5pt, borderline west={2.5pt}{0pt}{blue!65!black},
+    arc=1.5mm, left=8pt, right=8pt, top=5pt, bottom=5pt,
+    before skip=8pt, after skip=8pt
+}
+\tcolorboxenvironment{corollary}{
+    breakable, enhanced,
+    colback=violet!4, colframe=violet!55!black,
+    boxrule=0.5pt, borderline west={2.5pt}{0pt}{violet!65!black},
+    arc=1.5mm, left=8pt, right=8pt, top=5pt, bottom=5pt,
+    before skip=8pt, after skip=8pt
+}
+\tcolorboxenvironment{definition}{
+    breakable, enhanced,
+    colback=teal!5, colframe=teal!60!black,
+    boxrule=0.5pt, borderline west={2.5pt}{0pt}{teal!65!black},
+    arc=1.5mm, left=8pt, right=8pt, top=5pt, bottom=5pt,
+    before skip=8pt, after skip=8pt
+}
+\tcolorboxenvironment{proof}{
+    breakable, enhanced,
+    colback=gray!3, colframe=gray!35,
+    boxrule=0.4pt, borderline west={2pt}{0pt}{gray!60},
+    arc=1mm, left=8pt, right=8pt, top=4pt, bottom=4pt,
+    before skip=4pt, after skip=8pt
+}
+
+% --- Užitečná makra ---
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Konv}{\,\boxed{K}}
+\newcommand{\Konva}{\,\boxed{K_a}}
+\newcommand{\Konvrel}{\,\boxed{K_{\text{rel}}}}
+\newcommand{\Div}{\,\boxed{D}}
+
+\title{Matematická analýza 1 -- Ústní zkouškové okruhy}
+\author{Rémi Petit}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{tcolorbox}[
+    colback=gray!8,
+    colframe=gray!50,
+    arc=2mm,
+    boxrule=0.6pt,
+    title={\textbf{Upozornění}},
+    coltitle=black,
+    colbacktitle=gray!20
+]
+\small
+Tento dokument vznikl za pomoci AI a v podstatě představuje strukturovaný výtah, shrnutí a místy lehké rozšíření mých přednáškových poznámek z \emph{Matematické analýzy 1} podle oficiálních zkouškových okruhů. Přestože vychází přímo z poznámek, může obsahovat drobné nepřesnosti, překlepy nebo zjednodušení -- nespoléhejte se na něj na 100\,\% a v případě pochybností si tvrzení vždy ověřte v poznámkách či oficiálních materiálech. V případě, že objevíte chyby v textu, dejte mi vědět na mail nebo Discord.
+\end{tcolorbox}
+\tableofcontents
+\newpage
+
+% ==========================================
+% OKRUH 1
+% ==========================================
+\okruh{1}
+
+\subsection{Posloupnosti reálných čísel}
+
+\begin{zadani}
+Definujte posloupnost reálných čísel, ukažte základní způsoby jejího zadání, uveďte konkrétní příklady. Definujte základní vlastnosti posloupností (omezenost, monotonii), uveďte příklady posloupností, které tyto vlastnosti splňují resp. nesplňují, ukažte, jak tyto vlastnosti pro konkrétní posloupnosti vyšetřujeme. Diskutujte souvislost mezi těmito vlastnostmi.
+\end{zadani}
+
+\begin{definition}[Posloupnost reálných čísel]
+\emph{Posloupnost} reálných čísel je zobrazení $\N \to \R$, $n \mapsto a_n$. Množina $H = \{a_n : n \in \N\}$ je \emph{obor hodnot} posloupnosti.
+Zápis: $(a_n)_{n=1}^{\infty}$, $(a_n)$, $(a_1, a_2, a_3, \dots)$.
+\end{definition}
+
+\begin{remark}
+Posloupnost $(a_n)$ je \emph{uspořádaná}, zatímco její obor hodnot $H$ je \emph{neuspořádaná} množina. Např. pro $a_n = 1$ je $(a_n) = (1, 1, 1, \dots)$, ale $H = \{1\}$.
+\end{remark}
+
+\subsubsection*{Základní způsoby zadání posloupnosti}
+\begin{itemize}
+    \item \textbf{Vzorcem pro $n$-tý člen:} $a_n = 2^n$ ($n \in \N$), příp. obecně geometrická posloupnost $a_n = a_1 \cdot q^{n-1}$.
+    \item \textbf{Rekurentně:} zadání prvního (příp. několika prvních) členů a předpisu pro další člen, např. $a_1 = 2$, $a_{n+1} = 2 a_n$ ($n \in \N$).
+    \item \textbf{Výčtem prvků:} $(a_n) = (2, 4, 8, 16, \dots)$ (pokud je pravidlo jednoznačné).
+\end{itemize}
+
+\begin{definition}[Omezenost posloupnosti]
+Posloupnost $(a_n)$ je:
+\begin{enumerate}[label=\alph*)]
+    \item \emph{omezená zdola}, pokud $\exists D \in \R, \forall n \in \N : D \le a_n$,
+    \item \emph{omezená shora}, pokud $\exists H \in \R, \forall n \in \N : H \ge a_n$,
+    \item \emph{omezená}, pokud je omezená zdola a zároveň shora.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Ekvivalentní charakterizace omezenosti]
+$(a_n)$ je omezená $\iff (\exists c > 0, \forall n \in \N : |a_n| \le c)$.
+\end{theorem}
+
+\begin{example}[Vyšetření omezenosti]
+\leavevmode
+\begin{itemize}
+    \item \textbf{Omezená:} $a_n = \frac{2n - 10}{n} = 2 - \frac{10}{n}$ ($a_1 = -8, a_2 = -3, a_3 = -\frac{4}{3}, \dots$).
+    \[
+    \forall n \in \N : \quad |a_n| = \left|2 - \frac{10}{n}\right| \stackrel{\triangle}{\le} |2| + \left|-\frac{10}{n}\right| = 2 + \frac{10}{n} \le 2 + 10 = 12.
+    \]
+    Volbou $c := 12$ dostáváme, že $(a_n)$ je omezená ($\min(a_n) = \inf(a_n) = -8$, $\sup(a_n) = 2$, $\nexists \max(a_n)$).
+    \begin{center}
+    \begin{tikzpicture}[scale=0.65]
+        \draw[->] (0,0) -- (7.5,0) node[right] {$n$};
+        \draw[->] (0,-4.5) -- (0,2.0) node[above] {$a_n$};
+        \draw[dashed, red] (0,1.0) node[left, black, font=\small] {$2$} -- (7.2,1.0);
+        \foreach \n in {1,...,10} {
+            \fill[blue!75!black] ({0.65*\n}, {0.5*(2 - 10/\n)}) circle (2pt);
+        }
+        \node[left, font=\small] at (0,-4.0) {$-8$};
+        \draw[dotted] (0.65,-4.0) -- (0,-4.0);
+        \node[below, font=\tiny] at (0.65,0) {$1$};
+        \node[below, font=\tiny] at (1.30,0) {$2$};
+        \node[below, font=\tiny] at (1.95,0) {$3$};
+    \end{tikzpicture}
+    \end{center}
+    \item \textbf{Neomezená:} $a_n = n$ je omezená zdola ($D = 1$), ale není omezená shora (pro každé $H \ge 1$ zvolíme $n := \lfloor H \rfloor + 1 > H$) $\implies$ není omezená. Posloupnost $b_n = (-1)^n n$ není omezená ani zdola, ani shora.
+\end{itemize}
+\end{example}
+
+\begin{definition}[Monotonie posloupnosti]
+Posloupnost $(a_n)$ je:
+\begin{enumerate}[label=\alph*)]
+    \item \emph{rostoucí}, pokud $\forall n \in \N : a_n \le a_{n+1}$,
+    \item \emph{klesající}, pokud $\forall n \in \N : a_n \ge a_{n+1}$,
+    \item \emph{ostře rostoucí}, pokud $\forall n \in \N : a_n < a_{n+1}$,
+    \item \emph{ostře klesající}, pokud $\forall n \in \N : a_n > a_{n+1}$.
+\end{enumerate}
+Posloupnost $(a_n)$ je \emph{monotónní}, pokud je rostoucí nebo klesající (např. konstantní $a_n$). Posloupnost $(a_n)$ je \emph{ostře monotónní}, pokud je ostře rostoucí nebo ostře klesající.
+\end{definition}
+
+\begin{remark}
+Posloupnost $(a_n)$ není monotónní $\iff (\exists n \in \N : a_n > a_{n+1}) \land (\exists n \in \N : a_n < a_{n+1})$.
+\end{remark}
+
+\begin{example}[Vyšetření monotonie]
+\leavevmode
+\begin{itemize}
+    \item \textbf{Monotónní:} $a_n = 2^{-n}$ ($a_1 = \frac{1}{2}, a_2 = \frac{1}{4}, a_3 = \frac{1}{8}, \dots$). Ověříme $\forall n \in \N : a_n \ge a_{n+1}$:
+    \[
+    2^{-n} \stackrel{?}{\ge} 2^{-(n+1)} \iff 2^{-n} \stackrel{?}{\ge} 2^{-n} \cdot 2^{-1} \quad /\cdot 2^n > 0 \iff 1 \ge \frac{1}{2} \quad (\text{platí}).
+    \]
+    Tedy $(a_n)$ je klesající (dokonce ostře klesající), a tedy monotónní.
+    \item \textbf{Nemonotónní:} $a_n = \frac{n^2}{2^n}$. Platí:
+    \[
+    \underbrace{a_1 = \frac{1}{2} < a_2 = 1}_{(a_n) \text{ není klesající}} < \underbrace{a_3 = \frac{9}{8} > a_4 = 1}_{(a_n) \text{ není rostoucí}} \implies (a_n) \text{ není monotónní.}
+    \]
+\end{itemize}
+\end{example}
+
+\subsubsection*{Souvislost mezi omezeností a monotonií}
+
+\begin{theorem}
+\leavevmode
+\begin{enumerate}
+    \item $(a_n)$ je rostoucí $\implies (a_n)$ je omezená zdola $\land\ \min(a_n) = a_1$,
+    \item $(a_n)$ je klesající $\implies (a_n)$ je omezená shora $\land\ \max(a_n) = a_1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Vzájemný vztah omezenosti a monotonie]
+\leavevmode
+\begin{itemize}
+    \item $(a_n)$ je omezená $\not\implies (a_n)$ je monotónní (protipříklad: $a_n = (-1)^n$).
+    \item $(a_n)$ je monotónní $\not\implies (a_n)$ je omezená (protipříklad: $a_n = n$).
+    \item \textbf{Spojení obou vlastností:} $(a_n)$ je monotónní a omezená $\implies (a_n)$ je konvergentní v $\R$ (s limitou $\sup(a_n)$ pro rostoucí, resp. $\inf(a_n)$ pro klesající).
+\end{itemize}
+\end{remark}
+
+% ------------------------------------------
+
+\subsection{Rolleova věta}
+
+\begin{zadani}
+Definujte derivaci funkce v bodě a na obrázku vysvětlete její geometrický význam. Zformulujte Rolleovu větu o střední hodnotě, ilustrujte ji na obrázku. Pomocí příkladů resp. protipříkladů vysvětlete důležitost jednotlivých předpokladů. Ukažte princip jejího důkazu využitím Weierstrassovy a Fermatovy věty.
+\end{zadani}
+
+\begin{definition}[Derivace funkce v bodě]
+Nechť $f : D \subset \R \to \R$, $\mathcal{U}(x_0, \delta) = (x_0 - \delta, x_0 + \delta) \subset D_f, \delta > 0$. Funkce $f$ má \emph{derivaci} v bodě $x_0$, pokud
+\[
+\exists \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} = f'(x_0) \qquad \left(\text{ekvivalentně } \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = f'(x_0)\right).
+\]
+\end{definition}
+
+\begin{remark}[Geometrický význam derivace]
+Sečna $s$ procházející body $[x_0, f(x_0)]$ a $[x_0+h, f(x_0+h)]$ má rovnici
+\[
+s : y = \frac{f(x_0+h) - f(x_0)}{h}(x - x_0) + f(x_0).
+\]
+Při limitním přechodu $h \to 0$ přechází sečna $s$ v tečnu $t : y = f'(x_0)(x - x_0) + f(x_0)$. Derivace $f'(x_0)$ je tedy \emph{směrnice tečny} ke grafu funkce $f$ v bodě $[x_0, f(x_0)]$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    \draw[->] (0,0) -- (5.0,0) node[right] {$x$};
+    \draw[->] (0,0) -- (0,3.5) node[above] {$y$};
+    \draw[thick, blue, domain=0.5:4.2, samples=40] plot (\x, {0.15*\x*\x + 0.6});
+    \draw[thick, red] (0.4,{1.086 + 0.54*(0.4-1.8)}) -- (4.4,{1.086 + 0.54*(4.4-1.8)}) node[right] {$t$};
+    \draw[dashed, teal] (0.8,{1.086 + 0.81*(0.8-1.8)}) -- (4.2,{1.086 + 0.81*(4.2-1.8)}) node[above left] {$s$};
+    \fill (1.8,1.086) circle (1.8pt); \draw[dotted] (1.8,1.086) -- (1.8,0) node[below] {$x_0$};
+    \fill (3.6,2.544) circle (1.8pt); \draw[dotted] (3.6,2.544) -- (3.6,0) node[below] {$x_0+h$};
+    \draw[dotted] (1.8,1.086) -- (0,1.086) node[left, font=\small] {$f(x_0)$};
+    \draw[dotted] (3.6,2.544) -- (0,2.544) node[left, font=\small] {$f(x_0+h)$};
+\end{tikzpicture}
+\end{center}
+\end{remark}
+
+\begin{theorem}[Rolleova věta o střední hodnotě]
+Nechť $\langle a, b \rangle \subset D_f, a < b$. Pokud:
+\begin{enumerate}
+    \item $f$ je spojitá na $\langle a, b \rangle$,
+    \item $f$ je diferencovatelná na $(a, b)$,
+    \item $f(a) = f(b)$,
+\end{enumerate}
+potom $\exists \xi \in (a, b) : f'(\xi) = 0$.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[->] (0,0) -- (5.5,0) node[right] {$x$};
+    \draw[->] (0.4,-0.3) -- (0.4,2.8) node[above] {$f(x)$};
+    \draw[dashed, gray] (0.4,1.2) node[left, black, font=\small] {$f(a)=f(b)$} -- (4.8,1.2);
+    \draw[thick, blue] (1.0,1.2) .. controls (1.7,2.4) and (2.4,2.4) .. (2.9,1.3) .. controls (3.4,0.4) and (4.0,0.4) .. (4.6,1.2);
+    \draw[thick, red] (1.5,2.12) -- (2.6,2.12);
+    \draw[thick, red] (3.2,0.58) -- (4.2,0.58);
+    \draw[dotted] (1.0,1.2) -- (1.0,0) node[below] {$a$};
+    \draw[dotted] (4.6,1.2) -- (4.6,0) node[below] {$b$};
+    \draw[dotted] (2.05,2.12) -- (2.05,0) node[below] {$\xi_1$};
+    \draw[dotted] (3.7,0.58) -- (3.7,0) node[below] {$\xi_2$};
+\end{tikzpicture}
+\end{center}
+\end{theorem}
+
+\begin{example}[Důležitost jednotlivých předpokladů -- protipříklady]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Chybí spojitost na $\langle a, b \rangle$:} $f(x) = \begin{cases} x, & x \in \langle 0, 1), \\ 0, & x = 1 \end{cases}$ na $\langle 0, 1 \rangle$. Platí $f(0) = f(1) = 0$, $f$ je diferencovatelná na $(0, 1)$, ale $f'(x) = 1 \neq 0$ všude na $(0, 1)$.
+    \item \textbf{Chybí diferencovatelnost na $(a, b)$:} $f(x) = |x|$ na $\langle -1, 1 \rangle$. Funkce je spojitá na $\langle -1, 1 \rangle$ a $f(-1) = f(1) = 1$, ale $\nexists f'(0)$ a jinde $f'(x) = \pm 1 \neq 0$.
+    \item \textbf{Chybí $f(a) = f(b)$:} $f(x) = x$ na $\langle 0, 1 \rangle$. Funkce je spojitá i diferencovatelná, ale $f(0) = 0 \neq 1 = f(1)$ a $f'(x) = 1 \neq 0$ na $(0, 1)$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+    % 1) Nespojitost
+    \begin{scope}[xshift=0cm]
+        \draw[->] (-0.3,0) -- (2.2,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,2.1) node[above] {$y$};
+        \draw[thick, blue] (0,0) -- (1.6,1.6);
+        \fill[blue] (0,0) circle (2pt);
+        \draw[blue, fill=white] (1.6,1.6) circle (2.2pt);
+        \fill[blue] (1.6,0) circle (2pt);
+        \node[below, font=\small] at (1.6,0) {$1$};
+        \node[below, font=\small] at (0.8,-0.55) {1) nespojitá v $1$};
+    \end{scope}
+    % 2) Nediferencovatelnost |x|
+    \begin{scope}[xshift=4.8cm]
+        \draw[->] (-1.7,0) -- (1.9,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,2.1) node[above] {$y$};
+        \draw[thick, red] (-1.3,1.3) -- (0,0) -- (1.3,1.3);
+        \fill[red] (-1.3,1.3) circle (2pt);
+        \fill[red] (1.3,1.3) circle (2pt);
+        \node[below, font=\small] at (-1.3,0) {$-1$};
+        \node[below, font=\small] at (1.3,0) {$1$};
+        \node[below, font=\small] at (0,-0.55) {2) $\nexists f'(0)$};
+    \end{scope}
+    % 3) f(a) != f(b)
+    \begin{scope}[xshift=9.2cm]
+        \draw[->] (-0.3,0) -- (2.2,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,2.1) node[above] {$y$};
+        \draw[thick, teal] (0,0) -- (1.6,1.6);
+        \fill[teal] (0,0) circle (2pt);
+        \fill[teal] (1.6,1.6) circle (2pt);
+        \node[below, font=\small] at (1.6,0) {$1$};
+        \node[below, font=\small] at (0.8,-0.55) {3) $f(0) \neq f(1)$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\subsubsection*{Opěrné věty pro důkaz}
+\begin{itemize}
+    \item \textbf{Weierstrassova věta:} $f$ je spojitá na $\langle a, b \rangle \implies \exists x_{\min}, x_{\max} \in \langle a, b \rangle$, ve kterých $f$ nabývá minima a maxima na $\langle a, b \rangle$.
+    \item \textbf{Fermatova věta:} má-li $f$ ve vnitřním bodě $x_0$ ($\mathcal{U}(x_0) \subset D_f$) lokální extrém a $\exists f'(x_0)$, pak $f'(x_0) = 0$.
+\end{itemize}
+
+\begin{proof}[Princip důkazu Rolleovy věty]
+Protože $f$ je spojitá na $\langle a, b \rangle$, podle \textbf{Weierstrassovy věty} existují body $x_{\min}, x_{\max} \in \langle a, b \rangle$ takové, že $f(x_{\min}) = \min_{\langle a, b \rangle} f(x)$ a $f(x_{\max}) = \max_{\langle a, b \rangle} f(x)$.
+\begin{itemize}
+    \item \textbf{Pokud $f(x_{\min}) = f(x_{\max})$:} pak $\exists c \in \R, \forall x \in \langle a, b \rangle : f(x) = c$ (funkce je konstantní) $\implies \forall x \in (a, b) : f'(x) = 0$ ($\xi \in (a, b)$ lze zvolit libovolně).
+    \item \textbf{Pokud $f(x_{\min}) < f(x_{\max})$:} protože $f(a) = f(b)$, nemohou oba extrémy ležet současně v krajních bodech:
+    \begin{itemize}
+        \item buď $f(x_{\min}) = f(a) = f(b) < f(x_{\max}) \implies x_{\max} \in (a, b)$ je vnitřní bod lokálního maxima a $\exists f'(x_{\max}) \xrightarrow{\text{Fermat}} f'(x_{\max}) = 0$, volíme $\xi := x_{\max}$;
+        \item nebo $f(x_{\min}) < f(a) = f(b) \le f(x_{\max}) \implies x_{\min} \in (a, b)$ je vnitřní bod lokálního minima a $\exists f'(x_{\min}) \xrightarrow{\text{Fermat}} f'(x_{\min}) = 0$, volíme $\xi := x_{\min}$.
+    \end{itemize}
+\end{itemize}
+\end{proof}
+
+\newpage
+
+% ==========================================
+% OKRUH 2
+% ==========================================
+\okruh{2}
+
+\subsection{Konvergence posloupnosti}
+
+\begin{zadani}
+Definujte limitu posloupnosti, konvergentní a divergentní posloupnost, vysvětlete na obrázku. Uveďte příklady konkrétních konvergentních a divergentních posloupností. Ukažte, že konvergentní posloupnost má právě jednu limitu.
+\end{zadani}
+
+\begin{definition}[Konvergentní posloupnost a limita posloupnosti]
+Posloupnost $(a_n)$ je \emph{konvergentní} v $\R$, pokud
+\[
+\exists a \in \R, \forall \varepsilon > 0, \exists n_0 \in \N, \forall n \in \N : n > n_0 \implies |a_n - a| < \varepsilon.
+\]
+Zápis: $\exists \lim_{n \to \infty} a_n$. Číslu $a$ potom říkáme \emph{limita posloupnosti} $(a_n)$ a píšeme $\lim_{n \to \infty} a_n = a$ nebo $a_n \to a$.
+\end{definition}
+
+\begin{remark}[Geometrická interpretace]
+Nerovnost $|a_n - a| < \varepsilon \iff a_n \in (a - \varepsilon, a + \varepsilon) \iff a_n \in \mathcal{U}(a, \varepsilon)$, kde $\mathcal{U}(a, \varepsilon) := (a - \varepsilon, a + \varepsilon)$ je \emph{$\varepsilon$-okolí bodu $a$}.
+Limita $a_n \to a$ znamená, že v libovolně úzkém $\varepsilon$-pásu kolem přímky $y = a$ leží \emph{skoro všechny} členy posloupnosti (tj. od jistého indexu $n_0$ všechny, mimo pás jich může být jen konečně mnoho).
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    \draw[->] (0,0) -- (6.5,0) node[right] {$n$};
+    \draw[->] (0,0) -- (0,3.5) node[above] {$a_n$};
+    \fill[blue!10] (0,1.2) rectangle (6.2,2.8);
+    \draw[dashed] (0,2.8) node[left] {$a+\varepsilon$} -- (6.2,2.8);
+    \draw[thick] (0,2.0) node[left] {$a$} -- (6.2,2.0);
+    \draw[dashed] (0,1.2) node[left] {$a-\varepsilon$} -- (6.2,1.2);
+    \draw[dashed, red] (2.8,0) node[below, black] {$n_0$} -- (2.8,3.2);
+    \node[below] at (3.8,0) {$n > n_0$};
+    \foreach \x/\y in {0.6/0.5, 1.1/3.1, 1.6/0.8, 2.2/2.9, 2.6/1.0}
+        \fill (\x,\y) circle (1.5pt);
+    \foreach \x/\y in {3.2/2.5, 3.7/1.6, 4.2/2.3, 4.7/1.8, 5.2/2.15, 5.7/1.95}
+        \fill[blue!70!black] (\x,\y) circle (1.5pt);
+    \node[right, font=\small] at (6.2,2.4) {$\varepsilon$-pás bodu $a$};
+\end{tikzpicture}
+\end{center}
+\end{remark}
+
+\begin{definition}[Divergentní posloupnost]
+\leavevmode
+\begin{enumerate}
+    \item Posloupnost $(a_n)$ je \emph{divergentní} v $\R$, pokud není v $\R$ konvergentní ($\nexists \lim_{n \to \infty} a_n$).
+    \item Posloupnost $(a_n)$ \emph{diverguje k $+\infty$}, pokud
+    \[
+    \forall H \in \R, \exists n_0 \in \N, \forall n \in \N : n > n_0 \implies a_n > H.
+    \]
+    Zápis: $\lim_{n \to \infty} a_n = +\infty$.
+    \item Posloupnost $(a_n)$ \emph{diverguje k $-\infty$}, pokud
+    \[
+    \forall D \in \R, \exists n_0 \in \N, \forall n \in \N : n > n_0 \implies a_n < D.
+    \]
+    Zápis: $\lim_{n \to \infty} a_n = -\infty$.
+\end{enumerate}
+\end{definition}
+
+\begin{example}[Konvergentní a divergentní posloupnosti]
+\leavevmode
+\begin{itemize}
+    \item \textbf{Konvergentní:} $a_n = \frac{1}{n}$. Ukážeme z definice, že $\lim_{n \to \infty} a_n = 0$:
+    \[
+    \forall \varepsilon > 0 : \quad \left|\frac{1}{n} - 0\right| < \varepsilon \iff \frac{1}{n} < \varepsilon \iff n > \frac{1}{\varepsilon}.
+    \]
+    Volíme $n_0 := \left\lfloor \frac{1}{\varepsilon} \right\rfloor + 1$; pak $\forall n > n_0$ platí $|a_n - 0| < \varepsilon$, tedy $\lim_{n \to \infty} \frac{1}{n} = 0$.
+    (Další příklady: $a_n = 2 - \frac{10}{n} \to 2$, geometrická posloupnost $q^n \to 0$ pro $|q| < 1$.)
+    \item \textbf{Divergentní k $+\infty$:} $a_n = n^2$. Chceme $\forall H \in \R, \exists n_0 \in \N : n > n_0 \implies n^2 > H$.
+    Pro $H \le 0$ volíme $n_0 := 1$; pro $H > 0$ volíme $n_0 := \lfloor \sqrt{H} \rfloor + 1$. Tedy $\lim_{n \to \infty} n^2 = +\infty$.
+    \item \textbf{Divergentní bez nevlastní limity (oscilující):} $a_n = (-1)^n$. Sudá podposloupnost $a_{2n} = 1 \to 1$, lichá podposloupnost $a_{2n+1} = -1 \to -1 \implies \nexists \lim_{n \to \infty} a_n$ (a nediverguje ani k $\pm\infty$). Analogicky $b_n = (-1)^n n^2$.
+\end{itemize}
+\end{example}
+
+\begin{theorem}[Jednoznačnost limity posloupnosti]
+$\exists \lim_{n \to \infty} a_n \implies \exists! \lim_{n \to \infty} a_n$.
+\end{theorem}
+
+\begin{proof}[Důkaz (sporem)]
+Předpokládejme, že $a_n \to a \land a_n \to b \land a \neq b$ (BÚNO $a < b$). Zvolme $\varepsilon := \frac{b-a}{2} > 0$, tj. $a + \varepsilon = b - \varepsilon$ (disjunktní $\varepsilon$-okolí bodů $a$ a $b$):
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+    \draw[->] (0,0) -- (7,0);
+    \draw (1,-0.1) -- (1,0.1) node[above] {$a-\varepsilon$};
+    \draw (2.2,-0.15) -- (2.2,0.15) node[below=4pt] {$a$};
+    \draw (3.4,-0.15) -- (3.4,0.15) node[above] {$a+\varepsilon = b-\varepsilon$};
+    \draw (4.6,-0.15) -- (4.6,0.15) node[below=4pt] {$b$};
+    \draw (5.8,-0.1) -- (5.8,0.1) node[above] {$b+\varepsilon$};
+    \draw[thick, blue] (1,0) -- (3.4,0);
+    \draw[thick, red] (3.4,0) -- (5.8,0);
+    \node[below=14pt, blue, font=\small] at (2.2,0) {$a_n$ pro $n > n_1$};
+    \node[below=14pt, red, font=\small] at (4.6,0) {$a_n$ pro $n > n_2$};
+\end{tikzpicture}
+\end{center}
+Z definice limity platí:
+\begin{align*}
+a_n \to a &\implies (\exists n_1 \in \N, \forall n \in \N : n > n_1 \implies a - \varepsilon < a_n < a + \varepsilon), \\
+a_n \to b &\implies (\exists n_2 \in \N, \forall n \in \N : n > n_2 \implies b - \varepsilon < a_n < b + \varepsilon).
+\end{align*}
+Vezmeme $n_0 := \max\{n_1, n_2\}$. Pro každé $n > n_0$ pak platí současně $a_n < a + \varepsilon$ a $b - \varepsilon < a_n$, odkud
+\[
+a_n < a + \varepsilon = b - \varepsilon < a_n \implies a_n < a_n,
+\]
+což je spor~\lightning.
+\end{proof}
+
+% ------------------------------------------
+
+\subsection{Integrální věta o střední hodnotě}
+
+\begin{zadani}
+Vysvětlete pojem Riemannova určitého integrálu, ilustrujte na obrázku a příkladech. Představte, jak lze určité integrály efektivně spočítat. Zformulujte integrální větu o střední hodnotě, ilustrujte ji na obrázku. Zformulujte její důležité důsledky. Ukažte princip jejího důkazu pomocí Lagrangeovy věty.
+\end{zadani}
+
+\begin{definition}[Riemannův určitý integrál]
+Mějme funkci $f$, která je omezená na $\langle a, b \rangle \subset D_f$, kde $a, b \in \R, a < b$. Pro libovolné \emph{dělení} $\mathcal{D}$ intervalu $\langle a, b \rangle$ s body $a = x_0 < x_1 < \dots < x_n = b$ a délkami podintervalů $\Delta x_i := x_i - x_{i-1}$ zavádíme \emph{dolní} a \emph{horní Darbouxův součet}:
+\[
+s^d(\mathcal{D}) := \sum_{i=1}^n \left(\inf_{x \in \langle x_{i-1}, x_i \rangle} f(x)\right) \Delta x_i, \qquad
+s^h(\mathcal{D}) := \sum_{i=1}^n \left(\sup_{x \in \langle x_{i-1}, x_i \rangle} f(x)\right) \Delta x_i.
+\]
+Funkce $f$ je \emph{Riemannovsky integrovatelná} na $\langle a, b \rangle$, pokud se rovnají dolní a horní Riemannův integrál:
+\[
+I_* := \sup_{\mathcal{D}} s^d(\mathcal{D}) = \inf_{\mathcal{D}} s^h(\mathcal{D}) =: I^*.
+\]
+Toto společné reálné číslo pak nazýváme \emph{určitým (Riemannovým) integrálem} funkce $f$ na $\langle a, b \rangle$:
+\[
+\int_a^b f(x)\dd x := \sup_{\mathcal{D}} s^d(\mathcal{D}) = \inf_{\mathcal{D}} s^h(\mathcal{D}).
+\]
+\end{definition}
+
+\begin{remark}
+Pro $a < b$ doplňujeme $\displaystyle \int_b^a f(x)\dd x := -\int_a^b f(x)\dd x$ a pro $a = b$ klademe $\displaystyle \int_a^a f(x)\dd x := 0$.
+Geometricky (pro $f \ge 0$) vyjadřuje určitý integrál obsah plochy pod grafem funkce $f$ nad intervalem $\langle a, b \rangle$, aproximovaný zespoda a shora obdélníky.
+\end{remark}
+
+\begin{example}[Výpočet z definice a neintegrovatelná funkce]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Integrovatelná funkce:} $f(x) = x$ na $\langle 0, 1 \rangle$. Zvolíme ekvidistantní dělení $x_i = \frac{i}{n}$, $i = 0, 1, \dots, n$, $\Delta x_i = \frac{1}{n}$:
+    \begin{center}
+        \begin{tikzpicture}[scale=4.6]
+        % 1) Horní součet s_n^h (světle modré obdélníky, n = 5)
+        \foreach \i in {1,...,5} {
+            \draw[fill=blue!10, draw=blue!65, line width=0.55pt]
+                ({(\i-1)/5},0) rectangle ({\i/5},{\i/5});
+        }
+        % 2) Dolní součet s_n^d (tyrkysové obdélníky pod y = x)
+        \foreach \i in {2,...,5} {
+            \draw[fill=teal!24, draw=teal!75!black, line width=0.65pt]
+                ({(\i-1)/5},0) rectangle ({\i/5},{(\i-1)/5});
+        }
+        % 3) Zašedlý jeden trojúhelník nad y = x (4. dílek)
+        \fill[gray!50, draw=black!75, line width=0.6pt]
+            (0.6,0.6) -- (0.6,0.8) -- (0.8,0.8) -- cycle;
+
+        % Osy
+        \draw[->, line width=0.7pt] (-0.08,0) -- (1.18,0) node[right] {$x$};
+        \draw[->, line width=0.7pt] (0,-0.08) -- (0,1.18) node[above] {$y$};
+
+        % Přímka y = x
+        \draw[very thick, red!85!black] (0,0) -- (1,1) node[above right, font=\small] {$y = x$};
+
+        % Popisky x_i na ose x
+        \draw (0,0.02) -- (0,-0.02);
+        \node[below left, font=\scriptsize] at (0,-0.02) {$x_0=0$};
+        \foreach \i/\lbl in {1/{x_1}, 2/{x_2}, 3/{\dots}, 4/{x_{n-1}}, 5/{x_n=1}} {
+            \draw ({\i/5},0.02) -- ({\i/5},-0.02);
+            \node[below, font=\scriptsize] at ({\i/5},-0.02) {$\lbl$};
+        }
+        % Popisek 1 na ose y
+        \draw (0.02,1) -- (-0.02,1) node[left, font=\small] {$1$};
+
+        % Značení šířky \Delta x_i = 1/n
+        \draw[<->, black!75, line width=0.5pt] (0.2,-0.13) -- (0.4,-0.13)
+            node[midway, below=1pt, font=\scriptsize] {$\Delta x_i = \frac{1}{n}$};
+
+        % Vysvětlivka k zašedlému trojúhelníku
+        \draw[<-, thick, black!80] (0.66,0.74) -- (0.43,0.92)
+            node[above, align=center, font=\scriptsize, inner sep=2pt]
+            {$S_\triangle$: $\frac{1}{2}\cdot\frac{1}{n}\cdot\frac{1}{n} = \frac{1}{2n^2}$\\[3pt]
+            celkem $n\,\triangle$: $\frac{1}{2n}$};
+
+        % Legenda vpravo
+        \begin{scope}[shift={(1.16,0.62)}]
+            \draw[fill=blue!10, draw=blue!65] (0,0.12) rectangle (0.08,0.19);
+            \node[right, font=\scriptsize] at (0.09,0.155) {horní součet $s_n^h$};
+            \draw[fill=teal!24, draw=teal!75!black] (0,0.0) rectangle (0.08,0.07);
+            \node[right, font=\scriptsize] at (0.09,0.035) {dolní součet $s_n^d$};
+            \draw[fill=gray!50, draw=black!75] (0,-0.12) rectangle (0.08,-0.05);
+            \node[right, font=\scriptsize] at (0.09,-0.085) {$\triangle$ nad $y=x$};
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+    \begin{align*}
+    s_n^h &= \sum_{i=1}^n f(x_i)\Delta x_i = \frac{1}{n^2} \sum_{i=1}^n i = \frac{n(n+1)}{2n^2} = \frac{1}{2} + \underbrace{\frac{1}{2}\cdot\frac{1}{n}}_{\text{obsah } \triangle \text{ nad } y=x}, \\
+    s_n^d &= \sum_{i=1}^n f(x_{i-1})\Delta x_i = \frac{1}{2} - \underbrace{\frac{1}{2}\cdot\frac{1}{n}}_{\text{obsah } \triangle \text{ pod } y=x}.
+    \end{align*}
+    Odtud $\underbrace{\frac{1}{2} - \frac{1}{2n}}_{\to \frac{1}{2}} = s_n^d \le I_* \le I^* \le s_n^h = \underbrace{\frac{1}{2} + \frac{1}{2n}}_{\to \frac{1}{2}} \xrightarrow{\text{hotdog}} I_* = I^* = \frac{1}{2}$, tj. $\displaystyle \int_0^1 x\dd x = \frac{1}{2}$.
+    \item \textbf{Neintegrovatelná funkce (Dirichletova):} $f(x) = \begin{cases} 1 & x \in \Q, \\ 0 & x \in \R \setminus \Q \end{cases}$ na $\langle 0, 1 \rangle$. Pro každé dělení $\mathcal{D}$ platí $s^d(\mathcal{D}) = 0$ a $s^h(\mathcal{D}) = 1 \implies I_* = 0 \neq 1 = I^*$, tedy funkce nemá Riemannův integrál.
+\end{enumerate}
+\end{example}
+
+\subsubsection*{Efektivní výpočet určitého integrálu}
+
+Výpočet přímo z definice přes integrální součty je zdlouhavý. V praxi využíváme spojitost (postačující podmínka integrovatelnosti: $f$ spojitá na $\langle a, b \rangle \implies f$ je Riemannovsky integrovatelná na $\langle a, b \rangle$) a převod na primitivní funkci:
+
+\begin{theorem}[Newtonova--Leibnizova formule]
+Mějme funkci $f$, která je Riemannovsky integrovatelná na $\langle a, b \rangle, a < b$, a funkci $F$, pro kterou platí:
+\begin{enumerate}
+    \item $F$ je spojitá na $\langle a, b \rangle$,
+    \item $F$ je primitivní funkce k $f$ na $(a, b)$ (tj. $\forall x \in (a, b) : F'(x) = f(x)$).
+\end{enumerate}
+Potom platí:
+\[
+\int_a^b f(x)\dd x = F(b) - F(a) = \bigl[F(x)\bigr]_{x=a}^{x=b}.
+\]
+\end{theorem}
+
+\begin{remark}[Další pravidla pro efektivní výpočet]
+Při výpočtu dále využíváme:
+\begin{itemize}
+    \item \textbf{Linearitu:} $\displaystyle \int_a^b \bigl(\alpha f(x) + \beta g(x)\bigr)\dd x = \alpha \int_a^b f(x)\dd x + \beta \int_a^b g(x)\dd x$,
+    \item \textbf{Aditivitu:} $\displaystyle \forall c \in \langle a, b \rangle : \int_a^b f(x)\dd x = \int_a^c f(x)\dd x + \int_c^b f(x)\dd x$,
+    \item \textbf{Integraci per partes:} $\displaystyle \int_a^b u(x)v'(x)\dd x = \bigl[u(x)v(x)\bigr]_a^b - \int_a^b u'(x)v(x)\dd x$,
+    \item \textbf{Substituční metodu:} $\displaystyle \int_a^b g\bigl(f(x)\bigr) f'(x)\dd x = \int_{f(a)}^{f(b)} g(y)\dd y$.
+\end{itemize}
+Např. pomocí Newtonovy--Leibnizovy formule snadno: $\displaystyle \int_0^1 x\dd x = \left[\frac{x^2}{2}\right]_0^1 = \frac{1}{2} - 0 = \frac{1}{2}$.
+\end{remark}
+
+\subsubsection*{Integrální věta o střední hodnotě}
+
+\begin{theorem}[O střední hodnotě integrálního počtu]
+Je-li funkce $f$ spojitá na $\langle a, b \rangle$, kde $a < b$, potom
+\[
+\exists \xi \in (a, b) : \quad \int_a^b f(x)\dd x = f(\xi) \cdot (b - a).
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \begin{scope}[xshift=0cm]
+        \draw[->] (0,0) -- (3.8,0) node[right] {$x$};
+        \draw[->] (0.3,-0.2) -- (0.3,2.6) node[above] {$y$};
+        \fill[blue!15] (0.8,0) -- (0.8,1.2) .. controls (1.5,2.2) and (2.3,0.8) .. (3.2,1.8) -- (3.2,0) -- cycle;
+        \draw[thick, blue] (0.8,1.2) .. controls (1.5,2.2) and (2.3,0.8) .. (3.2,1.8);
+        \draw[dotted] (0.8,1.2) -- (0.8,0) node[below] {$a$};
+        \draw[dotted] (3.2,1.8) -- (3.2,0) node[below] {$b$};
+        \node[above, font=\small] at (2.0,2.1) {$\int_a^b f(x)\dd x$};
+    \end{scope}
+    \node at (4.3,1.2) {$=$};
+    \begin{scope}[xshift=5.8cm]
+        \draw[->] (0,0) -- (3.8,0) node[right] {$x$};
+        \draw[->] (0.3,-0.2) -- (0.3,2.6) node[above] {$y$};
+        \fill[red!15] (0.8,0) rectangle (3.2,1.45);
+        \draw[thick, red] (0.8,1.45) -- (3.2,1.45);
+        \draw[dotted] (0.8,1.45) -- (0.3,1.45) node[left, font=\small] {$f(\xi)$};
+        \draw[dotted] (0.8,1.45) -- (0.8,0) node[below] {$a$};
+        \draw[dotted] (3.2,1.45) -- (3.2,0) node[below] {$b$};
+        \node[above, font=\small] at (2.0,2.1) {$f(\xi)(b - a)$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{theorem}
+
+\begin{remark}[Geometrický význam]
+Plocha pod grafem spojité nezáporné funkce $f$ na $\langle a, b \rangle$ je rovna obsahu obdélníku se základnou $(b - a)$ a výškou $f(\xi)$ pro vhodný bod $\xi \in (a, b)$. Číslo
+\[
+\bar{f} := \frac{1}{b - a} \int_a^b f(x)\dd x = f(\xi)
+\]
+se nazývá \emph{střední (průměrná) hodnota} funkce $f$ na intervalu $\langle a, b \rangle$.
+\end{remark}
+
+\begin{proof}[Princip důkazu pomocí Lagrangeovy věty]
+Protože $f$ je spojitá na $\langle a, b \rangle$, existuje primitivní funkce $F$ k $f$ na $(a, b)$, která je spojitá na $\langle a, b \rangle$ (a diferencovatelná na $(a, b)$, kde $F'(x) = f(x)$).
+Funkce $F$ tedy splňuje předpoklady \textbf{Lagrangeovy věty o střední hodnotě} na $\langle a, b \rangle$, odkud:
+\[
+\exists \xi \in (a, b) : \quad F'(\xi) = \frac{F(b) - F(a)}{b - a}.
+\]
+Dosazením $F'(\xi) = f(\xi)$ a Newtonovy--Leibnizovy formule $F(b) - F(a) = \int_a^b f(x)\dd x$ dostáváme:
+\[
+f(\xi) = \frac{1}{b - a} \int_a^b f(x)\dd x \implies \int_a^b f(x)\dd x = f(\xi) \cdot (b - a).
+\]
+\end{proof}
+
+\begin{corollary}[Důležité důsledky -- nezápornost, monotonie a odhady integrálu]
+Jsou-li funkce $f$ a $g$ spojité na $\langle a, b \rangle$, $a < b$, pak platí:
+\begin{enumerate}
+    \item \textbf{Nezápornost:} $\forall x \in \langle a, b \rangle : 0 \le f(x) \implies 0 \le \displaystyle \int_a^b f(x)\dd x$.
+    \item \textbf{Monotonie:} $\forall x \in \langle a, b \rangle : g(x) \le f(x) \implies \displaystyle \int_a^b g(x)\dd x \le \int_a^b f(x)\dd x$.
+    \item \textbf{Odhad pomocí minima a maxima:} označíme-li $m := \min_{x \in \langle a, b \rangle} f(x)$ a $M := \max_{x \in \langle a, b \rangle} f(x)$, pak
+    \[
+    m(b - a) \le \int_a^b f(x)\dd x \le M(b - a).
+    \]
+    \item \textbf{Trojúhelníková nerovnost pro integrál:} $\displaystyle \left|\int_a^b f(x)\dd x\right| \le \int_a^b |f(x)|\dd x$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}[Krátké zdůvodnění důsledků]
+1) Z věty o střední hodnotě $\exists \xi \in (a, b) : \int_a^b f(x)\dd x = \underbrace{f(\xi)}_{\ge 0} \cdot \underbrace{(b - a)}_{> 0} \ge 0$. \\
+2) Aplikujeme 1) na nezápornou funkci $f(x) - g(x) \ge 0$ a využijeme linearitu integrálu. \\
+3) Plyne z $m \le f(\xi) \le M$ po vynásobení $(b - a) > 0$. \\
+4) Plyne z $-|f(x)| \le f(x) \le |f(x)|$ a monotonie 2).
+\end{proof}
+
+\newpage
+% ==========================================
+% OKRUH 3
+% ==========================================
+\okruh{3}
+
+\subsection{Algebra limit}
+
+\begin{zadani}
+Vysvětlete pojem limita posloupnosti, ilustrujte na obrázku a příkladech. Zformulujte algebru limit a větu o divergentních posloupnostech, ukažte princip důkazu libovolného z pravidel a příklad použití. Vysvětlete neurčité výrazy a ilustrujte je na příkladech.
+\end{zadani}
+
+\begin{definition}[Limita posloupnosti]
+Posloupnost $(a_n)$ je \emph{konvergentní} v $\R$, pokud
+\[
+\exists a \in \R, \forall \varepsilon > 0, \exists n_0 \in \N, \forall n \in \N : n > n_0 \implies |a_n - a| < \varepsilon.
+\]
+Číslu $a$ říkáme \emph{limita posloupnosti} $(a_n)$ a píšeme $\lim_{n \to \infty} a_n = a$ nebo $a_n \to a$.
+\end{definition}
+
+\begin{remark}[Geometrický význam a příklady]
+Nerovnost $|a_n - a| < \varepsilon \iff a_n \in \mathcal{U}(a, \varepsilon) := (a - \varepsilon, a + \varepsilon)$ znamená, že v libovolně úzkém $\varepsilon$-pásu kolem přímky $y = a$ leží skoro všechny členy posloupnosti (všechny pro $n > n_0$).
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+    \draw[->] (0,0) -- (6.5,0) node[right] {$n$};
+    \draw[->] (0,0) -- (0,3.4) node[above] {$a_n$};
+    \fill[blue!10] (0,1.2) rectangle (6.2,2.8);
+    \draw[dashed] (0,2.8) node[left] {$a+\varepsilon$} -- (6.2,2.8);
+    \draw[thick] (0,2.0) node[left] {$a$} -- (6.2,2.0);
+    \draw[dashed] (0,1.2) node[left] {$a-\varepsilon$} -- (6.2,1.2);
+    \draw[dashed, red] (2.8,0) node[below, black] {$n_0$} -- (2.8,3.1);
+    \node[below] at (3.8,0) {$n > n_0$};
+    \foreach \x/\y in {0.6/0.5, 1.1/3.0, 1.6/0.8, 2.2/2.9, 2.6/1.0}
+        \fill (\x,\y) circle (1.5pt);
+    \foreach \x/\y in {3.2/2.5, 3.7/1.6, 4.2/2.3, 4.7/1.8, 5.2/2.15, 5.7/1.95}
+        \fill[blue!70!black] (\x,\y) circle (1.5pt);
+    \node[right, font=\small] at (6.2,2.4) {$\varepsilon$-pás bodu $a$};
+\end{tikzpicture}
+\end{center}
+Základní příklady: $\lim_{n \to \infty} \frac{1}{n} = 0$, $\lim_{n \to \infty} c = c$ ($c \in \R$) a pro geometrickou posloupnost:
+\[
+\lim_{n \to \infty} q^n = \begin{cases} 0, & |q| < 1, \\ 1, & q = 1, \\ +\infty, & q > 1, \\ \nexists, & q \le -1. \end{cases}
+\]
+\end{remark}
+
+\begin{theorem}[Algebra limit]
+Nechť $(a_n), (b_n)$ jsou posloupnosti, $a, b \in \R$, $\lim_{n \to \infty} a_n = a$ a $\lim_{n \to \infty} b_n = b$. Pak:
+\begin{enumerate}
+    \item $\forall \alpha \in \R : \lim_{n \to \infty} \alpha a_n = \alpha \cdot a$,
+    \item $\lim_{n \to \infty} (a_n \pm b_n) = a \pm b$,
+    \item $\lim_{n \to \infty} (a_n \cdot b_n) = a \cdot b$,
+    \item $\lim_{n \to \infty} \dfrac{a_n}{b_n} = \dfrac{a}{b}$, pokud $b \neq 0 \land b_n \neq 0$ (pro s.\,v. $n$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Důkazy všech pravidel algebry limit]
+Zvolme libovolné $\varepsilon > 0$.
+
+\textbf{1) Násobek:}
+\begin{itemize}
+    \item Pro $\alpha = 0$ platí $\alpha a_n = 0 \to 0 = 0 \cdot a$.
+    \item Pro $\alpha \neq 0$ zvolíme $\varepsilon' := \frac{\varepsilon}{|\alpha|} > 0$. Z $a_n \to a$ existuje $n_0 \in \N$ tak, že $\forall n > n_0 : |a_n - a| < \frac{\varepsilon}{|\alpha|}$. Odtud:
+    \[
+    |\alpha a_n - \alpha a| = |\alpha| \cdot |a_n - a| < |\alpha| \cdot \frac{\varepsilon}{|\alpha|} = \varepsilon.
+    \]
+\end{itemize}
+
+\textbf{2) Součet a rozdíl:} Z $a_n \to a$ a $b_n \to b$ existují $n_1, n_2 \in \N$ tak, že $|a_n - a| < \frac{\varepsilon}{2}$ pro $n > n_1$ a $|b_n - b| < \frac{\varepsilon}{2}$ pro $n > n_2$. Pro $n > n_0 := \max\{n_1, n_2\}$ platí:
+\[
+|(a_n \pm b_n) - (a \pm b)| = |(a_n - a) \pm (b_n - b)| \stackrel{\triangle}{\le} \underbrace{|a_n - a|}_{< \varepsilon/2} + \underbrace{|b_n - b|}_{< \varepsilon/2} < \varepsilon.
+\]
+
+\textbf{3) Součin:} Protože $(a_n)$ je konvergentní, je omezená ($\exists c > 0, \forall n \in \N : |a_n| \le c$). Přičtením a odečtením členu $a_n b$ dostáváme:
+\begin{align*}
+|a_n b_n - ab| &= |a_n b_n - a_n b + a_n b - ab| = |a_n(b_n - b) + b(a_n - a)| \\
+&\stackrel{\triangle}{\le} |a_n|\,|b_n - b| + |b|\,|a_n - a| \le c \underbrace{|b_n - b|}_{\to 0} + |b| \underbrace{|a_n - a|}_{\to 0} \to 0.
+\end{align*}
+Odtud $|a_n b_n - ab| \to 0$, tj. $\lim_{n \to \infty} (a_n \cdot b_n) = a \cdot b$.
+
+\textbf{4) Podíl:} Nejprve ukážeme, že $\frac{1}{b_n} \to \frac{1}{b}$. Protože $b \neq 0$, zvolíme v definici limity pro $b_n \to b$ číslo $\varepsilon_1 := \frac{|b|}{2} > 0$. Pak pro s.\,v. $n$ platí $|b_n - b| < \frac{|b|}{2}$, odkud $|b_n| > \frac{|b|}{2} > 0$. Pro s.\,v. $n$ tedy:
+\[
+\left|\frac{1}{b_n} - \frac{1}{b}\right| = \frac{|b - b_n|}{|b_n| \cdot |b|} < \frac{2}{|b|^2} \underbrace{|b_n - b|}_{\to 0} \to 0 \implies \frac{1}{b_n} \to \frac{1}{b}.
+\]
+Podle pravidla 3) pro součin pak platí $\dfrac{a_n}{b_n} = a_n \cdot \dfrac{1}{b_n} \to a \cdot \dfrac{1}{b} = \dfrac{a}{b}$.
+\end{proof}
+
+\begin{theorem}[Algebra divergentních posloupností]
+Nechť $(a_n), (b_n)$ jsou posloupnosti.
+\begin{enumerate}
+    \item $a_n \to +\infty,\ b_n \to +\infty \implies a_n + b_n \to +\infty,\quad a_n \cdot b_n \to +\infty$.
+    \item $a_n \to +\infty,\ b_n \to -\infty \implies a_n - b_n \to +\infty,\quad a_n \cdot b_n \to -\infty$.
+    \item $a_n \to a \in \R,\ b_n \to +\infty \implies \begin{cases} a_n + b_n \to +\infty, \\ a_n \cdot b_n \to +\infty & (a > 0), \\ a_n \cdot b_n \to -\infty & (a < 0). \end{cases}$
+    \item $(a_n)$ je omezená, $b_n \to +\infty \implies \begin{cases} a_n + b_n \to +\infty, \\ a_n \cdot b_n \to +\infty & (\exists d > 0 : d \le a_n \text{ pro s.\,v. } n), \\ a_n \cdot b_n \to -\infty & (\exists h < 0 : a_n \le h \text{ pro s.\,v. } n). \end{cases}$
+    \item $a_n \to a \in \R,\ |b_n| \to +\infty,\ \forall n \in \N : b_n \neq 0 \implies \dfrac{a_n}{b_n} \to 0$.
+    \item $a_n \to a \neq 0,\ b_n \to 0,\ \forall n \in \N : b_n \neq 0 \implies \begin{cases} \dfrac{a_n}{b_n} \to +\infty, & \text{pokud } \dfrac{a_n}{b_n} > 0 \text{ pro s.\,v. } n, \\[6pt] \dfrac{a_n}{b_n} \to -\infty, & \text{pokud } \dfrac{a_n}{b_n} < 0 \text{ pro s.\,v. } n. \end{cases}$
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Důkazy všech pravidel pro divergentní posloupnosti]
+\textbf{1)} Zvolme libovolné $H \in \R$.
+\begin{itemize}
+    \item \emph{Součet:} $a_n > \frac{H}{2}$ pro $n > n_1$ a $b_n > \frac{H}{2}$ pro $n > n_2 \implies a_n + b_n > H$ pro $n > n_0 := \max\{n_1, n_2\}$, tedy $a_n + b_n \to +\infty$.
+    \item \emph{Součin:} Položme $M := \max\{H, 1\} > 0$. Pak $a_n > M$ pro $n > n_1$ a $b_n > 1$ pro $n > n_2 \implies a_n \cdot b_n > M \cdot 1 \ge H$ pro $n > n_0 := \max\{n_1, n_2\}$, tedy $a_n \cdot b_n \to +\infty$.
+\end{itemize}
+
+\textbf{2)} Z $b_n \to -\infty$ plyne $-b_n \to +\infty$ (pro libovolné $H \in \R$ je $b_n < -H \iff -b_n > H$ pro s.\,v. $n$). Použitím bodu 1) na $a_n$ a $(-b_n)$ dostáváme:
+\[
+a_n - b_n = a_n + (-b_n) \to +\infty, \qquad a_n \cdot (-b_n) \to +\infty \implies a_n \cdot b_n = -\bigl(a_n(-b_n)\bigr) \to -\infty.
+\]
+
+\textbf{3)} Speciální případ bodu 4):
+\begin{itemize}
+    \item Protože $(a_n)$ konverguje, je omezená $\xrightarrow{4)} a_n + b_n \to +\infty$.
+    \item Pro $a > 0$ zvolíme $\varepsilon := \frac{a}{2} > 0 \implies a_n > \frac{a}{2} =: d > 0$ pro s.\,v. $n \xrightarrow{4)} a_n \cdot b_n \to +\infty$.
+    \item Pro $a < 0$ zvolíme $\varepsilon := -\frac{a}{2} > 0 \implies a_n < \frac{a}{2} =: h < 0$ pro s.\,v. $n \xrightarrow{4)} a_n \cdot b_n \to -\infty$.
+\end{itemize}
+
+\textbf{4)} Nechť $(a_n)$ je omezená, tj. $\exists D \in \R, \forall n \in \N : D \le a_n$.
+\begin{itemize}
+    \item \emph{Součet:} Pro libovolné $H \in \R$ platí $b_n > H - D$ pro s.\,v. $n \implies a_n + b_n \ge D + b_n > H$ pro s.\,v. $n$, tedy $a_n + b_n \to +\infty$.
+    \item \emph{Součin pro $d > 0$:} Protože $b_n \to +\infty$, je $b_n > 0$ pro s.\,v. $n$, a tedy $0 < d \cdot b_n \le a_n \cdot b_n$ pro s.\,v. $n$. Navíc $d \cdot b_n \to +\infty$ (pro libovolné $H \in \R$ je $b_n > \frac{H}{d}$ pro s.\,v. $n$), odkud z věty o vytěsňování $a_n \cdot b_n \to +\infty$.
+    \item \emph{Součin pro $h < 0$:} Analogicky $b_n > 0$ pro s.\,v. $n \implies a_n \cdot b_n \le h \cdot b_n \to -\infty$ (neboť $(-h)b_n \to +\infty$), odkud z věty o vytěsňování $a_n \cdot b_n \to -\infty$.
+\end{itemize}
+
+\textbf{5)} Protože $(a_n)$ konverguje, je omezená ($\exists c > 0, \forall n \in \N : |a_n| \le c$). Zvolme libovolné $\varepsilon > 0$. Z $|b_n| \to +\infty$ platí $|b_n| > \frac{c}{\varepsilon}$ pro s.\,v. $n$, odkud:
+\[
+\left|\frac{a_n}{b_n} - 0\right| = \frac{|a_n|}{|b_n|} \le \frac{c}{|b_n|} < \varepsilon \quad \text{pro s.\,v. } n \implies \frac{a_n}{b_n} \to 0.
+\]
+
+\textbf{6)} Nechť nejprve $\frac{a_n}{b_n} > 0$ pro s.\,v. $n$. Zvolme libovolné $H \in \R$ (pro $H \le 0$ platí $\frac{a_n}{b_n} > 0 \ge H$ automaticky; předpokládejme tedy $H > 0$).
+Z $a_n \to a \neq 0$ (volbou $\varepsilon_1 := \frac{|a|}{2}$) máme $|a_n| > \frac{|a|}{2}$ pro s.\,v. $n$.
+Z $b_n \to 0$ (volbou $\varepsilon_2 := \frac{|a|}{2H} > 0$) máme $0 < |b_n| < \frac{|a|}{2H}$ pro s.\,v. $n$.
+Pro s.\,v. $n$ tedy platí:
+\[
+\frac{a_n}{b_n} = \left|\frac{a_n}{b_n}\right| = \frac{|a_n|}{|b_n|} > \frac{\frac{|a|}{2}}{\frac{|a|}{2H}} = H \implies \frac{a_n}{b_n} \to +\infty.
+\]
+Je-li $\frac{a_n}{b_n} < 0$ pro s.\,v. $n$, použijeme předchozí část na $-\frac{a_n}{b_n} = \frac{-a_n}{b_n} > 0 \to +\infty$, odkud $\frac{a_n}{b_n} \to -\infty$.
+\end{proof}
+
+\begin{example}[Použití algebry limit a divergentních posloupností]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Algebra limit:} vytknutím nejvyšší mocniny převedeme podíl na konvergentní posloupnosti:
+    \[
+    \lim_{n \to \infty} \frac{3n^3 - 1}{n^3 + n^2}
+    = \lim_{n \to \infty} \frac{n^3\left(3 - \frac{1}{n^3}\right)}{n^3\left(1 + \frac{1}{n}\right)}
+    = \frac{3 - 0}{1 + 0} = 3.
+    \]
+    \item \textbf{Algebra divergentních posloupností:} vytknutím dominantního členu $3^n$:
+    \[
+    \lim_{n \to \infty} (2^n - 3^n) = \lim_{n \to \infty} \underbrace{3^n}_{\to +\infty} \cdot \underbrace{\left(\left(\frac{2}{3}\right)^n - 1\right)}_{\to -1 < 0} = -\infty.
+    \]
+\end{enumerate}
+\end{example}
+
+\subsubsection*{Neurčité výrazy}
+
+\begin{remark}[Neurčité výrazy]
+\emph{Neurčitý výraz} nastává tehdy, kdy ze samotných limit jednotlivých posloupností nelze jednoznačně určit výslednou limitu (pro různé dvojice posloupností téhož typu může být výsledek libovolné reálné číslo, $\pm\infty$, nebo limita nemusí existovat). Pro posloupnosti rozlišujeme 7 základních neurčitých výrazů:
+\begin{enumerate}
+    \item \uv{$\dfrac{\infty}{\infty}$}: $\left(\dfrac{a_n}{b_n}\right)$, kde $a_n \to \pm\infty,\ b_n \to \pm\infty$,
+    \item \uv{$\dfrac{0}{0}$}: $\left(\dfrac{a_n}{b_n}\right)$, kde $a_n \to 0,\ b_n \to 0$,
+    \item \uv{$0 \cdot \infty$}: $(a_n \cdot b_n)$, kde $a_n \to 0,\ b_n \to \pm\infty$,
+    \item \uv{$\infty - \infty$}: $(a_n - b_n)$, kde $a_n \to +\infty,\ b_n \to +\infty$ (nebo oba k $-\infty$),
+    \item \uv{$1^\infty$}: $(a_n^{b_n})$, kde $a_n \to 1,\ b_n \to \pm\infty$,
+    \item \uv{$0^0$}: $(a_n^{b_n})$, kde $a_n \to 0,\ b_n \to 0$,
+    \item \uv{$\infty^0$}: $(a_n^{b_n})$, kde $a_n \to +\infty,\ b_n \to 0$.
+\end{enumerate}
+\end{remark}
+
+\begin{example}[Ilustrace neurčitých výrazů]
+\leavevmode
+\begin{itemize}
+    \item \uv{$\dfrac{\infty}{\infty}$}: $\dfrac{3n^3 - 1}{n^3 + n^2} \to 3$, zatímco $\dfrac{n^2}{n} \to +\infty$ a $\dfrac{n}{n^2} \to 0$.
+    \item \uv{$\dfrac{0}{0}$}: $\dfrac{\frac{2}{n}}{\frac{1}{n}} = 2 \to 2$, zatímco $\dfrac{\frac{1}{n^2}}{\frac{1}{n}} = \dfrac{1}{n} \to 0$.
+    \item \uv{$0 \cdot \infty$}: $\dfrac{1}{n} \cdot n = 1 \to 1$, zatímco $\dfrac{1}{n^2} \cdot n = \dfrac{1}{n} \to 0$ a $\dfrac{1}{n} \cdot n^2 = n \to +\infty$.
+    \item \uv{$\infty - \infty$}: $2^n - 3^n \to -\infty$, zatímco $(n + 5) - n = 5 \to 5$.
+    \item \uv{$1^\infty$}: $\left(e^{\frac{1}{n}}\right)^n \to e$, $\left(e^{\frac{2}{n}}\right)^n \to e^2$, $\left(e^{\frac{(-1)^n}{n}}\right)^n = e^{(-1)^n}$ ($\nexists \lim$); významný případ je $\left(1 + \frac{1}{n}\right)^n \to e$.
+    \item \uv{$0^0$}: $\left(\frac{1}{n}\right)^{\frac{1}{n}} = \frac{1}{\sqrt[n]{n}} \to 1$, zatímco $\left(e^{-n}\right)^{\frac{1}{n}} = e^{-1}$.
+    \item \uv{$\infty^0$}: $\sqrt[n]{n} = n^{\frac{1}{n}} \to 1$, zatímco $(e^n)^{\frac{1}{n}} = e$.
+\end{itemize}
+\end{example}
+
+% ------------------------------------------
+
+\subsection{Pravidla derivování}
+
+\begin{zadani}
+Definujte derivaci funkce v bodě a na obrázku vysvětlete její geometrický význam. Zformulujte pravidla o výpočtu derivace násobku, součtu, součinu, podílu funkce/-í v daném bodě a ukažte jejich použití na příkladech. Ukažte princip důkazu pravidla o derivaci součinu.
+\end{zadani}
+
+\begin{definition}[Derivace funkce v bodě]
+Nechť $f : D \subset \R \to \R$, $\mathcal{U}(x_0, \delta) = (x_0 - \delta, x_0 + \delta) \subset D_f, \delta > 0$. Funkce $f$ má \emph{derivaci} v bodě $x_0$, pokud
+\[
+\exists \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} = f'(x_0) \qquad \left(\text{ekvivalentně } \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = f'(x_0)\right).
+\]
+\end{definition}
+
+\begin{remark}[Geometrický význam derivace]
+Podíl $\frac{f(x_0+h) - f(x_0)}{h}$ je směrnice sečny $s$ vedené body $[x_0, f(x_0)]$ a $[x_0+h, f(x_0+h)]$. Pro $h \to 0$ sečna $s$ přechází v tečnu $t : y = f'(x_0)(x - x_0) + f(x_0)$, jejíž směrnicí je právě derivace $f'(x_0)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    \draw[->] (0,0) -- (5.0,0) node[right] {$x$};
+    \draw[->] (0,0) -- (0,3.5) node[above] {$y$};
+    \draw[thick, blue, domain=0.5:4.2, samples=40] plot (\x, {0.15*\x*\x + 0.6});
+    \draw[thick, red] (0.4,{1.086 + 0.54*(0.4-1.8)}) -- (4.4,{1.086 + 0.54*(4.4-1.8)}) node[right] {$t$};
+    \draw[dashed, teal] (0.8,{1.086 + 0.81*(0.8-1.8)}) -- (4.2,{1.086 + 0.81*(4.2-1.8)}) node[above left] {$s$};
+    \fill (1.8,1.086) circle (1.8pt); \draw[dotted] (1.8,1.086) -- (1.8,0) node[below] {$x_0$};
+    \fill (3.6,2.544) circle (1.8pt); \draw[dotted] (3.6,2.544) -- (3.6,0) node[below] {$x_0+h$};
+    \draw[dotted] (1.8,1.086) -- (0,1.086) node[left, font=\small] {$f(x_0)$};
+    \draw[dotted] (3.6,2.544) -- (0,2.544) node[left, font=\small] {$f(x_0+h)$};
+\end{tikzpicture}
+\end{center}
+\end{remark}
+
+\begin{theorem}[Algebra derivací]
+Nechť $f, g : D \subset \R \to \R$, $\mathcal{U}(x_0) \subset D$, $\exists f'(x_0)$ a $\exists g'(x_0)$. Pak platí:
+\begin{enumerate}
+    \item \textbf{Násobek:} $\forall \alpha \in \R : \exists (\alpha f)'(x_0) = \alpha f'(x_0)$,
+    \item \textbf{Součet a rozdíl:} $\exists (f \pm g)'(x_0) = f'(x_0) \pm g'(x_0)$,
+    \item \textbf{Součin:} $\exists (f \cdot g)'(x_0) = f'(x_0) g(x_0) + f(x_0) g'(x_0)$,
+    \item \textbf{Podíl:} $\exists \left(\dfrac{f}{g}\right)'(x_0) = \dfrac{f'(x_0) g(x_0) - f(x_0) g'(x_0)}{g^2(x_0)}$, pokud $\forall x \in D : g(x) \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Důkazy všech pravidel derivování]
+V důkazech 3) a 4) využíváme fakt, že existence derivace $g'(x_0)$ implikuje spojitost funkce $g$ v bodě $x_0$, tj. $\lim_{h \to 0} g(x_0 + h) = g(x_0)$.
+
+\textbf{1) Násobek:}
+\[
+(\alpha f)'(x_0) = \lim_{h \to 0} \frac{\alpha f(x_0+h) - \alpha f(x_0)}{h} = \alpha \lim_{h \to 0} \frac{f(x_0+h) - f(x_0)}{h} = \alpha f'(x_0).
+\]
+
+\textbf{2) Součet a rozdíl:}
+\begin{align*}
+(f \pm g)'(x_0)
+&= \lim_{h \to 0} \frac{\bigl(f(x_0+h) \pm g(x_0+h)\bigr) - \bigl(f(x_0) \pm g(x_0)\bigr)}{h} \\
+&= \lim_{h \to 0} \frac{f(x_0+h) - f(x_0)}{h} \pm \lim_{h \to 0} \frac{g(x_0+h) - g(x_0)}{h} = f'(x_0) \pm g'(x_0).
+\end{align*}
+
+\textbf{3) Součin (požadovaný v zadání):} Přičteme a odečteme v čitateli člen $f(x_0) g(x_0 + h)$:
+\begin{align*}
+(f \cdot g)'(x_0)
+&= \lim_{h \to 0} \frac{f(x_0+h)g(x_0+h) - f(x_0)g(x_0)}{h} \\
+&= \lim_{h \to 0} \frac{f(x_0+h)g(x_0+h) - f(x_0)g(x_0+h) + f(x_0)g(x_0+h) - f(x_0)g(x_0)}{h} \\
+&= \lim_{h \to 0} \left(\underbrace{\frac{f(x_0+h) - f(x_0)}{h}}_{\to f'(x_0)} \underbrace{g(x_0+h)}_{\to g(x_0)} + f(x_0) \underbrace{\frac{g(x_0+h) - g(x_0)}{h}}_{\to g'(x_0)}\right) \\
+&= f'(x_0) g(x_0) + f(x_0) g'(x_0).
+\end{align*}
+
+\textbf{4) Podíl:} Převedeme na společného jmenovatele a v čitateli přičteme a odečteme $f(x_0) g(x_0)$:
+\begin{align*}
+\left(\frac{f}{g}\right)'(x_0)
+&= \lim_{h \to 0} \frac{\dfrac{f(x_0+h)}{g(x_0+h)} - \dfrac{f(x_0)}{g(x_0)}}{h}
+= \lim_{h \to 0} \frac{f(x_0+h)g(x_0) - f(x_0)g(x_0+h)}{h \cdot g(x_0+h)g(x_0)} \\
+&= \lim_{h \to 0} \frac{\bigl(f(x_0+h) - f(x_0)\bigr)g(x_0) - f(x_0)\bigl(g(x_0+h) - g(x_0)\bigr)}{h \cdot g(x_0+h)g(x_0)} \\
+&= \lim_{h \to 0} \frac{\underbrace{\dfrac{f(x_0+h) - f(x_0)}{h}}_{\to f'(x_0)} g(x_0) - f(x_0) \underbrace{\dfrac{g(x_0+h) - g(x_0)}{h}}_{\to g'(x_0)}}{\underbrace{g(x_0+h)}_{\to g(x_0)} g(x_0)} \\
+&= \frac{f'(x_0)g(x_0) - f(x_0)g'(x_0)}{g^2(x_0)}.
+\end{align*}
+\end{proof}
+
+\begin{example}[Použití pravidel derivování]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Násobek a součet/rozdíl:} Pro $h(x) = 3x^2 - 5\sin(x)$ platí v libovolném bodě $x_0 \in \R$:
+    \[
+    h'(x_0) = 3 \cdot (x^2)'\big|_{x_0} - 5 \cdot (\sin x)'\big|_{x_0} = 6x_0 - 5\cos(x_0), \qquad \text{např. } h'(0) = -5.
+    \]
+    \item \textbf{Součin:} Pro $h(x) = x^3 e^x$ platí v bodě $x_0 \in \R$:
+    \[
+    h'(x_0) = (x^3)'\big|_{x_0} e^{x_0} + x_0^3 (e^x)'\big|_{x_0} = 3x_0^2 e^{x_0} + x_0^3 e^{x_0} = x_0^2 e^{x_0}(3 + x_0), \qquad \text{např. } h'(1) = 4e.
+    \]
+    \item \textbf{Podíl:}
+    \begin{itemize}
+        \item Derivace $h(x) = \operatorname{tg}(x) = \dfrac{\sin(x)}{\cos(x)}$ pro $x_0 \in D_{\operatorname{tg}}$ ($\cos(x_0) \neq 0$):
+        \[
+        \operatorname{tg}'(x_0) = \frac{\cos(x_0)\cos(x_0) - \sin(x_0)\bigl(-\sin(x_0)\bigr)}{\cos^2(x_0)} = \frac{\cos^2(x_0) + \sin^2(x_0)}{\cos^2(x_0)} = \frac{1}{\cos^2(x_0)}.
+        \]
+        \item Pro $h(x) = \dfrac{x^2 + 1}{x + 1}$ v bodě $x_0 = 1$:
+        \[
+        h'(x_0) = \frac{2x_0(x_0 + 1) - (x_0^2 + 1) \cdot 1}{(x_0 + 1)^2} = \frac{x_0^2 + 2x_0 - 1}{(x_0 + 1)^2} \implies h'(1) = \frac{1 + 2 - 1}{4} = \frac{1}{2}.
+        \]
+    \end{itemize}
+\end{enumerate}
+\end{example}
+
+\newpage
+% ==========================================
+% OKRUH 4
+% ==========================================
+\okruh{4}
+
+\subsection{Věty o nerovnostech a o sevření}
+
+\begin{zadani}
+Vysvětlete pojem limita posloupnosti, ilustrujte na obrázku a příkladech. Zformulujte větu o nerovnostech a o sevření, ilustrujte je na obrázku a příkladech jejich využití. Ukažte princip důkazu věty o sevření.
+\end{zadani}
+
+\begin{definition}[Limita posloupnosti]
+Posloupnost $(a_n)$ je \emph{konvergentní} v $\R$, pokud
+\[
+\exists a \in \R, \forall \varepsilon > 0, \exists n_0 \in \N, \forall n \in \N : n > n_0 \implies |a_n - a| < \varepsilon.
+\]
+Číslu $a$ říkáme \emph{limita posloupnosti} $(a_n)$ a píšeme $\lim_{n \to \infty} a_n = a$ nebo $a_n \to a$.
+\end{definition}
+
+\begin{remark}[Geometrický význam a značení \uv{pro skoro všechna $n$}]
+Nerovnost $|a_n - a| < \varepsilon \iff a_n \in \mathcal{U}(a, \varepsilon) := (a - \varepsilon, a + \varepsilon)$ znamená, že v libovolně úzkém $\varepsilon$-pásu kolem přímky $y = a$ leží všechny členy posloupnosti od jistého indexu $n_0$ (mimo pás jich je jen konečně mnoho).
+Tvrzení $(\exists n_0 \in \N, \forall n \in \N : n > n_0 \implies V(n))$ zkráceně zapisujeme \uv{$V(n)$ platí pro skoro všechna $n \in \N$} (\uv{pro s.\,v. $n$}).
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+    \draw[->] (0,0) -- (6.5,0) node[right] {$n$};
+    \draw[->] (0,0) -- (0,3.4) node[above] {$a_n$};
+    \fill[blue!10] (0,1.2) rectangle (6.2,2.8);
+    \draw[dashed] (0,2.8) node[left] {$a+\varepsilon$} -- (6.2,2.8);
+    \draw[thick] (0,2.0) node[left] {$a$} -- (6.2,2.0);
+    \draw[dashed] (0,1.2) node[left] {$a-\varepsilon$} -- (6.2,1.2);
+    \draw[dashed, red] (2.8,0) node[below, black] {$n_0$} -- (2.8,3.1);
+    \node[below] at (3.8,0) {$n > n_0$};
+    \foreach \x/\y in {0.6/0.5, 1.1/3.0, 1.6/0.8, 2.2/2.9, 2.6/1.0}
+        \fill (\x,\y) circle (1.5pt);
+    \foreach \x/\y in {3.2/2.5, 3.7/1.6, 4.2/2.3, 4.7/1.8, 5.2/2.15, 5.7/1.95}
+        \fill[blue!70!black] (\x,\y) circle (1.5pt);
+    \node[right, font=\small] at (6.2,2.4) {$\varepsilon$-pás bodu $a$};
+\end{tikzpicture}
+\end{center}
+Příklady: $\lim_{n \to \infty} \frac{1}{n} = 0$, $\lim_{n \to \infty} \left(2 - \frac{10}{n}\right) = 2$, $\lim_{n \to \infty} q^n = 0$ pro $|q| < 1$; naproti tomu $a_n = (-1)^n$ limitu nemá.
+\end{remark}
+
+\subsubsection*{Věty o nerovnostech}
+
+\begin{theorem}[O nerovnosti I]
+Nechť $(a_n), (b_n)$ jsou posloupnosti a $a, b \in \R$. Pak
+\[
+\left.
+\begin{array}{l}
+a_n \to a \\
+b_n \to b \\
+a_n \le b_n \text{ pro s.\,v. } n
+\end{array}
+\right\} \implies a \le b.
+\]
+\end{theorem}
+
+\begin{proof}[Princip důkazu (sporem)]
+Předpokládejme $b < a$. Zvolíme disjunktní $\varepsilon$-okolí bodů $b$ a $a$ (např. $\varepsilon := \frac{a-b}{2} > 0$):
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \draw[->] (0,0) -- (6,0);
+    \draw (1.8,-0.12) -- (1.8,0.12) node[below=4pt] {$b$};
+    \draw (4.2,-0.12) -- (4.2,0.12) node[below=4pt] {$a$};
+    \draw[thick, blue] (1.0,0) -- (2.6,0);
+    \draw[thick, red] (3.4,0) -- (5.0,0);
+    \node[above=4pt, blue, font=\small] at (1.8,0) {$b_n$ ($n > n_2$)};
+    \node[above=4pt, red, font=\small] at (4.2,0) {$a_n$ ($n > n_1$)};
+\end{tikzpicture}
+\end{center}
+Pro všechna $n > n_0 := \max\{n_1, n_2\}$ pak platí $b_n < a_n$, což je spor~\lightning\ s předpokladem $a_n \le b_n$ pro s.\,v. $n$.
+\end{proof}
+
+\begin{example}[Ostrá nerovnost se v limitě nemusí zachovat]
+Pro $a_n = \frac{1}{2n}$ a $b_n = \frac{1}{n}$ platí $\forall n \in \N : a_n < b_n$, ale v limitě dostáváme $a = 0 = b$ (tedy jen $a \le b$).
+\end{example}
+
+\begin{theorem}[O nerovnosti II]
+Nechť $(a_n), (b_n)$ jsou posloupnosti a $a, b \in \R$. Pak
+\[
+\left.
+\begin{array}{l}
+a_n \to a \\
+b_n \to b \\
+a < b
+\end{array}
+\right\} \implies a_n < b_n \text{ pro s.\,v. } n.
+\]
+\end{theorem}
+
+\begin{proof}[Princip důkazu]
+Zvolíme disjunktní $\varepsilon$-okolí bodů $a$ a $b$ ($\varepsilon := \frac{b-a}{2} > 0$):
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \draw[->] (0,0) -- (6,0);
+    \draw (1.8,-0.12) -- (1.8,0.12) node[below=4pt] {$a$};
+    \draw (4.2,-0.12) -- (4.2,0.12) node[below=4pt] {$b$};
+    \draw[thick, blue] (1.0,0) -- (2.6,0);
+    \draw[thick, red] (3.4,0) -- (5.0,0);
+    \node[above=4pt, blue, font=\small] at (1.8,0) {$a_n$ ($n > n_1$)};
+    \node[above=4pt, red, font=\small] at (4.2,0) {$b_n$ ($n > n_2$)};
+\end{tikzpicture}
+\end{center}
+Pro všechna $n > n_0 := \max\{n_1, n_2\}$ pak nutně platí $a_n < b_n$.
+\end{proof}
+
+\subsubsection*{Věta o sevření}
+
+\begin{theorem}[O sevření]
+Nechť $(a_n), (b_n), (c_n)$ jsou posloupnosti a $a \in \R$. Pak
+\[
+\left.
+\begin{array}{l}
+a_n \le b_n \le c_n \text{ pro s.\,v. } n \\
+\lim_{n \to \infty} a_n = a \\
+\lim_{n \to \infty} c_n = a
+\end{array}
+\right\} \implies \exists \lim_{n \to \infty} b_n = a.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+    \draw[->] (0,0) -- (6.8,0) node[right] {$n$};
+    \draw[->] (0,0) -- (0,3.6) node[above] {$y$};
+    % Epsilon-pás
+    \fill[blue!8] (0,1.25) rectangle (6.4,2.55);
+    \draw[dashed] (0,2.55) node[left, font=\small] {$a+\varepsilon$} -- (6.4,2.55);
+    \draw[thick] (0,1.9) node[left, font=\small] {$a$} -- (6.4,1.9);
+    \draw[dashed] (0,1.25) node[left, font=\small] {$a-\varepsilon$} -- (6.4,1.25);
+    % n_0
+    \draw[dashed, gray] (2.6,0) node[below, black] {$n_0$} -- (2.6,3.3);
+    % c_n (horní, červená)
+    \foreach \x/\y in {0.6/3.35, 1.2/3.05, 1.8/2.8, 2.4/2.62, 3.0/2.42, 3.6/2.26, 4.2/2.15, 4.8/2.07, 5.4/2.01, 6.0/1.97}
+        \fill[red!80!black] (\x,\y) circle (1.6pt);
+    \node[red!80!black, above right, font=\small] at (1.5,2.9) {$c_n$};
+    % a_n (dolní, tyrkysová)
+    \foreach \x/\y in {0.6/0.45, 1.2/0.75, 1.8/1.0, 2.4/1.18, 3.0/1.38, 3.6/1.54, 4.2/1.65, 4.8/1.73, 5.4/1.79, 6.0/1.83}
+        \fill[teal!80!black] (\x,\y) circle (1.6pt);
+    \node[teal!80!black, below right, font=\small] at (1.5,0.9) {$a_n$};
+    % b_n (uprostřed, modrá)
+    \foreach \x/\y in {0.6/2.1, 1.2/1.3, 1.8/2.3, 2.4/1.5, 3.0/2.18, 3.6/1.72, 4.2/2.02, 4.8/1.81, 5.4/1.95, 6.0/1.88}
+        \fill[blue!85!black] (\x,\y) circle (1.9pt);
+    \node[blue!85!black, right, font=\small] at (6.1,1.88) {$b_n$};
+\end{tikzpicture}
+\end{center}
+\end{theorem}
+
+\begin{proof}[Princip důkazu věty o sevření]
+Zvolme libovolné $\varepsilon > 0$. Z předpokladů věty existují indexy $n_1, n_2, n_3 \in \N$ takové, že:
+\begin{itemize}
+    \item $a_n \to a \implies a - \varepsilon < a_n < a + \varepsilon$ pro všechna $n > n_1$,
+    \item $c_n \to a \implies a - \varepsilon < c_n < a + \varepsilon$ pro všechna $n > n_2$,
+    \item $a_n \le b_n \le c_n$ pro všechna $n > n_3$.
+\end{itemize}
+Položíme $n_0 := \max\{n_1, n_2, n_3\}$. Pro každé $n > n_0$ pak platí současně:
+\[
+a - \varepsilon < a_n \le b_n \le c_n < a + \varepsilon \implies a - \varepsilon < b_n < a + \varepsilon,
+\]
+tedy $|b_n - a| < \varepsilon$ pro s.\,v. $n$, a tedy $\lim_{n \to \infty} b_n = a$.
+\end{proof}
+
+\begin{corollary}[Důsledky věty o sevření]
+\leavevmode
+\begin{enumerate}
+    \item $|b_n| \le c_n$ pro s.\,v. $n \land c_n \to 0 \implies b_n \to 0$,
+    \item $(a_n)$ je omezená $\land\ d_n \to 0 \implies a_n \cdot d_n \to 0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{example}[Využití věty o sevření a vět o nerovnostech]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Věta o sevření:} Určete $\lim_{n \to \infty} \dfrac{\sin(n)}{n}$. Pro $\forall n \in \N$ platí $-1 \le \sin(n) \le 1$; po vydělení $n > 0$ dostáváme:
+    \[
+    \underbrace{-\frac{1}{n}}_{\to 0} \le \frac{\sin(n)}{n} \le \underbrace{\frac{1}{n}}_{\to 0} \xrightarrow{\text{hotdog}} \exists \lim_{n \to \infty} \frac{\sin(n)}{n} = 0.
+    \]
+    (Alternativně podle důsledku 2): $\underbrace{\sin(n)}_{\text{omezená}} \cdot \underbrace{\frac{1}{n}}_{\to 0} \to 0$.)
+    \item \textbf{Věta o sevření pro $\sqrt[n]{a}$ ($a > 1$):} Pro s.\,v. $n$ platí $1 < a < n$, odmocněním dostáváme:
+    \[
+    \underbrace{1}_{\to 1} < \sqrt[n]{a} < \underbrace{\sqrt[n]{n}}_{\to 1} \xrightarrow{\text{hotdog}} \lim_{n \to \infty} \sqrt[n]{a} = 1.
+    \]
+    \item \textbf{Věta o sevření při srovnání růstu:} Pro $n \ge 3$:
+    \[
+    0 \le \frac{n!}{n^n} = \frac{1}{n} \cdot \underbrace{\frac{2 \cdot 3 \cdots n}{n \cdot n \cdots n}}_{< 1} < \frac{1}{n} \xrightarrow{\text{hotdog}} \lim_{n \to \infty} \frac{n!}{n^n} = 0.
+    \]
+    \item \textbf{Věta o nerovnosti I (použití v důkazech):} V důkazu Weierstrassovy věty máme podposloupnost $a \le x_{k_n} \le b$ s $x_{k_n} \to x_0$; podle věty o nerovnosti I okamžitě plyne $a \le x_0 \le b$, tedy $x_0 \in \langle a, b \rangle$.
+\end{enumerate}
+\end{example}
+
+% ------------------------------------------
+
+\subsection{Riemannův určitý integrál}
+
+\begin{zadani}
+Definujte pojem Riemannova určitého integrálu pomocí integrálních součtů, ilustrujte na obrázku. Vysvětlete geometrické a fyzikální motivace pro definici určitého integrálu. Uveďte příklad integrovatelné a neintegrovatelné funkce. Představte postačující podmínku integrovatelnosti a způsob, jak lze určité integrály efektivně spočítat.
+\end{zadani}
+
+\begin{definition}[Dělení intervalu, Darbouxovy součty a Riemannův určitý integrál]
+Mějme funkci $f$, která je omezená na $\langle a, b \rangle \subset D_f$, kde $a, b \in \R, a < b$.
+\begin{itemize}
+    \item \emph{Dělením} $\mathcal{D}$ intervalu $\langle a, b \rangle$ nazýváme konečnou uspořádanou množinu bodů $a = x_0 < x_1 < \dots < x_n = b$. Délku $i$-tého podintervalu označíme $\Delta x_i := x_i - x_{i-1}$.
+    \item \emph{Dolní} a \emph{horní Darbouxův (integrální) součet} příslušný dělení $\mathcal{D}$ definujeme vztahy:
+    \[
+    s^d(\mathcal{D}) := \sum_{i=1}^n \left(\inf_{x \in \langle x_{i-1}, x_i \rangle} f(x)\right) \Delta x_i, \qquad
+    s^h(\mathcal{D}) := \sum_{i=1}^n \left(\sup_{x \in \langle x_{i-1}, x_i \rangle} f(x)\right) \Delta x_i.
+    \]
+    \item \emph{Dolní} a \emph{horní Riemannův integrál} definujeme jako $I_* := \sup_{\mathcal{D}} s^d(\mathcal{D})$ a $I^* := \inf_{\mathcal{D}} s^h(\mathcal{D})$ (vždy platí $I_* \le I^*$).
+\end{itemize}
+Funkce $f$ je \emph{Riemannovsky integrovatelná} na $\langle a, b \rangle$, pokud $I_* = I^*$, tj.
+\[
+\sup_{\mathcal{D}} s^d(\mathcal{D}) = \inf_{\mathcal{D}} s^h(\mathcal{D}).
+\]
+Toto společné reálné číslo pak nazýváme \emph{Riemannovým určitým integrálem} funkce $f$ na $\langle a, b \rangle$:
+\[
+\int_a^b f(x)\dd x := \sup_{\mathcal{D}} s^d(\mathcal{D}) = \inf_{\mathcal{D}} s^h(\mathcal{D}).
+\]
+\end{definition}
+
+\begin{remark}[Ilustrace dolního a horního součtu a konvence mezí]
+Pro libovolné dělení $\mathcal{D}$ uzavírají dolní součet $s^d(\mathcal{D})$ (obdélníky pod grafem) a horní součet $s^h(\mathcal{D})$ (obdélníky nad grafem) hledanou plochu pod křivkou:
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+    \foreach \xa/\xb/\yinf/\ysup in {
+        0.6/1.4/1.27/1.62,
+        1.4/2.2/1.59/1.66,
+        2.2/3.0/1.53/1.59,
+        3.0/3.8/1.55/1.84,
+        3.8/4.6/1.84/2.46
+    } {
+        \draw[fill=blue!10, draw=blue!60] (\xa,0) rectangle (\xb,\ysup);
+        \draw[fill=teal!24, draw=teal!75!black] (\xa,0) rectangle (\xb,\yinf);
+    }
+    % Osy
+    \draw[->] (0,0) -- (5.4,0) node[right] {$x$};
+    \draw[->] (0.2,-0.15) -- (0.2,2.9) node[above] {$y$};
+    % Křivka f(x)
+    \draw[very thick, red!85!black, domain=0.6:4.6, samples=80]
+        plot (\x, {0.8 + 0.35*\x + 0.35*sin(deg(1.4*\x))});
+    \node[red!85!black, above right, font=\small] at (4.55,2.45) {$y = f(x)$};
+    % Značky na ose x
+    \foreach \x/\lbl in {0.6/{a=x_0}, 1.4/{x_1}, 2.2/{x_2}, 3.0/{\dots}, 3.8/{x_{n-1}}, 4.6/{x_n=b}} {
+        \draw (\x,0.06) -- (\x,-0.06) node[below, font=\scriptsize] {$\lbl$};
+    }
+    % Legenda vpravo
+    \begin{scope}[shift={(5.5,1.8)}]
+        \draw[fill=blue!10, draw=blue!60] (0,0.22) rectangle (0.32,0.44);
+        \node[right, font=\scriptsize] at (0.36,0.33) {horní součet $s^h(\mathcal{D})$};
+        \draw[fill=teal!24, draw=teal!75!black] (0,-0.18) rectangle (0.32,0.04);
+        \node[right, font=\scriptsize] at (0.36,-0.07) {dolní součet $s^d(\mathcal{D})$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+Pro $a < b$ definujeme $\displaystyle \int_b^a f(x)\dd x := -\int_a^b f(x)\dd x$ a pro $a = b$ definujeme $\displaystyle \int_a^a f(x)\dd x := 0$.
+\end{remark}
+
+\subsubsection*{Geometrické a fyzikální motivace}
+
+\begin{itemize}
+    \item \textbf{Geometrická motivace (obsah plochy):} Pro nezápornou funkci $f$ na $\langle a, b \rangle$ udává $\int_a^b f(x)\dd x$ obsah plochy pod grafem funkce $f$ nad osou $x$. Obecně:
+    \begin{itemize}
+        \item plocha vymezená grafem funkce $f$ a osou $x$ nad $\langle a, b \rangle$: $\displaystyle S = \int_a^b |f(x)|\dd x$,
+        \item plocha vymezená grafy spojitých funkcí $f$ a $g$ nad $\langle a, b \rangle$: $\displaystyle S = \int_a^b |f(x) - g(x)|\dd x$.
+    \end{itemize}
+    \item \textbf{Fyzikální motivace (akumulace veličiny při proměnné intenzitě):}
+    \begin{itemize}
+        \item \emph{Dráha z okamžité rychlosti:} Pohybuje-li se těleso proměnnou rychlostí $v(t) \ge 0$ v čase $t \in \langle t_1, t_2 \rangle$, na krátkém úseku $\Delta t_i$ je rychlost téměř konstantní ($\Delta s_i \approx v(t_i)\Delta t_i$) a celková dráha je $\displaystyle s = \int_{t_1}^{t_2} v(t)\dd t$.
+        \item \emph{Práce proměnné síly:} Působí-li proměnná síla $F(x)$ ve směru pohybu po dráze $\langle a, b \rangle$, vykonaná práce je $\displaystyle W = \int_a^b F(x)\dd x$. (Analogicky hmotnost nehomogenní tyče s délkovou hustotou $\rho(x)$ je $m = \int_a^b \rho(x)\dd x$.)
+    \end{itemize}
+\end{itemize}
+
+\begin{example}[Příklad integrovatelné a neintegrovatelné funkce]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Integrovatelná funkce:} $f(x) = x$ na $\langle 0, 1 \rangle$. Zvolíme ekvidistantní dělení $x_i = \frac{i}{n}$, $i = 0, 1, \dots, n$, $\Delta x_i = \frac{1}{n}$:
+    \begin{center}
+    \begin{tikzpicture}[scale=4.6]
+        % 1) Horní součet s_n^h (světle modré obdélníky, n = 5)
+        \foreach \i in {1,...,5} {
+            \draw[fill=blue!10, draw=blue!65, line width=0.55pt]
+                ({(\i-1)/5},0) rectangle ({\i/5},{\i/5});
+        }
+        % 2) Dolní součet s_n^d (tyrkysové obdélníky pod y = x)
+        \foreach \i in {2,...,5} {
+            \draw[fill=teal!24, draw=teal!75!black, line width=0.65pt]
+                ({(\i-1)/5},0) rectangle ({\i/5},{(\i-1)/5});
+        }
+        % 3) Zašedlý jeden trojúhelník nad y = x (4. dílek)
+        \fill[gray!50, draw=black!75, line width=0.6pt]
+            (0.6,0.6) -- (0.6,0.8) -- (0.8,0.8) -- cycle;
+
+        % Osy
+        \draw[->, line width=0.7pt] (-0.08,0) -- (1.18,0) node[right] {$x$};
+        \draw[->, line width=0.7pt] (0,-0.08) -- (0,1.18) node[above] {$y$};
+
+        % Přímka y = x
+        \draw[very thick, red!85!black] (0,0) -- (1,1) node[above right, font=\small] {$y = x$};
+
+        % Popisky x_i na ose x
+        \draw (0,0.02) -- (0,-0.02);
+        \node[below left, font=\scriptsize] at (0,-0.02) {$x_0=0$};
+        \foreach \i/\lbl in {1/{x_1}, 2/{x_2}, 3/{\dots}, 4/{x_{n-1}}, 5/{x_n=1}} {
+            \draw ({\i/5},0.02) -- ({\i/5},-0.02);
+            \node[below, font=\scriptsize] at ({\i/5},-0.02) {$\lbl$};
+        }
+        \draw (0.02,1) -- (-0.02,1) node[left, font=\small] {$1$};
+
+        % Značení šířky \Delta x_i = 1/n
+        \draw[<->, black!75, line width=0.5pt] (0.2,-0.13) -- (0.4,-0.13)
+            node[midway, below=1pt, font=\scriptsize] {$\Delta x_i = \frac{1}{n}$};
+
+        % Vysvětlivka k zašedlému trojúhelníku
+        \draw[<-, thick, black!80] (0.66,0.74) -- (0.43,0.92)
+            node[above, align=center, font=\scriptsize, inner sep=2pt]
+            {1 $\triangle$: $\frac{1}{2}\cdot\frac{1}{n}\cdot\frac{1}{n} = \frac{1}{2n^2}$\\[3pt]
+             celkem $n\,\triangle$: $\frac{1}{2n}$};
+
+        % Legenda vpravo
+        \begin{scope}[shift={(1.16,0.62)}]
+            \draw[fill=blue!10, draw=blue!65] (0,0.12) rectangle (0.08,0.19);
+            \node[right, font=\scriptsize] at (0.09,0.155) {horní součet $s_n^h$};
+            \draw[fill=teal!24, draw=teal!75!black] (0,0.0) rectangle (0.08,0.07);
+            \node[right, font=\scriptsize] at (0.09,0.035) {dolní součet $s_n^d$};
+            \draw[fill=gray!50, draw=black!75] (0,-0.12) rectangle (0.08,-0.05);
+            \node[right, font=\scriptsize] at (0.09,-0.085) {$\triangle$ nad $y=x$};
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+    Platí $f(x_i)\Delta x_i = \frac{i}{n}\cdot\frac{1}{n} = \frac{i}{n^2}$, tedy:
+    \begin{align*}
+    s_n^h &= \sum_{i=1}^n f(x_i)\Delta x_i = \frac{1}{n^2} \sum_{i=1}^n i = \frac{n(n+1)}{2n^2} = \frac{1}{2} + \underbrace{\frac{1}{2}\cdot\frac{1}{n}}_{\text{obsah } \triangle \text{ nad } y=x}, \\
+    s_n^d &= \sum_{i=1}^n f(x_{i-1})\Delta x_i = \frac{1}{2} - \underbrace{\frac{1}{2}\cdot\frac{1}{n}}_{\text{obsah } \triangle \text{ pod } y=x}.
+    \end{align*}
+    Odtud:
+    \[
+    \underbrace{\frac{1}{2} - \frac{1}{2n}}_{\to \frac{1}{2}} = s_n^d \le \underbrace{\sup_{\mathcal{D}} s^d(\mathcal{D})}_{= I_*} \le \underbrace{\inf_{\mathcal{D}} s^h(\mathcal{D})}_{= I^*} \le s_n^h = \underbrace{\frac{1}{2} + \frac{1}{2n}}_{\to \frac{1}{2}} \xrightarrow{\text{hotdog}} I_* = I^* = \frac{1}{2},
+    \]
+    tj. $\displaystyle \int_0^1 x\dd x = \frac{1}{2}$.
+
+    \item \textbf{Neintegrovatelná funkce (Dirichletova funkce):}
+    \[
+    f(x) = \begin{cases} 1, & x \in \Q, \\ 0, & x \in \R \setminus \Q \end{cases} \quad \text{na } \langle 0, 1 \rangle.
+    \]
+    V každém netriviálním podintervalu $\langle x_{i-1}, x_i \rangle$ leží jak racionální, tak iracionální čísla, proto pro \emph{každé} dělení $\mathcal{D}$ platí $s^d(\mathcal{D}) = 0$ a $s^h(\mathcal{D}) = 1$. Tedy $I_* = 0 \neq 1 = I^*$ a funkce nemá Riemannův integrál.
+\end{enumerate}
+\end{example}
+
+\subsubsection*{Postačující podmínka integrovatelnosti}
+
+\begin{theorem}[Postačující podmínka integrovatelnosti]
+$f$ je spojitá na $\langle a, b \rangle \implies f$ je Riemannovsky integrovatelná na $\langle a, b \rangle$.
+\end{theorem}
+
+\begin{proof}[Princip důkazu (pro rostoucí spojitou funkci na $\langle 0, 1 \rangle$)]
+Z Weierstrassovy věty je $f$ omezená na $\langle a, b \rangle$. Pro ekvidistantní dělení $x_i = \frac{i}{n}$, $\Delta x_i = \frac{1}{n}$ a rostoucí $f$ platí:
+\[
+s_n^h = \frac{1}{n}\sum_{i=1}^n f(x_i), \qquad s_n^d = \frac{1}{n}\sum_{i=1}^n f(x_{i-1}).
+\]
+Rozdíl horního a dolního součtu se teleskopicky vykrátí:
+\[
+0 \le I^* - I_* \le s_n^h - s_n^d = \frac{1}{n}\underbrace{\sum_{i=1}^n \bigl(f(x_i) - f(x_{i-1})\bigr)}_{= f(x_n) - f(x_0)} = \frac{1}{n}\underbrace{\bigl(f(b) - f(a)\bigr)}_{\text{konst.}} \xrightarrow{n \to +\infty} 0 \implies I_* = I^*.
+\]
+\end{proof}
+
+\begin{remark}
+\leavevmode
+\begin{itemize}
+    \item Implikaci nelze obrátit: např. $f(x) = \begin{cases} 6, & x \ge 0, \\ 3, & x < 0 \end{cases}$ není spojitá v $0$, ale je integrovatelná na $\langle -2, 2 \rangle$.
+    \item Předpoklad lze oslabit: je-li $f$ spojitá na $\langle a, b \rangle$ až na konečný počet bodů ON a NN 1. druhu (a omezená), je na $\langle a, b \rangle$ Riemannovsky integrovatelná.
+\end{itemize}
+\end{remark}
+
+\subsubsection*{Efektivní výpočet určitého integrálu}
+
+\begin{theorem}[Newtonova--Leibnizova formule]
+Mějme funkci $f$, která je Riemannovsky integrovatelná na $\langle a, b \rangle, a < b$, a funkci $F$, pro kterou platí:
+\begin{enumerate}
+    \item $F$ je spojitá na $\langle a, b \rangle$,
+    \item $F$ je primitivní funkce k $f$ na $(a, b)$ (tj. $\forall x \in (a, b) : F'(x) = f(x)$).
+\end{enumerate}
+Potom platí:
+\[
+\int_a^b f(x)\dd x = F(b) - F(a) = \bigl[F(x)\bigr]_{x=a}^{x=b}.
+\]
+\end{theorem}
+
+\begin{remark}[Výpočetní pravidla pro určitý integrál]
+Vedle Newtonovy--Leibnizovy formule používáme:
+\begin{itemize}
+    \item \textbf{Linearita:} $\displaystyle \int_a^b \bigl(\alpha f(x) + \beta g(x)\bigr)\dd x = \alpha \int_a^b f(x)\dd x + \beta \int_a^b g(x)\dd x$,
+    \item \textbf{Aditivita:} $\displaystyle \forall c \in \langle a, b \rangle : \int_a^b f(x)\dd x = \int_a^c f(x)\dd x + \int_c^b f(x)\dd x$,
+    \item \textbf{Per partes:} $\displaystyle \int_a^b u(x)v'(x)\dd x = \bigl[u(x)v(x)\bigr]_a^b - \int_a^b u'(x)v(x)\dd x$,
+    \item \textbf{Substituce:} $\displaystyle \int_a^b g\bigl(f(x)\bigr) f'(x)\dd x = \int_{f(a)}^{f(b)} g(y)\dd y$.
+\end{itemize}
+\end{remark}
+
+\begin{example}[Ukázka efektivního výpočtu]
+\[
+\int_0^1 x\dd x = \left[\frac{x^2}{2}\right]_0^1 = \frac{1}{2} - 0 = \frac{1}{2}, \qquad
+\int_0^\pi \sin(x)\dd x = \bigl[-\cos(x)\bigr]_0^\pi = -(-1) - (-1) = 2.
+\]
+\end{example}
+
+\newpage
+% ==========================================
+% OKRUH 5
+% ==========================================
+\okruh{5}
+
+\subsection{Asymptotická srovnání divergentních posloupností}
+
+\begin{zadani}
+Vysvětlete pojem limita posloupnosti, neurčité výrazy a ilustrujte vše na obrázcích a příkladech. Vysvětlete pojem asymptotické nerovnosti dvou divergentních posloupností, ukažte jejich konkrétní příklady a využití při výpočtech limit. Ukažte princip důkazu libovolného asymptotického srovnání.
+\end{zadani}
+
+\begin{definition}[Limita posloupnosti]
+Posloupnost $(a_n)$ je \emph{konvergentní} v $\R$, pokud
+\[
+\exists a \in \R, \forall \varepsilon > 0, \exists n_0 \in \N, \forall n \in \N : n > n_0 \implies |a_n - a| < \varepsilon.
+\]
+Číslu $a$ říkáme \emph{limita posloupnosti} $(a_n)$ a píšeme $\lim_{n \to \infty} a_n = a$ nebo $a_n \to a$.
+Posloupnost $(a_n)$ \emph{diverguje k $+\infty$} ($a_n \to +\infty$), pokud $\forall H \in \R, \exists n_0 \in \N, \forall n \in \N : n > n_0 \implies a_n > H$ (analogicky k $-\infty$).
+\end{definition}
+
+\begin{remark}[Ilustrace limity posloupnosti a příklady]
+Konvergence $a_n \to a$ znamená, že v libovolně úzkém $\varepsilon$-pásu $\mathcal{U}(a, \varepsilon) = (a - \varepsilon, a + \varepsilon)$ leží skoro všechny členy posloupnosti ($n > n_0$); divergence $a_n \to +\infty$ znamená, že posloupnost přeroste každou mez $H \in \R$.
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    % Konvergence
+    \begin{scope}[xshift=0cm]
+        \draw[->] (0,0) -- (5.4,0) node[right] {$n$};
+        \draw[->] (0,0) -- (0,3.2) node[above] {$a_n$};
+        \fill[blue!10] (0,1.2) rectangle (5.1,2.6);
+        \draw[dashed] (0,2.6) node[left, font=\small] {$a+\varepsilon$} -- (5.1,2.6);
+        \draw[thick] (0,1.9) node[left, font=\small] {$a$} -- (5.1,1.9);
+        \draw[dashed] (0,1.2) node[left, font=\small] {$a-\varepsilon$} -- (5.1,1.2);
+        \draw[dashed, red] (2.3,0) node[below, black, font=\small] {$n_0$} -- (2.3,2.9);
+        \foreach \x/\y in {0.5/0.5, 1.0/2.9, 1.5/0.8, 2.0/2.75}
+            \fill (\x,\y) circle (1.5pt);
+        \foreach \x/\y in {2.7/2.35, 3.2/1.55, 3.7/2.15, 4.2/1.75, 4.7/1.98}
+            \fill[blue!75!black] (\x,\y) circle (1.5pt);
+        \node[below, font=\small] at (2.7,-0.45) {konvergence $a_n \to a$};
+    \end{scope}
+    % Divergence k +inf
+    \begin{scope}[xshift=7.4cm]
+        \draw[->] (0,0) -- (5.2,0) node[right] {$n$};
+        \draw[->] (0,0) -- (0,3.2) node[above] {$a_n$};
+        \draw[dashed, red] (0,1.6) node[left, black, font=\small] {$H$} -- (4.9,1.6);
+        \draw[dashed, red] (2.4,0) node[below, black, font=\small] {$n_0$} -- (2.4,3.0);
+        \foreach \x/\y in {0.5/0.3, 1.0/0.55, 1.5/0.9, 2.0/1.35}
+            \fill (\x,\y) circle (1.5pt);
+        \foreach \x/\y in {2.6/1.85, 3.2/2.25, 3.8/2.65, 4.4/3.05}
+            \fill[red!75!black] (\x,\y) circle (1.5pt);
+        \node[below, font=\small] at (2.6,-0.45) {divergence $a_n \to +\infty$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+Příklady: $\lim_{n \to \infty} \frac{1}{n} = 0$, $\lim_{n \to \infty} n^2 = +\infty$, $\lim_{n \to \infty} (-1)^n$ neexistuje.
+\end{remark}
+
+\begin{remark}[Neurčité výrazy]
+\emph{Neurčitý výraz} nastává tehdy, kdy ze samotných limit jednotlivých posloupností nelze určit výslednou limitu:
+\[
+\text{\uv{$\frac{\infty}{\infty}$}}, \qquad
+\text{\uv{$\frac{0}{0}$}}, \qquad
+\text{\uv{$0 \cdot \infty$}}, \qquad
+\text{\uv{$\infty - \infty$}}, \qquad
+\text{\uv{$1^\infty$}}, \qquad
+\text{\uv{$0^0$}}, \qquad
+\text{\uv{$\infty^0$}}.
+\]
+\end{remark}
+
+\begin{example}[Ilustrace neurčitých výrazů]
+\leavevmode
+\begin{itemize}
+    \item \uv{$\frac{\infty}{\infty}$}: $\frac{3n^3 - 1}{n^3 + n^2} \to 3$, ale $\frac{n^2}{n} \to +\infty$ a $\frac{n}{n^2} \to 0$.
+    \item \uv{$\infty - \infty$}: $2^n - 3^n = 3^n\bigl((\frac{2}{3})^n - 1\bigr) \to -\infty$, ale $(n+4) - n = 4 \to 4$.
+    \item \uv{$1^\infty$}: $\left(e^{\frac{1}{n}}\right)^n \to e$, $\left(e^{\frac{2}{n}}\right)^n \to e^2$, $\left(e^{\frac{(-1)^n}{n}}\right)^n = e^{(-1)^n}$ ($\nexists \lim$).
+    \item \uv{$\infty^0$}: $\sqrt[n]{n} \to 1$, zatímco $(e^n)^{\frac{1}{n}} = e$.
+    \item \uv{$\frac{0}{0}$}, \uv{$0 \cdot \infty$}, \uv{$0^0$}: $\frac{2/n}{1/n} \to 2$, $\frac{1}{n} \cdot n \to 1$, $\left(\frac{1}{n}\right)^{\frac{1}{n}} = \frac{1}{\sqrt[n]{n}} \to 1$.
+\end{itemize}
+\end{example}
+
+\subsubsection*{Asymptotická nerovnost (srovnání růstu divergentních posloupností)}
+
+\begin{definition}[Asymptotická nerovnost $a_n \ll b_n$]
+Řekneme, že divergentní posloupnost $(a_n)$ roste \emph{asymptoticky pomaleji} než $(b_n)$ (zápis $a_n \ll b_n$), pokud:
+\[
+a_n \to +\infty \;\land\; b_n \to +\infty \;\land\; \lim_{n \to \infty} \frac{a_n}{b_n} = 0.
+\]
+\end{definition}
+
+\begin{remark}[Základní vlastnosti a škála růstu]
+\leavevmode
+\begin{enumerate}
+    \item $a_n \ll b_n \implies a_n < b_n$ pro skoro všechna $n \in \N$.
+    \item $a_n \ll b_n \implies \dfrac{b_n}{a_n} = \dfrac{1}{\frac{a_n}{b_n}} \to +\infty$.
+    \item \textbf{Základní stupnice růstu:} Pro libovolná $a > 1$ a $k > 0$ platí:
+    \[
+    \log_a(n) \ll n^k \ll a^n \ll n! \ll n^n.
+    \]
+    Např. $n \ll n^2 \ll n^3$, $2^n \ll 3^n$, $\ln(n) \ll \sqrt{n} \ll n \ll n^{100} \ll 1{,}01^n \ll 2^n \ll n! \ll n^n$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    \draw[->] (0,0) -- (6.2,0) node[right] {$n$};
+    \draw[->] (0,0) -- (0,3.8) node[above] {$a_n$};
+    % ln(x)
+    \draw[thick, teal, domain=1:5.6, samples=50] plot (\x, {0.45*ln(\x)});
+    \node[teal, right, font=\scriptsize] at (5.6,{0.45*ln(5.6)}) {$\ln(n)$};
+    % x
+    \draw[thick, blue, domain=0:5.6, samples=30] plot (\x, {0.38*\x});
+    \node[blue, right, font=\scriptsize] at (5.6,{0.38*5.6}) {$n$};
+    % x^2 (scaled)
+    \draw[thick, violet, domain=0:3.9, samples=40] plot (\x, {0.22*\x*\x});
+    \node[violet, right, font=\scriptsize] at (3.9,{0.22*3.9*3.9}) {$n^2$};
+    % e^x (scaled)
+    \draw[thick, red, domain=0:2.65, samples=40] plot (\x, {0.25*exp(\x)});
+    \node[red, above right, font=\scriptsize] at (2.55,{0.25*exp(2.65)}) {$e^n$};
+    % n!, n^n (schematicky)
+    \draw[thick, orange!85!black, domain=0.5:1.95, samples=35] plot (\x, {0.15*exp(1.6*\x)});
+    \node[orange!85!black, above left, font=\scriptsize] at (1.95,3.4) {$n!,\,n^n$};
+\end{tikzpicture}
+\end{center}
+\end{remark}
+
+\begin{example}[Využití asymptotických srovnání při výpočtech limit]
+Při výpočtu neurčitých výrazů typu \uv{$\frac{\infty}{\infty}$} nebo \uv{$\infty - \infty$} vytýkáme nejrychleji rostoucí člen (podle škály růstu) tak, aby všechny zbylé podíly šly k $0$:
+\begin{enumerate}
+    \item $\displaystyle \lim_{n \to \infty} \frac{n^5 + 2^n}{3^n - 4n^2}
+    = \lim_{n \to \infty} \frac{3^n\left(\underbrace{\frac{n^5}{3^n}}_{\to 0} + \underbrace{\left(\frac{2}{3}\right)^n}_{\to 0}\right)}{3^n\left(1 - 4\underbrace{\frac{n^2}{3^n}}_{\to 0}\right)}
+    = \frac{0 + 0}{1 - 0} = 0$.
+    \item $\displaystyle \lim_{n \to \infty} \frac{3 \cdot n! + e^n}{2 \cdot n! - n^{10}}
+    = \lim_{n \to \infty} \frac{n!\left(3 + \underbrace{\frac{e^n}{n!}}_{\to 0}\right)}{n!\left(2 - \underbrace{\frac{n^{10}}{n!}}_{\to 0}\right)}
+    = \frac{3}{2}$.
+    \item $\displaystyle \lim_{n \to \infty} \bigl(e^n - n^{100}\bigr)
+    = \lim_{n \to \infty} \underbrace{e^n}_{\to +\infty} \cdot \underbrace{\left(1 - \underbrace{\frac{n^{100}}{e^n}}_{\to 0}\right)}_{\to 1}
+    = +\infty$.
+\end{enumerate}
+\end{example}
+
+\subsubsection*{Principy důkazů jednotlivých asymptotických srovnání}
+
+\begin{proof}[Důkazy základních asymptotických srovnání]
+\textbf{1) Důkaz $n! \ll n^n$:} Pro každé $n \ge 3$ platí:
+\[
+0 \le \frac{n!}{n^n}
+= \frac{1}{n} \cdot \underbrace{\frac{2 \cdot 3 \cdots (n-1) \cdot n}{n \cdot n \cdots n \cdot n}}_{< 1}
+< \frac{1}{n}
+\xrightarrow{\text{hotdog}} \lim_{n \to \infty} \frac{n!}{n^n} = 0.
+\]
+
+\textbf{2) Důkaz $e^n \ll n!$:} Pro $n \ge 4$ oddělíme první dva a poslední činitel (prostřední činitele jsou $\frac{e}{k} < 1$ pro $k \ge 3$):
+\[
+0 \le \frac{e^n}{n!}
+= \frac{e \cdot e}{1 \cdot 2} \cdot \underbrace{\frac{e}{3} \cdot \frac{e}{4} \cdots \frac{e}{n-1}}_{< 1} \cdot \frac{e}{n}
+< \frac{e^3}{2} \cdot \underbrace{\frac{1}{n}}_{\to 0}
+\xrightarrow{\text{hotdog}} \lim_{n \to \infty} \frac{e^n}{n!} = 0.
+\]
+
+\textbf{3) Důkaz $n \ll e^n$:} Označme $b_n := \dfrac{n}{e^n} > 0$. Zkoumáme podíl po sobě jdoucích členů:
+\[
+\frac{b_{n+1}}{b_n} = \frac{n+1}{e^{n+1}} \cdot \frac{e^n}{n} = \frac{1}{e}\left(1 + \frac{1}{n}\right) \le \frac{2}{e} < q < 1 \qquad (\text{např. } q := 0{,}8).
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+    \draw[->] (0,0) -- (5.5,0);
+    \draw (0.5,-0.1) -- (0.5,0.1) node[below=4pt] {$0$};
+    \draw (1.9,-0.1) -- (1.9,0.1) node[below=4pt] {$\frac{1}{e}$};
+    \draw (3.3,-0.1) -- (3.3,0.1) node[below=4pt] {$\frac{2}{e}$};
+    \draw (3.9,-0.1) -- (3.9,0.1) node[below=4pt] {$q$};
+    \draw (4.5,-0.1) -- (4.5,0.1) node[below=4pt] {$1$};
+    \draw[thick, blue] (1.9,0) -- (3.3,0);
+    \node[above=4pt, blue, font=\small] at (2.6,0) {$\frac{b_{n+1}}{b_n}$};
+\end{tikzpicture}
+\end{center}
+Platí $\forall n \in \N : b_{n+1} < q \cdot b_n \implies b_2 < q b_1,\ b_3 < q b_2 < q^2 b_1,\ \dots$, tedy obecně:
+\[
+\forall n \in \N : \quad 0 \le b_n \le \underbrace{q^{n-1} b_1}_{\to 0 \ (0 < q < 1)} \xrightarrow{\text{hotdog}} \lim_{n \to \infty} \frac{n}{e^n} = 0.
+\]
+
+\textbf{4) Důkaz $\ln(n) \ll n$:} Položme $r := \ln(n)$ (tj. $e^r = n$). Platí $\lfloor r \rfloor \le r < \lfloor r \rfloor + 1$; označme $m := \lfloor r \rfloor = \lfloor \ln(n) \rfloor \to +\infty$. S využitím bodu 3) dostáváme:
+\[
+0 \le \frac{\ln(n)}{n} = \frac{r}{e^r} \le \frac{\lfloor r \rfloor + 1}{e^{\lfloor r \rfloor}} = \underbrace{\frac{m}{e^m}}_{\to 0} + \underbrace{\left(\frac{1}{e}\right)^m}_{\to 0} \to 0 \xrightarrow{\text{hotdog}} \lim_{n \to \infty} \frac{\ln(n)}{n} = 0.
+\]
+\end{proof}
+
+% ------------------------------------------
+
+\subsection{Lagrangeova věta}
+
+\begin{zadani}
+Definujte derivaci funkce v bodě a na obrázku vysvětlete její geometrický význam. Zformulujte Lagrangeovu větu o střední hodnotě, ilustrujte ji na obrázku. Pomocí příkladů resp. protipříkladů vysvětlete důležitost jednotlivých předpokladů. Představte její důležité důsledky, zejména souvislost znaménka první a druhé derivace funkce s významnými vlastnostmi dané funkce, vše ilustrujte na příkladech.
+\end{zadani}
+
+\begin{definition}[Derivace funkce v bodě]
+Nechť $f : D \subset \R \to \R$, $\mathcal{U}(x_0, \delta) = (x_0 - \delta, x_0 + \delta) \subset D_f, \delta > 0$. Funkce $f$ má \emph{derivaci} v bodě $x_0$, pokud
+\[
+\exists \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} = f'(x_0) \qquad \left(\text{ekvivalentně } \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = f'(x_0)\right).
+\]
+\end{definition}
+
+\begin{remark}[Geometrický význam derivace]
+Podíl $\frac{f(x_0+h) - f(x_0)}{h}$ je směrnice sečny $s$ procházející body $[x_0, f(x_0)]$ a $[x_0+h, f(x_0+h)]$. Pro $h \to 0$ sečna $s$ přechází v tečnu $t : y = f'(x_0)(x - x_0) + f(x_0)$, jejíž směrnicí je právě derivace $f'(x_0)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+    \draw[->] (0,0) -- (5.0,0) node[right] {$x$};
+    \draw[->] (0,0) -- (0,3.5) node[above] {$y$};
+    \draw[thick, blue, domain=0.5:4.2, samples=40] plot (\x, {0.15*\x*\x + 0.6});
+    \draw[thick, red] (0.4,{1.086 + 0.54*(0.4-1.8)}) -- (4.4,{1.086 + 0.54*(4.4-1.8)}) node[right] {$t$};
+    \draw[dashed, teal] (0.8,{1.086 + 0.81*(0.8-1.8)}) -- (4.2,{1.086 + 0.81*(4.2-1.8)}) node[above left] {$s$};
+    \fill (1.8,1.086) circle (1.8pt); \draw[dotted] (1.8,1.086) -- (1.8,0) node[below] {$x_0$};
+    \fill (3.6,2.544) circle (1.8pt); \draw[dotted] (3.6,2.544) -- (3.6,0) node[below] {$x_0+h$};
+    \draw[dotted] (1.8,1.086) -- (0,1.086) node[left, font=\small] {$f(x_0)$};
+    \draw[dotted] (3.6,2.544) -- (0,2.544) node[left, font=\small] {$f(x_0+h)$};
+\end{tikzpicture}
+\end{center}
+\end{remark}
+
+\begin{theorem}[Lagrangeova věta o střední hodnotě]
+Nechť $\langle a, b \rangle \subset D_f, a < b$. Pokud:
+\begin{enumerate}
+    \item $f$ je spojitá na $\langle a, b \rangle$,
+    \item $f$ je diferencovatelná na $(a, b)$,
+\end{enumerate}
+potom
+\[
+\exists \xi \in (a, b) : \quad \underbrace{f'(\xi)}_{\text{okamžitá rychlost}} = \underbrace{\frac{f(b) - f(a)}{b - a}}_{\text{průměrná rychlost}}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[->] (0,0) -- (5.2,0) node[right] {$x$};
+    \draw[->] (0.4,-0.3) -- (0.4,3.4) node[above] {$f(x)$};
+    \draw[thick, blue, domain=1.0:4.4, samples=50] plot (\x, {-0.25*(\x-3.6)^2 + 2.6});
+    \draw[dashed, teal] (1.0,0.91) -- (4.4,2.44);
+    \draw[thick, red] (1.5,{2.3975 + 0.45*(1.5-2.7)}) -- (3.9,{2.3975 + 0.45*(3.9-2.7)});
+    \fill (1.0,0.91) circle (1.5pt); \draw[dotted] (1.0,0.91) -- (1.0,0) node[below] {$a$};
+    \fill (4.4,2.44) circle (1.5pt); \draw[dotted] (4.4,2.44) -- (4.4,0) node[below] {$b$};
+    \fill[red] (2.7,2.3975) circle (1.8pt); \draw[dotted, red] (2.7,2.3975) -- (2.7,0) node[below, red] {$\xi$};
+\end{tikzpicture}
+\end{center}
+\end{theorem}
+
+\begin{remark}[Geometrický a fyzikální význam]
+Geometricky existuje alespoň jeden vnitřní bod $\xi \in (a, b)$, v němž je tečna ke grafu funkce $f$ rovnoběžná se sečnou spojující krajní body $[a, f(a)]$ a $[b, f(b)]$. Fyzikálně existuje okamžik $\xi \in (a, b)$, kdy se okamžitá rychlost rovná rychlosti průměrné.
+\end{remark}
+
+\begin{proof}[Princip důkazu (pomocí Rolleovy věty)]
+Sečna procházející body $[a, f(a)]$ a $[b, f(b)]$ má rovnici $y = \frac{f(b) - f(a)}{b - a}(x - a) + f(a)$. Definujeme pomocnou funkci (rozdíl křivky a sečny):
+\[
+F(x) := f(x) - \left(\frac{f(b) - f(a)}{b - a}(x - a) + f(a)\right), \qquad x \in \langle a, b \rangle.
+\]
+Funkce $F$ je spojitá na $\langle a, b \rangle$, diferencovatelná na $(a, b)$ a splňuje $F(a) = 0 = F(b)$. Podle Rolleovy věty tedy $\exists \xi \in (a, b) : F'(\xi) = 0$, což znamená $f'(\xi) - \frac{f(b) - f(a)}{b - a} = 0$.
+\end{proof}
+
+\begin{example}[Důležitost jednotlivých předpokladů -- protipříklady]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Chybí spojitost na $\langle a, b \rangle$:} $f(x) = \begin{cases} 0, & x \in \langle 0, 1), \\ 1, & x = 1 \end{cases}$ na $\langle 0, 1 \rangle$.
+    Funkce je diferencovatelná na $(0, 1)$ s $f'(x) = 0$, ale směrnice sečny je $\frac{f(1) - f(0)}{1 - 0} = 1 \neq 0$, takže požadované $\xi \in (0, 1)$ neexistuje.
+    \item \textbf{Chybí diferencovatelnost na $(a, b)$:} $f(x) = |x|$ na $\langle -1, 2 \rangle$.
+    Funkce je spojitá na $\langle -1, 2 \rangle$ a směrnice sečny je $\frac{f(2) - f(-1)}{2 - (-1)} = \frac{2 - 1}{3} = \frac{1}{3}$. Derivace ale v bodě $0$ neexistuje a v ostatních bodech $(-1, 2) \setminus \{0\}$ nabývá jen hodnot $-1$ nebo $+1$ (nikde $\frac{1}{3}$).
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+    % 1) Nespojitost
+    \begin{scope}[xshift=0cm]
+        \draw[->] (-0.3,0) -- (2.4,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,2.2) node[above] {$y$};
+        \draw[dashed, teal] (0,0) -- (1.6,1.6);
+        \draw[thick, blue] (0,0) -- (1.56,0);
+        \fill[blue] (0,0) circle (2pt);
+        \draw[blue, fill=white] (1.6,0) circle (2.2pt);
+        \fill[blue] (1.6,1.6) circle (2pt);
+        \node[below, font=\small] at (1.6,-0.05) {$1$};
+        \node[left, font=\small] at (0,1.6) {$1$};
+        \node[below, font=\small] at (0.9,-0.55) {1) nespojitá v $1$};
+    \end{scope}
+    % 2) Nediferencovatelnost |x| na [-1, 2]
+    \begin{scope}[xshift=5.6cm]
+        \draw[->] (-1.5,0) -- (2.7,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,2.4) node[above] {$y$};
+        \draw[dashed, teal] (-1.0,1.0) -- (2.0,2.0);
+        \draw[thick, red] (-1.0,1.0) -- (0,0) -- (2.0,2.0);
+        \fill[red] (-1.0,1.0) circle (2pt);
+        \fill[red] (2.0,2.0) circle (2pt);
+        \node[below, font=\small] at (-1.0,0) {$-1$};
+        \node[below, font=\small] at (2.0,0) {$2$};
+        \node[below, font=\small] at (0.5,-0.55) {2) $\nexists f'(0)$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\subsubsection*{Důsledky Lagrangeovy věty: znaménko 1. a 2. derivace}
+
+\begin{theorem}[O monotonii funkce -- souvislost se znaménkem $f'$]
+Nechť $\mathcal{I} = (a, b) \subset D_f, a < b$, a $f$ je diferencovatelná na $\mathcal{I}$. Pak:
+\begin{enumerate}
+    \item $\forall x \in \mathcal{I} : f'(x) > 0 \implies f$ je ostře rostoucí na $\mathcal{I}$,
+    \item $\forall x \in \mathcal{I} : f'(x) < 0 \implies f$ je ostře klesající na $\mathcal{I}$,
+    \item $\forall x \in \mathcal{I} : f'(x) = 0 \implies f$ je konstantní na $\mathcal{I}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Princip důkazu]
+Zvolme libovolná $x_1, x_2 \in \mathcal{I}$ tak, že $x_1 < x_2$. Na $\langle x_1, x_2 \rangle$ platí předpoklady Lagrangeovy věty $\implies \exists \xi \in (x_1, x_2)$:
+\[
+f(x_2) - f(x_1) = f'(\xi) \cdot \underbrace{(x_2 - x_1)}_{> 0}.
+\]
+Znaménko rozdílu $f(x_2) - f(x_1)$ je tedy určeno znaménkem $f'(\xi)$: je-li $f' > 0$, pak $f(x_2) > f(x_1)$ ($f$ ostře roste); analogicky pro $f' < 0$ ($f$ ostře klesá) a $f' = 0$ ($f(x_2) = f(x_1)$, $f$ je konstantní).
+\end{proof}
+
+\begin{theorem}[O konvexitě a konkávitě -- souvislost se znaménkem $f''$]
+Nechť $\mathcal{I} = (a, b) \subset D_f, a < b$, a $f'$ je diferencovatelná na $\mathcal{I}$. Pak:
+\begin{enumerate}
+    \item $\forall x \in \mathcal{I} : f''(x) > 0 \implies f$ je ostře konvexní na $\mathcal{I}$,
+    \item $\forall x \in \mathcal{I} : f''(x) < 0 \implies f$ je ostře konkávní na $\mathcal{I}$,
+    \item $\forall x \in \mathcal{I} : f''(x) = 0 \implies f$ je lineární na $\mathcal{I}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Princip důkazu 1) sporem]
+Z $f''(x) = (f'(x))' > 0$ na $\mathcal{I}$ podle věty o monotonii plyne, že $f'$ je ostře rostoucí na $\mathcal{I}$.
+Kdyby $f$ nebyla ostře konvexní na $\mathcal{I}$, existovala by $x_1 < x < x_2$ tak, že bod $[x, f(x)]$ leží nad sečnou spojující $[x_1, f(x_1)]$ a $[x_2, f(x_2)]$:
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \draw[->] (0,0) -- (4.8,0) node[right] {$x$};
+    \draw[->] (0.3,-0.2) -- (0.3,2.8) node[above] {$f(x)$};
+    \draw[dashed] (1.0,0.6) -- (4.0,2.2);
+    \draw[thick, blue] (1.0,0.6) -- (2.3,1.8) -- (4.0,2.2);
+    \fill (1.0,0.6) circle (1.5pt); \draw[dotted] (1.0,0.6) -- (1.0,0) node[below] {$x_1$};
+    \fill (2.3,1.8) circle (1.5pt); \draw[dotted] (2.3,1.8) -- (2.3,0) node[below] {$x$};
+    \fill (4.0,2.2) circle (1.5pt); \draw[dotted] (4.0,2.2) -- (4.0,0) node[below] {$x_2$};
+    \node[below, font=\tiny] at (1.65,0) {$\xi_1$};
+    \node[below, font=\tiny] at (3.15,0) {$\xi_2$};
+\end{tikzpicture}
+\end{center}
+Podle Lagrangeovy věty $\exists \xi_1 \in (x_1, x) : f'(\xi_1) = \frac{f(x) - f(x_1)}{x - x_1}$ a $\exists \xi_2 \in (x, x_2) : f'(\xi_2) = \frac{f(x_2) - f(x)}{x_2 - x}$. Ze sklonu sečen plyne $f'(\xi_1) \ge f'(\xi_2)$, což je spor~\lightning\ s tím, že $f'$ je ostře rostoucí ($\xi_1 < \xi_2$).
+\end{proof}
+
+\begin{remark}[Další důležité důsledky Lagrangeovy věty]
+\leavevmode
+\begin{itemize}
+    \item \textbf{Určení primitivní funkce až na konstantu:} Mají-li dvě funkce $F, G$ na intervalu $(a, b)$ tutéž derivaci ($F' = G'$), pak $(G - F)' = 0 \implies \exists! C \in \R : G(x) = F(x) + C$.
+    \item \textbf{Důkaz vět integrálního počtu:} Lagrangeova věta je klíčovým krokem v důkazu Newtonovy--Leibnizovy formule i integrální věty o střední hodnotě.
+\end{itemize}
+\end{remark}
+
+\begin{example}[Průběh funkce $f(x) = x^3 e^{-x}$ -- ilustrace $f'$ a $f''$]
+\leavevmode
+\begin{itemize}
+    \item $D_f = \R$, $f$ je spojitá na $\R$, $\lim_{x \to +\infty} \frac{x^3}{e^x} = 0$, $\lim_{x \to -\infty} x^3 e^{-x} = -\infty$.
+    \item \textbf{První derivace (monotonie a extrémy):} $f'(x) = 3x^2 e^{-x} - x^3 e^{-x} = e^{-x} x^2 (3 - x)$, stacionární body $x = 0$ a $x = 3$.
+    \begin{itemize}
+        \item Na $(-\infty, 0)$ a $(0, 3)$ je $f'(x) > 0 \implies f$ je ostře rostoucí ($x = 0$ není lokální extrém, $f(0) = 0$).
+        \item Na $(3, +\infty)$ je $f'(x) < 0 \implies f$ je ostře klesající $\implies x = 3$ je lokální (a zde i globální) maximum s hodnotou $f(3) = \frac{27}{e^3}$.
+    \end{itemize}
+    \item \textbf{Druhá derivace (konvexita, konkávita a inflexní body):}
+    \[
+    f''(x) = e^{-x}(x^3 - 6x^2 + 6x) = x e^{-x}\bigl(x - (3 + \sqrt{3})\bigr)\bigl(x - (3 - \sqrt{3})\bigr).
+    \]
+    Inflexní body (změna znaménka $f''$): $x = 0$, $x_1 = 3 - \sqrt{3}$, $x_2 = 3 + \sqrt{3}$.
+    \begin{itemize}
+        \item $f''(x) < 0$ na $(-\infty, 0)$ a $(3-\sqrt{3}, 3+\sqrt{3}) \implies f$ je ostře konkávní.
+        \item $f''(x) > 0$ na $(0, 3-\sqrt{3})$ a $(3+\sqrt{3}, +\infty) \implies f$ je ostře konvexní.
+    \end{itemize}
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=0.78]
+    \draw[->] (-1.5,0) -- (6.8,0) node[right] {$x$};
+    \draw[->] (0,-1.8) -- (0,2.2) node[above] {$y$};
+    \draw[thick, blue, domain=-0.85:6.5, samples=80] plot (\x, {(\x^3)*exp(-\x)});
+    \fill[red] (3,{27*exp(-3)}) circle (1.8pt);
+    \draw[dotted] (3,{27*exp(-3)}) -- (3,0) node[below, font=\small] {$3$};
+    \draw[dotted] (3,{27*exp(-3)}) -- (0,{27*exp(-3)}) node[left, font=\small] {$\frac{27}{e^3}$};
+    \fill[teal] (0,0) circle (1.5pt);
+    \fill[teal] (1.27,{1.27^3*exp(-1.27)}) circle (1.5pt);
+    \fill[teal] (4.73,{4.73^3*exp(-4.73)}) circle (1.5pt);
+    \node[below, font=\tiny] at (1.27,0) {$3-\sqrt{3}$};
+    \node[below, font=\tiny] at (4.73,0) {$3+\sqrt{3}$};
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\newpage
+% ==========================================
+% OKRUH 6
+% ==========================================
+\okruh{6}
+
+\subsection{Kritéria konvergence posloupností}
+
+\begin{zadani}
+Definujte omezenost a konvergenci posloupnosti. Vysvětlete, jaký je mezi těmito vlastnostmi vztah, ilustrujte na příkladech a protipříkladech (mj. zformulujte Bolzanovu-Weierstrassovu větu). Ukažte princip důkazu jednotlivých tvrzení, vysvětlete jejich význam a možné využití. Ukažte, jak tento vztah ovlivní monotonie dané posloupnosti, vysvětlete definici Eulerova čísla.
+\end{zadani}
+
+\begin{definition}[Omezenost posloupnosti]
+Posloupnost $(a_n)$ je:
+\begin{enumerate}[label=\alph*)]
+    \item \emph{omezená zdola}, pokud $\exists D \in \R, \forall n \in \N : D \le a_n$,
+    \item \emph{omezená shora}, pokud $\exists H \in \R, \forall n \in \N : H \ge a_n$,
+    \item \emph{omezená}, pokud je omezená zdola a zároveň shora (ekvivalentně $\exists c > 0, \forall n \in \N : |a_n| \le c$).
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Konvergence posloupnosti]
+Posloupnost $(a_n)$ je \emph{konvergentní} v $\R$, pokud
+\[
+\exists a \in \R, \forall \varepsilon > 0, \exists n_0 \in \N, \forall n \in \N : n > n_0 \implies |a_n - a| < \varepsilon.
+\]
+Číslu $a$ říkáme \emph{limita posloupnosti} $(a_n)$ a píšeme $\lim_{n \to \infty} a_n = a$ nebo $a_n \to a$.
+\end{definition}
+
+\subsubsection*{Vztah mezi omezeností a konvergencí}
+
+\begin{theorem}[Nutná podmínka konvergence posloupnosti]
+$(a_n)$ je konvergentní $\implies (a_n)$ je omezená.
+\end{theorem}
+
+\begin{proof}[Princip důkazu]
+Nechť $\exists \lim_{n \to \infty} a_n = a$, zvolme pevné $\varepsilon > 0$ (např. $\varepsilon := 1$). Od jistého $n_0 \in \N$ leží všechny členy v $\varepsilon$-pásu kolem $a$:
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[->] (0,0) -- (5.5,0) node[right] {$n$};
+    \draw[->] (0,0) -- (0,3.2) node[above] {$a_n$};
+    \fill[blue!10] (0,1.2) rectangle (5.2,2.4);
+    \draw[dashed] (0,2.4) node[left] {$a+\varepsilon$} -- (5.2,2.4);
+    \draw (0,1.8) node[left] {$a$} -- (5.2,1.8);
+    \draw[dashed] (0,1.2) node[left] {$a-\varepsilon$} -- (5.2,1.2);
+    \draw[dashed, red] (2.4,0) node[below, black] {$n_0$} -- (2.4,3.0);
+    \foreach \x/\y in {0.6/0.4, 1.2/2.9, 1.8/0.7} \fill (\x,\y) circle (1.5pt);
+    \foreach \x/\y in {2.8/2.1, 3.4/1.5, 4.0/1.9, 4.6/1.7} \fill[blue!70!black] (\x,\y) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+Pro $n > n_0$ tedy platí:
+\[
+|a_n| = |a_n - a + a| \stackrel{\triangle}{\le} \underbrace{|a_n - a|}_{< \varepsilon} + |a| < |a| + \varepsilon.
+\]
+Prvních $n_0$ členů je jen konečně mnoho, proto volbou $c := \max\{|a_1|, |a_2|, \dots, |a_{n_0}|, |a| + \varepsilon\} > 0$ dostáváme $\forall n \in \N : |a_n| \le c$, tj. $(a_n)$ je omezená.
+\end{proof}
+
+\begin{example}[Příklady a protipříklad k obrácené implikaci]
+\leavevmode
+\begin{itemize}
+    \item \textbf{Konvergentní $\implies$ omezená:} $a_n = \frac{1}{n} \to 0$ je omezená ($0 < a_n \le 1$).
+    \item \textbf{Protipříklad k obrácené implikaci:} $a_n = (-1)^n$ je omezená ($|a_n| \le 1$), ale \emph{není} konvergentní ($a_{2n} \to 1 \neq -1 \leftarrow a_{2n+1}$). Omezenost tedy sama o sobě pro konvergenci nestačí.
+    \item \textbf{Využití obměněné implikace:} $(a_n)$ není omezená $\implies (a_n)$ je divergentní (např. $a_n = n$, $a_n = (-1)^n n$). Věta se také využívá v důkazu algebry limit (pravidlo pro součin).
+\end{itemize}
+\end{example}
+
+\begin{theorem}[Princip vložených intervalů]
+Nechť $(\alpha_n), (\beta_n)$ jsou posloupnosti takové, že $\forall n \in \N : \alpha_n \le \beta_n$, $\mathcal{I}_n = \langle \alpha_n, \beta_n \rangle$ a $\mathcal{I}_{n+1} \subset \mathcal{I}_n$. Pak
+\[
+\exists \xi \in \R : \xi \in \bigcap_{n=1}^{+\infty} \mathcal{I}_n.
+\]
+\end{theorem}
+
+\begin{theorem}[Bolzanova--Weierstrassova věta]
+$(a_n)$ je omezená $\implies \exists (a_{k_n})$ (vybraná podposloupnost) taková, že $(a_{k_n})$ je konvergentní.
+\end{theorem}
+
+\begin{proof}[Princip důkazu (půlení intervalu)]
+Protože $(a_n)$ je omezená, $\exists c > 0$ tak, že $\forall n \in \N : a_n \in \mathcal{I}_1 := \langle -c, c \rangle = \langle \alpha_1, \beta_1 \rangle$. Interval opakovaně půlíme a v každém kroku vybereme tu polovinu $\mathcal{I}_{n+1} \subset \mathcal{I}_n$, která obsahuje nekonečně mnoho členů posloupnosti $(a_n)$:
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \draw[->] (-3.5,0) -- (3.5,0);
+    \draw (0,-0.12) -- (0,0.12) node[below=4pt] {$0$};
+    \draw (-2.8,-0.12) -- (-2.8,0.12) node[above=4pt] {$-c = \alpha_1$};
+    \draw (2.8,-0.12) -- (2.8,0.12) node[above=4pt] {$c = \beta_1$};
+    \draw[|<->|, thick] (-2.8,-0.7) -- (2.8,-0.7) node[right] {$\mathcal{I}_1$};
+    \draw[|<->|, thick, blue] (0,-1.3) -- (2.8,-1.3) node[right] {$\mathcal{I}_2$};
+    \draw[|<->|, thick, red] (0,-1.9) -- (1.4,-1.9) node[right] {$\mathcal{I}_3$};
+    \node at (0.7,-2.4) {$\vdots$};
+\end{tikzpicture}
+\end{center}
+Postupně vybereme rostoucí indexy $k_1 < k_2 < k_3 < \dots$ tak, aby $a_{k_n} \in \mathcal{I}_n = \langle \alpha_n, \beta_n \rangle$. Podle principu vložených intervalů existuje $\xi \in \bigcap_{n=1}^{+\infty} \mathcal{I}_n$. Protože se délky intervalů půlí:
+\[
+|a_{k_n} - \xi| \le |\beta_n - \alpha_n| = \frac{2c}{2^{n-1}} = 4c \cdot \left(\frac{1}{2}\right)^n \xrightarrow{n \to \infty} 0,
+\]
+odkud $\lim_{n \to \infty} a_{k_n} = \xi$.
+\end{proof}
+
+\begin{remark}[Význam a využití Bolzanovy--Weierstrassovy věty]
+Ačkoli omezená posloupnost nemusí konvergovat celá (např. $(-1)^n$), zaručuje Bolzanova--Weierstrassova věta existenci alespoň jedné konvergentní podposloupnosti (např. $a_{2n} = 1 \to 1$). Je to klíčový teoretický nástroj pro důkaz \textbf{Bolzanova--Cauchyova kritéria} (posloupnost konverguje v $\R \iff$ je cauchyovská) i \textbf{Weierstrassovy věty} o omezenosti a nabývání extrémů spojité funkce na $\langle a, b \rangle$.
+\end{remark}
+
+\subsubsection*{Vliv monotonie a definice Eulerova čísla}
+
+Přidáme-li k omezenosti předpoklad monotonie, stane se omezenost i \emph{postačující} podmínkou konvergence (oscilace typu $(-1)^n$ jsou vyloučeny):
+
+\begin{theorem}[Konvergence monotónní posloupnosti]
+\[
+\left.
+\begin{array}{l}
+(a_n) \text{ je monotónní} \\
+(a_n) \text{ je omezená}
+\end{array}
+\right\} \implies \exists \lim_{n \to \infty} a_n = \begin{cases} \sup(a_n), & (a_n) \text{ rostoucí}, \\ \inf(a_n), & (a_n) \text{ klesající}. \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}[Princip důkazu (pro rostoucí posloupnost)]
+Nechť $(a_n)$ je rostoucí a omezená. Pak je omezená shora, a tedy $\exists! \sup(a_n) =: \alpha \in \R$.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[->] (0,0) -- (5.5,0) node[right] {$n$};
+    \draw[->] (0,0) -- (0,3.2) node[above] {$a_n$};
+    \fill[blue!10] (0,1.6) rectangle (5.2,2.8);
+    \draw[dashed] (0,2.8) node[left] {$\alpha+\varepsilon$} -- (5.2,2.8);
+    \draw[thick] (0,2.2) node[left] {$\alpha$} -- (5.2,2.2);
+    \draw[dashed] (0,1.6) node[left] {$\alpha-\varepsilon$} -- (5.2,1.6);
+    \draw[dashed, red] (2.4,0) node[below, black] {$n_0$} -- (2.4,2.8);
+    \foreach \x/\y in {0.6/0.5, 1.2/1.0, 1.8/1.4, 2.4/1.75, 3.0/1.9, 3.6/2.02, 4.2/2.1, 4.8/2.15}
+        \fill[blue!70!black] (\x,\y) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+Zvolme libovolné $\varepsilon > 0$. Z definice suprema $\exists n_0 \in \N : \alpha - \varepsilon < a_{n_0} \le \alpha$. Protože $(a_n)$ je rostoucí, platí pro všechna $n > n_0$:
+\[
+\alpha - \varepsilon < a_{n_0} \le a_n \le \alpha < \alpha + \varepsilon \implies |a_n - \alpha| < \varepsilon,
+\]
+tedy $\lim_{n \to \infty} a_n = \alpha = \sup(a_n)$. (Pro klesající posloupnost analogicky s $\inf(a_n)$.)
+\end{proof}
+
+\begin{remark}[Význam věty o konvergenci monotónní posloupnosti]
+Věta umožňuje dokázat \emph{existenci} limity i bez její předchozí znalosti -- stačí ověřit monotonii a omezenost. Využívá se např. při důkazu srovnávacího kritéria řad, Leibnizova kritéria nebo při definici Eulerova čísla $e$.
+(Pro úplnost: další nutnou a postačující podmínkou konvergence v $\R$ bez nutnosti znát limitu je \emph{Bolzanovo--Cauchyovo kritérium}: $(a_n)$ konverguje v $\R \iff \forall \varepsilon > 0, \exists n_0 \in \N, \forall n, m > n_0 : |a_n - a_m| < \varepsilon$.)
+\end{remark}
+
+\begin{definition}[Eulerovo číslo $e$]
+Uvažujme posloupnosti
+\[
+a_n := \left(1 + \frac{1}{n}\right)^n \quad (\text{ostře rostoucí}) \qquad \text{a} \qquad b_n := \left(1 + \frac{1}{n}\right)^{n+1} \quad (\text{ostře klesající}).
+\]
+Platí $2 = a_1 \le a_n < b_n \le b_1 = 4$, obě posloupnosti jsou tedy monotónní a omezené $\implies \exists \lim_{n \to \infty} a_n$ i $\exists \lim_{n \to \infty} b_n$. Navíc mají tutéž limitu, neboť
+\[
+\lim_{n \to \infty} a_n = \lim_{n \to \infty} b_n \cdot \underbrace{\frac{1}{1 + \frac{1}{n}}}_{\to 1} = \lim_{n \to \infty} b_n.
+\]
+Tuto společnou limitu definujeme jako \emph{Eulerovo číslo}:
+\[
+e := \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n \approx 2{,}71828.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[->] (0,0) -- (5.5,0) node[right] {$n$};
+    \draw[->] (0,0) -- (0,3.2) node[above] {$a_n, b_n$};
+    \draw[thick, dashed] (0,1.7) node[left] {$e$} -- (5.2,1.7);
+    \foreach \x/\y in {0.6/2.9, 1.3/2.3, 2.0/2.05, 2.7/1.92, 3.4/1.84, 4.1/1.79, 4.8/1.76}
+        \fill[red!70!black] (\x,\y) circle (1.5pt);
+    \node[right, red!70!black, font=\small] at (2.8,2.5) {$b_n = \left(1+\frac{1}{n}\right)^{n+1}$};
+    \foreach \x/\y in {0.6/0.6, 1.3/1.1, 2.0/1.35, 2.7/1.48, 3.4/1.55, 4.1/1.60, 4.8/1.63}
+        \fill[blue!70!black] (\x,\y) circle (1.5pt);
+    \node[right, blue!70!black, font=\small] at (2.8,1.0) {$a_n = \left(1+\frac{1}{n}\right)^n$};
+\end{tikzpicture}
+\end{center}
+\end{definition}
+
+\begin{example}[Limity související s Eulerovým číslem]
+\[
+\lim_{n \to \infty} \left(1 - \frac{1}{n}\right)^n = \frac{1}{e}, \qquad
+\lim_{n \to \infty} \left(1 - \frac{1}{2n}\right)^{4n} = \lim_{n \to \infty} \left(\left(1 - \frac{1}{2n}\right)^{2n}\right)^2 = e^{-2}.
+\]
+\end{example}
+
+% ------------------------------------------
+
+\subsection{Spojitost funkce v bodě}
+
+\begin{zadani}
+Definujte spojitost funkce v daném bodě, ilustrujte na obrázku a příkladech. Ukažte, jakým způsobem lze využít spojitost funkcí při výpočtech limit neurčitých výrazů, uveďte příklad. Definujte body nespojitosti a klasifikujte je, vše ilustrujte na příkladech a obrázcích.
+\end{zadani}
+
+\begin{definition}[Spojitost funkce v bodě]
+Nechť $f : D \subset \R \to \R$, $x_0 \in D_f$.
+\begin{enumerate}
+    \item Je-li $x_0$ hromadný bod $D_f$, řekneme, že funkce $f$ je:
+    \begin{enumerate}[label=\alph*)]
+        \item \emph{spojitá v bodě $x_0$}, pokud $\exists \lim_{x \to x_0} f(x) = f(x_0)$,
+        \item \emph{spojitá v bodě $x_0$ zleva}, pokud $\exists \lim_{x \to x_0^-} f(x) = f(x_0)$,
+        \item \emph{spojitá v bodě $x_0$ zprava}, pokud $\exists \lim_{x \to x_0^+} f(x) = f(x_0)$.
+    \end{enumerate}
+    \item Není-li $x_0$ hromadným bodem $D_f$ (tzv. \emph{izolovaný bod} $D_f$), řekneme, že funkce $f$ je v bodě $x_0$ spojitá.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Cauchyova definice spojitosti ($\varepsilon$--$\delta$ charakterizace)]
+Nechť $x_0 \in D_f$. Pak:
+\[
+f \text{ je spojitá v } x_0 \iff \forall \varepsilon > 0, \exists \delta > 0, \forall x \in D_f : |x - x_0| < \delta \implies |f(x) - f(x_0)| < \varepsilon.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+    \draw[->] (0,0) -- (5.0,0) node[right] {$x$};
+    \draw[->] (0,0) -- (0,3.5) node[above] {$f(x)$};
+    \fill[blue!10] (1.7,1.2) rectangle (3.3,2.4);
+    \draw[dashed] (0,2.4) node[left, font=\small] {$f(x_0)+\varepsilon$} -- (3.3,2.4);
+    \draw[dotted] (0,1.8) node[left, font=\small] {$f(x_0)$} -- (2.5,1.8);
+    \draw[dashed] (0,1.2) node[left, font=\small] {$f(x_0)-\varepsilon$} -- (3.3,1.2);
+    \draw[dashed] (1.7,0) node[below, font=\small] {$x_0-\delta$} -- (1.7,2.4);
+    \draw[dotted] (2.5,0) node[below, font=\small] {$x_0$} -- (2.5,1.8);
+    \draw[dashed] (3.3,0) node[below, font=\small] {$x_0+\delta$} -- (3.3,2.4);
+    \draw[thick, blue] (0.5,0.6) .. controls (1.5,1.0) and (2.0,1.6) .. (2.5,1.8) .. controls (3.0,2.0) and (3.8,2.5) .. (4.5,3.0);
+    \fill[blue] (2.5,1.8) circle (1.8pt);
+\end{tikzpicture}
+\end{center}
+\end{theorem}
+
+\begin{remark}[Základní spojité funkce a operace se spojitostí]
+\leavevmode
+\begin{itemize}
+    \item Pro oboustranný hromadný bod $x_0 \in D_f$ platí: $f$ je spojitá v $x_0 \iff f$ je spojitá v $x_0$ zleva i zprava.
+    \item Všechny \textbf{elementární funkce} (konstantní, mocninné $x^p$, exponenciální $a^x$, logaritmické $\log_a x$, goniometrické, cyklometrické, hyperbolické a hyperbolometrické) jsou spojité v každém bodě svého definičního oboru.
+    \item \textbf{Algebra spojitosti a skládání:} Součet, rozdíl, součin, podíl (při $g(x) \neq 0$) i složení spojitých funkcí jsou opět spojité funkce.
+\end{itemize}
+\end{remark}
+
+\begin{example}[Příklady spojitých funkcí]
+\leavevmode
+\begin{itemize}
+    \item $f(x) = \ln(x)$ je spojitá v každém bodě $x_0 \in (0, +\infty)$ (v Cauchyově definici volíme $\delta := \min\bigl\{x_0(1 - e^{-\varepsilon}),\, x_0(e^\varepsilon - 1)\bigr\}$).
+    \item Složená funkce $(g \circ f)(x) = \arcsin(\sin(x))$ je spojitá v každém $x_0 \in \R$, protože $\sin(x)$ je spojitá na $\R$ a $\arcsin(y)$ na $\langle -1, 1 \rangle$.
+\end{itemize}
+\end{example}
+
+\subsubsection*{Využití spojitosti při výpočtech limit neurčitých výrazů}
+
+Podle věty o limitě složené funkce (VOLSF) platí: pokud $\lim_{x \to x_0} f(x) = y_0$ a vnější funkce $g$ je \textbf{spojitá v bodě $y_0$}, můžeme limitu \uv{vtáhnout dovnitř} funkce $g$:
+\[
+\lim_{x \to x_0} g\bigl(f(x)\bigr) = g\left(\lim_{x \to x_0} f(x)\right) = g(y_0).
+\]
+To je zásadní zejména pro neurčité mocninné výrazy typu \uv{$1^\infty$}, \uv{$0^0$}, \uv{$\infty^0$}: výraz $u(x)^{v(x)}$ přepíšeme pomocí spojitých funkcí $e^y$ a $\ln(y)$ na tvar
+\[
+u(x)^{v(x)} = e^{v(x)\ln u(x)},
+\]
+díky spojitosti exponenciály spočítáme $\lim_{x \to x_0} v(x)\ln u(x) = L$ (typ \uv{$0 \cdot \infty$}) a dostaneme výsledek $e^L$. Podobně lze vtahovat limitu pod odmocninu, logaritmus či goniometrické funkce.
+
+\begin{example}[Výpočet limit neurčitých výrazů pomocí spojitosti]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Typ \uv{$\frac{0}{0}$} (spojitost $\ln$):}
+    \[
+    \lim_{x \to 0} \frac{\ln(1+x)}{x}
+    = \lim_{x \to 0} \ln\!\left((1+x)^{\frac{1}{x}}\right)
+    \stackrel{\ln \text{ spoj. v } e}{=} \ln\!\left(\lim_{x \to 0} (1+x)^{\frac{1}{x}}\right)
+    = \ln(e) = 1.
+    \]
+    \item \textbf{Typ \uv{$1^\infty$} (spojitost $e^y$):}
+    \[
+    \lim_{x \to 0} (1 + 2x)^{\frac{1}{x}}
+    = \lim_{x \to 0} e^{\frac{\ln(1+2x)}{x}}
+    \stackrel{e^y \text{ spoj.}}{=} \exp\!\left(\lim_{x \to 0} 2 \cdot \frac{\ln(1+2x)}{2x}\right)
+    = e^{2 \cdot 1} = e^2.
+    \]
+    \item \textbf{Typ \uv{$0^0$} (spojitost $e^y$):}
+    \[
+    \lim_{x \to 0^+} x^x
+    = \lim_{x \to 0^+} e^{x \ln(x)}
+    \stackrel{e^y \text{ spoj.}}{=} \exp\!\left(\lim_{x \to 0^+} x \ln(x)\right)
+    = e^0 = 1.
+    \]
+\end{enumerate}
+\end{example}
+
+\subsubsection*{Body nespojitosti a jejich klasifikace}
+
+\begin{definition}[Body nespojitosti]
+Nechť $f : D \subset \R \to \R$. Řekneme, že $x_0 \in \R$ je \emph{bod nespojitosti} funkce $f$, pokud:
+\begin{enumerate}[label=\alph*)]
+    \item $x_0$ je hromadný bod $D_f$,
+    \item $f$ není spojitá v $x_0$.
+\end{enumerate}
+Body nespojitosti klasifikujeme do tří typů:
+\begin{enumerate}
+    \item \textbf{Bod odstranitelné nespojitosti (ON):}
+    \[
+    \exists \lim_{x \to x_0} f(x) \in \R \;\land\; \lim_{x \to x_0} f(x) \neq f(x_0) \qquad (\text{včetně případu } x_0 \notin D_f).
+    \]
+    Nespojitost lze \uv{odstranit} dodefinováním či předefinováním jediné hodnoty $f(x_0) := \lim_{x \to x_0} f(x)$.
+    \item \textbf{Bod neodstranitelné nespojitosti 1. druhu (NN 1. druhu):}
+    \[
+    \exists \lim_{x \to x_0^-} f(x) \in \R \;\land\; \exists \lim_{x \to x_0^+} f(x) \in \R \;\land\; \lim_{x \to x_0^-} f(x) \neq \lim_{x \to x_0^+} f(x).
+    \]
+    Velikost $\bigl|\lim_{x \to x_0^+} f(x) - \lim_{x \to x_0^-} f(x)\bigr|$ se nazývá \emph{skok} funkce v bodě $x_0$.
+    \item \textbf{Bod neodstranitelné nespojitosti 2. druhu (NN 2. druhu):}
+    bod nespojitosti, který není ON ani NN 1. druhu (tj. alespoň jedna jednostranná limita v $\R$ neexistuje -- je rovna $\pm\infty$, nebo funkce osciluje).
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+    % 1) ON
+    \begin{scope}[xshift=0cm]
+        \draw[->] (-0.3,0) -- (2.7,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,2.4) node[above] {$y$};
+        \draw[thick, blue] (0.2,0.5) .. controls (0.9,1.2) and (1.6,1.2) .. (2.4,1.9);
+        \draw[blue, fill=white] (1.3,1.2) circle (2.6pt);
+        \fill[blue] (1.3,0.45) circle (2.6pt);
+        \draw[dotted] (1.3,0.45) -- (1.3,0) node[below, font=\scriptsize] {$x_0$};
+        \node[below, font=\small] at (1.3,-0.55) {ON};
+    \end{scope}
+    % 2) NN 1. druhu
+    \begin{scope}[xshift=4.8cm]
+        \draw[->] (-0.3,0) -- (2.7,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,2.4) node[above] {$y$};
+        \draw[thick, red] (0.2,0.55) -- (1.25,0.8);
+        \draw[thick, red] (1.35,1.65) -- (2.4,1.85);
+        \fill[red] (1.3,0.8) circle (2.6pt);
+        \draw[red, fill=white] (1.3,1.65) circle (2.6pt);
+        \draw[dotted] (1.3,0.8) -- (1.3,0) node[below, font=\scriptsize] {$x_0$};
+        \draw[<->, dashed] (1.48,0.8) -- (1.48,1.65) node[midway, right, font=\tiny] {skok};
+        \node[below, font=\small] at (1.3,-0.55) {NN 1. druhu};
+    \end{scope}
+    % 3) NN 2. druhu (e^{1/x})
+    \begin{scope}[xshift=10.6cm]
+        \draw[->] (-1.5,0) -- (1.8,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,2.4) node[above] {$y$};
+        \draw[dashed, gray] (-1.3,0.8) -- (1.5,0.8) node[right, black, font=\tiny] {$1$};
+        \draw[thick, teal, domain=0.92:1.5, samples=30] plot (\x, {0.8*exp(1/\x)});
+        \draw[thick, teal, domain=-1.3:-0.08, samples=40] plot (\x, {0.8*exp(1/\x)});
+        \draw[teal, fill=white] (0,0) circle (2.6pt);
+        \node[below, font=\scriptsize] at (0,-0.02) {$0$};
+        \node[below, font=\small] at (0.1,-0.55) {NN 2. druhu ($e^{1/x}$)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{definition}
+
+\begin{example}[Příklady jednotlivých typů bodů nespojitosti]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{ON:} $f(x) = \dfrac{\sin(x)}{x}$, $D_f = \R \setminus \{0\}$. Platí $\lim_{x \to 0} \frac{\sin(x)}{x} = 1$, ale $0 \notin D_f \implies x_0 = 0$ je bod ON. Funkce $g(x) = \begin{cases} \frac{\sin(x)}{x}, & x \neq 0, \\ 1, & x = 0 \end{cases}$ je už spojitá v $0$.
+    \item \textbf{NN 1. druhu:}
+    \begin{itemize}
+        \item $f(x) = \operatorname{arctg}\!\left(\frac{1}{x}\right)$, $D_f = \R \setminus \{0\}$: $\lim_{x \to 0^+} f(x) = \frac{\pi}{2}$ a $\lim_{x \to 0^-} f(x) = -\frac{\pi}{2} \implies x_0 = 0$ je bod NN 1. druhu se skokem $\left|\frac{\pi}{2} - \left(-\frac{\pi}{2}\right)\right| = \pi$.
+        \item $f(x) = \operatorname{sgn}(x)$: v $x_0 = 0$ platí $\lim_{x \to 0^-} = -1 \neq 1 = \lim_{x \to 0^+}$ (skok $2$).
+    \end{itemize}
+    \item \textbf{NN 2. druhu:}
+    \begin{itemize}
+        \item $f(x) = e^{\frac{1}{x}}$, $D_f = \R \setminus \{0\}$: $\lim_{x \to 0^+} e^{\frac{1}{x}} = +\infty$ (nevlastní limita) $\implies x_0 = 0$ je bod NN 2. druhu.
+        \item $f(x) = \sin\!\left(\frac{1}{x}\right)$, $D_f = \R \setminus \{0\}$: $\nexists \lim_{x \to 0^\pm} \sin\!\left(\frac{1}{x}\right)$ (osciluje mezi $-1$ a $1$) $\implies x_0 = 0$ je bod NN 2. druhu.
+        \item \emph{Dirichletova funkce} $f(x) = \begin{cases} 1, & x \in \Q, \\ 0, & x \in \R \setminus \Q \end{cases}$: $\forall x_0 \in \R : \nexists \lim_{x \to x_0^\pm} f(x) \implies$ každý bod $x_0 \in \R$ je bod NN 2. druhu.
+    \end{itemize}
+\end{enumerate}
+\end{example}
+
+\end{document}

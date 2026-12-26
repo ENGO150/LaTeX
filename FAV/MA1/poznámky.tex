@@ -340,6 +340,8 @@ Pro $\emptyset \neq A, B \subset \R$ platí:
 \end{enumerate}
 \end{theorem}
 
+\newpage
+
 \section{Posloupnosti}
 
 \begin{definition}
@@ -1205,6 +1207,8 @@ Tedy $\exists \varepsilon > 0 \left(\varepsilon = \frac{1}{2}\right), \forall n_
     \item $(a_n)$ je omezená a monotónní $\implies (a_n)$ je konvergentní v $\R \iff (a_n)$ je cauchyovská v $\R$.
 \end{itemize}
 
+\newpage
+
 \section{Číselné řady}
 
 \begin{example}
@@ -1650,6 +1654,8 @@ Pro alternující řadu splňující Leibnizovo kritérium platí:
     $\sum \left|\frac{(-1)^{n+1}}{n^2}\right| = \sum \frac{1}{n^2} \Konv \implies$ řada je absolutně konvergentní ($\Konva$) ($\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^2} = \frac{\pi^2}{12}$).
 \end{enumerate}
 \end{example}
+
+\newpage
 
 \section{Reálné funkce jedné reálné proměnné}
 
@@ -2604,6 +2610,9 @@ $f(x) = x + \ln(x)$, $D_f = (0, +\infty)$. $f$ je spojitá na $D_f \implies H_f$
 % ==========================================
 % STRANA 34
 % ==========================================
+
+\newpage
+
 \section{Derivace funkce}
 
 \begin{center}
@@ -3026,6 +3035,8 @@ L'Hospitalovo pravidlo zůstává v platnosti i v případech:
 \end{enumerate}
 \end{remark}
 
+\newpage
+
 \section{Integrální počet}
 
 \begin{definition}[Primitivní funkce]
@@ -3159,16 +3170,57 @@ Mějme funkci $f$, která je omezená na $\langle a, b \rangle \subset D_f$, kde
 Vypočítejte z definice $\int_0^1 x\dd x$ ($f(x) = x$).
 Zvolíme ekvidistantní dělení $x_i = \frac{i}{n}$, $i = 0, 1, \dots, n$, $\Delta x_i = x_i - x_{i-1} = \frac{1}{n}$.
 \begin{center}
-\begin{tikzpicture}[scale=2.2]
-    \draw[->] (-0.1,0) -- (1.25,0) node[right] {$x$};
-    \draw[->] (0,-0.1) -- (0,1.25) node[above] {$y$};
-    % Horní obdélníky (n=5)
+\begin{tikzpicture}[scale=4.6]
+    % 1) Horní součet s_n^h (světle modré obdélníky, n = 5)
     \foreach \i in {1,...,5} {
-        \draw[fill=blue!12, draw=blue!60] ({(\i-1)/5},0) rectangle ({\i/5},{\i/5});
+        \draw[fill=blue!10, draw=blue!65, line width=0.55pt]
+            ({(\i-1)/5},0) rectangle ({\i/5},{\i/5});
     }
-    \draw[thick, red] (0,0) -- (1,1) node[above right, font=\small] {$y = x$};
-    \node[below, font=\small] at (1,0) {$1$};
-    \node[left, font=\small] at (0,1) {$1$};
+    % 2) Dolní součet s_n^d (tyrkysové obdélníky pod y = x)
+    \foreach \i in {2,...,5} {
+        \draw[fill=teal!24, draw=teal!75!black, line width=0.65pt]
+            ({(\i-1)/5},0) rectangle ({\i/5},{(\i-1)/5});
+    }
+    % 3) Zašedlý jeden trojúhelník nad y = x (4. dílek)
+    \fill[gray!50, draw=black!75, line width=0.6pt]
+        (0.6,0.6) -- (0.6,0.8) -- (0.8,0.8) -- cycle;
+
+    % Osy
+    \draw[->, line width=0.7pt] (-0.08,0) -- (1.18,0) node[right] {$x$};
+    \draw[->, line width=0.7pt] (0,-0.08) -- (0,1.18) node[above] {$y$};
+
+    % Přímka y = x
+    \draw[very thick, red!85!black] (0,0) -- (1,1) node[above right, font=\small] {$y = x$};
+
+    % Popisky x_i na ose x
+    \draw (0,0.02) -- (0,-0.02);
+    \node[below left, font=\scriptsize] at (0,-0.02) {$x_0=0$};
+    \foreach \i/\lbl in {1/{x_1}, 2/{x_2}, 3/{\dots}, 4/{x_{n-1}}, 5/{x_n=1}} {
+        \draw ({\i/5},0.02) -- ({\i/5},-0.02);
+        \node[below, font=\scriptsize] at ({\i/5},-0.02) {$\lbl$};
+    }
+    % Popisek 1 na ose y
+    \draw (0.02,1) -- (-0.02,1) node[left, font=\small] {$1$};
+
+    % Značení šířky \Delta x_i = 1/n
+    \draw[<->, black!75, line width=0.5pt] (0.2,-0.13) -- (0.4,-0.13)
+        node[midway, below=1pt, font=\scriptsize] {$\Delta x_i = \frac{1}{n}$};
+
+    % Vysvětlivka k zašedlému trojúhelníku
+    \draw[<-, thick, black!80] (0.66,0.74) -- (0.43,0.92)
+        node[above, align=center, font=\scriptsize, inner sep=2pt]
+        {$S_\triangle$: $\frac{1}{2}\cdot\frac{1}{n}\cdot\frac{1}{n} = \frac{1}{2n^2}$\\[3pt]
+         celkem $n\,\triangle$: $\frac{1}{2n}$};
+
+    % Legenda vpravo
+    \begin{scope}[shift={(1.16,0.62)}]
+        \draw[fill=blue!10, draw=blue!65] (0,0.12) rectangle (0.08,0.19);
+        \node[right, font=\scriptsize] at (0.09,0.155) {horní součet $s_n^h$};
+        \draw[fill=teal!24, draw=teal!75!black] (0,0.0) rectangle (0.08,0.07);
+        \node[right, font=\scriptsize] at (0.09,0.035) {dolní součet $s_n^d$};
+        \draw[fill=gray!50, draw=black!75] (0,-0.12) rectangle (0.08,-0.05);
+        \node[right, font=\scriptsize] at (0.09,-0.085) {$\triangle$ nad $y=x$};
+    \end{scope}
 \end{tikzpicture}
 \end{center}
 Platí $f(x_i)\Delta x_i = \frac{i}{n} \cdot \frac{1}{n} = \frac{i}{n^2}$, tedy:
