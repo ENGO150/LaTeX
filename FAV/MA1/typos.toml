@@ -1,0 +1,7 @@
+[default]
+
+[default.extend-words]
+dokument = "dokument"
+tak = "tak"
+stran = "stran"
+lok = "lok"
