@@ -724,7 +724,7 @@ Tedy $\forall \varepsilon > 0 : |b_n - a| < \varepsilon$ pro s.\,v. $n$, tj. $\l
 Určete $\lim_{n \to \infty} b_n$ pro $b_n = \frac{\sin(n)}{n}$.
 Pro $\forall n \in \N$ platí $-1 \le \sin(n) \le 1$, po vydělení $n > 0$ dostáváme
 \[
-\underbrace{-\frac{1}{n}}_{\to 0} \le \frac{\sin(n)}{n} \le \underbrace{\frac{1}{n}}_{\to 0} \xrightarrow{\text{hotdog}} \exists \lim_{n \to \infty} b_n = 0.
+\underbrace{-\frac{1}{n}}_{\to 0} \le \frac{\sin(n)}{n} \le \underbrace{\frac{1}{n}}_{\to 0} \xrightarrow{\text{sevření}} \exists \lim_{n \to \infty} b_n = 0.
 \]
 \end{example}
 
@@ -999,8 +999,8 @@ Sečtením dostáváme $H < a_n + b_n$ pro $n > n_0 := \max\{n_1, n_2\}$, tj. $a
 \begin{example}
 Ověření srovnávání růstu:
 \begin{enumerate}
-    \item $\displaystyle 0 \le \frac{n!}{n^n} = \frac{1}{n} \cdot \underbrace{\frac{2 \cdot 3 \cdots (n-1) \cdot n}{n \cdot n \cdots n \cdot n}}_{< 1} < \frac{1}{n}$ pro $n \ge 3 \xrightarrow{\text{hotdog}} \lim_{n \to \infty} \frac{n!}{n^n} = 0$.
-    \item $\displaystyle 0 \le \frac{e^n}{n!} = \frac{e \cdot e}{1 \cdot 2} \cdot \underbrace{\frac{e}{3} \cdots \frac{e}{n-1}}_{< 1} \cdot \frac{e}{n} < \frac{e^3}{2} \cdot \underbrace{\frac{1}{n}}_{\to 0}$ pro s.\,v. $n \xrightarrow{\text{hotdog}} \lim_{n \to \infty} \frac{e^n}{n!} = 0$.
+    \item $\displaystyle 0 \le \frac{n!}{n^n} = \frac{1}{n} \cdot \underbrace{\frac{2 \cdot 3 \cdots (n-1) \cdot n}{n \cdot n \cdots n \cdot n}}_{< 1} < \frac{1}{n}$ pro $n \ge 3 \xrightarrow{\text{sevření}} \lim_{n \to \infty} \frac{n!}{n^n} = 0$.
+    \item $\displaystyle 0 \le \frac{e^n}{n!} = \frac{e \cdot e}{1 \cdot 2} \cdot \underbrace{\frac{e}{3} \cdots \frac{e}{n-1}}_{< 1} \cdot \frac{e}{n} < \frac{e^3}{2} \cdot \underbrace{\frac{1}{n}}_{\to 0}$ pro s.\,v. $n \xrightarrow{\text{sevření}} \lim_{n \to \infty} \frac{e^n}{n!} = 0$.
     \item Označme $b_n = \frac{n}{e^n}$. Pak
     \[
     \frac{b_{n+1}}{b_n} = \frac{n+1}{e^{n+1}} \cdot \frac{e^n}{n} = \frac{1}{e}\left(1 + \frac{1}{n}\right) \le \frac{2}{e} < q < 1 \quad (\text{např. } q = 0{,}8).
@@ -1018,7 +1018,7 @@ Ověření srovnávání růstu:
     \end{tikzpicture}
     \end{center}
     $\forall n \in \N : \frac{b_{n+1}}{b_n} < q \implies b_{n+1} < q \cdot b_n \implies b_2 < q b_1,\ b_3 < q b_2 < q^2 b_1, \dots$
-    Tedy $\forall n \in \N : 0 \le b_n \le \underbrace{q^{n-1} b_1}_{\to 0}$ ($0 < q < 1$) $\xrightarrow{\text{hotdog}} \lim_{n \to \infty} b_n = 0$.
+    Tedy $\forall n \in \N : 0 \le b_n \le \underbrace{q^{n-1} b_1}_{\to 0}$ ($0 < q < 1$) $\xrightarrow{\text{sevření}} \lim_{n \to \infty} b_n = 0$.
     \item $\displaystyle 0 \le \frac{\ln(n)}{n}$: položíme $r = \ln(n)$ (tj. $e^r = n$), $\lfloor r \rfloor \le r < \lfloor r \rfloor + 1$ a $m = \lfloor r \rfloor = \lfloor \ln(n) \rfloor \to +\infty$. Pak:
     \[
     0 \le \frac{\ln(n)}{n} = \frac{r}{e^r} \le \frac{\lfloor r \rfloor + 1}{e^{\lfloor r \rfloor}} = \frac{\lfloor r \rfloor}{e^{\lfloor r \rfloor}} + \frac{1}{e^{\lfloor r \rfloor}} = \underbrace{\frac{m}{e^m}}_{\to 0} + \underbrace{\left(\frac{1}{e}\right)^m}_{\to 0} \to 0.
@@ -2132,7 +2132,7 @@ Pro $x \ge 0$ platí $\lfloor x \rfloor \le x < \lfloor x \rfloor + 1$, odkud:
 \]
 Položíme $m := \lfloor x \rfloor$ (pro $x \to +\infty$ platí $m \to +\infty$):
 \[
-\underbrace{\frac{m+1}{e^{m+1}}}_{\to 0} - \underbrace{\frac{1}{e^{m+1}}}_{\to 0} \le \frac{x}{e^x} \le \underbrace{\frac{m}{e^m}}_{\to 0} + \underbrace{\frac{1}{e^m}}_{\to 0} \xrightarrow{\text{hotdog}} \lim_{x \to +\infty} \frac{x}{e^x} = 0.
+\underbrace{\frac{m+1}{e^{m+1}}}_{\to 0} - \underbrace{\frac{1}{e^{m+1}}}_{\to 0} \le \frac{x}{e^x} \le \underbrace{\frac{m}{e^m}}_{\to 0} + \underbrace{\frac{1}{e^m}}_{\to 0} \xrightarrow{\text{sevření}} \lim_{x \to +\infty} \frac{x}{e^x} = 0.
 \]
 \end{example}
 
@@ -2225,13 +2225,13 @@ Pro $\forall x \in \left(0, \frac{\pi}{2}\right)$ platí $0 < \sin(x) < x < \ope
 \]
 Protože $\cos(x)$ i $\frac{\sin(x)}{x}$ jsou sudé funkce, platí pro $\forall x \in \left(-\frac{\pi}{2}, 0\right) \cup \left(0, \frac{\pi}{2}\right)$:
 \[
-\underbrace{\cos(x)}_{\to 1} < \frac{\sin(x)}{x} < \underbrace{1}_{\to 1} \xrightarrow{\text{hotdog}} \lim_{x \to 0} \frac{\sin(x)}{x} = 1.
+\underbrace{\cos(x)}_{\to 1} < \frac{\sin(x)}{x} < \underbrace{1}_{\to 1} \xrightarrow{\text{sevření}} \lim_{x \to 0} \frac{\sin(x)}{x} = 1.
 \]
 Zbývá ukázat $\lim_{x \to 0} \cos(x) = 1$:
 \begin{itemize}
-    \item $\forall x \in \left(-\frac{\pi}{2}, 0\right) \cup \left(0, \frac{\pi}{2}\right) : 0 < |\sin(x)| < |x| \xrightarrow{\text{hotdog}} \lim_{x \to 0} \sin(x) = 0$.
+    \item $\forall x \in \left(-\frac{\pi}{2}, 0\right) \cup \left(0, \frac{\pi}{2}\right) : 0 < |\sin(x)| < |x| \xrightarrow{\text{sevření}} \lim_{x \to 0} \sin(x) = 0$.
     \item $\lim_{x \to 0} \cos^2(x) = \lim_{x \to 0} (1 - \sin^2(x)) = 1$.
-    \item $\forall x \in \R : \cos^2(x) \le |\cos(x)| \le 1 \xrightarrow{\text{hotdog}} \lim_{x \to 0} |\cos(x)| = 1 \implies \lim_{x \to 0} \cos(x) = 1$.
+    \item $\forall x \in \R : \cos^2(x) \le |\cos(x)| \le 1 \xrightarrow{\text{sevření}} \lim_{x \to 0} |\cos(x)| = 1 \implies \lim_{x \to 0} \cos(x) = 1$.
 \end{itemize}
 \end{example}
 

@@ -560,7 +560,7 @@ Geometricky (pro $f \ge 0$) vyjadřuje určitý integrál obsah plochy pod grafe
     s_n^h &= \sum_{i=1}^n f(x_i)\Delta x_i = \frac{1}{n^2} \sum_{i=1}^n i = \frac{n(n+1)}{2n^2} = \frac{1}{2} + \underbrace{\frac{1}{2}\cdot\frac{1}{n}}_{\text{obsah } \triangle \text{ nad } y=x}, \\
     s_n^d &= \sum_{i=1}^n f(x_{i-1})\Delta x_i = \frac{1}{2} - \underbrace{\frac{1}{2}\cdot\frac{1}{n}}_{\text{obsah } \triangle \text{ pod } y=x}.
     \end{align*}
-    Odtud $\underbrace{\frac{1}{2} - \frac{1}{2n}}_{\to \frac{1}{2}} = s_n^d \le I_* \le I^* \le s_n^h = \underbrace{\frac{1}{2} + \frac{1}{2n}}_{\to \frac{1}{2}} \xrightarrow{\text{hotdog}} I_* = I^* = \frac{1}{2}$, tj. $\displaystyle \int_0^1 x\dd x = \frac{1}{2}$.
+    Odtud $\underbrace{\frac{1}{2} - \frac{1}{2n}}_{\to \frac{1}{2}} = s_n^d \le I_* \le I^* \le s_n^h = \underbrace{\frac{1}{2} + \frac{1}{2n}}_{\to \frac{1}{2}} \xrightarrow{\text{sevření}} I_* = I^* = \frac{1}{2}$, tj. $\displaystyle \int_0^1 x\dd x = \frac{1}{2}$.
     \item \textbf{Neintegrovatelná funkce (Dirichletova):} $f(x) = \begin{cases} 1 & x \in \Q, \\ 0 & x \in \R \setminus \Q \end{cases}$ na $[0, 1]$. Pro každé dělení $\mathcal{D}$ platí $s^d(\mathcal{D}) = 0$ a $s^h(\mathcal{D}) = 1 \implies I_* = 0 \neq 1 = I^*$, tedy funkce nemá Riemannův integrál.
 \end{enumerate}
 \end{example}
@@ -1124,16 +1124,16 @@ tedy $|b_n - a| < \varepsilon$ pro s.\,v. $n$, a tedy $\lim_{n \to \infty} b_n =
 \begin{enumerate}
     \item \textbf{Věta o sevření:} Určete $\lim_{n \to \infty} \dfrac{\sin(n)}{n}$. Pro $\forall n \in \N$ platí $-1 \le \sin(n) \le 1$; po vydělení $n > 0$ dostáváme:
     \[
-    \underbrace{-\frac{1}{n}}_{\to 0} \le \frac{\sin(n)}{n} \le \underbrace{\frac{1}{n}}_{\to 0} \xrightarrow{\text{hotdog}} \exists \lim_{n \to \infty} \frac{\sin(n)}{n} = 0.
+    \underbrace{-\frac{1}{n}}_{\to 0} \le \frac{\sin(n)}{n} \le \underbrace{\frac{1}{n}}_{\to 0} \xrightarrow{\text{sevření}} \exists \lim_{n \to \infty} \frac{\sin(n)}{n} = 0.
     \]
     (Alternativně podle důsledku 2): $\underbrace{\sin(n)}_{\text{omezená}} \cdot \underbrace{\frac{1}{n}}_{\to 0} \to 0$.)
     \item \textbf{Věta o sevření pro $\sqrt[n]{a}$ ($a > 1$):} Pro s.\,v. $n$ platí $1 < a < n$, odmocněním dostáváme:
     \[
-    \underbrace{1}_{\to 1} < \sqrt[n]{a} < \underbrace{\sqrt[n]{n}}_{\to 1} \xrightarrow{\text{hotdog}} \lim_{n \to \infty} \sqrt[n]{a} = 1.
+    \underbrace{1}_{\to 1} < \sqrt[n]{a} < \underbrace{\sqrt[n]{n}}_{\to 1} \xrightarrow{\text{sevření}} \lim_{n \to \infty} \sqrt[n]{a} = 1.
     \]
     \item \textbf{Věta o sevření při srovnání růstu:} Pro $n \ge 3$:
     \[
-    0 \le \frac{n!}{n^n} = \frac{1}{n} \cdot \underbrace{\frac{2 \cdot 3 \cdots n}{n \cdot n \cdots n}}_{< 1} < \frac{1}{n} \xrightarrow{\text{hotdog}} \lim_{n \to \infty} \frac{n!}{n^n} = 0.
+    0 \le \frac{n!}{n^n} = \frac{1}{n} \cdot \underbrace{\frac{2 \cdot 3 \cdots n}{n \cdot n \cdots n}}_{< 1} < \frac{1}{n} \xrightarrow{\text{sevření}} \lim_{n \to \infty} \frac{n!}{n^n} = 0.
     \]
     \item \textbf{Věta o nerovnosti I (použití v důkazech):} V důkazu Weierstrassovy věty máme podposloupnost $a \le x_{k_n} \le b$ s $x_{k_n} \to x_0$; podle věty o nerovnosti I okamžitě plyne $a \le x_0 \le b$, tedy $x_0 \in [a, b]$.
 \end{enumerate}
@@ -1284,7 +1284,7 @@ Pro $a < b$ definujeme $\displaystyle \int_b^a f(x)\dd x := -\int_a^b f(x)\dd x$
     \end{align*}
     Odtud:
     \[
-    \underbrace{\frac{1}{2} - \frac{1}{2n}}_{\to \frac{1}{2}} = s_n^d \le \underbrace{\sup_{\mathcal{D}} s^d(\mathcal{D})}_{= I_*} \le \underbrace{\inf_{\mathcal{D}} s^h(\mathcal{D})}_{= I^*} \le s_n^h = \underbrace{\frac{1}{2} + \frac{1}{2n}}_{\to \frac{1}{2}} \xrightarrow{\text{hotdog}} I_* = I^* = \frac{1}{2},
+    \underbrace{\frac{1}{2} - \frac{1}{2n}}_{\to \frac{1}{2}} = s_n^d \le \underbrace{\sup_{\mathcal{D}} s^d(\mathcal{D})}_{= I_*} \le \underbrace{\inf_{\mathcal{D}} s^h(\mathcal{D})}_{= I^*} \le s_n^h = \underbrace{\frac{1}{2} + \frac{1}{2n}}_{\to \frac{1}{2}} \xrightarrow{\text{sevření}} I_* = I^* = \frac{1}{2},
     \]
     tj. $\displaystyle \int_0^1 x\dd x = \frac{1}{2}$.
 
@@ -1501,7 +1501,7 @@ Při výpočtu neurčitých výrazů typu \uv{$\frac{\infty}{\infty}$} nebo \uv{
 0 \le \frac{n!}{n^n}
 = \frac{1}{n} \cdot \underbrace{\frac{2 \cdot 3 \cdots (n-1) \cdot n}{n \cdot n \cdots n \cdot n}}_{< 1}
 < \frac{1}{n}
-\xrightarrow{\text{hotdog}} \lim_{n \to \infty} \frac{n!}{n^n} = 0.
+\xrightarrow{\text{sevření}} \lim_{n \to \infty} \frac{n!}{n^n} = 0.
 \]
 
 \textbf{2) Důkaz $e^n \ll n!$:} Pro $n \ge 4$ oddělíme první dva a poslední činitel (prostřední činitele jsou $\frac{e}{k} < 1$ pro $k \ge 3$):
@@ -1509,7 +1509,7 @@ Při výpočtu neurčitých výrazů typu \uv{$\frac{\infty}{\infty}$} nebo \uv{
 0 \le \frac{e^n}{n!}
 = \frac{e \cdot e}{1 \cdot 2} \cdot \underbrace{\frac{e}{3} \cdot \frac{e}{4} \cdots \frac{e}{n-1}}_{< 1} \cdot \frac{e}{n}
 < \frac{e^3}{2} \cdot \underbrace{\frac{1}{n}}_{\to 0}
-\xrightarrow{\text{hotdog}} \lim_{n \to \infty} \frac{e^n}{n!} = 0.
+\xrightarrow{\text{sevření}} \lim_{n \to \infty} \frac{e^n}{n!} = 0.
 \]
 
 \textbf{3) Důkaz $n \ll e^n$:} Označme $b_n := \dfrac{n}{e^n} > 0$. Zkoumáme podíl po sobě jdoucích členů:
@@ -1530,12 +1530,12 @@ Při výpočtu neurčitých výrazů typu \uv{$\frac{\infty}{\infty}$} nebo \uv{
 \end{center}
 Platí $\forall n \in \N : b_{n+1} < q \cdot b_n \implies b_2 < q b_1,\ b_3 < q b_2 < q^2 b_1,\ \dots$, tedy obecně:
 \[
-\forall n \in \N : \quad 0 \le b_n \le \underbrace{q^{n-1} b_1}_{\to 0 \ (0 < q < 1)} \xrightarrow{\text{hotdog}} \lim_{n \to \infty} \frac{n}{e^n} = 0.
+\forall n \in \N : \quad 0 \le b_n \le \underbrace{q^{n-1} b_1}_{\to 0 \ (0 < q < 1)} \xrightarrow{\text{sevření}} \lim_{n \to \infty} \frac{n}{e^n} = 0.
 \]
 
 \textbf{4) Důkaz $\ln(n) \ll n$:} Položme $r := \ln(n)$ (tj. $e^r = n$). Platí $\lfloor r \rfloor \le r < \lfloor r \rfloor + 1$; označme $m := \lfloor r \rfloor = \lfloor \ln(n) \rfloor \to +\infty$. S využitím bodu 3) dostáváme:
 \[
-0 \le \frac{\ln(n)}{n} = \frac{r}{e^r} \le \frac{\lfloor r \rfloor + 1}{e^{\lfloor r \rfloor}} = \underbrace{\frac{m}{e^m}}_{\to 0} + \underbrace{\left(\frac{1}{e}\right)^m}_{\to 0} \to 0 \xrightarrow{\text{hotdog}} \lim_{n \to \infty} \frac{\ln(n)}{n} = 0.
+0 \le \frac{\ln(n)}{n} = \frac{r}{e^r} \le \frac{\lfloor r \rfloor + 1}{e^{\lfloor r \rfloor}} = \underbrace{\frac{m}{e^m}}_{\to 0} + \underbrace{\left(\frac{1}{e}\right)^m}_{\to 0} \to 0 \xrightarrow{\text{sevření}} \lim_{n \to \infty} \frac{\ln(n)}{n} = 0.
 \]
 \end{proof}
 
@@ -3704,8 +3704,8 @@ Platí $0 < \sin(x) < x < \operatorname{tg}(x) = \dfrac{\sin(x)}{\cos(x)}$. Pře
 \]
 Protože $\cos(x)$ i $\frac{\sin(x)}{x}$ jsou sudé funkce, platí tatáž nerovnost pro všechna $x \in \left(-\frac{\pi}{2}, 0\right) \cup \left(0, \frac{\pi}{2}\right)$. Nejprve ověříme $\lim_{x \to 0} \cos(x) = 1$:
 \begin{itemize}
-    \item $0 < |\sin(x)| < |x| \xrightarrow{\text{hotdog}} \lim_{x \to 0} \sin(x) = 0 \implies \lim_{x \to 0} \cos^2(x) = \lim_{x \to 0} \bigl(1 - \sin^2(x)\bigr) = 1$,
-    \item $\cos^2(x) \le |\cos(x)| \le 1 \xrightarrow{\text{hotdog}} \lim_{x \to 0} |\cos(x)| = 1 \implies \lim_{x \to 0} \cos(x) = 1$ (protože $\cos(x) > 0$ u nuly).
+    \item $0 < |\sin(x)| < |x| \xrightarrow{\text{sevření}} \lim_{x \to 0} \sin(x) = 0 \implies \lim_{x \to 0} \cos^2(x) = \lim_{x \to 0} \bigl(1 - \sin^2(x)\bigr) = 1$,
+    \item $\cos^2(x) \le |\cos(x)| \le 1 \xrightarrow{\text{sevření}} \lim_{x \to 0} |\cos(x)| = 1 \implies \lim_{x \to 0} \cos(x) = 1$ (protože $\cos(x) > 0$ u nuly).
 \end{itemize}
 Aplikací věty o sevření na nerovnost $\underbrace{\cos(x)}_{\to 1} < \dfrac{\sin(x)}{x} < \underbrace{1}_{\to 1}$ pak dostáváme:
 \[
@@ -3723,7 +3723,7 @@ Aplikací věty o sevření na nerovnost $\underbrace{\cos(x)}_{\to 1} < \dfrac{
     \item \textbf{Důkaz spojitosti / limity odmocniny:} Pro $x > 0$ platí $0 \le |\sqrt{x} - 1| \le |x - 1| \implies \lim_{x \to 1} \sqrt{x} = 1$.
     \item \textbf{Přenos srovnání růstu z posloupností na funkce ($\log_a x \ll x^k \ll a^x$):} Pro $x \ge 0$ a $m := \lfloor x \rfloor$ ($m \le x < m + 1$) platí:
     \[
-    \underbrace{\frac{m + 1}{e^{m+1}} - \frac{1}{e^{m+1}}}_{\to 0} \le \frac{x}{e^x} \le \underbrace{\frac{m}{e^m} + \frac{1}{e^m}}_{\to 0} \xrightarrow{\text{hotdog}} \lim_{x \to +\infty} \frac{x}{e^x} = 0.
+    \underbrace{\frac{m + 1}{e^{m+1}} - \frac{1}{e^{m+1}}}_{\to 0} \le \frac{x}{e^x} \le \underbrace{\frac{m}{e^m} + \frac{1}{e^m}}_{\to 0} \xrightarrow{\text{sevření}} \lim_{x \to +\infty} \frac{x}{e^x} = 0.
     \]
 \end{enumerate}
 \end{example}
