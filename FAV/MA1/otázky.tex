@@ -1302,7 +1302,7 @@ Pro $a < b$ definujeme $\displaystyle \int_b^a f(x)\dd x := -\int_a^b f(x)\dd x$
 $f$ je spojitá na $[a, b] \implies f$ je Riemannovsky integrovatelná na $[a, b]$.
 \end{theorem}
 
-\begin{proof}[Princip důkazu (pro rostoucí spojitou funkci na $[a, b]$)]
+\begin{proof}[Princip důkazu (pro rostoucí spojitou funkci na {$[a, b]$})]
 Z Weierstrassovy věty je $f$ omezená na $[a, b]$. Pro ekvidistantní dělení $x_i = a + i\frac{b-a}{n}$, $\Delta x_i = \frac{b-a}{n}$ a rostoucí $f$ platí:
 \[
 s_n^h = \frac{b-a}{n}\sum_{i=1}^n f(x_i), \qquad s_n^d = \frac{b-a}{n}\sum_{i=1}^n f(x_{i-1}).
@@ -2644,7 +2644,7 @@ BÚNO předpokládejme $\mathbf{D}_f = [a, b]$. Položíme $\mathcal{I}_1 := [a_
     \mathcal{I}_{n+1} = [a_{n+1}, b_{n+1}] :=
     \begin{cases}
     [a_n, c_n], & \text{pokud } f(a_n) \cdot f(c_n) < 0, \\
-    [c_n, b_n], & \text{pokud } f(c_n) \cdot f(b_n) < 0.
+    \relax [c_n, b_n], & \text{pokud } f(c_n) \cdot f(b_n) < 0.
     \end{cases}
     \]
 \end{itemize}

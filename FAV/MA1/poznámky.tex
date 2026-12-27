@@ -2522,7 +2522,7 @@ BÚNO $\mathbf{D}_f = [a, b]$. Položíme $\mathcal{I}_1 = [a_1, b_1] = [a, b]$.
     \item pokud $f(c_n) = 0$, položíme $\xi = c_n$ a důkaz končí;
     \item pokud $f(c_n) \neq 0$, definujeme
     \[
-    \mathcal{I}_{n+1} = [a_{n+1}, b_{n+1}] = \begin{cases} [a_n, c_n] & \text{pokud } f(a_n) \cdot f(c_n) < 0, \\ [c_n, b_n] & \text{pokud } f(c_n) \cdot f(b_n) < 0. \end{cases}
+    \mathcal{I}_{n+1} = [a_{n+1}, b_{n+1}] = \begin{cases} [a_n, c_n] & \text{pokud } f(a_n) \cdot f(c_n) < 0, \\ \relax [c_n, b_n] & \text{pokud } f(c_n) \cdot f(b_n) < 0. \end{cases}
     \]
 \end{itemize}
 \begin{center}
@@ -3250,7 +3250,7 @@ Pro $a < b$ definujeme $\displaystyle \int_b^a f(x)\dd x = -\int_a^b f(x)\dd x$ 
 $f$ je spojitá na $[a, b] \implies f$ je integrovatelná na $[a, b]$ (Riemannovsky).
 \end{theorem}
 
-\begin{proof}[Důkaz (pro rostoucí funkci na $[a, b]$)]
+\begin{proof}[Důkaz (pro rostoucí funkci na {$[a, b]$})]
 $f$ je spojitá na $[a, b] \xrightarrow{\text{Weierstrass}} f$ je omezená na $[a, b]$. Platí:
 \[
 s_n^d \le \underbrace{\sup_{\mathcal{D}} s^d(\mathcal{D})}_{= I_*} \le \underbrace{\inf_{\mathcal{D}} s^h(\mathcal{D})}_{= I^*} \le s_n^h.
