@@ -187,12 +187,12 @@ kde $\emptyset$ je prázdná množina, $\N$ přirozená čísla, $\Z$ celá čí
 \end{itemize}
 
 \begin{example}
-Mějme $A = \langle 1, 3) = \{x \in \R : 1 \le x < 3\}$ a $B = (2, 4\rangle = \{x \in \R : 2 < x \le 4\}$. Pak:
+Mějme $A = [1, 3) = \{x \in \R : 1 \le x < 3\}$ a $B = (2, 4] = \{x \in \R : 2 < x \le 4\}$. Pak:
 \begin{align*}
-A \cup B &= \langle 1, 4\rangle = \{x \in \R : 1 \le x \le 4\}, \\
+A \cup B &= [1, 4] = \{x \in \R : 1 \le x \le 4\}, \\
 A \cap B &= (2, 3) = \{x \in \R : 2 < x < 3\}, \\
-A \setminus B &= \langle 1, 2\rangle = \{x \in \R : 1 \le x \le 2\}, \\
-B \setminus A &= \langle 3, 4\rangle = \{x \in \R : 3 \le x \le 4\}.
+A \setminus B &= [1, 2] = \{x \in \R : 1 \le x \le 2\}, \\
+B \setminus A &= [3, 4] = \{x \in \R : 3 \le x \le 4\}.
 \end{align*}
 \end{example}
 
@@ -210,7 +210,7 @@ Rozhodněte o pravdivosti výroků:
 \end{example}
 
 \begin{remark}
-Pro interval $A = \langle 1, 3)$ platí $\min A = 1$ a $\sup A = 3$ (maximum neexistuje, neboť pro každé $b \in A$ platí $b < x = \frac{b+3}{2} \in A$).
+Pro interval $A = [1, 3)$ platí $\min A = 1$ a $\sup A = 3$ (maximum neexistuje, neboť pro každé $b \in A$ platí $b < x = \frac{b+3}{2} \in A$).
 \end{remark}
 
 \begin{definition}
@@ -821,7 +821,7 @@ $\displaystyle \lim_{n \to \infty} \frac{3n^3 - 1}{n^3 + n^2} = 3$.
 \end{example}
 
 \begin{theorem}[Princip vložených intervalů]
-Nechť $(\alpha_n), (\beta_n)$ jsou posloupnosti takové, že $\forall n \in \N : \alpha_n \le \beta_n$, $\mathcal{I}_n = \langle \alpha_n, \beta_n \rangle$ a $\mathcal{I}_{n+1} \subset \mathcal{I}_n$. Pak
+Nechť $(\alpha_n), (\beta_n)$ jsou posloupnosti takové, že $\forall n \in \N : \alpha_n \le \beta_n$, $\mathcal{I}_n = [\alpha_n, \beta_n]$ a $\mathcal{I}_{n+1} \subset \mathcal{I}_n$. Pak
 \[
 \exists \xi \in \R : \xi \in \bigcap_{n=1}^{+\infty} \mathcal{I}_n.
 \]
@@ -847,7 +847,7 @@ $(a_n)$ je omezená $\implies \exists (a_{k_n})$ taková, že $(a_{k_n})$ je kon
 \end{theorem}
 
 \begin{proof}
-Protože $(a_n)$ je omezená, $\exists c > 0 : \forall n \in \N, a_n \in \mathcal{I}_1 = \langle -c, c \rangle = \langle \alpha_1, \beta_1 \rangle$. Interval opakovaně půlíme a vždy vybereme polovinu obsahující nekonečně mnoho členů posloupnosti:
+Protože $(a_n)$ je omezená, $\exists c > 0 : \forall n \in \N, a_n \in \mathcal{I}_1 = [-c, c] = [\alpha_1, \beta_1]$. Interval opakovaně půlíme a vždy vybereme polovinu obsahující nekonečně mnoho členů posloupnosti:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.95]
@@ -863,7 +863,7 @@ Protože $(a_n)$ je omezená, $\exists c > 0 : \forall n \in \N, a_n \in \mathca
 \end{tikzpicture}
 \end{center}
 
-Postupně vybíráme indexy $k_1 < k_2 < k_3 < \dots$ tak, že $a_{k_n} \in \mathcal{I}_n = \langle \alpha_n, \beta_n \rangle$. Tedy $(k_n)$ je ostře rostoucí, $(a_{k_n})$ je podposloupnost $(a_n)$ a $\forall n \in \N : a_{k_n} \in \mathcal{I}_n$. Podle principu vložených intervalů $\exists \xi \in \R : \xi \in \bigcap_{n=1}^{+\infty} \mathcal{I}_n$.
+Postupně vybíráme indexy $k_1 < k_2 < k_3 < \dots$ tak, že $a_{k_n} \in \mathcal{I}_n = [\alpha_n, \beta_n]$. Tedy $(k_n)$ je ostře rostoucí, $(a_{k_n})$ je podposloupnost $(a_n)$ a $\forall n \in \N : a_{k_n} \in \mathcal{I}_n$. Podle principu vložených intervalů $\exists \xi \in \R : \xi \in \bigcap_{n=1}^{+\infty} \mathcal{I}_n$.
 Ukážeme, že $a_{k_n} \to \xi$:
 \[
 |a_{k_n} - \xi| \le |\beta_n - \alpha_n| = |\beta_1 - \alpha_1| \frac{1}{2^{n-1}} = \frac{2c}{2^{n-1}} = \underbrace{4c \cdot \left(\frac{1}{2}\right)^n}_{\to 0}.
@@ -1671,9 +1671,9 @@ Pro alternující řadu splňující Leibnizovo kritérium platí:
 \begin{example}
 \leavevmode
 \begin{enumerate}
-    \item $f: y = 1 - x^2$, $x \in \langle 0, +\infty)$: $D_f = \langle 0, +\infty)$, $H_f = (-\infty, 1\rangle$.
+    \item $f: y = 1 - x^2$, $x \in [0, +\infty)$: $D_f = [0, +\infty)$, $H_f = (-\infty, 1]$.
     \item $f(x) = \sqrt{1 - x^2}$: $1 - x^2 \ge 0 \implies x^2 \le 1 \implies |x| \le 1 \implies -1 \le x \le 1$.
-    Tedy $D_f = \langle -1, 1\rangle$, $H_f = \langle 0, 1\rangle$ (horní půlkružnice $y^2 = 1 - x^2, y \ge 0$).
+    Tedy $D_f = [-1, 1]$, $H_f = [0, 1]$ (horní půlkružnice $y^2 = 1 - x^2, y \ge 0$).
 \end{enumerate}
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
@@ -1709,7 +1709,7 @@ Zápis: $g = f|_M$.
 \end{definition}
 
 \begin{example}
-Pro $f(x) = \cos(x)$ ($D_f = \R$) uvažujme $g = f|_{\langle 0, \pi\rangle}$. Pak $D_g = \langle 0, \pi\rangle$ a $H_g = \langle -1, 1\rangle$.
+Pro $f(x) = \cos(x)$ ($D_f = \R$) uvažujme $g = f|_{[0, \pi]}$. Pak $D_g = [0, \pi]$ a $H_g = [-1, 1]$.
 \end{example}
 
 \begin{definition}[Rovnost funkcí]
@@ -1784,7 +1784,7 @@ $f$ je prostá na $M \iff (\forall x_1, x_2 \in M : f(x_1) = f(x_2) \implies x_1
 \end{remark}
 
 \begin{example}
-$f(x) = \sin(x), x \in \R$ není prostá ($f(0) = f(2\pi) = 0$). Restrikce $g = f|_{\langle -\frac{\pi}{2}, \frac{\pi}{2} \rangle}$ je prostá.
+$f(x) = \sin(x), x \in \R$ není prostá ($f(0) = f(2\pi) = 0$). Restrikce $g = f|_{[-\frac{\pi}{2}, \frac{\pi}{2}]}$ je prostá.
 \end{example}
 
 \begin{theorem}
@@ -1865,12 +1865,12 @@ Mějme prostou funkci $f: D_f \subset \R \to H_f \subset \R$. Funkce $g: H_f \to
 \end{definition}
 
 \begin{example}
-$f(x) = x^2 - 4x + 5 = (x - 2)^2 + 1$, $x \in \langle 2, +\infty)$.
-Platí $D_f = \langle 2, +\infty)$, $H_f = \langle 1, +\infty)$. $f$ je ostře rostoucí $\implies f$ je prostá $\implies \exists f^{-1}$.
+$f(x) = x^2 - 4x + 5 = (x - 2)^2 + 1$, $x \in [2, +\infty)$.
+Platí $D_f = [2, +\infty)$, $H_f = [1, +\infty)$. $f$ je ostře rostoucí $\implies f$ je prostá $\implies \exists f^{-1}$.
 \[
 y = (x - 2)^2 + 1 \implies y - 1 = (x - 2)^2 \implies \sqrt{y - 1} = \underbrace{|x - 2|}_{x - 2 \ge 0} = x - 2 \implies x = 2 + \sqrt{y - 1}.
 \]
-Tedy $f^{-1}(x) = 2 + \sqrt{x - 1}$ pro $x \in \langle 1, +\infty)$.
+Tedy $f^{-1}(x) = 2 + \sqrt{x - 1}$ pro $x \in [1, +\infty)$.
 \begin{center}
 \begin{tikzpicture}[scale=0.65]
     \draw[->] (0,0) -- (4.8,0) node[right] {$x$};
@@ -1943,7 +1943,7 @@ Pro $\emptyset \neq M \subset D_f$ definujeme:
 
 \begin{example}
 $f(x) = e^{-x}, x \in \R$: $H_f = (0, +\infty)$, $\nexists \min_{x \in \R} f(x)$, $\inf_{x \in \R} f(x) = 0$, $\nexists \max_{x \in \R} f(x)$, $\sup_{x \in \R} f(x) = +\infty$.
-Pro $M = \langle 0, 1\rangle$ je $H_{f|_M} = \left\langle \frac{1}{e}, 1\right\rangle$, tedy $\min_{x \in M} f(x) = \inf_{x \in M} f(x) = \frac{1}{e}$ a $\max_{x \in M} f(x) = \sup_{x \in M} f(x) = 1$.
+Pro $M = [0, 1]$ je $H_{f|_M} = \left[\frac{1}{e}, 1\right]$, tedy $\min_{x \in M} f(x) = \inf_{x \in M} f(x) = \frac{1}{e}$ a $\max_{x \in M} f(x) = \sup_{x \in M} f(x) = 1$.
 \end{example}
 
 \subsection{Limita funkce}
@@ -1961,7 +1961,7 @@ Pro $M = \langle 0, 1\rangle$ je $H_{f|_M} = \left\langle \frac{1}{e}, 1\right\r
     \item $M = \{1, 2, 3\}$ -- nemá hromadné body.
     \item $M = \left\{\frac{1}{n} : n \in \N\right\}$ -- hromadný bod $x_0 = 0$.
     \item $M = \left\{(-1)^n + \frac{1}{n} : n \in \N\right\}$ -- hromadné body $x_0 \in \{-1, 1\}$.
-    \item $M = (0, 1)$ -- hromadným bodem $M$ je každý bod $x_0 \in \langle 0, 1\rangle$.
+    \item $M = (0, 1)$ -- hromadným bodem $M$ je každý bod $x_0 \in [0, 1]$.
 \end{enumerate}
 \end{example}
 
@@ -2466,7 +2466,7 @@ Mějme $f : D \to H$, $g : \mathcal{H} \to M$, $H \subset \mathcal{H}$. Pokud je
 \end{proof}
 
 \begin{example}
-Funkce $f(x) = \sin(x)$ je spojitá v každém $x_0 \in \R$ a $g(y) = \arcsin(y)$ je spojitá v každém $y_0 \in \langle -1, 1 \rangle$. Tedy $(g \circ f)(x) = \arcsin(\sin(x))$ je spojitá v každém $x_0 \in \R$:
+Funkce $f(x) = \sin(x)$ je spojitá v každém $x_0 \in \R$ a $g(y) = \arcsin(y)$ je spojitá v každém $y_0 \in [-1, 1]$. Tedy $(g \circ f)(x) = \arcsin(\sin(x))$ je spojitá v každém $x_0 \in \R$:
 \begin{center}
 \begin{tikzpicture}[scale=0.6]
     \draw[->] (-4.5,0) -- (4.5,0) node[right] {$x$};
@@ -2498,18 +2498,18 @@ Funkce $f(x) = \sin(x)$ je spojitá v každém $x_0 \in \R$ a $g(y) = \arcsin(y)
 \subsubsection*{4.2.1 Spojitost na uzavřeném intervalu}
 
 \begin{definition}
-Nechť $f : D \subset \R \to \R$, $a, b \in \R, a < b$, $\langle a, b \rangle \subset D_f$. Funkce $f$ je \emph{spojitá na $\langle a, b \rangle$}, pokud je spojitá v každém $x_0 \in (a, b)$, spojitá v $x_0 = a$ zprava a spojitá v $x_0 = b$ zleva.
+Nechť $f : D \subset \R \to \R$, $a, b \in \R, a < b$, $[a, b] \subset D_f$. Funkce $f$ je \emph{spojitá na $[a, b]$}, pokud je spojitá v každém $x_0 \in (a, b)$, spojitá v $x_0 = a$ zprava a spojitá v $x_0 = b$ zleva.
 \end{definition}
 
 \begin{example}
-Funkce $f(x) = \begin{cases} e^{\frac{1}{x}} & x \neq 0, \\ 0 & x = 0 \end{cases}$ je spojitá na $\langle -1, 0 \rangle$.
+Funkce $f(x) = \begin{cases} e^{\frac{1}{x}} & x \neq 0, \\ 0 & x = 0 \end{cases}$ je spojitá na $[-1, 0]$.
 \end{example}
 
 \begin{theorem}[Cauchyova věta o nulové hodnotě]
 \[
 \left.
 \begin{array}{l}
-f \text{ je spojitá na } \langle a, b \rangle \\
+f \text{ je spojitá na } [a, b] \\
 f(a) \cdot f(b) < 0
 \end{array}
 \right\} \implies \exists \xi \in (a, b) : f(\xi) = 0.
@@ -2517,12 +2517,12 @@ f(a) \cdot f(b) < 0
 \end{theorem}
 
 \begin{proof}
-BÚNO $D_f = \langle a, b \rangle$. Položíme $\mathcal{I}_1 = \langle a_1, b_1 \rangle = \langle a, b \rangle$. Pro $n \ge 1$ vezmeme střed $c_n = \frac{a_n + b_n}{2}$:
+BÚNO $D_f = [a, b]$. Položíme $\mathcal{I}_1 = [a_1, b_1] = [a, b]$. Pro $n \ge 1$ vezmeme střed $c_n = \frac{a_n + b_n}{2}$:
 \begin{itemize}
     \item pokud $f(c_n) = 0$, položíme $\xi = c_n$ a důkaz končí;
     \item pokud $f(c_n) \neq 0$, definujeme
     \[
-    \mathcal{I}_{n+1} = \langle a_{n+1}, b_{n+1} \rangle = \begin{cases} \langle a_n, c_n \rangle & \text{pokud } f(a_n) \cdot f(c_n) < 0, \\ \langle c_n, b_n \rangle & \text{pokud } f(c_n) \cdot f(b_n) < 0. \end{cases}
+    \mathcal{I}_{n+1} = [a_{n+1}, b_{n+1}] = \begin{cases} [a_n, c_n] & \text{pokud } f(a_n) \cdot f(c_n) < 0, \\ [c_n, b_n] & \text{pokud } f(c_n) \cdot f(b_n) < 0. \end{cases}
     \]
 \end{itemize}
 \begin{center}
@@ -2539,14 +2539,14 @@ BÚNO $D_f = \langle a, b \rangle$. Položíme $\mathcal{I}_1 = \langle a_1, b_1
 \end{center}
 Dostáváme systém do sebe vložených intervalů $\mathcal{I}_n, n \in \N \implies \exists \xi \in \R : \xi \in \bigcap_{n=1}^{+\infty} \mathcal{I}_n$. Navíc $\bigcap_{n=1}^{+\infty} \mathcal{I}_n = \{\xi\}$, neboť $\lim_{n \to \infty} |b_n - a_n| = \lim_{n \to \infty} \frac{b-a}{2^{n-1}} = 0$.
 
-Ukážeme, že $f(\xi) = 0$. Sporem: předpokládejme $f(\xi) > 0$. Protože $f$ je spojitá v $\xi$, $\exists \delta > 0 : f$ je kladná na $(\xi - \delta, \xi + \delta) \cap D_f$. Pak $\exists n_0 \in \N : \langle a_{n_0}, b_{n_0} \rangle \subset (\xi - \delta, \xi + \delta) \implies f(a_{n_0}) \cdot f(b_{n_0}) > 0$, což je spor~\lightning\ s $f(a_{n_0}) \cdot f(b_{n_0}) < 0$.
+Ukážeme, že $f(\xi) = 0$. Sporem: předpokládejme $f(\xi) > 0$. Protože $f$ je spojitá v $\xi$, $\exists \delta > 0 : f$ je kladná na $(\xi - \delta, \xi + \delta) \cap D_f$. Pak $\exists n_0 \in \N : [a_{n_0}, b_{n_0}] \subset (\xi - \delta, \xi + \delta) \implies f(a_{n_0}) \cdot f(b_{n_0}) > 0$, což je spor~\lightning\ s $f(a_{n_0}) \cdot f(b_{n_0}) < 0$.
 Tedy $f(\xi) = 0$ (a $a < \xi < b$, neboť $f(a) \neq 0, f(b) \neq 0$).
 \end{proof}
 
 \begin{corollary}[O mezihodnotě]
 Označme $\alpha := \min\{f(a), f(b)\}$, $\beta := \max\{f(a), f(b)\}$. Pak
 \[
-f \text{ je spojitá na } \langle a, b \rangle \implies \forall y_0 \in \langle \alpha, \beta \rangle, \exists \xi \in \langle a, b \rangle : f(\xi) = y_0 \quad \text{(tj. } \langle \alpha, \beta \rangle \subset H_{f|_{\langle a, b \rangle}}\text{)}.
+f \text{ je spojitá na } [a, b] \implies \forall y_0 \in [\alpha, \beta], \exists \xi \in [a, b] : f(\xi) = y_0 \quad \text{(tj. } [\alpha, \beta] \subset H_{f|_{[a, b]}}\text{)}.
 \]
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -2565,33 +2565,33 @@ f \text{ je spojitá na } \langle a, b \rangle \implies \forall y_0 \in \langle 
 \end{corollary}
 
 \begin{proof}
-Definujeme $g(x) = f(x) - y_0$. Pro $\alpha < y_0 < \beta$ platí $g(a) \cdot g(b) < 0$ a $g$ je spojitá na $\langle a, b \rangle \xrightarrow{\text{Cauchy}} \exists \xi \in (a, b) : g(\xi) = 0 \implies f(\xi) = y_0$.
+Definujeme $g(x) = f(x) - y_0$. Pro $\alpha < y_0 < \beta$ platí $g(a) \cdot g(b) < 0$ a $g$ je spojitá na $[a, b] \xrightarrow{\text{Cauchy}} \exists \xi \in (a, b) : g(\xi) = 0 \implies f(\xi) = y_0$.
 \end{proof}
 
 % ==========================================
 % STRANA 33
 % ==========================================
 \begin{theorem}[Weierstrassova věta o nabývání minima a maxima]
-Nechť $f$ je spojitá na $\langle a, b \rangle$. Pak:
+Nechť $f$ je spojitá na $[a, b]$. Pak:
 \begin{enumerate}
-    \item $f$ je omezená na $\langle a, b \rangle$,
-    \item $\exists x_{\min} \in \langle a, b \rangle : f(x_{\min}) = \min_{x \in \langle a, b \rangle} f(x)$,
-    \item $\exists x_{\max} \in \langle a, b \rangle : f(x_{\max}) = \max_{x \in \langle a, b \rangle} f(x)$.
+    \item $f$ je omezená na $[a, b]$,
+    \item $\exists x_{\min} \in [a, b] : f(x_{\min}) = \min_{x \in [a, b]} f(x)$,
+    \item $\exists x_{\max} \in [a, b] : f(x_{\max}) = \max_{x \in [a, b]} f(x)$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-1) Sporem: nechť $f$ je spojitá na $\langle a, b \rangle$ a není omezená na $\langle a, b \rangle$, tj. $\forall c > 0, \exists x \in \langle a, b \rangle : |f(x)| > c$.
-Volíme $c = n, n \in \N$: $\forall n \in \N, \exists x_n \in \langle a, b \rangle : |f(x_n)| > n$.
-Protože $a \le x_n \le b$, je $(x_n)$ omezená $\xrightarrow{\text{Bolz.--Weier.}} \exists (x_{k_n}) : x_{k_n} \to x_0 \in \R$. Z věty o nerovnosti I plyne $a \le x_0 \le b$, tedy $x_0 \in \langle a, b \rangle$.
+1) Sporem: nechť $f$ je spojitá na $[a, b]$ a není omezená na $[a, b]$, tj. $\forall c > 0, \exists x \in [a, b] : |f(x)| > c$.
+Volíme $c = n, n \in \N$: $\forall n \in \N, \exists x_n \in [a, b] : |f(x_n)| > n$.
+Protože $a \le x_n \le b$, je $(x_n)$ omezená $\xrightarrow{\text{Bolz.--Weier.}} \exists (x_{k_n}) : x_{k_n} \to x_0 \in \R$. Z věty o nerovnosti I plyne $a \le x_0 \le b$, tedy $x_0 \in [a, b]$.
 Ze spojitosti $f$ v $x_0$ plyne $f(x_{k_n}) \to f(x_0)$, ale zároveň $|f(x_{k_n})| > k_n \to +\infty$, což je spor~\lightning.
 
-2) Podle 1) je $f$ omezená, tedy $\exists \inf_{x \in \langle a, b \rangle} f(x) = D$. Sporem: nechť $\forall x \in \langle a, b \rangle : f(x) \neq D$. Protože $D = \inf f$, platí $\forall x \in \langle a, b \rangle : D < f(x)$.
-Definujeme $g(x) = \frac{1}{f(x) - D} > 0$, $D_g = \langle a, b \rangle$. Funkce $g$ je spojitá na $\langle a, b \rangle \xrightarrow{1)} g$ je omezená na $\langle a, b \rangle \implies \exists H > 0, \forall x \in \langle a, b \rangle : 0 < \frac{1}{f(x) - D} < H \implies \forall x \in \langle a, b \rangle : D + \frac{1}{H} < f(x)$, což je spor~\lightning\ s definicí infima $D$.
+2) Podle 1) je $f$ omezená, tedy $\exists \inf_{x \in [a, b]} f(x) = D$. Sporem: nechť $\forall x \in [a, b] : f(x) \neq D$. Protože $D = \inf f$, platí $\forall x \in [a, b] : D < f(x)$.
+Definujeme $g(x) = \frac{1}{f(x) - D} > 0$, $D_g = [a, b]$. Funkce $g$ je spojitá na $[a, b] \xrightarrow{1)} g$ je omezená na $[a, b] \implies \exists H > 0, \forall x \in [a, b] : 0 < \frac{1}{f(x) - D} < H \implies \forall x \in [a, b] : D + \frac{1}{H} < f(x)$, což je spor~\lightning\ s definicí infima $D$.
 \end{proof}
 
 \begin{remark}
-$f$ je spojitá na $\langle a, b \rangle \implies H_{f|_{\langle a, b \rangle}} = \left\langle \min_{x \in \langle a, b \rangle} f(x),\ \max_{x \in \langle a, b \rangle} f(x) \right\rangle$.
+$f$ je spojitá na $[a, b] \implies H_{f|_{[a, b]}} = \left[\min_{x \in [a, b]} f(x),\ \max_{x \in [a, b]} f(x) \right]$.
 \end{remark}
 
 \begin{theorem}
@@ -2652,7 +2652,7 @@ $\displaystyle f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = \lim_{
 \end{remark}
 
 \begin{definition}[Jednostranné derivace]
-Nechť $f : D \subset \R \to \R$, $\langle x_0, x_0 + \delta) \subset D_f$ (resp. $(x_0 - \delta, x_0 \rangle \subset D_f$), $\delta > 0$. Funkce $f$ má \emph{derivaci v bodě $x_0$ zprava} (resp. \emph{zleva}), pokud
+Nechť $f : D \subset \R \to \R$, $[x_0, x_0 + \delta) \subset D_f$ (resp. $(x_0 - \delta, x_0] \subset D_f$), $\delta > 0$. Funkce $f$ má \emph{derivaci v bodě $x_0$ zprava} (resp. \emph{zleva}), pokud
 \[
 \exists \lim_{h \to 0^+} \frac{f(x_0 + h) - f(x_0)}{h} = f'_+(x_0) \qquad \left(\text{resp. } \exists \lim_{h \to 0^-} \frac{f(x_0 + h) - f(x_0)}{h} = f'_-(x_0)\right).
 \]
@@ -2848,9 +2848,9 @@ Odtud $0 \le f'_+(x_0) = f'(x_0) = f'_-(x_0) \le 0 \implies f'(x_0) = 0$.
 \end{remark}
 
 \begin{theorem}[Rolleova]
-Nechť $\langle a, b \rangle \subset D_f, a < b$. Pokud:
+Nechť $[a, b] \subset D_f, a < b$. Pokud:
 \begin{enumerate}
-    \item $f$ je spojitá na $\langle a, b \rangle$,
+    \item $f$ je spojitá na $[a, b]$,
     \item $f$ je diferencovatelná na $(a, b)$,
     \item $f(a) = f(b)$,
 \end{enumerate}
@@ -2873,9 +2873,9 @@ potom $\exists \xi \in (a, b) : f'(\xi) = 0$.
 \end{theorem}
 
 \begin{proof}
-$f$ je spojitá na $\langle a, b \rangle \xrightarrow{\text{Weierstrass}} \exists x_{\min}, x_{\max} \in \langle a, b \rangle : f(x_{\min}) = \min_{\langle a, b \rangle} f(x)$, $f(x_{\max}) = \max_{\langle a, b \rangle} f(x)$.
+$f$ je spojitá na $[a, b] \xrightarrow{\text{Weierstrass}} \exists x_{\min}, x_{\max} \in [a, b] : f(x_{\min}) = \min_{[a, b]} f(x)$, $f(x_{\max}) = \max_{[a, b]} f(x)$.
 \begin{itemize}
-    \item Pokud $f(x_{\min}) = f(x_{\max})$, pak $\exists c \in \R, \forall x \in \langle a, b \rangle : f(x) = c \implies \forall x \in (a, b) : f'(x) = 0$ ($\xi \in (a, b)$ volíme libovolně).
+    \item Pokud $f(x_{\min}) = f(x_{\max})$, pak $\exists c \in \R, \forall x \in [a, b] : f(x) = c \implies \forall x \in (a, b) : f'(x) = 0$ ($\xi \in (a, b)$ volíme libovolně).
     \item Pokud $f(x_{\min}) < f(x_{\max})$:
     \begin{itemize}
         \item buď $f(x_{\min}) = f(a) = f(b) < f(x_{\max}) \implies a < x_{\max} < b$, $x_{\max}$ je bod lok. maxima a $\exists f'(x_{\max}) \xrightarrow{\text{Fermat}} f'(x_{\max}) = 0$, tj. $\xi = x_{\max}$;
@@ -2888,7 +2888,7 @@ $f$ je spojitá na $\langle a, b \rangle \xrightarrow{\text{Weierstrass}} \exist
 % STRANA 38
 % ==========================================
 \begin{theorem}[Lagrangeova věta o střední hodnotě]
-Nechť $\langle a, b \rangle \subset D_f, a < b$. Pokud je $f$ spojitá na $\langle a, b \rangle$ a diferencovatelná na $(a, b)$, potom
+Nechť $[a, b] \subset D_f, a < b$. Pokud je $f$ spojitá na $[a, b]$ a diferencovatelná na $(a, b)$, potom
 \[
 \exists \xi \in (a, b) : \underbrace{f'(\xi)}_{\text{okamžitá rychlost}} = \underbrace{\frac{f(b) - f(a)}{b - a}}_{\text{průměrná rychlost}}.
 \]
@@ -2912,9 +2912,9 @@ Nechť $\langle a, b \rangle \subset D_f, a < b$. Pokud je $f$ spojitá na $\lan
 \begin{proof}
 Sečna procházející body $[a, f(a)]$ a $[b, f(b)]$ má rovnici $y = \frac{f(b) - f(a)}{b - a}(x - a) + f(a)$. Definujeme pomocnou funkci
 \[
-F(x) := f(x) - \left(\frac{f(b) - f(a)}{b - a}(x - a) + f(a)\right), \quad x \in \langle a, b \rangle.
+F(x) := f(x) - \left(\frac{f(b) - f(a)}{b - a}(x - a) + f(a)\right), \quad x \in [a, b].
 \]
-Platí $F(a) = 0 = F(b)$, $F$ je spojitá na $\langle a, b \rangle$ a diferencovatelná na $(a, b)$. Podle Rolleovy věty $\exists \xi \in (a, b) : F'(\xi) = 0$, tedy $f'(\xi) - \frac{f(b) - f(a)}{b - a} = 0$.
+Platí $F(a) = 0 = F(b)$, $F$ je spojitá na $[a, b]$ a diferencovatelná na $(a, b)$. Podle Rolleovy věty $\exists \xi \in (a, b) : F'(\xi) = 0$, tedy $f'(\xi) - \frac{f(b) - f(a)}{b - a} = 0$.
 \end{proof}
 
 \begin{theorem}[O monotonii funkce]
@@ -2927,7 +2927,7 @@ Nechť $\mathcal{I} = (a, b) \subset D_f, a < b$, a $f$ je diferencovatelná na 
 \end{theorem}
 
 \begin{proof}
-Zvolme libovolná $x_1, x_2$ tak, že $a < x_1 < x_2 < b$. Funkce $f$ je spojitá na $\langle x_1, x_2 \rangle$ a diferencovatelná na $(x_1, x_2) \xrightarrow{\text{Lagrange}} \exists \xi \in (x_1, x_2) : f(x_2) - f(x_1) = f'(\xi)\underbrace{(x_2 - x_1)}_{> 0}$.
+Zvolme libovolná $x_1, x_2$ tak, že $a < x_1 < x_2 < b$. Funkce $f$ je spojitá na $[x_1, x_2]$ a diferencovatelná na $(x_1, x_2) \xrightarrow{\text{Lagrange}} \exists \xi \in (x_1, x_2) : f(x_2) - f(x_1) = f'(\xi)\underbrace{(x_2 - x_1)}_{> 0}$.
 Pro 1): $\forall x \in \mathcal{I} : f'(x) > 0 \implies f'(\xi) > 0 \implies f(x_2) > f(x_1)$, tj. $f$ je ostře rostoucí na $\mathcal{I}$. (Analogicky 2) a 3).)
 \end{proof}
 
@@ -2988,7 +2988,7 @@ Podle Lagrangeovy věty $\exists \xi_1 \in (x_1, x) : f'(\xi_1) = \frac{f(x) - f
     \item První derivace: $f'(x) = 3x^2 e^{-x} - x^3 e^{-x} = e^{-x} x^2 (3 - x)$, $D_{f'} = \R$.
     Stacionární body: $f'(x) = 0 \iff x = 0 \lor x = 3$.
     Na $(-\infty, 0)$ a $(0, 3)$ je $f' > 0$ ($f$ roste), na $(3, +\infty)$ je $f' < 0$ ($f$ klesá).
-    Bod $x = 0$ není lok. extrém ($f(0) = 0$); bod $x = 3$ je lokální maximum ($f(3) = \frac{27}{e^3} > 0$). Obor hodnot: $H_f = \left(-\infty, \frac{27}{e^3}\right\rangle$.
+    Bod $x = 0$ není lok. extrém ($f(0) = 0$); bod $x = 3$ je lokální maximum ($f(3) = \frac{27}{e^3} > 0$). Obor hodnot: $H_f = \left(-\infty, \frac{27}{e^3}\right]$.
     \item Druhá derivace: $f''(x) = e^{-x}(x^3 - 6x^2 + 6x) = x e^{-x}(x - (3+\sqrt{3}))(x - (3-\sqrt{3}))$, $D_{f''} = \R$.
     Inflexní body: $x = 0$, $x_1 = 3 - \sqrt{3}$, $x_2 = 3 + \sqrt{3}$.
     Na $(-\infty, 0)$ a $(3-\sqrt{3}, 3+\sqrt{3})$ je $f'' < 0$ (konkávní); na $(0, 3-\sqrt{3})$ a $(3+\sqrt{3}, +\infty)$ je $f'' > 0$ (konvexní).
@@ -3156,11 +3156,11 @@ Potom na $(c, d)$ platí:
 \subsection{Určité integrály}
 
 \begin{definition}[Určitý integrál]
-Mějme funkci $f$, která je omezená na $\langle a, b \rangle \subset D_f$, kde $a, b \in \R, a < b$. Funkce $f$ je \emph{Riemannovsky integrovatelná} na $\langle a, b \rangle$, pokud
+Mějme funkci $f$, která je omezená na $[a, b] \subset D_f$, kde $a, b \in \R, a < b$. Funkce $f$ je \emph{Riemannovsky integrovatelná} na $[a, b]$, pokud
 \[
 \sup_{\mathcal{D}} s^d(\mathcal{D}) = \inf_{\mathcal{D}} s^h(\mathcal{D}) \qquad (\mathcal{D} \text{ je dělení intervalu}).
 \]
-\emph{Určitý integrál} funkce $f$ na $\langle a, b \rangle$ je pak reálné číslo
+\emph{Určitý integrál} funkce $f$ na $[a, b]$ je pak reálné číslo
 \[
 \int_a^b f(x)\dd x = \sup_{\mathcal{D}} s^d(\mathcal{D}) = \inf_{\mathcal{D}} s^h(\mathcal{D}).
 \]
@@ -3236,7 +3236,7 @@ Podle věty o sevření $I_* = I^* = \frac{1}{2}$, tj. $\displaystyle \int_0^1 x
 \end{example}
 
 \begin{example}[Dirichletova funkce]
-Pro $f(x) = \begin{cases} 1 & x \in \Q, \\ 0 & x \in \R \setminus \Q \end{cases}$ na $\langle 0, 1 \rangle$ platí pro každé dělení $\mathcal{D}$: $s^h(\mathcal{D}) = 1$ a $s^d(\mathcal{D}) = 0$. Tedy $I_* = 0 \neq 1 = I^*$, funkce nemá Riemannův integrál.
+Pro $f(x) = \begin{cases} 1 & x \in \Q, \\ 0 & x \in \R \setminus \Q \end{cases}$ na $[0, 1]$ platí pro každé dělení $\mathcal{D}$: $s^h(\mathcal{D}) = 1$ a $s^d(\mathcal{D}) = 0$. Tedy $I_* = 0 \neq 1 = I^*$, funkce nemá Riemannův integrál.
 \end{example}
 
 \begin{remark}
@@ -3247,11 +3247,11 @@ Pro $a < b$ definujeme $\displaystyle \int_b^a f(x)\dd x = -\int_a^b f(x)\dd x$ 
 % STRANA 43
 % ==========================================
 \begin{theorem}[Postačující podmínka integrovatelnosti]
-$f$ je spojitá na $\langle a, b \rangle \implies f$ je integrovatelná na $\langle a, b \rangle$ (Riemannovsky).
+$f$ je spojitá na $[a, b] \implies f$ je integrovatelná na $[a, b]$ (Riemannovsky).
 \end{theorem}
 
-\begin{proof}[Důkaz (pro rostoucí funkci na $\langle a, b \rangle$)]
-$f$ je spojitá na $\langle a, b \rangle \xrightarrow{\text{Weierstrass}} f$ je omezená na $\langle a, b \rangle$. Platí:
+\begin{proof}[Důkaz (pro rostoucí funkci na $[a, b]$)]
+$f$ je spojitá na $[a, b] \xrightarrow{\text{Weierstrass}} f$ je omezená na $[a, b]$. Platí:
 \[
 s_n^d \le \underbrace{\sup_{\mathcal{D}} s^d(\mathcal{D})}_{= I_*} \le \underbrace{\inf_{\mathcal{D}} s^h(\mathcal{D})}_{= I^*} \le s_n^h.
 \]
@@ -3271,15 +3271,15 @@ Odtud:
 \begin{remark}
 \leavevmode
 \begin{itemize}
-    \item Implikaci nelze obrátit: funkce $f(x) = \begin{cases} 6, & x \ge 0, \\ 3, & x < 0 \end{cases}$ není spojitá v $x = 0$, ale je integrovatelná na $\langle -2, 2 \rangle$.
-    \item Předpoklad spojitosti lze oslabit: je-li funkce $f$ spojitá na $\langle a, b \rangle$ až na konečný počet bodů ON a NN 1. druhu, potom je $f$ integrovatelná na $\langle a, b \rangle$.
+    \item Implikaci nelze obrátit: funkce $f(x) = \begin{cases} 6, & x \ge 0, \\ 3, & x < 0 \end{cases}$ není spojitá v $x = 0$, ale je integrovatelná na $[-2, 2]$.
+    \item Předpoklad spojitosti lze oslabit: je-li funkce $f$ spojitá na $[a, b]$ až na konečný počet bodů ON a NN 1. druhu, potom je $f$ integrovatelná na $[a, b]$.
 \end{itemize}
 \end{remark}
 
 \begin{theorem}[Newtonova--Leibnizova formule]
-Mějme funkci $f$, která je Riemannovsky integrovatelná na $\langle a, b \rangle, a < b$. Dále mějme funkci $F$, pro kterou platí:
+Mějme funkci $f$, která je Riemannovsky integrovatelná na $[a, b], a < b$. Dále mějme funkci $F$, pro kterou platí:
 \begin{enumerate}
-    \item $F$ je spojitá na $\langle a, b \rangle$,
+    \item $F$ je spojitá na $[a, b]$,
     \item $F$ je primitivní funkce k $f$ na $(a, b)$: $\int f(x)\dd x = F(x) + C,\ C \in \R$.
 \end{enumerate}
 Potom platí:
@@ -3289,16 +3289,16 @@ Potom platí:
 \end{theorem}
 
 \begin{proof}
-Pro libovolné dělení $\mathcal{D}$ intervalu $\langle a, b \rangle$ s body $a = x_0 < x_1 < \dots < x_n = b$ platí:
+Pro libovolné dělení $\mathcal{D}$ intervalu $[a, b]$ s body $a = x_0 < x_1 < \dots < x_n = b$ platí:
 \begin{align*}
 F(b) - F(a) &= F(x_n) - F(x_0) = \sum_{i=1}^n \bigl(F(x_i) - F(x_{i-1})\bigr) \\
 &\stackrel{\text{Lagrangeova věta}}{=} \sum_{i=1}^n F'(\xi_i)(x_i - x_{i-1}) = \sum_{i=1}^n f(\xi_i)\,\Delta x_i.
 \end{align*}
 Odtud dostáváme:
 \[
-\underbrace{\sum_{i=1}^n \left(\inf_{x \in \langle x_{i-1}, x_i \rangle} f(x)\,\Delta x_i\right)}_{=: \, s^d(\mathcal{D})}
+\underbrace{\sum_{i=1}^n \left(\inf_{x \in [x_{i-1}, x_i]} f(x)\,\Delta x_i\right)}_{=: \, s^d(\mathcal{D})}
 \le \underbrace{\sum_{i=1}^n f(\xi_i)\,\Delta x_i}_{= F(b) - F(a)}
-\le \underbrace{\sum_{i=1}^n \left(\sup_{x \in \langle x_{i-1}, x_i \rangle} f(x)\,\Delta x_i\right)}_{=: \, s^h(\mathcal{D})},
+\le \underbrace{\sum_{i=1}^n \left(\sup_{x \in [x_{i-1}, x_i]} f(x)\,\Delta x_i\right)}_{=: \, s^h(\mathcal{D})},
 \]
 a tedy $\displaystyle \sup_{\mathcal{D}} s^d(\mathcal{D}) \le F(b) - F(a) \le \inf_{\mathcal{D}} s^h(\mathcal{D})$, odkud $\int_a^b f(x)\dd x = F(b) - F(a)$.
 \end{proof}
@@ -3307,7 +3307,7 @@ a tedy $\displaystyle \sup_{\mathcal{D}} s^d(\mathcal{D}) \le F(b) - F(a) \le \i
 % STRANA 44
 % ==========================================
 \begin{theorem}[Linearita určitého integrálu]
-Mějme funkce $f$ a $g$, které jsou integrovatelné na $\langle a, b \rangle$. Potom platí:
+Mějme funkce $f$ a $g$, které jsou integrovatelné na $[a, b]$. Potom platí:
 \begin{enumerate}
     \item $\displaystyle \int_a^b \bigl(f(x) + g(x)\bigr)\dd x = \int_a^b f(x)\dd x + \int_a^b g(x)\dd x$,
     \item $\displaystyle \int_a^b \alpha f(x)\dd x = \alpha \int_a^b f(x)\dd x$, $\alpha \in \R$.
@@ -3320,14 +3320,14 @@ Mějme funkce $f$ a $g$, které jsou integrovatelné na $\langle a, b \rangle$. 
 \end{proof}
 
 \begin{theorem}[Integrace per partes pro určitý integrál]
-Mějme funkce $u$ a $v$, které mají spojité derivace na $\langle a, b \rangle$. Potom platí:
+Mějme funkce $u$ a $v$, které mají spojité derivace na $[a, b]$. Potom platí:
 \[
 \int_a^b u(x) v'(x)\dd x = u(b) v(b) - u(a) v(a) - \int_a^b u'(x) v(x)\dd x.
 \]
 \end{theorem}
 
 \begin{proof}
-Integrováním $\bigl(u(x) v(x)\bigr)' = u'(x) v(x) + u(x) v'(x)$ na $\langle a, b \rangle$ dostáváme:
+Integrováním $\bigl(u(x) v(x)\bigr)' = u'(x) v(x) + u(x) v'(x)$ na $[a, b]$ dostáváme:
 \begin{align*}
 \bigl[u(x) v(x)\bigr]_a^b &= \int_a^b u'(x) v(x)\dd x + \int_a^b u(x) v'(x)\dd x \\
 \implies \int_a^b u(x) v'(x)\dd x &= u(b) v(b) - u(a) v(a) - \int_a^b u'(x) v(x)\dd x.
@@ -3337,8 +3337,8 @@ Integrováním $\bigl(u(x) v(x)\bigr)' = u'(x) v(x) + u(x) v'(x)$ na $\langle a,
 \begin{theorem}[Substituční metoda pro určitý integrál]
 Mějme funkce $f : y = f(x)$ a $g : z = g(y)$ takové, že:
 \begin{enumerate}
-    \item $f$ má spojitou derivaci na intervalu $\langle a, b \rangle$,
-    \item $g$ je spojitá na intervalu $\langle c, d \rangle \supset H_f$.
+    \item $f$ má spojitou derivaci na intervalu $[a, b]$,
+    \item $g$ je spojitá na intervalu $[c, d] \supset H_f$.
 \end{enumerate}
 Potom platí:
 \[
@@ -3354,9 +3354,9 @@ Nechť $G$ je primitivní funkce k $g$. Pak $\int_{f(a)}^{f(b)} g(y)\dd y = G(f(
 \end{proof}
 
 \begin{theorem}[Aditivita určitého integrálu]
-Je-li $f$ integrovatelná na $\langle a, b \rangle$, potom platí:
+Je-li $f$ integrovatelná na $[a, b]$, potom platí:
 \[
-\forall c \in \langle a, b \rangle : \quad \int_a^b f(x)\dd x = \int_a^c f(x)\dd x + \int_c^b f(x)\dd x.
+\forall c \in [a, b] : \quad \int_a^b f(x)\dd x = \int_a^c f(x)\dd x + \int_c^b f(x)\dd x.
 \]
 \end{theorem}
 
@@ -3365,7 +3365,7 @@ $\displaystyle \int_a^b f(x)\dd x = F(b) - F(a) = F(b) - F(c) + F(c) - F(a) = (F
 \end{proof}
 
 \begin{theorem}[O střední hodnotě integrálního počtu]
-Je-li funkce $f$ spojitá na $\langle a, b \rangle$, kde $a < b$, potom
+Je-li funkce $f$ spojitá na $[a, b]$, kde $a < b$, potom
 \[
 \exists \xi \in (a, b) : \quad \int_a^b f(x)\dd x = f(\xi) \cdot (b - a).
 \]
@@ -3398,7 +3398,7 @@ Je-li funkce $f$ spojitá na $\langle a, b \rangle$, kde $a < b$, potom
 \end{theorem}
 
 \begin{proof}
-$f$ je spojitá na $\langle a, b \rangle \implies \exists$ primitivní funkce $F$ k $f$ na $(a, b)$, která je spojitá na $\langle a, b \rangle$. Z Lagrangeovy věty o střední hodnotě pro $F$ na $\langle a, b \rangle$ dostáváme $\exists \xi \in (a, b)$:
+$f$ je spojitá na $[a, b] \implies \exists$ primitivní funkce $F$ k $f$ na $(a, b)$, která je spojitá na $[a, b]$. Z Lagrangeovy věty o střední hodnotě pro $F$ na $[a, b]$ dostáváme $\exists \xi \in (a, b)$:
 \[
 F'(\xi) = \frac{F(b) - F(a)}{b - a} \implies f(\xi) = \frac{1}{b - a} \int_a^b f(x)\dd x.
 \]
@@ -3408,33 +3408,33 @@ F'(\xi) = \frac{F(b) - F(a)}{b - a} \implies f(\xi) = \frac{1}{b - a} \int_a^b f
 % STRANA 45
 % ==========================================
 \begin{theorem}[Nezápornost a monotonie integrálu]
-Jsou-li funkce $f$ a $g$ spojité na $\langle a, b \rangle$, pak:
+Jsou-li funkce $f$ a $g$ spojité na $[a, b]$, pak:
 \begin{enumerate}
-    \item $\forall x \in \langle a, b \rangle : 0 \le f(x) \implies 0 \le \displaystyle \int_a^b f(x)\dd x$,
-    \item $\forall x \in \langle a, b \rangle : g(x) \le f(x) \implies \displaystyle \int_a^b g(x)\dd x \le \int_a^b f(x)\dd x$.
+    \item $\forall x \in [a, b] : 0 \le f(x) \implies 0 \le \displaystyle \int_a^b f(x)\dd x$,
+    \item $\forall x \in [a, b] : g(x) \le f(x) \implies \displaystyle \int_a^b g(x)\dd x \le \int_a^b f(x)\dd x$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 1) Podle věty o střední hodnotě $\exists \xi \in (a, b) : \int_a^b f(x)\dd x = \underbrace{f(\xi)}_{\ge 0} \cdot \underbrace{(b - a)}_{> 0} \ge 0$. \\
-2) $\forall x \in \langle a, b \rangle : 0 \le f(x) - g(x) \implies 0 \le \int_a^b \bigl(f(x) - g(x)\bigr)\dd x = \int_a^b f(x)\dd x - \int_a^b g(x)\dd x \implies \int_a^b g(x)\dd x \le \int_a^b f(x)\dd x$.
+2) $\forall x \in [a, b] : 0 \le f(x) - g(x) \implies 0 \le \int_a^b \bigl(f(x) - g(x)\bigr)\dd x = \int_a^b f(x)\dd x - \int_a^b g(x)\dd x \implies \int_a^b g(x)\dd x \le \int_a^b f(x)\dd x$.
 \end{proof}
 
 \subsubsection*{Geometrické aplikace -- obsah plochy}
 \begin{itemize}
-    \item \textbf{Plocha vymezená grafem funkce $f$ a osou $x$} (např. $f(x) = e^{-\frac{x}{10}} \sin(x)$ na $\langle 0, 4\pi \rangle$):
+    \item \textbf{Plocha vymezená grafem funkce $f$ a osou $x$} (např. $f(x) = e^{-\frac{x}{10}} \sin(x)$ na $[0, 4\pi]$):
     \begin{align*}
     S &= S_1 + S_2 + S_3 + S_4 = \int_0^{4\pi} |f(x)|\dd x \\
       &= \int_0^\pi f(x)\dd x + \int_\pi^{2\pi} (-f(x))\dd x + \int_{2\pi}^{3\pi} f(x)\dd x + \int_{3\pi}^{4\pi} (-f(x))\dd x.
     \end{align*}
-    \item \textbf{Plocha vymezená grafy spojitých funkcí $f$ a $g$ nad $\langle a, b \rangle$:}
+    \item \textbf{Plocha vymezená grafy spojitých funkcí $f$ a $g$ nad $[a, b]$:}
     \[
     S = \int_a^b |f(x) - g(x)|\dd x \qquad \left(\text{pro } g(x) \le f(x): \ S = \int_a^b \bigl(f(x) - g(x)\bigr)\dd x\right).
     \]
 \end{itemize}
 
 \begin{example}
-Vypočítejte obsah plochy vymezené grafy $\sin(x)$ a $\cos(x)$ na $\langle 0, 2\pi \rangle$:
+Vypočítejte obsah plochy vymezené grafy $\sin(x)$ a $\cos(x)$ na $[0, 2\pi]$:
 \begin{align*}
 S &= \int_0^{2\pi} |\sin(x) - \cos(x)|\dd x \\
 &= \int_0^{\frac{\pi}{4}} \bigl(\cos(x) - \sin(x)\bigr)\dd x + \int_{\frac{\pi}{4}}^{\frac{5\pi}{4}} \bigl(\sin(x) - \cos(x)\bigr)\dd x + \int_{\frac{5\pi}{4}}^{2\pi} \bigl(\cos(x) - \sin(x)\bigr)\dd x \\
@@ -3477,9 +3477,9 @@ platí $\forall x \in (a, b) : F'(x) = f(x)$.
 \begin{remark}
 Funkce $F(x)$ je definována po částech:
 \begin{itemize}
-    \item pro $x_0 < x$: $F(x) = \sup_{\mathcal{D}} s^d(\mathcal{D}) = \inf_{\mathcal{D}} s^h(\mathcal{D})$ ($\mathcal{D}$ dělení $\langle x_0, x \rangle$),
+    \item pro $x_0 < x$: $F(x) = \sup_{\mathcal{D}} s^d(\mathcal{D}) = \inf_{\mathcal{D}} s^h(\mathcal{D})$ ($\mathcal{D}$ dělení $[x_0, x]$),
     \item pro $x = x_0$: $F(x_0) = 0$,
-    \item pro $x < x_0$: $F(x) = -\int_x^{x_0} f(t)\dd t$ ($\mathcal{D}$ dělení $\langle x, x_0 \rangle$).
+    \item pro $x < x_0$: $F(x) = -\int_x^{x_0} f(t)\dd t$ ($\mathcal{D}$ dělení $[x, x_0]$).
 \end{itemize}
 \end{remark}
 
@@ -3523,7 +3523,7 @@ Funkce $F(x)$ je definována po částech:
 \end{center}
 
 \begin{theorem}[Integrální kritérium]
-Mějme funkci $f$, která je nezáporná, spojitá a klesající na intervalu $\langle 1, +\infty) \subset D_f$, a posloupnost $a_n = f(n), n \in \N$. Potom:
+Mějme funkci $f$, která je nezáporná, spojitá a klesající na intervalu $[1, +\infty) \subset D_f$, a posloupnost $a_n = f(n), n \in \N$. Potom:
 \[
 \sum_{n=1}^{+\infty} a_n \Konv \iff \int_1^{+\infty} f(x)\dd x \Konv.
 \]
