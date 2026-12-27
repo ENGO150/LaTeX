@@ -135,12 +135,12 @@ Definujte posloupnost reálných čísel, ukažte základní způsoby jejího za
 \end{zadani}
 
 \begin{definition}[Posloupnost reálných čísel]
-\emph{Posloupnost} reálných čísel je zobrazení $\N \to \R$, $n \mapsto a_n$. Množina $H = \{a_n : n \in \N\}$ je \emph{obor hodnot} posloupnosti.
+\emph{Posloupnost} reálných čísel je zobrazení $\N \to \R$, $n \mapsto a_n$. Množina $\mathbf{H} = \{a_n : n \in \N\}$ je \emph{obor hodnot} posloupnosti.
 Zápis: $(a_n)_{n=1}^{\infty}$, $(a_n)$, $(a_1, a_2, a_3, \dots)$.
 \end{definition}
 
 \begin{remark}
-Posloupnost $(a_n)$ je \emph{uspořádaná}, zatímco její obor hodnot $H$ je \emph{neuspořádaná} množina. Např. pro $a_n = 1$ je $(a_n) = (1, 1, 1, \dots)$, ale $H = \{1\}$.
+Posloupnost $(a_n)$ je \emph{uspořádaná}, zatímco její obor hodnot $\mathbf{H}$ je \emph{neuspořádaná} množina. Např. pro $a_n = 1$ je $(a_n) = (1, 1, 1, \dots)$, ale $\mathbf{H} = \{1\}$.
 \end{remark}
 
 \subsubsection*{Základní způsoby zadání posloupnosti}
@@ -248,7 +248,7 @@ Definujte derivaci funkce v bodě a na obrázku vysvětlete její geometrický v
 \end{zadani}
 
 \begin{definition}[Derivace funkce v bodě]
-Nechť $f : D \subset \R \to \R$, $\mathcal{U}(x_0, \delta) = (x_0 - \delta, x_0 + \delta) \subset D_f, \delta > 0$. Funkce $f$ má \emph{derivaci} v bodě $x_0$, pokud
+Nechť $f : \mathbf{D} \subset \R \to \R$, $\mathcal{U}(x_0, \delta) = (x_0 - \delta, x_0 + \delta) \subset \mathbf{D}_f, \delta > 0$. Funkce $f$ má \emph{derivaci} v bodě $x_0$, pokud
 \[
 \exists \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} = f'(x_0) \qquad \left(\text{ekvivalentně } \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = f'(x_0)\right).
 \]
@@ -276,7 +276,7 @@ Při limitním přechodu $h \to 0$ přechází sečna $s$ v tečnu $t : y = f'(x
 \end{remark}
 
 \begin{theorem}[Rolleova věta o střední hodnotě]
-Nechť $[a, b] \subset D_f, a < b$. Pokud:
+Nechť $[a, b] \subset \mathbf{D}_f, a < b$. Pokud:
 \begin{enumerate}
     \item $f$ je spojitá na $[a, b]$,
     \item $f$ je diferencovatelná na $(a, b)$,
@@ -347,7 +347,7 @@ potom $\exists \xi \in (a, b) : f'(\xi) = 0$.
 \subsubsection*{Opěrné věty pro důkaz}
 \begin{itemize}
     \item \textbf{Weierstrassova věta:} $f$ je spojitá na $[a, b] \implies \exists x_{\min}, x_{\max} \in [a, b]$, ve kterých $f$ nabývá minima a maxima na $[a, b]$.
-    \item \textbf{Fermatova věta:} má-li $f$ ve vnitřním bodě $x_0$ ($\mathcal{U}(x_0) \subset D_f$) lokální extrém a $\exists f'(x_0)$, pak $f'(x_0) = 0$.
+    \item \textbf{Fermatova věta:} má-li $f$ ve vnitřním bodě $x_0$ ($\mathcal{U}(x_0) \subset \mathbf{D}_f$) lokální extrém a $\exists f'(x_0)$, pak $f'(x_0) = 0$.
 \end{itemize}
 
 \begin{proof}[Princip důkazu Rolleovy věty]
@@ -478,7 +478,7 @@ Vysvětlete pojem Riemannova určitého integrálu, ilustrujte na obrázku a př
 \end{zadani}
 
 \begin{definition}[Riemannův určitý integrál]
-Mějme funkci $f$, která je omezená na $[a, b] \subset D_f$, kde $a, b \in \R, a < b$. Pro libovolné \emph{dělení} $\mathcal{D}$ intervalu $[a, b]$ s body $a = x_0 < x_1 < \dots < x_n = b$ a délkami podintervalů $\Delta x_i := x_i - x_{i-1}$ zavádíme \emph{dolní} a \emph{horní Darbouxův součet}:
+Mějme funkci $f$, která je omezená na $[a, b] \subset \mathbf{D}_f$, kde $a, b \in \R, a < b$. Pro libovolné \emph{dělení} $\mathcal{D}$ intervalu $[a, b]$ s body $a = x_0 < x_1 < \dots < x_n = b$ a délkami podintervalů $\Delta x_i := x_i - x_{i-1}$ zavádíme \emph{dolní} a \emph{horní Darbouxův součet}:
 \[
 s^d(\mathcal{D}) := \sum_{i=1}^n \left(\inf_{x \in [x_{i-1}, x_i]} f(x)\right) \Delta x_i, \qquad
 s^h(\mathcal{D}) := \sum_{i=1}^n \left(\sup_{x \in [x_{i-1}, x_i]} f(x)\right) \Delta x_i.
@@ -857,7 +857,7 @@ Definujte derivaci funkce v bodě a na obrázku vysvětlete její geometrický v
 \end{zadani}
 
 \begin{definition}[Derivace funkce v bodě]
-Nechť $f : D \subset \R \to \R$, $\mathcal{U}(x_0, \delta) = (x_0 - \delta, x_0 + \delta) \subset D_f, \delta > 0$. Funkce $f$ má \emph{derivaci} v bodě $x_0$, pokud
+Nechť $f : \mathbf{D} \subset \R \to \R$, $\mathcal{U}(x_0, \delta) = (x_0 - \delta, x_0 + \delta) \subset \mathbf{D}_f, \delta > 0$. Funkce $f$ má \emph{derivaci} v bodě $x_0$, pokud
 \[
 \exists \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} = f'(x_0) \qquad \left(\text{ekvivalentně } \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = f'(x_0)\right).
 \]
@@ -881,12 +881,12 @@ Podíl $\frac{f(x_0+h) - f(x_0)}{h}$ je směrnice sečny $s$ vedené body $[x_0,
 \end{remark}
 
 \begin{theorem}[Algebra derivací]
-Nechť $f, g : D \subset \R \to \R$, $\mathcal{U}(x_0) \subset D$, $\exists f'(x_0)$ a $\exists g'(x_0)$. Pak platí:
+Nechť $f, g : \mathbf{D} \subset \R \to \R$, $\mathcal{U}(x_0) \subset \mathbf{D}$, $\exists f'(x_0)$ a $\exists g'(x_0)$. Pak platí:
 \begin{enumerate}
     \item \textbf{Násobek:} $\forall \alpha \in \R : \exists (\alpha f)'(x_0) = \alpha f'(x_0)$,
     \item \textbf{Součet a rozdíl:} $\exists (f \pm g)'(x_0) = f'(x_0) \pm g'(x_0)$,
     \item \textbf{Součin:} $\exists (f \cdot g)'(x_0) = f'(x_0) g(x_0) + f(x_0) g'(x_0)$,
-    \item \textbf{Podíl:} $\exists \left(\dfrac{f}{g}\right)'(x_0) = \dfrac{f'(x_0) g(x_0) - f(x_0) g'(x_0)}{g^2(x_0)}$, pokud $\forall x \in D : g(x) \neq 0$.
+    \item \textbf{Podíl:} $\exists \left(\dfrac{f}{g}\right)'(x_0) = \dfrac{f'(x_0) g(x_0) - f(x_0) g'(x_0)}{g^2(x_0)}$, pokud $\forall x \in \mathbf{D} : g(x) \neq 0$.
 \end{enumerate}
 \end{theorem}
 
@@ -938,7 +938,7 @@ V důkazech 3) a 4) využíváme fakt, že existence derivace $g'(x_0)$ implikuj
     \]
     \item \textbf{Podíl:}
     \begin{itemize}
-        \item Derivace $h(x) = \operatorname{tg}(x) = \dfrac{\sin(x)}{\cos(x)}$ pro $x_0 \in D_{\operatorname{tg}}$ ($\cos(x_0) \neq 0$):
+        \item Derivace $h(x) = \operatorname{tg}(x) = \dfrac{\sin(x)}{\cos(x)}$ pro $x_0 \in \mathbf{D}_{\operatorname{tg}}$ ($\cos(x_0) \neq 0$):
         \[
         \operatorname{tg}'(x_0) = \frac{\cos(x_0)\cos(x_0) - \sin(x_0)\bigl(-\sin(x_0)\bigr)}{\cos^2(x_0)} = \frac{\cos^2(x_0) + \sin^2(x_0)}{\cos^2(x_0)} = \frac{1}{\cos^2(x_0)}.
         \]
@@ -1148,7 +1148,7 @@ Definujte pojem Riemannova určitého integrálu pomocí integrálních součtů
 \end{zadani}
 
 \begin{definition}[Dělení intervalu, Darbouxovy součty a Riemannův určitý integrál]
-Mějme funkci $f$, která je omezená na $[a, b] \subset D_f$, kde $a, b \in \R, a < b$.
+Mějme funkci $f$, která je omezená na $[a, b] \subset \mathbf{D}_f$, kde $a, b \in \R, a < b$.
 \begin{itemize}
     \item \emph{Dělením} $\mathcal{D}$ intervalu $[a, b]$ nazýváme konečnou uspořádanou množinu bodů $a = x_0 < x_1 < \dots < x_n = b$. Délku $i$-tého podintervalu označíme $\Delta x_i := x_i - x_{i-1}$.
     \item \emph{Dolní} a \emph{horní Darbouxův (integrální) součet} příslušný dělení $\mathcal{D}$ definujeme vztahy:
@@ -1548,7 +1548,7 @@ Definujte derivaci funkce v bodě a na obrázku vysvětlete její geometrický v
 \end{zadani}
 
 \begin{definition}[Derivace funkce v bodě]
-Nechť $f : D \subset \R \to \R$, $\mathcal{U}(x_0, \delta) = (x_0 - \delta, x_0 + \delta) \subset D_f, \delta > 0$. Funkce $f$ má \emph{derivaci} v bodě $x_0$, pokud
+Nechť $f : \mathbf{D} \subset \R \to \R$, $\mathcal{U}(x_0, \delta) = (x_0 - \delta, x_0 + \delta) \subset \mathbf{D}_f, \delta > 0$. Funkce $f$ má \emph{derivaci} v bodě $x_0$, pokud
 \[
 \exists \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} = f'(x_0) \qquad \left(\text{ekvivalentně } \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = f'(x_0)\right).
 \]
@@ -1572,7 +1572,7 @@ Podíl $\frac{f(x_0+h) - f(x_0)}{h}$ je směrnice sečny $s$ procházející bod
 \end{remark}
 
 \begin{theorem}[Lagrangeova věta o střední hodnotě]
-Nechť $[a, b] \subset D_f, a < b$. Pokud:
+Nechť $[a, b] \subset \mathbf{D}_f, a < b$. Pokud:
 \begin{enumerate}
     \item $f$ je spojitá na $[a, b]$,
     \item $f$ je diferencovatelná na $(a, b)$,
@@ -1649,7 +1649,7 @@ Funkce $F$ je spojitá na $[a, b]$, diferencovatelná na $(a, b)$ a splňuje $F(
 \subsubsection*{Důsledky Lagrangeovy věty: znaménko 1. a 2. derivace}
 
 \begin{theorem}[O monotonii funkce -- souvislost se znaménkem $f'$]
-Nechť $\mathcal{I} = (a, b) \subset D_f, a < b$, a $f$ je diferencovatelná na $\mathcal{I}$. Pak:
+Nechť $\mathcal{I} = (a, b) \subset \mathbf{D}_f, a < b$, a $f$ je diferencovatelná na $\mathcal{I}$. Pak:
 \begin{enumerate}
     \item $\forall x \in \mathcal{I} : f'(x) > 0 \implies f$ je ostře rostoucí na $\mathcal{I}$,
     \item $\forall x \in \mathcal{I} : f'(x) < 0 \implies f$ je ostře klesající na $\mathcal{I}$,
@@ -1666,7 +1666,7 @@ Znaménko rozdílu $f(x_2) - f(x_1)$ je tedy určeno znaménkem $f'(\xi)$: je-li
 \end{proof}
 
 \begin{theorem}[O konvexitě a konkávitě -- souvislost se znaménkem $f''$]
-Nechť $\mathcal{I} = (a, b) \subset D_f, a < b$, a $f'$ je diferencovatelná na $\mathcal{I}$. Pak:
+Nechť $\mathcal{I} = (a, b) \subset \mathbf{D}_f, a < b$, a $f'$ je diferencovatelná na $\mathcal{I}$. Pak:
 \begin{enumerate}
     \item $\forall x \in \mathcal{I} : f''(x) > 0 \implies f$ je ostře konvexní na $\mathcal{I}$,
     \item $\forall x \in \mathcal{I} : f''(x) < 0 \implies f$ je ostře konkávní na $\mathcal{I}$,
@@ -1704,7 +1704,7 @@ Podle Lagrangeovy věty $\exists \xi_1 \in (x_1, x) : f'(\xi_1) = \frac{f(x) - f
 \begin{example}[Průběh funkce $f(x) = x^3 e^{-x}$ -- ilustrace $f'$ a $f''$]
 \leavevmode
 \begin{itemize}
-    \item $D_f = \R$, $f$ je spojitá na $\R$, $\lim_{x \to +\infty} \frac{x^3}{e^x} = 0$, $\lim_{x \to -\infty} x^3 e^{-x} = -\infty$.
+    \item $\mathbf{D}_f = \R$, $f$ je spojitá na $\R$, $\lim_{x \to +\infty} \frac{x^3}{e^x} = 0$, $\lim_{x \to -\infty} x^3 e^{-x} = -\infty$.
     \item \textbf{První derivace (monotonie a extrémy):} $f'(x) = 3x^2 e^{-x} - x^3 e^{-x} = e^{-x} x^2 (3 - x)$, stacionární body $x = 0$ a $x = 3$.
     \begin{itemize}
         \item Na $(-\infty, 0)$ a $(0, 3)$ je $f'(x) > 0 \implies f$ je ostře rostoucí ($x = 0$ není lokální extrém, $f(0) = 0$).
@@ -1925,22 +1925,22 @@ Definujte spojitost funkce v daném bodě, ilustrujte na obrázku a příkladech
 \end{zadani}
 
 \begin{definition}[Spojitost funkce v bodě]
-Nechť $f : D \subset \R \to \R$, $x_0 \in D_f$.
+Nechť $f : \mathbf{D} \subset \R \to \R$, $x_0 \in \mathbf{D}_f$.
 \begin{enumerate}
-    \item Je-li $x_0$ hromadný bod $D_f$, řekneme, že funkce $f$ je:
+    \item Je-li $x_0$ hromadný bod $\mathbf{D}_f$, řekneme, že funkce $f$ je:
     \begin{enumerate}[label=\alph*)]
         \item \emph{spojitá v bodě $x_0$}, pokud $\exists \lim_{x \to x_0} f(x) = f(x_0)$,
         \item \emph{spojitá v bodě $x_0$ zleva}, pokud $\exists \lim_{x \to x_0^-} f(x) = f(x_0)$,
         \item \emph{spojitá v bodě $x_0$ zprava}, pokud $\exists \lim_{x \to x_0^+} f(x) = f(x_0)$.
     \end{enumerate}
-    \item Není-li $x_0$ hromadným bodem $D_f$ (tzv. \emph{izolovaný bod} $D_f$), řekneme, že funkce $f$ je v bodě $x_0$ spojitá.
+    \item Není-li $x_0$ hromadným bodem $\mathbf{D}_f$ (tzv. \emph{izolovaný bod} $\mathbf{D}_f$), řekneme, že funkce $f$ je v bodě $x_0$ spojitá.
 \end{enumerate}
 \end{definition}
 
 \begin{theorem}[Cauchyova definice spojitosti ($\varepsilon$--$\delta$ charakterizace)]
-Nechť $x_0 \in D_f$. Pak:
+Nechť $x_0 \in \mathbf{D}_f$. Pak:
 \[
-f \text{ je spojitá v } x_0 \iff \forall \varepsilon > 0, \exists \delta > 0, \forall x \in D_f : |x - x_0| < \delta \implies |f(x) - f(x_0)| < \varepsilon.
+f \text{ je spojitá v } x_0 \iff \forall \varepsilon > 0, \exists \delta > 0, \forall x \in \mathbf{D}_f : |x - x_0| < \delta \implies |f(x) - f(x_0)| < \varepsilon.
 \]
 \begin{center}
 \begin{tikzpicture}[scale=0.88]
@@ -1962,7 +1962,7 @@ f \text{ je spojitá v } x_0 \iff \forall \varepsilon > 0, \exists \delta > 0, \
 \begin{remark}[Základní spojité funkce a operace se spojitostí]
 \leavevmode
 \begin{itemize}
-    \item Pro oboustranný hromadný bod $x_0 \in D_f$ platí: $f$ je spojitá v $x_0 \iff f$ je spojitá v $x_0$ zleva i zprava.
+    \item Pro oboustranný hromadný bod $x_0 \in \mathbf{D}_f$ platí: $f$ je spojitá v $x_0 \iff f$ je spojitá v $x_0$ zleva i zprava.
     \item Všechny \textbf{elementární funkce} (konstantní, mocninné $x^p$, exponenciální $a^x$, logaritmické $\log_a x$, goniometrické, cyklometrické, hyperbolické a hyperbolometrické) jsou spojité v každém bodě svého definičního oboru.
     \item \textbf{Algebra spojitosti a skládání:} Součet, rozdíl, součin, podíl (při $g(x) \neq 0$) i složení spojitých funkcí jsou opět spojité funkce.
 \end{itemize}
@@ -2018,16 +2018,16 @@ díky spojitosti exponenciály spočítáme $\lim_{x \to x_0} v(x)\ln u(x) = L$ 
 \subsubsection*{Body nespojitosti a jejich klasifikace}
 
 \begin{definition}[Body nespojitosti]
-Nechť $f : D \subset \R \to \R$. Řekneme, že $x_0 \in \R$ je \emph{bod nespojitosti} funkce $f$, pokud:
+Nechť $f : \mathbf{D} \subset \R \to \R$. Řekneme, že $x_0 \in \R$ je \emph{bod nespojitosti} funkce $f$, pokud:
 \begin{enumerate}[label=\alph*)]
-    \item $x_0$ je hromadný bod $D_f$,
+    \item $x_0$ je hromadný bod $\mathbf{D}_f$,
     \item $f$ není spojitá v $x_0$.
 \end{enumerate}
 Body nespojitosti klasifikujeme do tří typů:
 \begin{enumerate}
     \item \textbf{Bod odstranitelné nespojitosti (ON):}
     \[
-    \exists \lim_{x \to x_0} f(x) \in \R \;\land\; \lim_{x \to x_0} f(x) \neq f(x_0) \qquad (\text{včetně případu } x_0 \notin D_f).
+    \exists \lim_{x \to x_0} f(x) \in \R \;\land\; \lim_{x \to x_0} f(x) \neq f(x_0) \qquad (\text{včetně případu } x_0 \notin \mathbf{D}_f).
     \]
     Nespojitost lze \uv{odstranit} dodefinováním či předefinováním jediné hodnoty $f(x_0) := \lim_{x \to x_0} f(x)$.
     \item \textbf{Bod neodstranitelné nespojitosti 1. druhu (NN 1. druhu):}
@@ -2080,16 +2080,16 @@ Body nespojitosti klasifikujeme do tří typů:
 \begin{example}[Příklady jednotlivých typů bodů nespojitosti]
 \leavevmode
 \begin{enumerate}
-    \item \textbf{ON:} $f(x) = \dfrac{\sin(x)}{x}$, $D_f = \R \setminus \{0\}$. Platí $\lim_{x \to 0} \frac{\sin(x)}{x} = 1$, ale $0 \notin D_f \implies x_0 = 0$ je bod ON. Funkce $g(x) = \begin{cases} \frac{\sin(x)}{x}, & x \neq 0, \\ 1, & x = 0 \end{cases}$ je už spojitá v $0$.
+    \item \textbf{ON:} $f(x) = \dfrac{\sin(x)}{x}$, $\mathbf{D}_f = \R \setminus \{0\}$. Platí $\lim_{x \to 0} \frac{\sin(x)}{x} = 1$, ale $0 \notin \mathbf{D}_f \implies x_0 = 0$ je bod ON. Funkce $g(x) = \begin{cases} \frac{\sin(x)}{x}, & x \neq 0, \\ 1, & x = 0 \end{cases}$ je už spojitá v $0$.
     \item \textbf{NN 1. druhu:}
     \begin{itemize}
-        \item $f(x) = \operatorname{arctg}\!\left(\frac{1}{x}\right)$, $D_f = \R \setminus \{0\}$: $\lim_{x \to 0^+} f(x) = \frac{\pi}{2}$ a $\lim_{x \to 0^-} f(x) = -\frac{\pi}{2} \implies x_0 = 0$ je bod NN 1. druhu se skokem $\left|\frac{\pi}{2} - \left(-\frac{\pi}{2}\right)\right| = \pi$.
+        \item $f(x) = \operatorname{arctg}\!\left(\frac{1}{x}\right)$, $\mathbf{D}_f = \R \setminus \{0\}$: $\lim_{x \to 0^+} f(x) = \frac{\pi}{2}$ a $\lim_{x \to 0^-} f(x) = -\frac{\pi}{2} \implies x_0 = 0$ je bod NN 1. druhu se skokem $\left|\frac{\pi}{2} - \left(-\frac{\pi}{2}\right)\right| = \pi$.
         \item $f(x) = \operatorname{sgn}(x)$: v $x_0 = 0$ platí $\lim_{x \to 0^-} = -1 \neq 1 = \lim_{x \to 0^+}$ (skok $2$).
     \end{itemize}
     \item \textbf{NN 2. druhu:}
     \begin{itemize}
-        \item $f(x) = e^{\frac{1}{x}}$, $D_f = \R \setminus \{0\}$: $\lim_{x \to 0^+} e^{\frac{1}{x}} = +\infty$ (nevlastní limita) $\implies x_0 = 0$ je bod NN 2. druhu.
-        \item $f(x) = \sin\!\left(\frac{1}{x}\right)$, $D_f = \R \setminus \{0\}$: $\nexists \lim_{x \to 0^\pm} \sin\!\left(\frac{1}{x}\right)$ (osciluje mezi $-1$ a $1$) $\implies x_0 = 0$ je bod NN 2. druhu.
+        \item $f(x) = e^{\frac{1}{x}}$, $\mathbf{D}_f = \R \setminus \{0\}$: $\lim_{x \to 0^+} e^{\frac{1}{x}} = +\infty$ (nevlastní limita) $\implies x_0 = 0$ je bod NN 2. druhu.
+        \item $f(x) = \sin\!\left(\frac{1}{x}\right)$, $\mathbf{D}_f = \R \setminus \{0\}$: $\nexists \lim_{x \to 0^\pm} \sin\!\left(\frac{1}{x}\right)$ (osciluje mezi $-1$ a $1$) $\implies x_0 = 0$ je bod NN 2. druhu.
         \item \emph{Dirichletova funkce} $f(x) = \begin{cases} 1, & x \in \Q, \\ 0, & x \in \R \setminus \Q \end{cases}$: $\forall x_0 \in \R : \nexists \lim_{x \to x_0^\pm} f(x) \implies$ každý bod $x_0 \in \R$ je bod NN 2. druhu.
     \end{itemize}
 \end{enumerate}
@@ -2320,7 +2320,7 @@ Nevlastní integrál \emph{konverguje} ($\Konv$), pokud příslušná limita (re
 Nevlastní integrál $\int_1^{+\infty} f(x)\dd x$ představuje spojitou obdobu nekonečné řady $\sum_{n=1}^{+\infty} a_n$ (sčítání po nekonečném intervalu $[1, +\infty)$ namísto sčítání hodnot v diskrétních bodech $n \in \N$). Pro nezáporné klesající funkce jsou jejich konvergence ekvivalentní:
 
 \begin{theorem}[Integrální kritérium konvergence řad]
-Mějme funkci $f$, která je nezáporná, spojitá a klesající na intervalu $[1, +\infty) \subset D_f$, a posloupnost $a_n := f(n), n \in \N$. Potom:
+Mějme funkci $f$, která je nezáporná, spojitá a klesající na intervalu $[1, +\infty) \subset \mathbf{D}_f$, a posloupnost $a_n := f(n), n \in \N$. Potom:
 \[
 \sum_{n=1}^{+\infty} a_n \Konv \iff \int_1^{+\infty} f(x)\dd x \Konv.
 \]
@@ -2554,23 +2554,23 @@ Definujte spojitost funkce v bodě a na intervalu a vysvětlete tyto pojmy na p�
 \end{zadani}
 
 \begin{definition}[Spojitost funkce v bodě a na uzavřeném intervalu]
-Nechť $f : D \subset \R \to \R$.
+Nechť $f : \mathbf{D} \subset \R \to \R$.
 \begin{enumerate}
-    \item \textbf{Spojitost v bodě $x_0 \in D_f$:} Je-li $x_0$ hromadným bodem $D_f$, pak je $f$ \emph{spojitá v bodě $x_0$}, pokud $\exists \lim_{x \to x_0} f(x) = f(x_0)$ (analogicky \emph{zprava} $\lim_{x \to x_0^+} f(x) = f(x_0)$ a \emph{zleva} $\lim_{x \to x_0^-} f(x) = f(x_0)$). V izolovaném bodě $D_f$ je funkce spojitá automaticky.
-    \item \textbf{Spojitost na uzavřeném intervalu $[a, b] \subset D_f$ ($a < b$):} Funkce $f$ je \emph{spojitá na $[a, b]$}, pokud je spojitá v každém vnitřním bodě $x_0 \in (a, b)$, spojitá v $x_0 = a$ zprava a spojitá v $x_0 = b$ zleva.
+    \item \textbf{Spojitost v bodě $x_0 \in \mathbf{D}_f$:} Je-li $x_0$ hromadným bodem $\mathbf{D}_f$, pak je $f$ \emph{spojitá v bodě $x_0$}, pokud $\exists \lim_{x \to x_0} f(x) = f(x_0)$ (analogicky \emph{zprava} $\lim_{x \to x_0^+} f(x) = f(x_0)$ a \emph{zleva} $\lim_{x \to x_0^-} f(x) = f(x_0)$). V izolovaném bodě $\mathbf{D}_f$ je funkce spojitá automaticky.
+    \item \textbf{Spojitost na uzavřeném intervalu $[a, b] \subset \mathbf{D}_f$ ($a < b$):} Funkce $f$ je \emph{spojitá na $[a, b]$}, pokud je spojitá v každém vnitřním bodě $x_0 \in (a, b)$, spojitá v $x_0 = a$ zprava a spojitá v $x_0 = b$ zleva.
 \end{enumerate}
 \end{definition}
 
 \begin{example}[Spojitost v bodě a na uzavřeném intervalu]
 \leavevmode
 \begin{itemize}
-    \item Všechny elementární funkce (polynomy, $\sin x$, $e^x$, $\ln x$, \dots) jsou spojité v každém bodě svého definičního oboru, a tedy na každém uzavřeném intervalu $[a, b] \subset D_f$.
+    \item Všechny elementární funkce (polynomy, $\sin x$, $e^x$, $\ln x$, \dots) jsou spojité v každém bodě svého definičního oboru, a tedy na každém uzavřeném intervalu $[a, b] \subset \mathbf{D}_f$.
     \item Funkce $f(x) = \begin{cases} e^{\frac{1}{x}}, & x \neq 0, \\ 0, & x = 0 \end{cases}$ \textbf{je spojitá na $[-1, 0]$}, neboť pro $x < 0$ je spojitá jako složení elementárních funkcí a v pravém krajním bodě platí $\lim_{x \to 0^-} e^{\frac{1}{x}} = 0 = f(0)$ (spojitost zleva). Na $[0, 1]$ však spojitá není ($\lim_{x \to 0^+} e^{\frac{1}{x}} = +\infty \neq f(0)$).
 \end{itemize}
 \end{example}
 
 \begin{theorem}[Cauchyova věta o nulové hodnotě]
-Nechť $a, b \in \R, a < b$, $[a, b] \subset D_f$. Pak:
+Nechť $a, b \in \R, a < b$, $[a, b] \subset \mathbf{D}_f$. Pak:
 \[
 \left.
 \begin{array}{l}
@@ -2636,7 +2636,7 @@ f(a) \cdot f(b) < 0
 
 \begin{proof}[Princip důkazu (metoda půlení intervalu / princip vložených intervalů)]
 \leavevmode\\
-BÚNO předpokládejme $D_f = [a, b]$. Položíme $\mathcal{I}_1 := [a_1, b_1] := [a, b]$. Pro každé $n \ge 1$ zvolíme střed intervalu $c_n := \dfrac{a_n + b_n}{2}$:
+BÚNO předpokládejme $\mathbf{D}_f = [a, b]$. Položíme $\mathcal{I}_1 := [a_1, b_1] := [a, b]$. Pro každé $n \ge 1$ zvolíme střed intervalu $c_n := \dfrac{a_n + b_n}{2}$:
 \begin{itemize}
     \item pokud $f(c_n) = 0$, položíme $\xi := c_n$ a důkaz končí;
     \item pokud $f(c_n) \neq 0$, definujeme poloviční podinterval $\mathcal{I}_{n+1} \subset \mathcal{I}_n$, na jehož koncích má $f$ opět opačná znaménka:
@@ -2652,7 +2652,7 @@ Pokud proces neskončí po konečném počtu kroků, dostáváme systém do sebe
 \[
 \lim_{n \to \infty} |b_n - a_n| = \lim_{n \to \infty} \frac{b - a}{2^{n-1}} = 0.
 \]
-Ukážeme, že $f(\xi) = 0$ (\textbf{sporem}): předpokládejme $f(\xi) > 0$ (pro $f(\xi) < 0$ analogicky). Ze spojitosti funkce $f$ v bodě $\xi$ (věta o zachování znaménka) $\exists \delta > 0$ tak, že $f(x) > 0$ na $(\xi - \delta, \xi + \delta) \cap D_f$. Protože délky $\mathcal{I}_n$ jdou k $0$ a $\xi \in \mathcal{I}_n$, existuje $n_0 \in \N$ takové, že $[a_{n_0}, b_{n_0}] \subset (\xi - \delta, \xi + \delta)$. Pak ale $f(a_{n_0}) > 0$ i $f(b_{n_0}) > 0 \implies f(a_{n_0})\cdot f(b_{n_0}) > 0$, což je spor~\lightning\ s konstrukcí $f(a_{n_0})\cdot f(b_{n_0}) < 0$.
+Ukážeme, že $f(\xi) = 0$ (\textbf{sporem}): předpokládejme $f(\xi) > 0$ (pro $f(\xi) < 0$ analogicky). Ze spojitosti funkce $f$ v bodě $\xi$ (věta o zachování znaménka) $\exists \delta > 0$ tak, že $f(x) > 0$ na $(\xi - \delta, \xi + \delta) \cap \mathbf{D}_f$. Protože délky $\mathcal{I}_n$ jdou k $0$ a $\xi \in \mathcal{I}_n$, existuje $n_0 \in \N$ takové, že $[a_{n_0}, b_{n_0}] \subset (\xi - \delta, \xi + \delta)$. Pak ale $f(a_{n_0}) > 0$ i $f(b_{n_0}) > 0 \implies f(a_{n_0})\cdot f(b_{n_0}) > 0$, což je spor~\lightning\ s konstrukcí $f(a_{n_0})\cdot f(b_{n_0}) < 0$.
 Tedy $f(\xi) = 0$ (a $a < \xi < b$, neboť z $f(a)f(b) < 0$ plyne $f(a) \neq 0$ i $f(b) \neq 0$).
 \end{proof}
 
@@ -2661,7 +2661,7 @@ Tedy $f(\xi) = 0$ (a $a < \xi < b$, neboť z $f(a)f(b) < 0$ plyne $f(a) \neq 0$ 
 \begin{corollary}[Věta o mezihodnotě (Darbouxova vlastnost spojitých funkcí)]
 Označme $\alpha := \min\{f(a), f(b)\}$, $\beta := \max\{f(a), f(b)\}$. Pak:
 \[
-f \text{ je spojitá na } [a, b] \implies \forall y_0 \in [\alpha, \beta], \exists \xi \in [a, b] : f(\xi) = y_0 \qquad \bigl(\text{tj. } [\alpha, \beta] \subset H_{f|_{[a, b]}}\bigr).
+f \text{ je spojitá na } [a, b] \implies \forall y_0 \in [\alpha, \beta], \exists \xi \in [a, b] : f(\xi) = y_0 \qquad \bigl(\text{tj. } [\alpha, \beta] \subset \mathbf{H}_{f|_{[a, b]}}\bigr).
 \]
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -2876,7 +2876,7 @@ Zformulujte l'Hôpitalovo pravidlo pro výpočet limit funkcí. Na příkladech 
 \end{zadani}
 
 \begin{theorem}[l'Hôpitalovo pravidlo]
-Nechť $f, g : D \subset \R \to \R$, $x_0 \in \R$. Pokud platí:
+Nechť $f, g : \mathbf{D} \subset \R \to \R$, $x_0 \in \R$. Pokud platí:
 \begin{enumerate}
     \item $\bigl(\lim_{x \to x_0} f(x) = 0 \land \lim_{x \to x_0} g(x) = 0\bigr) \;\lor\; \bigl(\lim_{x \to x_0} |f(x)| = +\infty \land \lim_{x \to x_0} |g(x)| = +\infty\bigr)$ \quad (neurčitý výraz typu \uv{$\frac{0}{0}$} nebo \uv{$\frac{\infty}{\infty}$}),
     \item $\exists \delta > 0, \forall x \in (x_0 - \delta, x_0) \cup (x_0, x_0 + \delta) : \exists f'(x) \land \exists g'(x) \neq 0$,
@@ -3117,7 +3117,7 @@ Definujte primitivní funkci, diskutujte její vztah k derivaci a její jednozna
 \end{zadani}
 
 \begin{definition}[Primitivní funkce]
-Mějme funkci $f$ a otevřený interval $(a, b) \subset D_f$, $a < b$. Funkce $F$ je \emph{primitivní funkcí} k funkci $f$ na $(a, b)$, pokud
+Mějme funkci $f$ a otevřený interval $(a, b) \subset \mathbf{D}_f$, $a < b$. Funkce $F$ je \emph{primitivní funkcí} k funkci $f$ na $(a, b)$, pokud
 \[
 \forall x \in (a, b) : \quad F'(x) = f(x).
 \]
@@ -3162,7 +3162,7 @@ Je-li $F$ primitivní funkce k $f$ na intervalu $(a, b)$, potom platí:
         }
     \end{tikzpicture}
     \end{center}
-    \item \textbf{Význam předpokladu, že pracujeme na intervalu:} Pro $f(x) = \dfrac{1}{x}$ ($D_f = \R \setminus \{0\}$):
+    \item \textbf{Význam předpokladu, že pracujeme na intervalu:} Pro $f(x) = \dfrac{1}{x}$ ($\mathbf{D}_f = \R \setminus \{0\}$):
     \begin{itemize}
         \item na $(0, +\infty)$: $F_1(x) = \ln(x)$ ($F_1'(x) = \frac{1}{x}$), všechny primitivní funkce mají tvar $\ln(x) + C_1$,
         \item na $(-\infty, 0)$: $F_2(x) = \ln(-x)$ ($F_2'(x) = \frac{1}{-x}(-1) = \frac{1}{x}$), všechny primitivní funkce mají tvar $\ln(-x) + C_2$.
@@ -3174,7 +3174,7 @@ Je-li $F$ primitivní funkce k $f$ na intervalu $(a, b)$, potom platí:
 \subsubsection*{Neurčitý integrál a jeho základní vlastnosti}
 
 \begin{definition}[Neurčitý integrál]
-Mějme funkci $f$ a interval $(a, b) \subset D_f$, $a < b$. Funkce $f$ je \emph{integrovatelná} na $(a, b)$, pokud existuje primitivní funkce k $f$ na $(a, b)$. \emph{Neurčitým integrálem} funkce $f$ na $(a, b)$ nazýváme množinu všech primitivních funkcí k $f$ na $(a, b)$:
+Mějme funkci $f$ a interval $(a, b) \subset \mathbf{D}_f$, $a < b$. Funkce $f$ je \emph{integrovatelná} na $(a, b)$, pokud existuje primitivní funkce k $f$ na $(a, b)$. \emph{Neurčitým integrálem} funkce $f$ na $(a, b)$ nazýváme množinu všech primitivních funkcí k $f$ na $(a, b)$:
 \[
 \int f(x)\dd x := \{ F(x) + C \mid C \in \R \}, \qquad \text{zkráceně píšeme } \int f(x)\dd x = F(x) + C,\ C \in \R.
 \]
@@ -3254,25 +3254,25 @@ Např. množina $M = \{1, 2, 3\}$ nemá hromadné body, $M = \left\{\frac{1}{n} 
 \end{remark}
 
 \begin{definition}[Konvergence a limita funkce -- Heineho definice]
-Nechť $f : D \subset \R \to \R$.
+Nechť $f : \mathbf{D} \subset \R \to \R$.
 \begin{enumerate}
     \item Řekneme, že funkce $f$ \emph{konverguje pro $x \to x_0 \in \R$}, pokud:
     \begin{enumerate}[label=\alph*)]
-        \item $x_0$ je hromadný bod $D_f$,
-        \item $\exists a \in \R, \forall (x_n) : \bigl(\forall n \in \N : x_0 \neq x_n \in D_f\bigr) \land \lim_{n \to \infty} x_n = x_0 \implies \lim_{n \to \infty} f(x_n) = a$.
+        \item $x_0$ je hromadný bod $\mathbf{D}_f$,
+        \item $\exists a \in \R, \forall (x_n) : \bigl(\forall n \in \N : x_0 \neq x_n \in \mathbf{D}_f\bigr) \land \lim_{n \to \infty} x_n = x_0 \implies \lim_{n \to \infty} f(x_n) = a$.
     \end{enumerate}
     Číslu $a$ říkáme \emph{limita funkce $f$ v bodě $x_0$} a píšeme $\lim_{x \to x_0} f(x) = a$ nebo $f(x) \xrightarrow{x \to x_0} a$.
     \item Řekneme, že funkce $f$ \emph{konverguje pro $x \to +\infty$} (resp. $x \to -\infty$), pokud:
     \begin{enumerate}[label=\alph*)]
-        \item $D_f$ není omezená shora (resp. zdola),
-        \item $\exists a \in \R, \forall (x_n) : \bigl(\forall n \in \N : x_n \in D_f\bigr) \land \lim_{n \to \infty} x_n = +\infty \text{ (resp. } -\infty\text{)} \implies \lim_{n \to \infty} f(x_n) = a$.
+        \item $\mathbf{D}_f$ není omezená shora (resp. zdola),
+        \item $\exists a \in \R, \forall (x_n) : \bigl(\forall n \in \N : x_n \in \mathbf{D}_f\bigr) \land \lim_{n \to \infty} x_n = +\infty \text{ (resp. } -\infty\text{)} \implies \lim_{n \to \infty} f(x_n) = a$.
     \end{enumerate}
     Zápis: $\lim_{x \to \pm\infty} f(x) = a$.
 \end{enumerate}
 \end{definition}
 
 \begin{remark}[Ilustrace Heineho definice a jednoznačnost limity]
-Heineho definice převádí limitu funkce na limitu posloupností: pro \emph{každou} posloupnost $x_n \to x_0$ ($x_n \neq x_0$) musí obrazy $f(x_n)$ konvergovat k témuž číslu $a$ (hodnota $f(x_0)$ přitom nehraje roli, bod $x_0$ ani nemusí ležet v $D_f$). Z jednoznačnosti limity posloupnosti plyne jednoznačnost limity funkce ($\exists \lim_{x \to x_0} f(x) \implies \exists! \lim_{x \to x_0} f(x)$).
+Heineho definice převádí limitu funkce na limitu posloupností: pro \emph{každou} posloupnost $x_n \to x_0$ ($x_n \neq x_0$) musí obrazy $f(x_n)$ konvergovat k témuž číslu $a$ (hodnota $f(x_0)$ přitom nehraje roli, bod $x_0$ ani nemusí ležet v $\mathbf{D}_f$). Z jednoznačnosti limity posloupnosti plyne jednoznačnost limity funkce ($\exists \lim_{x \to x_0} f(x) \implies \exists! \lim_{x \to x_0} f(x)$).
 \begin{center}
 \begin{tikzpicture}[scale=0.88]
     \draw[->] (-0.2,0) -- (5.2,0) node[right] {$x$};
@@ -3298,18 +3298,18 @@ Heineho definice převádí limitu funkce na limitu posloupností: pro \emph{ka�
 
 \begin{definition}[Divergence funkce]
 Funkce $f$ \emph{diverguje} pro $x \to x_0$ (resp. $x \to \pm\infty$), pokud není pro $x \to x_0$ (resp. $x \to \pm\infty$) konvergentní v $\R$ (zápis $\nexists \lim_{x \to x_0} f(x)$).
-Speciálně řekneme, že $f$ \emph{diverguje do $+\infty$} (resp. $-\infty$) pro $x \to x_0 \in \R$ (příp. $x \to \pm\infty$), pokud je $x_0$ hromadný bod $D_f$ (resp. $D_f$ neomezená) a pro každou posloupnost $(x_n)$ z $D_f$ ($x_n \neq x_0$) takovou, že $x_n \to x_0$ (resp. $\pm\infty$), platí $\lim_{n \to \infty} f(x_n) = +\infty$ (resp. $-\infty$). Zápis: $\lim_{x \to x_0} f(x) = \pm\infty$.
+Speciálně řekneme, že $f$ \emph{diverguje do $+\infty$} (resp. $-\infty$) pro $x \to x_0 \in \R$ (příp. $x \to \pm\infty$), pokud je $x_0$ hromadný bod $\mathbf{D}_f$ (resp. $\mathbf{D}_f$ neomezená) a pro každou posloupnost $(x_n)$ z $\mathbf{D}_f$ ($x_n \neq x_0$) takovou, že $x_n \to x_0$ (resp. $\pm\infty$), platí $\lim_{n \to \infty} f(x_n) = +\infty$ (resp. $-\infty$). Zápis: $\lim_{x \to x_0} f(x) = \pm\infty$.
 \end{definition}
 
 \begin{example}[Příklady konvergence a divergence funkce]
 \leavevmode
 \begin{enumerate}
-    \item \textbf{Konvergence:} Pro $f(x) = \dfrac{2x + 1}{x + 1}$ ($D_f = \R \setminus \{-1\}$) platí pro libovolnou $x_n \to +\infty$:
+    \item \textbf{Konvergence:} Pro $f(x) = \dfrac{2x + 1}{x + 1}$ ($\mathbf{D}_f = \R \setminus \{-1\}$) platí pro libovolnou $x_n \to +\infty$:
     \[
     \lim_{n \to \infty} f(x_n) = \lim_{n \to \infty} \frac{2 + \frac{1}{x_n}}{1 + \frac{1}{x_n}} = 2 \implies \lim_{x \to +\infty} f(x) = 2, \qquad \text{a také } \lim_{x \to 0} f(x) = 1.
     \]
-    \item \textbf{Divergence k $+\infty$:} $f(x) = \dfrac{1}{x^2}$ ($D_f = \R \setminus \{0\}$). Pro každou $x_n \to 0, x_n \neq 0$ platí $\frac{1}{x_n^2} \to +\infty$, tedy $\lim_{x \to 0} \frac{1}{x^2} = +\infty$.
-    \item \textbf{Divergence bez nevlastní limity (oscilace):} $f(x) = \sin\!\left(\dfrac{1}{x}\right)$ ($D_f = \R \setminus \{0\}$). Pro $x_n = \frac{1}{2n\pi} \to 0$ je $f(x_n) = \sin(2n\pi) = 0 \to 0$, zatímco pro $x_n' = \frac{1}{\frac{\pi}{2} + 2n\pi} \to 0$ je $f(x_n') = 1 \to 1 \implies \nexists \lim_{x \to 0} \sin\!\left(\frac{1}{x}\right)$.
+    \item \textbf{Divergence k $+\infty$:} $f(x) = \dfrac{1}{x^2}$ ($\mathbf{D}_f = \R \setminus \{0\}$). Pro každou $x_n \to 0, x_n \neq 0$ platí $\frac{1}{x_n^2} \to +\infty$, tedy $\lim_{x \to 0} \frac{1}{x^2} = +\infty$.
+    \item \textbf{Divergence bez nevlastní limity (oscilace):} $f(x) = \sin\!\left(\dfrac{1}{x}\right)$ ($\mathbf{D}_f = \R \setminus \{0\}$). Pro $x_n = \frac{1}{2n\pi} \to 0$ je $f(x_n) = \sin(2n\pi) = 0 \to 0$, zatímco pro $x_n' = \frac{1}{\frac{\pi}{2} + 2n\pi} \to 0$ je $f(x_n') = 1 \to 1 \implies \nexists \lim_{x \to 0} \sin\!\left(\frac{1}{x}\right)$.
 \end{enumerate}
 \begin{center}
 \begin{tikzpicture}[scale=0.68]
@@ -3336,12 +3336,12 @@ Speciálně řekneme, že $f$ \emph{diverguje do $+\infty$} (resp. $-\infty$) pr
 \subsubsection*{Algebra limit, neurčité výrazy a věta o nerovnostech}
 
 \begin{theorem}[Algebra limit funkcí]
-Nechť $f, g : D \subset \R \to \R$, $\exists \lim_{x \to x_0} f(x) = a \in \R$ a $\exists \lim_{x \to x_0} g(x) = b \in \R$ (včetně $x_0 = \pm\infty$). Pak:
+Nechť $f, g : \mathbf{D} \subset \R \to \R$, $\exists \lim_{x \to x_0} f(x) = a \in \R$ a $\exists \lim_{x \to x_0} g(x) = b \in \R$ (včetně $x_0 = \pm\infty$). Pak:
 \begin{enumerate}
     \item $\forall \alpha \in \R : \exists \lim_{x \to x_0} \alpha f(x) = \alpha \cdot a$,
     \item $\exists \lim_{x \to x_0} \bigl(f(x) \pm g(x)\bigr) = a \pm b$,
     \item $\exists \lim_{x \to x_0} \bigl(f(x) \cdot g(x)\bigr) = a \cdot b$,
-    \item $\exists \lim_{x \to x_0} \dfrac{f(x)}{g(x)} = \dfrac{a}{b}$, pokud $b \neq 0 \land \forall x \in D : g(x) \neq 0$.
+    \item $\exists \lim_{x \to x_0} \dfrac{f(x)}{g(x)} = \dfrac{a}{b}$, pokud $b \neq 0 \land \forall x \in \mathbf{D} : g(x) \neq 0$.
 \end{enumerate}
 (Důkaz plyne bezprostředně z Heineho definice a algebry limit posloupností.)
 \end{theorem}
@@ -3370,10 +3370,10 @@ Stejně jako u posloupností nastávají u funkcí neurčité výrazy, kdy z lim
 \end{example}
 
 \begin{theorem}[O nerovnostech pro limity funkcí]
-Nechť $f, g : D \subset \R \to \R$, $\exists \lim_{x \to x_0} f(x) = a \in \R$ a $\exists \lim_{x \to x_0} g(x) = b \in \R$ (analogicky pro $x \to +\infty$, kde prstencové okolí $0 < |x - x_0| < \delta$ nahradíme podmínkou $x > d$). Pak platí:
+Nechť $f, g : \mathbf{D} \subset \R \to \R$, $\exists \lim_{x \to x_0} f(x) = a \in \R$ a $\exists \lim_{x \to x_0} g(x) = b \in \R$ (analogicky pro $x \to +\infty$, kde prstencové okolí $0 < |x - x_0| < \delta$ nahradíme podmínkou $x > d$). Pak platí:
 \begin{enumerate}
-    \item $\bigl(\exists \delta > 0, \forall x \in D : 0 < |x - x_0| < \delta \implies f(x) \le g(x)\bigr) \implies a \le b$,
-    \item $a < b \implies \bigl(\exists \delta > 0, \forall x \in D : 0 < |x - x_0| < \delta \implies f(x) < g(x)\bigr)$.
+    \item $\bigl(\exists \delta > 0, \forall x \in \mathbf{D} : 0 < |x - x_0| < \delta \implies f(x) \le g(x)\bigr) \implies a \le b$,
+    \item $a < b \implies \bigl(\exists \delta > 0, \forall x \in \mathbf{D} : 0 < |x - x_0| < \delta \implies f(x) < g(x)\bigr)$.
 \end{enumerate}
 \end{theorem}
 
@@ -3388,16 +3388,16 @@ Nechť $f, g : D \subset \R \to \R$, $\exists \lim_{x \to x_0} f(x) = a \in \R$ 
 \subsubsection*{Jednostranné limity (zleva a zprava)}
 
 \begin{definition}[Limita zprava a zleva]
-Funkce $f : D \subset \R \to \R$ má v bodě $x_0 \in \R$ \emph{limitu $a \in \R$ zprava} (resp. \emph{zleva}), pokud:
+Funkce $f : \mathbf{D} \subset \R \to \R$ má v bodě $x_0 \in \R$ \emph{limitu $a \in \R$ zprava} (resp. \emph{zleva}), pokud:
 \begin{enumerate}[label=\alph*)]
-    \item $\exists (x_n), \forall n \in \N : x_0 < x_n \in D_f$ (resp. $x_0 > x_n \in D_f$) $\land \lim_{n \to \infty} x_n = x_0$,
-    \item $\forall (x_n) : \bigl(\forall n \in \N : x_0 < x_n \in D_f \text{ (resp. } x_0 > x_n \in D_f\text{)} \land \lim_{n \to \infty} x_n = x_0\bigr) \implies \lim_{n \to \infty} f(x_n) = a$.
+    \item $\exists (x_n), \forall n \in \N : x_0 < x_n \in \mathbf{D}_f$ (resp. $x_0 > x_n \in \mathbf{D}_f$) $\land \lim_{n \to \infty} x_n = x_0$,
+    \item $\forall (x_n) : \bigl(\forall n \in \N : x_0 < x_n \in \mathbf{D}_f \text{ (resp. } x_0 > x_n \in \mathbf{D}_f\text{)} \land \lim_{n \to \infty} x_n = x_0\bigr) \implies \lim_{n \to \infty} f(x_n) = a$.
 \end{enumerate}
 Zápis: $\lim_{x \to x_0^+} f(x) = a$ (zprava), $\lim_{x \to x_0^-} f(x) = a$ (zleva). Analogicky definujeme nevlastní jednostranné limity $\lim_{x \to x_0^\pm} f(x) = \pm\infty$.
 \end{definition}
 
 \begin{theorem}[Vztah oboustranné a jednostranných limit]
-Nechť $x_0$ je oboustranný hromadný bod $D_f$. Pak:
+Nechť $x_0$ je oboustranný hromadný bod $\mathbf{D}_f$. Pak:
 \[
 \exists \lim_{x \to x_0} f(x) \iff \exists \lim_{x \to x_0^+} f(x) \;\land\; \exists \lim_{x \to x_0^-} f(x) \;\land\; \lim_{x \to x_0^+} f(x) = \lim_{x \to x_0^-} f(x).
 \]
@@ -3411,7 +3411,7 @@ Nechť $x_0$ je oboustranný hromadný bod $D_f$. Pak:
     f(x) = \operatorname{sgn}(x) = \begin{cases} 1, & x > 0, \\ 0, & x = 0, \\ -1, & x < 0. \end{cases}
     \]
     Platí $\lim_{x \to 0^+} \operatorname{sgn}(x) = 1 \neq -1 = \lim_{x \to 0^-} \operatorname{sgn}(x) \implies \nexists \lim_{x \to 0} \operatorname{sgn}(x)$.
-    \item $f(x) = e^{\frac{1}{x}}$ ($D_f = \R \setminus \{0\}$):
+    \item $f(x) = e^{\frac{1}{x}}$ ($\mathbf{D}_f = \R \setminus \{0\}$):
     $\lim_{x \to 0^+} e^{\frac{1}{x}} = +\infty$, $\lim_{x \to 0^-} e^{\frac{1}{x}} = 0 \implies \nexists \lim_{x \to 0} e^{\frac{1}{x}}$.
 \end{enumerate}
 \begin{center}
@@ -3450,7 +3450,7 @@ Definujte derivaci funkce v bodě a na obrázku vysvětlete její geometrický v
 \end{zadani}
 
 \begin{definition}[Derivace funkce v bodě]
-Nechť $f : D \subset \R \to \R$, $\mathcal{U}(x_0, \delta) = (x_0 - \delta, x_0 + \delta) \subset D_f, \delta > 0$. Funkce $f$ má \emph{derivaci} v bodě $x_0$, pokud
+Nechť $f : \mathbf{D} \subset \R \to \R$, $\mathcal{U}(x_0, \delta) = (x_0 - \delta, x_0 + \delta) \subset \mathbf{D}_f, \delta > 0$. Funkce $f$ má \emph{derivaci} v bodě $x_0$, pokud
 \[
 \exists \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} = f'(x_0) \qquad \left(\text{ekvivalentně } \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = f'(x_0)\right).
 \]
@@ -3477,7 +3477,7 @@ Podíl $\frac{f(x_0+h) - f(x_0)}{h}$ je směrnice sečny $s$ procházející bod
 \subsubsection*{Vztah první derivace a monotonie funkce}
 
 \begin{theorem}[O monotonii funkce]
-Nechť $\mathcal{I} = (a, b) \subset D_f, a < b$, a $f$ je diferencovatelná na $\mathcal{I}$. Pak:
+Nechť $\mathcal{I} = (a, b) \subset \mathbf{D}_f, a < b$, a $f$ je diferencovatelná na $\mathcal{I}$. Pak:
 \begin{enumerate}
     \item $\forall x \in \mathcal{I} : f'(x) > 0 \implies f$ je ostře rostoucí na $\mathcal{I}$,
     \item $\forall x \in \mathcal{I} : f'(x) < 0 \implies f$ je ostře klesající na $\mathcal{I}$,
@@ -3492,17 +3492,17 @@ Geometricky kladná derivace znamená rostoucí tečny, záporná klesající te
 \subsubsection*{Lokální extrémy a Fermatova nutná podmínka extrému}
 
 \begin{definition}[Lokální extrémy funkce]
-Nechť $f : D \subset \R \to \R$, $x_0 \in D_f$. Řekneme, že funkce $f$ má v bodě $x_0$:
+Nechť $f : \mathbf{D} \subset \R \to \R$, $x_0 \in \mathbf{D}_f$. Řekneme, že funkce $f$ má v bodě $x_0$:
 \begin{enumerate}[label=\alph*)]
-    \item \emph{lokální minimum}, pokud $\exists \delta > 0, \forall x \in D_f : |x - x_0| < \delta \implies f(x) \ge f(x_0)$,
-    \item \emph{lokální maximum}, pokud $\exists \delta > 0, \forall x \in D_f : |x - x_0| < \delta \implies f(x) \le f(x_0)$,
-    \item \emph{ostré lokální minimum}, pokud $\exists \delta > 0, \forall x \in D_f : 0 < |x - x_0| < \delta \implies f(x) > f(x_0)$,
-    \item \emph{ostré lokální maximum}, pokud $\exists \delta > 0, \forall x \in D_f : 0 < |x - x_0| < \delta \implies f(x) < f(x_0)$.
+    \item \emph{lokální minimum}, pokud $\exists \delta > 0, \forall x \in \mathbf{D}_f : |x - x_0| < \delta \implies f(x) \ge f(x_0)$,
+    \item \emph{lokální maximum}, pokud $\exists \delta > 0, \forall x \in \mathbf{D}_f : |x - x_0| < \delta \implies f(x) \le f(x_0)$,
+    \item \emph{ostré lokální minimum}, pokud $\exists \delta > 0, \forall x \in \mathbf{D}_f : 0 < |x - x_0| < \delta \implies f(x) > f(x_0)$,
+    \item \emph{ostré lokální maximum}, pokud $\exists \delta > 0, \forall x \in \mathbf{D}_f : 0 < |x - x_0| < \delta \implies f(x) < f(x_0)$.
 \end{enumerate}
 \end{definition}
 
 \begin{theorem}[Fermatova věta -- nutná podmínka extrému]
-Nechť $\exists \mathcal{U}(x_0) \subset D_f$ ($x_0$ je vnitřní bod $D_f$). Pokud má funkce $f$ v bodě $x_0$ lokální extrém a $\exists f'(x_0)$, pak
+Nechť $\exists \mathcal{U}(x_0) \subset \mathbf{D}_f$ ($x_0$ je vnitřní bod $\mathbf{D}_f$). Pokud má funkce $f$ v bodě $x_0$ lokální extrém a $\exists f'(x_0)$, pak
 \[
 f'(x_0) = 0.
 \]
@@ -3510,7 +3510,7 @@ f'(x_0) = 0.
 
 \begin{proof}[Princip důkazu Fermatovy věty]
 \leavevmode\\
-Předpokládejme, že funkce $f$ má v bodě $x_0$ lokální minimum (pro lokální maximum je důkaz analogický s opačnými nerovnostmi). Pak existuje $\delta > 0$ takové, že $(x_0 - \delta, x_0 + \delta) \subset D_f$ a:
+Předpokládejme, že funkce $f$ má v bodě $x_0$ lokální minimum (pro lokální maximum je důkaz analogický s opačnými nerovnostmi). Pak existuje $\delta > 0$ takové, že $(x_0 - \delta, x_0 + \delta) \subset \mathbf{D}_f$ a:
 \[
 \forall x \in (x_0 - \delta, x_0 + \delta) : \quad f(x) - f(x_0) \ge 0.
 \]
@@ -3535,7 +3535,7 @@ Protože existuje oboustranná derivace $f'(x_0)$, musí se obě jednostranné d
 \begin{itemize}
     \item Geometricky znamená $f'(x_0) = 0$, že v bodě lokálního extrému hladké funkce je tečna \textbf{vodorovná}.
     \item Z obměněné implikace plyne: $\exists f'(x_0) \neq 0 \implies f$ nemá ve vnitřním bodě $x_0$ lokální extrém.
-    \item Body $x_0 \in D_f$ podezřelé z lokálního extrému jsou proto pouze: \textbf{stacionární body} ($f'(x_0) = 0$), body, kde \textbf{neexistuje derivace} ($\nexists f'(x_0)$), a případně \textbf{krajní body} definičního oboru.
+    \item Body $x_0 \in \mathbf{D}_f$ podezřelé z lokálního extrému jsou proto pouze: \textbf{stacionární body} ($f'(x_0) = 0$), body, kde \textbf{neexistuje derivace} ($\nexists f'(x_0)$), a případně \textbf{krajní body} definičního oboru.
 \end{itemize}
 \end{remark}
 
@@ -3543,7 +3543,7 @@ Protože existuje oboustranná derivace $f'(x_0)$, musí se obě jednostranné d
 \leavevmode
 \begin{enumerate}
     \item \textbf{Splněné předpoklady:} $f(x) = x^2$ na $\R$ má ve vnitřním bodě $x_0 = 0$ ostré lokální minimum a platí $f'(0) = 0$ (vodorovná tečna).
-    \item \textbf{Chybí vnitřní bod ($\mathcal{U}(x_0) \not\subset D_f$):} $f(x) = x$ na $[0, 1]$ má lokální (i globální) minimum v $x_0 = 0$ a maximum v $x_0 = 1$, ale $f'_+(0) = 1 \neq 0$ a $f'_-(1) = 1 \neq 0$.
+    \item \textbf{Chybí vnitřní bod ($\mathcal{U}(x_0) \not\subset \mathbf{D}_f$):} $f(x) = x$ na $[0, 1]$ má lokální (i globální) minimum v $x_0 = 0$ a maximum v $x_0 = 1$, ale $f'_+(0) = 1 \neq 0$ a $f'_-(1) = 1 \neq 0$.
     \item \textbf{Chybí existence derivace ($\nexists f'(x_0)$):} $f(x) = |x|$ na $\R$ má v $x_0 = 0$ ostré lokální minimum, ale $\nexists f'(0)$ ($f'_+(0) = 1 \neq -1 = f'_-(0)$, \uv{ostrý roh}).
     \item \textbf{Implikaci nelze obrátit ($f'(x_0) = 0 \not\implies$ lokální extrém):} $f(x) = x^3$ na $\R$ má stacionární bod $x_0 = 0$ ($f'(0) = 0$), ale lokální extrém v něm nemá (na $\R$ je ostře rostoucí).
 \end{enumerate}
@@ -3594,14 +3594,14 @@ Vysvětlete pojem konvergence a divergence funkce, limita funkce (Heineho defini
 \end{zadani}
 
 \begin{definition}[Konvergence, limita a divergence funkce -- Heineho definice]
-Nechť $f : D \subset \R \to \R$.
+Nechť $f : \mathbf{D} \subset \R \to \R$.
 \begin{enumerate}
     \item Funkce $f$ \emph{konverguje pro $x \to x_0 \in \R$} k číslu $a \in \R$ (zápis $\lim_{x \to x_0} f(x) = a$), pokud:
     \begin{enumerate}[label=\alph*)]
-        \item $x_0$ je hromadný bod $D_f$, tj. $\exists (x_n), \forall n \in \N : x_0 \neq x_n \in D_f \land x_n \to x_0$,
-        \item $\forall (x_n) : \bigl(\forall n \in \N : x_0 \neq x_n \in D_f\bigr) \land \lim_{n \to \infty} x_n = x_0 \implies \lim_{n \to \infty} f(x_n) = a$.
+        \item $x_0$ je hromadný bod $\mathbf{D}_f$, tj. $\exists (x_n), \forall n \in \N : x_0 \neq x_n \in \mathbf{D}_f \land x_n \to x_0$,
+        \item $\forall (x_n) : \bigl(\forall n \in \N : x_0 \neq x_n \in \mathbf{D}_f\bigr) \land \lim_{n \to \infty} x_n = x_0 \implies \lim_{n \to \infty} f(x_n) = a$.
     \end{enumerate}
-    \item Funkce $f$ \emph{konverguje pro $x \to +\infty$} (resp. $-\infty$) k číslu $a \in \R$, pokud $D_f$ není omezená shora (resp. zdola) a pro každou posloupnost $(x_n)$ z $D_f$ s $x_n \to +\infty$ (resp. $-\infty$) platí $f(x_n) \to a$.
+    \item Funkce $f$ \emph{konverguje pro $x \to +\infty$} (resp. $-\infty$) k číslu $a \in \R$, pokud $\mathbf{D}_f$ není omezená shora (resp. zdola) a pro každou posloupnost $(x_n)$ z $\mathbf{D}_f$ s $x_n \to +\infty$ (resp. $-\infty$) platí $f(x_n) \to a$.
     \item Funkce $f$ \emph{diverguje} pro $x \to x_0$ (resp. $x \to \pm\infty$), pokud v $\R$ nekonverguje ($\nexists \lim_{x \to x_0} f(x)$). Speciálně \emph{diverguje do $\pm\infty$}, pokud pro každou přípustnou posloupnost $x_n \to x_0$ (resp. $\pm\infty$) platí $f(x_n) \to \pm\infty$.
 \end{enumerate}
 \end{definition}
@@ -3609,7 +3609,7 @@ Nechť $f : D \subset \R \to \R$.
 \begin{example}[Ilustrace konvergence a divergence funkce]
 \leavevmode
 \begin{itemize}
-    \item \textbf{Konvergence:} $f(x) = \dfrac{2x+1}{x+1}$ ($D_f = \R \setminus \{-1\}$): $\lim_{x \to +\infty} f(x) = 2$, $\lim_{x \to 0} f(x) = 1$.
+    \item \textbf{Konvergence:} $f(x) = \dfrac{2x+1}{x+1}$ ($\mathbf{D}_f = \R \setminus \{-1\}$): $\lim_{x \to +\infty} f(x) = 2$, $\lim_{x \to 0} f(x) = 1$.
     \item \textbf{Divergence k $+\infty$:} $f(x) = \dfrac{1}{x^2}$ ($x \neq 0$): $\lim_{x \to 0} \frac{1}{x^2} = +\infty$.
     \item \textbf{Divergence (oscilace):} $f(x) = \sin\!\left(\dfrac{1}{x}\right)$ ($x \neq 0$): pro $x_n = \frac{1}{2n\pi} \to 0$ je $f(x_n) = 0 \to 0$, zatímco pro $x_n' = \frac{1}{\frac{\pi}{2}+2n\pi} \to 0$ je $f(x_n') = 1 \to 1 \implies \nexists \lim_{x \to 0} \sin\!\left(\frac{1}{x}\right)$.
 \end{itemize}
@@ -3654,7 +3654,7 @@ Nechť $f : D \subset \R \to \R$.
 \subsubsection*{Věta o sevření a významné limity}
 
 \begin{theorem}[Věta o sevření pro funkce]
-Nechť $f, g, h : D \subset \R \to \R$, $\forall x \in D : f(x) \le g(x) \le h(x)$ (resp. na nějakém prstencovém okolí bodu $x_0$), $\exists \lim_{x \to x_0} f(x) = a \in \R$ a $\exists \lim_{x \to x_0} h(x) = a \in \R$ (včetně $x_0 = \pm\infty$). Pak:
+Nechť $f, g, h : \mathbf{D} \subset \R \to \R$, $\forall x \in \mathbf{D} : f(x) \le g(x) \le h(x)$ (resp. na nějakém prstencovém okolí bodu $x_0$), $\exists \lim_{x \to x_0} f(x) = a \in \R$ a $\exists \lim_{x \to x_0} h(x) = a \in \R$ (včetně $x_0 = \pm\infty$). Pak:
 \[
 \exists \lim_{x \to x_0} g(x) = a.
 \]
@@ -3731,11 +3731,11 @@ Aplikací věty o sevření na nerovnost $\underbrace{\cos(x)}_{\to 1} < \dfrac{
 \subsubsection*{Věta o limitě složené funkce (VOLSF) a další významné limity}
 
 \begin{theorem}[Věta o limitě složené funkce -- VOLSF]
-Mějme funkce $f : D \to H$ a $g : \mathcal{H} \to M$, kde $H \subset \mathcal{H}$. Pokud platí:
+Mějme funkce $f : \mathbf{D} \to \mathbf{H}$ a $g : \mathcal{H} \to M$, kde $\mathbf{H} \subset \mathcal{H}$. Pokud platí:
 \begin{enumerate}
     \item $\exists \lim_{x \to x_0} f(x) = y_0$ \quad (včetně případu $x_0 = \pm\infty$ nebo $y_0 = \pm\infty$),
     \item $\exists \lim_{y \to y_0} g(y) = a$ \quad (včetně $a = \pm\infty$),
-    \item $g(y_0) = a$ (spojitost $g$ v $y_0$) \textbf{nebo} $\exists \delta > 0, \forall x \in D : 0 < |x - x_0| < \delta \implies f(x) \neq y_0$ (pro $x \to +\infty$ podmínka $x > d$),
+    \item $g(y_0) = a$ (spojitost $g$ v $y_0$) \textbf{nebo} $\exists \delta > 0, \forall x \in \mathbf{D} : 0 < |x - x_0| < \delta \implies f(x) \neq y_0$ (pro $x \to +\infty$ podmínka $x > d$),
 \end{enumerate}
 potom $\exists \lim_{x \to x_0} g\bigl(f(x)\bigr) = a$.
 \end{theorem}
@@ -3807,7 +3807,7 @@ Vysvětlete pojem Riemannova určitého integrálu, ilustrujte na obrázku. Zfor
 \end{zadani}
 
 \begin{definition}[Riemannův určitý integrál]
-Mějme funkci $f$, která je omezená na $[a, b] \subset D_f$, $a < b$. Pro libovolné dělení $\mathcal{D} : a = x_0 < x_1 < \dots < x_n = b$ s délkami podintervalů $\Delta x_i := x_i - x_{i-1}$ zavádíme dolní a horní Darbouxův součet:
+Mějme funkci $f$, která je omezená na $[a, b] \subset \mathbf{D}_f$, $a < b$. Pro libovolné dělení $\mathcal{D} : a = x_0 < x_1 < \dots < x_n = b$ s délkami podintervalů $\Delta x_i := x_i - x_{i-1}$ zavádíme dolní a horní Darbouxův součet:
 \[
 s^d(\mathcal{D}) := \sum_{i=1}^n \left(\inf_{x \in [x_{i-1}, x_i]} f(x)\right) \Delta x_i, \qquad
 s^h(\mathcal{D}) := \sum_{i=1}^n \left(\sup_{x \in [x_{i-1}, x_i]} f(x)\right) \Delta x_i.
@@ -3933,7 +3933,7 @@ Definujte derivaci funkce v daném bodě, ilustrujte tuto definici na obrázku. 
 \end{zadani}
 
 \begin{definition}[Derivace funkce v bodě]
-Nechť $f : D \subset \R \to \R$ a $\mathcal{U}(x_0, \delta) = (x_0 - \delta, x_0 + \delta) \subset D_f$ pro nějaké $\delta > 0$. Funkce $f$ má \emph{derivaci} v bodě $x_0$ (je v bodě $x_0$ \emph{derivovatelná}), pokud existuje konečná limita:
+Nechť $f : \mathbf{D} \subset \R \to \R$ a $\mathcal{U}(x_0, \delta) = (x_0 - \delta, x_0 + \delta) \subset \mathbf{D}_f$ pro nějaké $\delta > 0$. Funkce $f$ má \emph{derivaci} v bodě $x_0$ (je v bodě $x_0$ \emph{derivovatelná}), pokud existuje konečná limita:
 \[
 \exists \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} = f'(x_0).
 \]
@@ -3944,7 +3944,7 @@ Substitucí $x = x_0 + h$ dostáváme ekvivalentní zápis:
 \[
 f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}.
 \]
-Analogicky definujeme \emph{derivaci zprava} $f'_+(x_0) := \lim_{h \to 0^+} \frac{f(x_0+h) - f(x_0)}{h}$ a \emph{derivaci zleva} $f'_-(x_0) := \lim_{h \to 0^-} \frac{f(x_0+h) - f(x_0)}{h}$. Pro $\mathcal{U}(x_0) \subset D_f$ platí:
+Analogicky definujeme \emph{derivaci zprava} $f'_+(x_0) := \lim_{h \to 0^+} \frac{f(x_0+h) - f(x_0)}{h}$ a \emph{derivaci zleva} $f'_-(x_0) := \lim_{h \to 0^-} \frac{f(x_0+h) - f(x_0)}{h}$. Pro $\mathcal{U}(x_0) \subset \mathbf{D}_f$ platí:
 \[
 \exists f'(x_0) \iff \exists f'_+(x_0) \;\land\; \exists f'_-(x_0) \;\land\; f'_+(x_0) = f'_-(x_0).
 \]
@@ -3987,13 +3987,13 @@ Analogicky definujeme \emph{derivaci zprava} $f'_+(x_0) := \lim_{h \to 0^+} \fra
 \begin{example}[Odvození derivace z definice -- dvě varianty]
 \leavevmode
 \begin{enumerate}
-    \item \textbf{Funkce $f(x) = x^2$ ($D_f = \R$):} Pro libovolné $x_0 \in \R$ platí:
+    \item \textbf{Funkce $f(x) = x^2$ ($\mathbf{D}_f = \R$):} Pro libovolné $x_0 \in \R$ platí:
     \[
     f'(x_0) = \lim_{h \to 0} \frac{(x_0 + h)^2 - x_0^2}{h}
     = \lim_{h \to 0} \frac{x_0^2 + 2x_0 h + h^2 - x_0^2}{h}
     = \lim_{h \to 0} (2x_0 + h) = 2x_0.
     \]
-    \item \textbf{Funkce $f(x) = \sin(x)$ ($D_f = \R$):} Použijeme součtový vzorec $\sin(x_0 + h) = \sin(x_0)\cos(h) + \cos(x_0)\sin(h)$:
+    \item \textbf{Funkce $f(x) = \sin(x)$ ($\mathbf{D}_f = \R$):} Použijeme součtový vzorec $\sin(x_0 + h) = \sin(x_0)\cos(h) + \cos(x_0)\sin(h)$:
     \begin{align*}
     f'(x_0) &= \lim_{h \to 0} \frac{\sin(x_0 + h) - \sin(x_0)}{h}
     = \lim_{h \to 0} \frac{\sin(x_0)\cos(h) + \cos(x_0)\sin(h) - \sin(x_0)}{h} \\
@@ -4097,7 +4097,7 @@ Vysvětlete pojem primitivní funkce a neurčitého integrálu, ilustrujte na p�
 \end{zadani}
 
 \begin{definition}[Primitivní funkce a neurčitý integrál]
-Mějme funkci $f$ a otevřený interval $(a, b) \subset D_f$, $a < b$.
+Mějme funkci $f$ a otevřený interval $(a, b) \subset \mathbf{D}_f$, $a < b$.
 \begin{enumerate}
     \item Funkce $F$ je \emph{primitivní funkcí} k funkci $f$ na $(a, b)$, pokud $\forall x \in (a, b) : F'(x) = f(x)$.
     \item Funkce $f$ je \emph{integrovatelná} na $(a, b)$, pokud k ní na $(a, b)$ existuje primitivní funkce (postačující podmínkou je spojitost $f$ na $(a, b)$).
@@ -4128,7 +4128,7 @@ Substitucí zavádíme novou proměnnou $y = f(x)$ (s formálním vztahem difere
 Mějme funkce $f : y = f(x)$ a $g : z = g(y)$ takové, že:
 \begin{enumerate}
     \item $f$ je spojitě diferencovatelná na intervalu $(a, b)$,
-    \item $g$ je spojitá na intervalu $(c, d) \supset H_f$.
+    \item $g$ je spojitá na intervalu $(c, d) \supset \mathbf{H}_f$.
 \end{enumerate}
 Potom na $(a, b)$ platí:
 \[
@@ -4147,9 +4147,9 @@ Funkce $G(f(x))$ je tedy primitivní funkcí k $g(f(x)) f'(x)$ na $(a, b)$, odku
 \begin{theorem}[2. substituční metoda]
 Mějme funkce $f : y = f(x)$ a $g : z = g(y)$ takové, že:
 \begin{enumerate}
-    \item $f$ je spojitě diferencovatelná na $D_f = (a, b)$,
-    \item $\forall x \in D_f : f'(x) \neq 0$,
-    \item $g$ je spojitá na intervalu $(c, d) = H_f$.
+    \item $f$ je spojitě diferencovatelná na $\mathbf{D}_f = (a, b)$,
+    \item $\forall x \in \mathbf{D}_f : f'(x) \neq 0$,
+    \item $g$ je spojitá na intervalu $(c, d) = \mathbf{H}_f$.
 \end{enumerate}
 Potom na $(c, d)$ platí:
 \[
@@ -4226,14 +4226,14 @@ Definujte spojitost funkce v bodě a na intervalu, vysvětlete tyto pojmy na obr
 \end{zadani}
 
 \begin{definition}[Spojitost funkce v bodě a na uzavřeném intervalu]
-Nechť $f : D \subset \R \to \R$.
+Nechť $f : \mathbf{D} \subset \R \to \R$.
 \begin{enumerate}
-    \item \textbf{Spojitost v bodě $x_0 \in D_f$:} Je-li $x_0$ hromadný bod $D_f$, funkce $f$ je \emph{spojitá v bodě $x_0$}, pokud $\exists \lim_{x \to x_0} f(x) = f(x_0)$ (analogicky \emph{zprava} $\lim_{x \to x_0^+} f(x) = f(x_0)$ a \emph{zleva} $\lim_{x \to x_0^-} f(x) = f(x_0)$). V izolovaném bodě $D_f$ je funkce spojitá automaticky.
+    \item \textbf{Spojitost v bodě $x_0 \in \mathbf{D}_f$:} Je-li $x_0$ hromadný bod $\mathbf{D}_f$, funkce $f$ je \emph{spojitá v bodě $x_0$}, pokud $\exists \lim_{x \to x_0} f(x) = f(x_0)$ (analogicky \emph{zprava} $\lim_{x \to x_0^+} f(x) = f(x_0)$ a \emph{zleva} $\lim_{x \to x_0^-} f(x) = f(x_0)$). V izolovaném bodě $\mathbf{D}_f$ je funkce spojitá automaticky.
     Ekvivalentně (Cauchyova definice):
     \[
-    f \text{ je spojitá v } x_0 \iff \forall \varepsilon > 0, \exists \delta > 0, \forall x \in D_f : |x - x_0| < \delta \implies |f(x) - f(x_0)| < \varepsilon.
+    f \text{ je spojitá v } x_0 \iff \forall \varepsilon > 0, \exists \delta > 0, \forall x \in \mathbf{D}_f : |x - x_0| < \delta \implies |f(x) - f(x_0)| < \varepsilon.
     \]
-    \item \textbf{Spojitost na uzavřeném intervalu $[a, b] \subset D_f$ ($a < b$):} Funkce $f$ je \emph{spojitá na $[a, b]$}, pokud je spojitá v každém vnitřním bodě $x_0 \in (a, b)$, spojitá v $x_0 = a$ zprava a spojitá v $x_0 = b$ zleva. (Na otevřeném intervalu $(a, b)$ požadujeme spojitost v každém bodě $x_0 \in (a, b)$.)
+    \item \textbf{Spojitost na uzavřeném intervalu $[a, b] \subset \mathbf{D}_f$ ($a < b$):} Funkce $f$ je \emph{spojitá na $[a, b]$}, pokud je spojitá v každém vnitřním bodě $x_0 \in (a, b)$, spojitá v $x_0 = a$ zprava a spojitá v $x_0 = b$ zleva. (Na otevřeném intervalu $(a, b)$ požadujeme spojitost v každém bodě $x_0 \in (a, b)$.)
 \end{enumerate}
 \begin{center}
 \begin{tikzpicture}[scale=0.82]
@@ -4272,7 +4272,7 @@ Nechť $f : D \subset \R \to \R$.
 \begin{example}[Spojitost v bodě a na intervalu]
 \leavevmode
 \begin{itemize}
-    \item Elementární funkce ($x^p$, $e^x$, $\ln x$, $\sin x$, \dots) jsou spojité v každém bodě svého definičního oboru, a tedy na každém uzavřeném intervalu $[a, b] \subset D_f$.
+    \item Elementární funkce ($x^p$, $e^x$, $\ln x$, $\sin x$, \dots) jsou spojité v každém bodě svého definičního oboru, a tedy na každém uzavřeném intervalu $[a, b] \subset \mathbf{D}_f$.
     \item Funkce $f(x) = \begin{cases} e^{\frac{1}{x}}, & x \neq 0, \\ 0, & x = 0 \end{cases}$ je spojitá na $[-1, 0]$ (v $0$ je spojitá zleva, neboť $\lim_{x \to 0^-} e^{\frac{1}{x}} = 0 = f(0)$), ale není spojitá v bodě $0$ ani na $[0, 1]$ ($\lim_{x \to 0^+} e^{\frac{1}{x}} = +\infty$).
 \end{itemize}
 \end{example}
@@ -4280,7 +4280,7 @@ Nechť $f : D \subset \R \to \R$.
 \subsubsection*{Weierstrassova věta o nabývání minima a maxima}
 
 \begin{theorem}[Weierstrassova věta o nabývání minima a maxima]
-Nechť $a, b \in \R, a < b$, $[a, b] \subset D_f$ a funkce $f$ je spojitá na $[a, b]$. Pak:
+Nechť $a, b \in \R, a < b$, $[a, b] \subset \mathbf{D}_f$ a funkce $f$ je spojitá na $[a, b]$. Pak:
 \begin{enumerate}
     \item $f$ je \emph{omezená} na $[a, b]$,
     \item $\exists x_{\min} \in [a, b] : f(x_{\min}) = \min_{x \in [a, b]} f(x)$ \quad ($f$ nabývá na $[a, b]$ svého minima),
@@ -4308,7 +4308,7 @@ Nechť $a, b \in \R, a < b$, $[a, b] \subset D_f$ a funkce $f$ je spojitá na $[
 \begin{remark}
 Spojením Weierstrassovy věty a Cauchyovy věty o mezihodnotě plyne: je-li $f$ spojitá na uzavřeném omezeném intervalu $[a, b]$, pak jejím oborem hodnot je opět uzavřený omezený interval
 \[
-H_{f|_{[a, b]}} = \left[\min_{x \in [a, b]} f(x),\ \max_{x \in [a, b]} f(x) \right].
+\mathbf{H}_{f|_{[a, b]}} = \left[\min_{x \in [a, b]} f(x),\ \max_{x \in [a, b]} f(x) \right].
 \]
 \end{remark}
 
@@ -4323,7 +4323,7 @@ H_{f|_{[a, b]}} = \left[\min_{x \in [a, b]} f(x),\ \max_{x \in [a, b]} f(x) \rig
     \item \textbf{Chybí omezenost intervalu:}
     \begin{itemize}
         \item $f(x) = x$ na $[0, +\infty)$ je spojitá, ale není omezená shora a nemá maximum.
-        \item $f(x) = e^{-x}$ na $[0, +\infty)$ je spojitá a omezená ($H_f = (0, 1]$), má maximum $1$, ale \emph{nemá minimum} ($\inf = 0$).
+        \item $f(x) = e^{-x}$ na $[0, +\infty)$ je spojitá a omezená ($\mathbf{H}_f = (0, 1]$), má maximum $1$, ale \emph{nemá minimum} ($\inf = 0$).
     \end{itemize}
     \item \textbf{Chybí spojitost na $[a, b]$:}
     $f(x) = \begin{cases} x, & x \in [0, 1), \\ 0, & x = 1 \end{cases}$ na uzavřeném omezeném intervalu $[0, 1]$. Funkce je omezená ($\sup = 1$), ale kvůli nespojitosti v bodě $1$ \emph{nenabývá maxima}.
@@ -4407,7 +4407,7 @@ Vysvětlete pojem primitivní funkce a neurčitého integrálu, ilustrujte na p�
 \end{zadani}
 
 \begin{definition}[Primitivní funkce a neurčitý integrál]
-Mějme funkci $f$ a otevřený interval $(a, b) \subset D_f$, $a < b$.
+Mějme funkci $f$ a otevřený interval $(a, b) \subset \mathbf{D}_f$, $a < b$.
 \begin{enumerate}
     \item Funkce $F$ je \emph{primitivní funkcí} k funkci $f$ na $(a, b)$, pokud $\forall x \in (a, b) : F'(x) = f(x)$.
     \item Funkce $f$ je \emph{integrovatelná} na $(a, b)$, pokud k ní na $(a, b)$ existuje primitivní funkce (postačující podmínkou je spojitost $f$ na $(a, b)$).
