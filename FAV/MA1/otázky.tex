@@ -1302,15 +1302,17 @@ Pro $a < b$ definujeme $\displaystyle \int_b^a f(x)\dd x := -\int_a^b f(x)\dd x$
 $f$ je spojitá na $\langle a, b \rangle \implies f$ je Riemannovsky integrovatelná na $\langle a, b \rangle$.
 \end{theorem}
 
-\begin{proof}[Princip důkazu (pro rostoucí spojitou funkci na $\langle 0, 1 \rangle$)]
-Z Weierstrassovy věty je $f$ omezená na $\langle a, b \rangle$. Pro ekvidistantní dělení $x_i = \frac{i}{n}$, $\Delta x_i = \frac{1}{n}$ a rostoucí $f$ platí:
+\begin{proof}[Princip důkazu (pro rostoucí spojitou funkci na $\langle a, b \rangle$)]
+Z Weierstrassovy věty je $f$ omezená na $\langle a, b \rangle$. Pro ekvidistantní dělení $x_i = a + i\frac{b-a}{n}$, $\Delta x_i = \frac{b-a}{n}$ a rostoucí $f$ platí:
 \[
-s_n^h = \frac{1}{n}\sum_{i=1}^n f(x_i), \qquad s_n^d = \frac{1}{n}\sum_{i=1}^n f(x_{i-1}).
+s_n^h = \frac{b-a}{n}\sum_{i=1}^n f(x_i), \qquad s_n^d = \frac{b-a}{n}\sum_{i=1}^n f(x_{i-1}).
 \]
 Rozdíl horního a dolního součtu se teleskopicky vykrátí:
-\[
-0 \le I^* - I_* \le s_n^h - s_n^d = \frac{1}{n}\underbrace{\sum_{i=1}^n \bigl(f(x_i) - f(x_{i-1})\bigr)}_{= f(x_n) - f(x_0)} = \frac{1}{n}\underbrace{\bigl(f(b) - f(a)\bigr)}_{\text{konst.}} \xrightarrow{n \to +\infty} 0 \implies I_* = I^*.
-\]
+\begin{align*}
+0 \le I^* - I_* \le s_n^h - s_n^d
+&= \frac{b-a}{n}\underbrace{\sum_{i=1}^n \bigl(f(x_i) - f(x_{i-1})\bigr)}_{= f(x_n) - f(x_0)} \\
+&= \frac{b-a}{n}\underbrace{\bigl(f(b) - f(a)\bigr)}_{\text{konst.}} \xrightarrow{n \to +\infty} 0 \implies I_* = I^*.
+\end{align*}
 \end{proof}
 
 \begin{remark}
@@ -2092,5 +2094,2417 @@ Body nespojitosti klasifikujeme do tří typů:
     \end{itemize}
 \end{enumerate}
 \end{example}
+
+\newpage
+% ==========================================
+% OKRUH 7
+% ==========================================
+\okruh{7}
+
+\subsection{Nekonečné číselné řady}
+
+\begin{zadani}
+Definujte symbol nekonečné číselné řady. Vysvětlete, jak se zavádí její konvergence resp. divergence. Vše ilustrujte na konkrétních příkladech. Vysvětlete možné motivace pro definici nekonečných součtů. Zformulujte nutnou podmínku konvergence řady, vysvětlete na příkladech a protipříkladech její strukturu a způsob, jakým ji lze využít při vyšetřování konvergence či divergence nekonečných řad.
+\end{zadani}
+
+\begin{definition}[Nekonečná číselná řada a částečné součty]
+Mějme posloupnost $(a_n)$ reálných čísel. Formální symbol
+\[
+a_1 + a_2 + a_3 + \dots = \sum_{n=1}^{\infty} a_n
+\]
+nazýváme \emph{nekonečnou (číselnou) řadou}, kde $a_n$ je $n$-tý člen řady. Posloupnost $(s_n)$, kde
+\[
+s_n := a_1 + a_2 + \dots + a_n = \sum_{k=1}^{n} a_k,
+\]
+nazýváme \emph{posloupností částečných součtů} řady $\sum_{n=1}^{\infty} a_n$.
+\end{definition}
+
+\begin{definition}[Konvergence, divergence a součet řady]
+Řada $\sum_{n=1}^{\infty} a_n$ je:
+\begin{enumerate}
+    \item \emph{konvergentní} v $\R$ ($\Konv$), pokud je posloupnost částečných součtů $(s_n)$ konvergentní v $\R$; číslo $s := \lim_{n \to \infty} s_n \in \R$ pak nazýváme \emph{součtem řady} a píšeme $\sum_{n=1}^{\infty} a_n = s$;
+    \item \emph{divergentní} v $\R$ ($\Div$), pokud je $(s_n)$ divergentní v $\R$ (řada nemá součet v $\R$);
+    \item \emph{divergentní k $\pm\infty$}, pokud $(s_n)$ diverguje k $\pm\infty$ (píšeme $\sum_{n=1}^{\infty} a_n = \pm\infty$).
+\end{enumerate}
+\end{definition}
+
+\subsubsection*{Motivace pro definici nekonečných součtů}
+
+Sčítání je definováno jen pro konečný počet sčítanců; na nekonečný součet přecházíme limitou částečných součtů $s_n$. Hlavní motivace:
+\begin{itemize}
+    \item \textbf{Geometrická motivace (dělení čtverce / Zenónův paradox):} Opakovaným půlením čtverce o obsahu $1$ dostáváme rozklad $\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \frac{1}{16} + \dots = 1$ (částečný součet $s_n = 1 - \frac{1}{2^n} \to 1$).
+    \item \textbf{Desetinný rozvoj reálných čísel:} Každé periodické či nekonečné desetinné číslo je nekonečná řada, např. $0{,}\overline{3} = \frac{3}{10} + \frac{3}{100} + \frac{3}{1000} + \dots = \sum_{n=1}^{\infty} \frac{3}{10^n} = \frac{1}{3}$.
+    \item \textbf{Nutnost opatrnosti (proč nestačí naivní sčítání):} U řady $1 - 1 + 1 - 1 + \dots$ dává různé uzávorkování různé výsledky: $(1-1)+(1-1)+\dots = 0$, ale $1+(-1+1)+(-1+1)+\dots = 1$. Z definice je $s_{2k} = 0$, $s_{2k-1} = 1$, takže $\nexists \lim_{n \to \infty} s_n$ a řada diverguje.
+\end{itemize}
+
+\begin{remark}[Geometrická řada]
+Pro řadu $\sum_{n=1}^{\infty} a_1 q^{n-1} = a_1 + a_1 q + a_1 q^2 + \dots$ ($a_1 \neq 0$) platí pro $q \neq 1$:
+\[
+s_n = a_1 \frac{1 - q^n}{1 - q} \qquad (\text{pro } q = 1 \text{ je } s_n = n \cdot a_1).
+\]
+Tedy $\sum_{n=1}^{\infty} a_1 q^{n-1} \Konv \iff |q| < 1$, a v tom případě je její součet
+\[
+\sum_{n=1}^{\infty} a_1 q^{n-1} = \frac{a_1}{1 - q}.
+\]
+\end{remark}
+
+\begin{example}[Příklady konvergentních a divergentních řad]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Konvergentní geometrická řada:} $\displaystyle \sum_{n=1}^{\infty} \frac{1}{2^n} = \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \dots = \frac{\frac{1}{2}}{1 - \frac{1}{2}} = 1 \Konv$:
+    \begin{center}
+    \begin{tikzpicture}[scale=1.65]
+        \draw[thick] (0,0) rectangle (1,1);
+        \draw (0.5,0) -- (0.5,1);
+        \node at (0.25,0.5) {$\frac{1}{2}$};
+        \draw (0.5,0.5) -- (1,0.5);
+        \node at (0.75,0.75) {$\frac{1}{4}$};
+        \draw (0.75,0) -- (0.75,0.5);
+        \node[font=\small] at (0.625,0.25) {$\frac{1}{8}$};
+        \draw (0.75,0.25) -- (1,0.25);
+        \node[font=\tiny] at (0.875,0.375) {$\frac{1}{16}$};
+    \end{tikzpicture}
+    \end{center}
+    \item \textbf{Konvergentní teleskopická řada:} $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n(n+1)}$:
+    \begin{align*}
+    s_n &= \sum_{k=1}^{n} \left(\frac{1}{k} - \frac{1}{k+1}\right)
+    = \left(1 - \frac{1}{2}\right) + \left(\frac{1}{2} - \frac{1}{3}\right) + \dots + \left(\frac{1}{n} - \frac{1}{n+1}\right) \\
+    &= 1 - \frac{1}{n+1} \to 1 \implies \sum_{n=1}^{\infty} \frac{1}{n(n+1)} = 1 \Konv.
+    \end{align*}
+    \item \textbf{Divergentní k $+\infty$ (harmonická řada):} $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n} = 1 + \frac{1}{2} + \frac{1}{3} + \dots = +\infty \Div$ (posloupnost $(s_n)$ není cauchyovská, neboť $|s_{n_0+1} - s_{2n_0+2}| \ge \frac{1}{2}$).
+    \item \textbf{Divergentní oscilující:} $\displaystyle \sum_{n=1}^{\infty} (-1)^{n+1} = 1 - 1 + 1 - 1 + \dots \Div$, protože $(s_n) = (1, 0, 1, 0, \dots)$ nemá limitu.
+\end{enumerate}
+\end{example}
+
+\subsubsection*{Nutná podmínka konvergence řady (NPK)}
+
+\begin{theorem}[Nutná podmínka konvergence řady -- NPK]
+\[
+\sum_{n=1}^{\infty} a_n \Konv \implies \lim_{n \to \infty} a_n = 0.
+\]
+\end{theorem}
+
+\begin{proof}
+Pro $n \ge 2$ platí $s_n = s_{n-1} + a_n \implies a_n = s_n - s_{n-1}$. Protože řada konverguje, existuje $s \in \R$ tak, že $s_n \to s$ i $s_{n-1} \to s$. Z algebry limit plyne:
+\[
+\lim_{n \to \infty} a_n = \lim_{n \to \infty} (s_n - s_{n-1}) = s - s = 0.
+\]
+\end{proof}
+
+\begin{remark}[Struktura NPK a její praktické využití]
+NPK je \emph{jednosměrná implikace} ($A \implies B$). Při vyšetřování řad využíváme její \textbf{obměněnou implikaci} ($\overline{B} \implies \overline{A}$):
+\[
+\left(\nexists \lim_{n \to \infty} a_n \;\lor\; \lim_{n \to \infty} a_n \neq 0\right) \implies \sum_{n=1}^{\infty} a_n \Div.
+\]
+\begin{itemize}
+    \item \textbf{Když NPK neplatí ($\lim a_n \neq 0$ nebo neexistuje):} okamžitě víme, že řada \textbf{diverguje}.
+    \item \textbf{Když NPK platí ($\lim a_n = 0$):} \textbf{nevíme nic} -- řada může jak konvergovat, tak divergovat (obrácená implikace neplatí!). Musíme použít jiná kritéria (srovnávací, podílové, integrální aj.).
+\end{itemize}
+\end{remark}
+
+\begin{example}[Příklady a protipříklady k NPK]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{NPK neplatí $\implies$ rychlý důkaz divergence:}
+    $\displaystyle \sum_{n=1}^{\infty} \frac{n}{n+1}$: $\lim_{n \to \infty} \frac{n}{n+1} = 1 \neq 0 \implies$ NPK neplatí $\implies \sum a_n \Div$.
+    \item \textbf{NPK platí a řada konverguje:}
+    $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n(n+1)}$: $\lim_{n \to \infty} \frac{1}{n(n+1)} = 0$ a řada $\Konv$ ($s = 1$).
+    \item \textbf{Protipříklad k obrácené implikaci (NPK platí, ale řada diverguje):}
+    \begin{itemize}
+        \item Harmonická řada $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n}$: $\lim_{n \to \infty} \frac{1}{n} = 0$, ale $\sum \frac{1}{n} = +\infty \Div$.
+        \item $\displaystyle \sum_{n=1}^{\infty} \frac{n+2}{(n+1)\sqrt{n}}$: $\lim_{n \to \infty} a_n = 0$, avšak $a_k \ge \frac{1}{\sqrt{k}} \implies s_n \ge n \cdot \frac{1}{\sqrt{n}} = \sqrt{n} \to +\infty \implies \sum a_n \Div$.
+    \end{itemize}
+\end{enumerate}
+\end{example}
+
+% ------------------------------------------
+
+\subsection{Nevlastní integrály}
+
+\begin{zadani}
+Definujte nevlastní integrál vlivem funkce a vlivem meze a jejich konvergenci. Dejte tyto pojmy do souvislosti s Riemannovým určitým integrálem. Ilustrujte nevlastní integrály na příkladech. Uveďte souvislost konvergence nevlastního integrálu vlivem meze s konvergencí nekonečných řad, zformulujte integrální kritérium, ilustrujte na příkladech. Ukažte princip důkazu integrálního kritéria.
+\end{zadani}
+
+\begin{remark}[Souvislost s Riemannovým určitým integrálem]
+Riemannův určitý integrál $\int_a^b f(x)\dd x$ vyžaduje dva předpoklady:
+\begin{enumerate}
+    \item integrační interval $\langle a, b \rangle$ je \textbf{konečný (omezený)},
+    \item integrovaná funkce $f$ je na $\langle a, b \rangle$ \textbf{omezená}.
+\end{enumerate}
+\emph{Nevlastní integrál} zobecňuje Riemannův integrál na případy, kdy je alespoň jeden z těchto předpokladů porušen -- definujeme jej jako \textbf{limitu vlastních Riemannových integrálů} na omezených uzavřených podintervalech, kde je funkce omezená.
+\end{remark}
+
+\begin{definition}[Nevlastní integrál vlivem meze (1. druhu)]
+\leavevmode
+\begin{enumerate}
+    \item Nechť $f$ je Riemannovsky integrovatelná na $\langle a, b \rangle$ pro každé $b > a$. Definujeme:
+    \[
+    \int_a^{+\infty} f(x)\dd x := \lim_{b \to +\infty} \int_a^b f(x)\dd x.
+    \]
+    \item Analogicky, je-li $f$ integrovatelná na $\langle a, b \rangle$ pro každé $a < b$, definujeme:
+    \[
+    \int_{-\infty}^b f(x)\dd x := \lim_{a \to -\infty} \int_a^b f(x)\dd x.
+    \]
+    \item Je-li $f$ integrovatelná na každém konečném uzavřeném intervalu, zvolíme libovolný bod $c \in \R$ a definujeme:
+    \[
+    \int_{-\infty}^{+\infty} f(x)\dd x := \int_{-\infty}^c f(x)\dd x + \int_c^{+\infty} f(x)\dd x.
+    \]
+\end{enumerate}
+Řekneme, že nevlastní integrál \emph{konverguje} ($\Konv$), pokud příslušná limita existuje a je konečná (v $\R$); v případě $\int_{-\infty}^{+\infty}$ musí konvergovat \emph{oba} integrály současně. Jinak říkáme, že \emph{diverguje} ($\Div$).
+\end{definition}
+
+\begin{definition}[Nevlastní integrál vlivem funkce (2. druhu)]
+\leavevmode
+\begin{enumerate}
+    \item Nechť $f$ není omezená v pravém okolí bodu $a$, ale je Riemannovsky integrovatelná na $\langle a + \varepsilon, b \rangle$ pro každé $\varepsilon \in (0, b - a)$ (tj. na $\langle t, b \rangle$ pro každé $t \in (a, b)$). Definujeme:
+    \[
+    \int_a^b f(x)\dd x := \lim_{t \to a^+} \int_t^b f(x)\dd x.
+    \]
+    \item Analogicky, není-li $f$ omezená v levém okolí bodu $b$, definujeme $\displaystyle \int_a^b f(x)\dd x := \lim_{t \to b^-} \int_a^t f(x)\dd x$.
+    \item Není-li $f$ omezená v okolí vnitřního bodu $c \in (a, b)$, rozdělíme integrál v bodě $c$:
+    \[
+    \int_a^b f(x)\dd x := \int_a^c f(x)\dd x + \int_c^b f(x)\dd x.
+    \]
+\end{enumerate}
+Nevlastní integrál \emph{konverguje} ($\Konv$), pokud příslušná limita (resp. obě limity při dělení v bodě $c$) existuje v $\R$; jinak \emph{diverguje} ($\Div$).
+\end{definition}
+
+\begin{example}[Příklady nevlastních integrálů]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Vlivem meze -- konvergentní:} $f(x) = \dfrac{1}{1+x^2}$:
+    \[
+    \int_0^{+\infty} \frac{1}{1+x^2}\dd x = \lim_{b \to +\infty} \int_0^b \frac{1}{1+x^2}\dd x = \lim_{b \to +\infty} \bigl[\operatorname{arctg}(x)\bigr]_0^b = \lim_{b \to +\infty} \operatorname{arctg}(b) = \frac{\pi}{2} \Konv,
+    \]
+    \[
+    \int_{-\infty}^{+\infty} \frac{1}{1+x^2}\dd x = \int_{-\infty}^0 \frac{1}{1+x^2}\dd x + \int_0^{+\infty} \frac{1}{1+x^2}\dd x = \frac{\pi}{2} + \frac{\pi}{2} = \pi \Konv.
+    \]
+    \item \textbf{Vlivem meze -- divergentní:} $f(x) = \dfrac{1}{x}$ na $\langle 1, +\infty)$:
+    \[
+    \int_1^{+\infty} \frac{1}{x}\dd x = \lim_{b \to +\infty} \int_1^b \frac{1}{x}\dd x = \lim_{b \to +\infty} \bigl[\ln(x)\bigr]_1^b = \lim_{b \to +\infty} \bigl(\ln(b) - \ln(1)\bigr) = +\infty \Div.
+    \]
+    \item \textbf{Vlivem funkce -- konvergentní:} $f(x) = \dfrac{1}{\sqrt{x}}$ na $(0, 1\rangle$ (neomezená u $x = 0$):
+    \[
+    \int_0^1 \frac{1}{\sqrt{x}}\dd x = \lim_{a \to 0^+} \int_a^1 \frac{1}{\sqrt{x}}\dd x = \lim_{a \to 0^+} \bigl[2\sqrt{x}\bigr]_a^1 = \lim_{a \to 0^+} (2 - 2\sqrt{a}) = 2 \Konv.
+    \]
+    \item \textbf{Vlivem funkce -- divergentní:} $f(x) = \dfrac{1}{x}$ na $(0, 1\rangle$:
+    \[
+    \int_0^1 \frac{1}{x}\dd x = \lim_{a \to 0^+} \bigl[\ln(x)\bigr]_a^1 = \lim_{a \to 0^+} \bigl(0 - \ln(a)\bigr) = +\infty \Div.
+    \]
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % 1/(1+x^2)
+    \begin{scope}[xshift=0cm]
+        \draw[->] (-2.2,0) -- (2.5,0) node[right] {$x$};
+        \draw[->] (0,-0.2) -- (0,1.5) node[above] {$y$};
+        \fill[blue!15, domain=0:2.2, samples=40] (0,0) -- plot (\x, {1/(1+\x*\x)}) -- (2.2,0) -- cycle;
+        \draw[thick, blue, domain=-2.2:2.2, samples=60] plot (\x, {1/(1+\x*\x)});
+        \node[above right, font=\small] at (0.3,1.0) {$f(x) = \frac{1}{1+x^2}$};
+    \end{scope}
+    % 1/sqrt(x)
+    \begin{scope}[xshift=5.5cm]
+        \draw[->] (-0.2,0) -- (2.2,0) node[right] {$x$};
+        \draw[->] (0,-0.2) -- (0,2.2) node[above] {$y$};
+        \fill[red!15, domain=0.22:1.5, samples=40] (0.22,0) -- plot (\x, {1/sqrt(\x)}) -- (1.5,0) -- cycle;
+        \draw[thick, red, domain=0.22:2.0, samples=50] plot (\x, {1/sqrt(\x)});
+        \node[below, font=\small] at (1.5,0) {$1$};
+        \node[above right, font=\small] at (0.6,1.3) {$f(x) = \frac{1}{\sqrt{x}}$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\subsubsection*{Souvislost s nekonečnými řadami -- integrální kritérium}
+
+Nevlastní integrál $\int_1^{+\infty} f(x)\dd x$ představuje spojitou obdobu nekonečné řady $\sum_{n=1}^{+\infty} a_n$ (sčítání po nekonečném intervalu $\langle 1, +\infty)$ namísto sčítání hodnot v diskrétních bodech $n \in \N$). Pro nezáporné klesající funkce jsou jejich konvergence ekvivalentní:
+
+\begin{theorem}[Integrální kritérium konvergence řad]
+Mějme funkci $f$, která je nezáporná, spojitá a klesající na intervalu $\langle 1, +\infty) \subset D_f$, a posloupnost $a_n := f(n), n \in \N$. Potom:
+\[
+\sum_{n=1}^{+\infty} a_n \Konv \iff \int_1^{+\infty} f(x)\dd x \Konv.
+\]
+\end{theorem}
+
+\begin{proof}[Princip důkazu integrálního kritéria]
+Funkce $f$ je na $\langle 1, +\infty)$ nezáporná a klesající. Na každém jednotkovém intervalu $\langle k, k+1 \rangle$ ($k \in \N$, šířka $\Delta x = 1$) platí:
+\[
+\forall x \in \langle k, k+1 \rangle : \quad f(k+1) \le f(x) \le f(k).
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+    % Horní obdélníky (šířka 1, výška f(k), plocha s_{n-1})
+    \foreach \k in {1,2,3,4} {
+        \draw[fill=blue!10, draw=blue!60] (\k,0) rectangle ({\k+1},{2.2/(0.6+0.5*\k)});
+    }
+    % Dolní obdélníky (šířka 1, výška f(k+1), plocha s_n - a_1)
+    \foreach \k in {1,2,3,4} {
+        \draw[fill=teal!24, draw=teal!75!black] (\k,0) rectangle ({\k+1},{2.2/(0.6+0.5*(\k+1))});
+    }
+    % Osy
+    \draw[->] (0.3,0) -- (5.8,0) node[right] {$x$};
+    \draw[->] (0.5,-0.15) -- (0.5,2.5) node[above] {$y$};
+    % Křivka f(x)
+    \draw[very thick, red!85!black, domain=0.85:5.3, samples=60]
+        plot (\x, {2.2/(0.6+0.5*\x)});
+    \node[red!85!black, above right, font=\small] at (1.5,1.8) {$y = f(x)$};
+    % Popisky na ose x
+    \foreach \k/\lbl in {1/1, 2/2, 3/3, 4/4, 5/n} {
+        \draw (\k,0.06) -- (\k,-0.06) node[below, font=\scriptsize] {$\lbl$};
+    }
+    % Legenda vpravo
+    \begin{scope}[shift={(5.85,1.65)}]
+        \draw[fill=blue!10, draw=blue!60] (0,0.22) rectangle (0.3,0.42);
+        \node[right, font=\scriptsize] at (0.34,0.32) {horní obdélníky ($s_{n-1}$)};
+        \draw[fill=teal!24, draw=teal!75!black] (0,-0.14) rectangle (0.3,0.06);
+        \node[right, font=\scriptsize] at (0.34,-0.04) {dolní obdélníky ($s_n - a_1$)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+Integrováním této nerovnosti na $\langle k, k+1 \rangle$ (monotonie integrálu) dostáváme:
+\[
+a_{k+1} = f(k+1) \cdot 1 \le \int_k^{k+1} f(x)\dd x \le f(k) \cdot 1 = a_k.
+\]
+Sečtením pro $k = 1, 2, \dots, n-1$ získáme klíčovou nerovnost mezi částečným součtem $s_n = \sum_{k=1}^n a_k$ a vlastním integrálem $\int_1^n f(x)\dd x$:
+\[
+s_n - a_1 = \sum_{k=2}^n a_k \le \int_1^n f(x)\dd x \le \sum_{k=1}^{n-1} a_k = s_{n-1}.
+\]
+Protože $a_n \ge 0$ a $f(x) \ge 0$, jsou jak posloupnost $(s_n)$, tak funkce $F(b) := \int_1^b f(x)\dd x$ \textbf{rostoucí} (konvergují právě tehdy, jsou-li omezené shora):
+\begin{itemize}
+    \item $(\Leftarrow)$ Konverguje-li $\int_1^{+\infty} f(x)\dd x = I < +\infty$, pak $\forall n \in \N : s_n \le a_1 + \int_1^n f(x)\dd x \le a_1 + I$, tedy $(s_n)$ je rostoucí a omezená shora $\implies \sum a_n \Konv$.
+    \item $(\Rightarrow)$ Konverguje-li $\sum a_n = s < +\infty$, pak pro každé $b \ge 1$ zvolíme $n \in \N$ tak, že $b \le n$; platí $\int_1^b f(x)\dd x \le \int_1^n f(x)\dd x \le s_{n-1} \le s$, tedy $F(b)$ je rostoucí a omezená shora $\implies \int_1^{+\infty} f(x)\dd x \Konv$.
+\end{itemize}
+\end{proof}
+
+\begin{remark}
+Pozor: integrální kritérium zaručuje pouze ekvivalenci \emph{konvergence}, obecně však \textbf{neplatí} rovnost hodnot ($\sum_{n=1}^\infty a_n \neq \int_1^{+\infty} f(x)\dd x$).
+\end{remark}
+
+\begin{example}[Využití integrálního kritéria]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Harmonická řada} $\displaystyle \sum_{n=1}^{+\infty} \frac{1}{n}$: funkce $f(x) = \frac{1}{x}$ je na $\langle 1, +\infty)$ nezáporná, spojitá a klesající. Protože $\int_1^{+\infty} \frac{1}{x}\dd x = +\infty \Div$, podle integrálního kritéria $\sum_{n=1}^{+\infty} \frac{1}{n} \Div$.
+    \item \textbf{Obecná $p$-řada} $\displaystyle \sum_{n=1}^{+\infty} \frac{1}{n^\alpha}$ ($\alpha > 0$, $\alpha \neq 1$): funkce $f(x) = \frac{1}{x^\alpha}$ je na $\langle 1, +\infty)$ nezáporná, spojitá a klesající:
+    \[
+    \int_1^{+\infty} \frac{1}{x^\alpha}\dd x = \lim_{b \to +\infty} \left[\frac{x^{1-\alpha}}{1-\alpha}\right]_1^b = \lim_{b \to +\infty} \frac{b^{1-\alpha} - 1}{1-\alpha} = \begin{cases} \dfrac{1}{\alpha - 1} \Konv, & \alpha > 1, \\[8pt] +\infty \Div, & 0 < \alpha < 1. \end{cases}
+    \]
+    Podle integrálního kritéria tedy $\sum_{n=1}^{+\infty} \frac{1}{n^\alpha}$ konverguje právě tehdy, když $\alpha > 1$.
+\end{enumerate}
+\end{example}
+
+\newpage
+% ==========================================
+% OKRUH 8
+% ==========================================
+\okruh{8}
+
+\subsection{Srovnávací kritérium}
+
+\begin{zadani}
+Vysvětlete pojem nekonečné řady a její konvergence, uveďte konkrétní příklady. Zformulujte postačující podmínku konvergence, vysvětlete na příkladech a protipříkladech její strukturu a způsob, jakým ji lze využít při vyšetřování konvergence či divergence nekonečných řad, definujte absolutně a relativně konvergentní řady. Zformulujte srovnávací a limitní srovnávací kritérium pro řady s nezápornými členy, pojmy majoranta a minoranta. Ilustrujte na příkladech. Ukažte princip důkazu srovnávacího kritéria.
+\end{zadani}
+
+\begin{definition}[Nekonečná řada a její konvergence]
+Mějme posloupnost $(a_n)$ reálných čísel. Symbol $a_1 + a_2 + \dots = \sum_{n=1}^{\infty} a_n$ nazýváme \emph{nekonečnou (číselnou) řadou} a posloupnost $(s_n)$ definovanou vztahem $s_n := \sum_{k=1}^{n} a_k$ nazýváme \emph{posloupností částečných součtů}.
+Řada $\sum_{n=1}^{\infty} a_n$ je \emph{konvergentní} v $\R$ ($\Konv$), pokud existuje konečná limita $s := \lim_{n \to \infty} s_n \in \R$ (číslo $s$ je \emph{součet řady}); jinak je \emph{divergentní} ($\Div$).
+\end{definition}
+
+\begin{example}[Základní příklady řad]
+\leavevmode
+\begin{itemize}
+    \item \textbf{Geometrická řada:} $\displaystyle \sum_{n=1}^{\infty} a_1 q^{n-1} \Konv \iff |q| < 1$ (pro $a_1 \neq 0$), součet je $\frac{a_1}{1 - q}$; např. $\sum_{n=1}^{\infty} \frac{1}{2^n} = 1 \Konv$.
+    \item \textbf{Teleskopická řada:} $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n(n+1)} = 1 \Konv$ ($s_n = 1 - \frac{1}{n+1} \to 1$).
+    \item \textbf{Harmonická řada:} $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n} = +\infty \Div$.
+\end{itemize}
+\end{example}
+
+\subsubsection*{Absolutní a relativní konvergence -- postačující podmínka konvergence}
+
+\begin{definition}[Absolutně a relativně konvergentní řada]
+\leavevmode
+\begin{enumerate}
+    \item Řadu $\sum_{n=1}^{\infty} a_n$ nazveme \emph{absolutně konvergentní} v $\R$ ($\Konva$), pokud $\sum_{n=1}^{\infty} |a_n|$ je konvergentní v $\R$.
+    \item Řadu $\sum_{n=1}^{\infty} a_n$ nazveme \emph{relativně konvergentní} v $\R$ ($\Konvrel$), pokud $\sum_{n=1}^{\infty} |a_n|$ je divergentní v $\R$ a zároveň $\sum_{n=1}^{\infty} a_n$ je konvergentní v $\R$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Postačující podmínka konvergence -- absolutní konvergence implikuje konvergenci]
+\[
+\sum_{n=1}^{\infty} |a_n| \Konv \implies \sum_{n=1}^{\infty} a_n \Konv.
+\]
+\end{theorem}
+
+\begin{proof}[Princip důkazu (pomocí Bolzanova--Cauchyova kritéria)]
+Označme $\tilde{s}_n := \sum_{k=1}^{n} |a_k|$ a $s_n := \sum_{k=1}^{n} a_k$. Protože $\sum |a_n| \Konv$, je posloupnost $(\tilde{s}_n)$ konvergentní, a tedy cauchyovská: pro libovolné $\varepsilon > 0$ platí $|\tilde{s}_n - \tilde{s}_{n+p}| < \varepsilon$ pro s.\,v. $n$ a všechna $p \in \N$. Odtud:
+\begin{align*}
+|s_n - s_{n+p}|
+&= |a_{n+1} + a_{n+2} + \dots + a_{n+p}| \\
+&\stackrel{\triangle}{\le} |a_{n+1}| + |a_{n+2}| + \dots + |a_{n+p}|
+= |\tilde{s}_n - \tilde{s}_{n+p}| < \varepsilon.
+\end{align*}
+Posloupnost $(s_n)$ je tedy také cauchyovská v $\R$, a proto konvergentní $\implies \sum_{n=1}^{\infty} a_n \Konv$.
+\end{proof}
+
+\begin{remark}[Struktura a využití postačující podmínky konvergence]
+Tvrzení má tvar \emph{jednosměrné implikace} ($\sum |a_n| \Konv \implies \sum a_n \Konv$):
+\begin{itemize}
+    \item \textbf{Využití pro důkaz konvergence:} Chceme-li vyšetřit řadu s obecnými (i zápornými) členy, přejdeme k řadě $\sum |a_n|$ s nezápornými členy, na kterou lze použít srovnávací, podílové či odmocninové kritérium. Konverguje-li $\sum |a_n|$, je původní řada automaticky konvergentní ($\Konva$).
+    \item \textbf{Nelze obrátit:} Pokud $\sum |a_n| \Div$, \emph{neplyne} z toho divergence původní řady $\sum a_n$ -- řada může být \emph{relativně konvergentní} ($\Konvrel$) nebo divergentní ($\Div$).
+    \item \textbf{Obměněná implikace:} $\sum a_n \Div \implies \sum |a_n| \Div$.
+\end{itemize}
+\end{remark}
+
+\begin{example}[Příklady a protipříklady k absolutní a relativní konvergenci]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Absolutně konvergentní ($\Konva$):} $\displaystyle \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n(n+1)}$. Protože $\sum_{n=1}^{\infty} \left|\frac{(-1)^{n+1}}{n(n+1)}\right| = \sum_{n=1}^{\infty} \frac{1}{n(n+1)} \Konv$, je původní řada absolutně konvergentní (a tedy konvergentní).
+    \item \textbf{Protipříklad k obrácené implikaci -- relativně konvergentní ($\Konvrel$):}
+    \begin{itemize}
+        \item $\displaystyle \sum_{n=1}^{\infty} a_n = 1 - 1 + \frac{1}{2} - \frac{1}{2} + \frac{1}{3} - \frac{1}{3} + \dots$: platí $s_{2n} = 0$, $s_{2n-1} = \frac{1}{n} \implies s_n \to 0$ ($\sum a_n \Konv$), avšak $\sum |a_n| = 1 + 1 + \frac{1}{2} + \frac{1}{2} + \dots \Div$.
+        \item Alternující harmonická řada $\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n} = \ln 2 \Konv$ (podle Leibnizova kritéria), avšak $\sum_{n=1}^{\infty} \frac{1}{n} \Div$.
+    \end{itemize}
+    \item \textbf{Divergence obou řad:} $\displaystyle \sum_{n=1}^{\infty} (-1)^n \Div$ i $\displaystyle \sum_{n=1}^{\infty} |(-1)^n| = \sum_{n=1}^{\infty} 1 \Div$.
+\end{enumerate}
+\end{example}
+
+\subsubsection*{Srovnávací a limitní srovnávací kritérium}
+
+\begin{theorem}[Srovnávací kritérium]
+Nechť $(a_n), (b_n)$ jsou posloupnosti splňující $0 \le a_n \le b_n$ pro skoro všechna $n \in \N$. Pak:
+\begin{enumerate}
+    \item $\displaystyle \sum_{n=1}^{\infty} b_n \Konv \implies \sum_{n=1}^{\infty} a_n \Konv$ \quad (řadu $\sum b_n$ nazýváme \emph{konvergentní majorantou} řady $\sum a_n$),
+    \item $\displaystyle \sum_{n=1}^{\infty} a_n \Div \implies \sum_{n=1}^{\infty} b_n \Div$ \quad (řadu $\sum a_n$ nazýváme \emph{divergentní minorantou} řady $\sum b_n$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Princip důkazu srovnávacího kritéria]
+\textbf{1)} Protože konvergence řady nezávisí na konečném počtu prvních členů, můžeme předpokládat BÚNO $\forall n \in \N : 0 \le a_n \le b_n$. Označme $s_n^a := \sum_{k=1}^{n} a_k$ a $s_n^b := \sum_{k=1}^{n} b_k$.
+\begin{itemize}
+    \item Protože $a_{n+1} \ge 0$ a $b_{n+1} \ge 0$, platí $s_{n+1}^a = s_n^a + a_{n+1} \ge s_n^a$ a $s_{n+1}^b = s_n^b + b_{n+1} \ge s_n^b$ -- obě posloupnosti částečných součtů jsou \textbf{rostoucí}.
+    \item Protože $\sum b_n \Konv$, existuje konečná limita $s^b := \lim_{n \to \infty} s_n^b = \sup(s_n^b)$.
+    \item Ze vztahu $0 \le a_k \le b_k$ plyne $\forall n \in \N : 0 \le s_n^a \le s_n^b \le s^b$.
+\end{itemize}
+Posloupnost $(s_n^a)$ je tedy rostoucí a omezená shora (mezí $H = s^b$), proto podle věty o konvergenci monotónní posloupnosti konverguje ($\exists \lim_{n \to \infty} s_n^a = s^a \le s^b$), tj. $\sum_{n=1}^{\infty} a_n \Konv$.
+
+\textbf{2)} Plyne přímo obměnou implikace 1): kdyby $\sum b_n \Konv$, muselo by podle 1) platit $\sum a_n \Konv$, což je spor~\lightning\ s $\sum a_n \Div$.
+\end{proof}
+
+\begin{remark}[Často užívané srovnávací řady ($p$-řady)]
+Řada $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n^\alpha}$ je $\Konv$ pro $\alpha > 1$ a $\Div$ pro $\alpha \le 1$.
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+    \draw[->] (-0.5,0) -- (5.0,0) node[right] {$\alpha$};
+    \draw (0.5,-0.1) -- (0.5,0.1) node[below=4pt] {$0$};
+    \draw (2.0,-0.1) -- (2.0,0.1) node[below=4pt] {$1$};
+    \draw (3.5,-0.1) -- (3.5,0.1) node[below=4pt] {$2$};
+    \draw[thick, red] (-0.3,0) -- (2.0,0);
+    \fill[red] (2.0,0) circle (2pt);
+    \draw[thick, blue] (2.05,0) -- (4.8,0);
+    \node[above=6pt, red, font=\small] at (0.8,0) {$\boxed{D}$};
+    \node[above=6pt, blue, font=\small] at (3.4,0) {$\boxed{K}$};
+\end{tikzpicture}
+\end{center}
+\end{remark}
+
+\begin{theorem}[Limitní srovnávací kritérium]
+Nechť $(a_n), (b_n)$ jsou posloupnosti takové, že $\forall n \in \N : a_n \ge 0 \land b_n > 0$ a $\exists \lim_{n \to \infty} \dfrac{a_n}{b_n} = L > 0$ (konečná kladná limita). Pak:
+\begin{enumerate}
+    \item $\displaystyle \sum_{n=1}^{\infty} a_n \Konv \iff \sum_{n=1}^{\infty} b_n \Konv$,
+    \item $\displaystyle \sum_{n=1}^{\infty} a_n \Div \iff \sum_{n=1}^{\infty} b_n \Div$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Krátké zdůvodnění]
+Pro $\varepsilon := \frac{L}{2} > 0$ platí pro s.\,v. $n$ nerovnost $\frac{L}{2} < \frac{a_n}{b_n} < \frac{3L}{2}$, tj. $\frac{L}{2} b_n < a_n < \frac{3L}{2} b_n$:
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \draw[->] (0,0) -- (6,0);
+    \draw (0.6,-0.1) -- (0.6,0.1) node[below=4pt] {$0$};
+    \draw (2.1,-0.1) -- (2.1,0.1) node[above=4pt] {$L-\varepsilon = \frac{L}{2}$};
+    \draw (3.3,-0.12) -- (3.3,0.12) node[below=4pt] {$L$};
+    \draw (4.5,-0.1) -- (4.5,0.1) node[above=4pt] {$L+\varepsilon = \frac{3L}{2}$};
+    \draw[thick, blue] (2.1,0) -- (4.5,0);
+\end{tikzpicture}
+\end{center}
+Obě implikace pak okamžitě plynou ze srovnávacího kritéria a linearity součtu řad (násobení nenulovou konstantou $\frac{2}{L}$, resp. $\frac{3L}{2}$).
+\end{proof}
+
+\begin{example}[Použití srovnávacího a limitního srovnávacího kritéria]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Majoranta:} $\displaystyle \sum_{n=1}^{\infty} \frac{1}{(n+1)^2}$: pro $\forall n \in \N$ platí $0 \le \frac{1}{(n+1)^2} \le \frac{1}{n(n+1)}$. Protože $\sum \frac{1}{n(n+1)} \Konv$ (majoranta), ze srovnávacího kritéria $\sum \frac{1}{(n+1)^2} \Konv$.
+    \item \textbf{Minoranta:} $\displaystyle \sum_{n=1}^{\infty} \frac{1}{\sqrt{n}}$: pro $\forall n \in \N$ platí $\sqrt{n} \le n \implies 0 \le \frac{1}{n} \le \frac{1}{\sqrt{n}}$. Protože $\sum \frac{1}{n} \Div$ (minoranta), ze srovnávacího kritéria $\sum \frac{1}{\sqrt{n}} \Div$.
+    \item \textbf{Limitní srovnávací kritérium:} Vyšetřete $\displaystyle \sum_{n=1}^{\infty} \frac{\sqrt{n} - 1}{n + 1}$ ($a_n \ge 0$). Zvolíme srovnávací řadu $b_n := \frac{1}{\sqrt{n}} > 0$:
+    \[
+    \lim_{n \to \infty} \frac{a_n}{b_n}
+    = \lim_{n \to \infty} \frac{\sqrt{n} - 1}{n + 1} \cdot \sqrt{n}
+    = \lim_{n \to \infty} \frac{n - \sqrt{n}}{n + 1}
+    = \lim_{n \to \infty} \frac{1 - \frac{1}{\sqrt{n}}}{1 + \frac{1}{n}} = 1 > 0.
+    \]
+    Protože $\sum b_n = \sum \frac{1}{n^{1/2}} \Div$, podle limitního srovnávacího kritéria také $\sum a_n \Div$.
+\end{enumerate}
+\end{example}
+
+% ------------------------------------------
+
+\subsection{Cauchyova věta o nulové hodnotě}
+
+\begin{zadani}
+Definujte spojitost funkce v bodě a na intervalu a vysvětlete tyto pojmy na příkladech. Zformulujte Cauchyovu větu o nulové hodnotě, ilustrujte ji na obrázku. Pomocí příkladů resp. protipříkladů vysvětlete důležitost jednotlivých předpokladů. Představte její možné využití. Ukažte princip jejího důkazu pomocí metody půlení intervalu, tj. principu do sebe vložených intervalů.
+\end{zadani}
+
+\begin{definition}[Spojitost funkce v bodě a na uzavřeném intervalu]
+Nechť $f : D \subset \R \to \R$.
+\begin{enumerate}
+    \item \textbf{Spojitost v bodě $x_0 \in D_f$:} Je-li $x_0$ hromadným bodem $D_f$, pak je $f$ \emph{spojitá v bodě $x_0$}, pokud $\exists \lim_{x \to x_0} f(x) = f(x_0)$ (analogicky \emph{zprava} $\lim_{x \to x_0^+} f(x) = f(x_0)$ a \emph{zleva} $\lim_{x \to x_0^-} f(x) = f(x_0)$). V izolovaném bodě $D_f$ je funkce spojitá automaticky.
+    \item \textbf{Spojitost na uzavřeném intervalu $\langle a, b \rangle \subset D_f$ ($a < b$):} Funkce $f$ je \emph{spojitá na $\langle a, b \rangle$}, pokud je spojitá v každém vnitřním bodě $x_0 \in (a, b)$, spojitá v $x_0 = a$ zprava a spojitá v $x_0 = b$ zleva.
+\end{enumerate}
+\end{definition}
+
+\begin{example}[Spojitost v bodě a na uzavřeném intervalu]
+\leavevmode
+\begin{itemize}
+    \item Všechny elementární funkce (polynomy, $\sin x$, $e^x$, $\ln x$, \dots) jsou spojité v každém bodě svého definičního oboru, a tedy na každém uzavřeném intervalu $\langle a, b \rangle \subset D_f$.
+    \item Funkce $f(x) = \begin{cases} e^{\frac{1}{x}}, & x \neq 0, \\ 0, & x = 0 \end{cases}$ \textbf{je spojitá na $\langle -1, 0 \rangle$}, neboť pro $x < 0$ je spojitá jako složení elementárních funkcí a v pravém krajním bodě platí $\lim_{x \to 0^-} e^{\frac{1}{x}} = 0 = f(0)$ (spojitost zleva). Na $\langle 0, 1 \rangle$ však spojitá není ($\lim_{x \to 0^+} e^{\frac{1}{x}} = +\infty \neq f(0)$).
+\end{itemize}
+\end{example}
+
+\begin{theorem}[Cauchyova věta o nulové hodnotě]
+Nechť $a, b \in \R, a < b$, $\langle a, b \rangle \subset D_f$. Pak:
+\[
+\left.
+\begin{array}{l}
+f \text{ je spojitá na } \langle a, b \rangle \\
+f(a) \cdot f(b) < 0
+\end{array}
+\right\} \implies \exists \xi \in (a, b) : f(\xi) = 0.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+    \draw[->] (0,0) -- (5.6,0) node[right] {$x$};
+    \draw[->] (0.5,-1.5) -- (0.5,1.8) node[above] {$f(x)$};
+    \draw[thick, blue] (1.2,1.2) .. controls (2.2,1.2) and (2.6,-1.1) .. (3.2,-0.6) .. controls (3.8,-0.2) and (4.2,-1.1) .. (4.8,-1.0);
+    \fill (1.2,1.2) circle (1.6pt); \draw[dotted] (1.2,1.2) -- (1.2,0) node[below] {$a$};
+    \fill (4.8,-1.0) circle (1.6pt); \draw[dotted] (4.8,-1.0) -- (4.8,0) node[above] {$b$};
+    \fill[red] (2.43,0) circle (2pt) node[above right, red, font=\small] {$\xi$};
+    \draw[|<->|] (1.2,-1.45) -- (4.8,-1.45) node[right, font=\small] {$\mathcal{I}_1$};
+    \draw[|<->|, red] (1.2,-1.95) -- (3.0,-1.95) node[right, font=\small] {$\mathcal{I}_2$};
+    \draw[|<->|, teal] (2.1,-2.45) -- (3.0,-2.45) node[right, font=\small] {$\mathcal{I}_3$};
+\end{tikzpicture}
+\end{center}
+\end{theorem}
+
+\begin{example}[Důležitost jednotlivých předpokladů -- protipříklady]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Chybí spojitost na $\langle a, b \rangle$:} $f(x) = \begin{cases} -1, & x \in \langle -1, 0), \\ 1, & x \in \langle 0, 1 \rangle \end{cases}$ na $\langle -1, 1 \rangle$.
+    Platí $f(-1) \cdot f(1) = (-1)\cdot 1 = -1 < 0$, funkce je však nespojitá v $x = 0$ a žádný kořen nemá ($f(x) \neq 0$ pro všechna $x \in \langle -1, 1 \rangle$).
+    \item \textbf{Chybí opačná znaménka $f(a)\cdot f(b) < 0$:} $f(x) = x^2 + 1$ na $\langle -1, 1 \rangle$.
+    Funkce je spojitá na $\langle -1, 1 \rangle$, ale $f(-1)\cdot f(1) = 4 > 0$ a nemá žádný reálný kořen.
+    \emph{Poznámka:} Podmínka $f(a)\cdot f(b) < 0$ je jen postačující -- např. $g(x) = x^2 - 1$ na $\langle -2, 2 \rangle$ má $g(-2)\cdot g(2) = 9 > 0$, a přesto má dva kořeny $\xi_{1,2} = \pm 1$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+    % 1) Nespojitost
+    \begin{scope}[xshift=0cm]
+        \draw[->] (-1.6,0) -- (1.9,0) node[right] {$x$};
+        \draw[->] (0,-1.5) -- (0,1.7) node[above] {$y$};
+        \draw[thick, blue] (-1.2,-1.0) -- (-0.06,-1.0);
+        \draw[thick, blue] (0,1.0) -- (1.2,1.0);
+        \fill[blue] (-1.2,-1.0) circle (2pt);
+        \draw[blue, fill=white] (0,-1.0) circle (2.2pt);
+        \fill[blue] (0,1.0) circle (2pt);
+        \fill[blue] (1.2,1.0) circle (2pt);
+        \node[below, font=\tiny] at (-1.2,0) {$-1$};
+        \node[below, font=\tiny] at (1.2,0) {$1$};
+        \node[below, font=\small] at (0,-1.65) {1) nespojitá v $0$};
+    \end{scope}
+    % 2) f(a)*f(b) > 0: x^2 + 1
+    \begin{scope}[xshift=6.0cm]
+        \draw[->] (-1.6,0) -- (1.9,0) node[right] {$x$};
+        \draw[->] (0,-0.4) -- (0,2.4) node[above] {$y$};
+        \draw[thick, red, domain=-1.15:1.15, samples=40] plot (\x, {0.7*\x*\x + 0.7});
+        \fill[red] (-1.15,{0.7*1.15*1.15+0.7}) circle (2pt);
+        \fill[red] (1.15,{0.7*1.15*1.15+0.7}) circle (2pt);
+        \node[below, font=\tiny] at (-1.15,0) {$-1$};
+        \node[below, font=\tiny] at (1.15,0) {$1$};
+        \node[below, font=\small] at (0,-0.65) {2) $f(a)f(b) > 0$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\begin{proof}[Princip důkazu (metoda půlení intervalu / princip vložených intervalů)]
+\leavevmode\\
+BÚNO předpokládejme $D_f = \langle a, b \rangle$. Položíme $\mathcal{I}_1 := \langle a_1, b_1 \rangle := \langle a, b \rangle$. Pro každé $n \ge 1$ zvolíme střed intervalu $c_n := \dfrac{a_n + b_n}{2}$:
+\begin{itemize}
+    \item pokud $f(c_n) = 0$, položíme $\xi := c_n$ a důkaz končí;
+    \item pokud $f(c_n) \neq 0$, definujeme poloviční podinterval $\mathcal{I}_{n+1} \subset \mathcal{I}_n$, na jehož koncích má $f$ opět opačná znaménka:
+    \[
+    \mathcal{I}_{n+1} = \langle a_{n+1}, b_{n+1} \rangle :=
+    \begin{cases}
+    \langle a_n, c_n \rangle, & \text{pokud } f(a_n) \cdot f(c_n) < 0, \\
+    \langle c_n, b_n \rangle, & \text{pokud } f(c_n) \cdot f(b_n) < 0.
+    \end{cases}
+    \]
+\end{itemize}
+Pokud proces neskončí po konečném počtu kroků, dostáváme systém do sebe vložených uzavřených intervalů $\mathcal{I}_{n+1} \subset \mathcal{I}_n$. Podle \textbf{principu vložených intervalů} existuje bod $\xi \in \bigcap_{n=1}^{+\infty} \mathcal{I}_n$. Navíc $\bigcap_{n=1}^{+\infty} \mathcal{I}_n = \{\xi\}$, neboť délky intervalů jdou k nule:
+\[
+\lim_{n \to \infty} |b_n - a_n| = \lim_{n \to \infty} \frac{b - a}{2^{n-1}} = 0.
+\]
+Ukážeme, že $f(\xi) = 0$ (\textbf{sporem}): předpokládejme $f(\xi) > 0$ (pro $f(\xi) < 0$ analogicky). Ze spojitosti funkce $f$ v bodě $\xi$ (věta o zachování znaménka) $\exists \delta > 0$ tak, že $f(x) > 0$ na $(\xi - \delta, \xi + \delta) \cap D_f$. Protože délky $\mathcal{I}_n$ jdou k $0$ a $\xi \in \mathcal{I}_n$, existuje $n_0 \in \N$ takové, že $\langle a_{n_0}, b_{n_0} \rangle \subset (\xi - \delta, \xi + \delta)$. Pak ale $f(a_{n_0}) > 0$ i $f(b_{n_0}) > 0 \implies f(a_{n_0})\cdot f(b_{n_0}) > 0$, což je spor~\lightning\ s konstrukcí $f(a_{n_0})\cdot f(b_{n_0}) < 0$.
+Tedy $f(\xi) = 0$ (a $a < \xi < b$, neboť z $f(a)f(b) < 0$ plyne $f(a) \neq 0$ i $f(b) \neq 0$).
+\end{proof}
+
+\subsubsection*{Využití Cauchyovy věty o nulové hodnotě}
+
+\begin{corollary}[Věta o mezihodnotě (Darbouxova vlastnost spojitých funkcí)]
+Označme $\alpha := \min\{f(a), f(b)\}$, $\beta := \max\{f(a), f(b)\}$. Pak:
+\[
+f \text{ je spojitá na } \langle a, b \rangle \implies \forall y_0 \in \langle \alpha, \beta \rangle, \exists \xi \in \langle a, b \rangle : f(\xi) = y_0 \qquad \bigl(\text{tj. } \langle \alpha, \beta \rangle \subset H_{f|_{\langle a, b \rangle}}\bigr).
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \draw[->] (0,0) -- (4.8,0) node[right] {$x$};
+    \draw[->] (0.3,-0.2) -- (0.3,3.2) node[above] {$y$};
+    \draw[thick, blue] (1.0,0.7) .. controls (1.8,0.9) and (2.6,2.8) .. (4.0,2.5);
+    \draw[dashed, gray] (0.3,0.7) node[left, black, font=\small] {$\alpha = f(a)$} -- (1.0,0.7);
+    \draw[dashed, gray] (0.3,2.5) node[left, black, font=\small] {$\beta = f(b)$} -- (4.0,2.5);
+    \draw[dashed, red] (0.3,1.7) node[left, red, font=\small] {$y_0$} -- (2.15,1.7);
+    \draw[dotted] (1.0,0.7) -- (1.0,0) node[below] {$a$};
+    \draw[dotted] (4.0,2.5) -- (4.0,0) node[below] {$b$};
+    \draw[dotted, red] (2.15,1.7) -- (2.15,0) node[below, red] {$\xi$};
+    \fill[red] (2.15,1.7) circle (1.8pt);
+\end{tikzpicture}
+\end{center}
+\end{corollary}
+
+\begin{proof}
+Pro $\alpha < y_0 < \beta$ definujeme pomocnou spojitou funkci $g(x) := f(x) - y_0$ na $\langle a, b \rangle$. Platí $g(a)\cdot g(b) < 0 \xrightarrow{\text{Cauchy}} \exists \xi \in (a, b) : g(\xi) = 0 \implies f(\xi) = y_0$.
+\end{proof}
+
+\begin{example}[Praktické využití -- důkaz existence a numerické hledání kořenů (metoda bisekce)]
+Ukažte, že rovnice $x^5 + x - 1 = 0$ má v intervalu $(0, 1)$ právě jeden reálný kořen:
+\begin{itemize}
+    \item Funkce $f(x) = x^5 + x - 1$ je polynom, tedy je spojitá na $\langle 0, 1 \rangle$.
+    \item $f(0) = -1 < 0$ a $f(1) = 1 > 0 \implies f(0)\cdot f(1) < 0 \xrightarrow{\text{Cauchy}} \exists \xi \in (0, 1) : f(\xi) = 0$.
+    \item Protože $f'(x) = 5x^4 + 1 > 0$ na $\R$, je $f$ ostře rostoucí (tedy prostá), a kořen $\xi \in (0, 1)$ je dokonce \emph{jediný}.
+    \item \textbf{Numerická aproximace (bisekce):} Samotný důkaz věty dává algoritmus -- např. $f(0{,}5) = \frac{1}{32} + \frac{1}{2} - 1 = -\frac{15}{32} < 0 \implies \xi \in (0{,}5;\, 1)$; opakováním lze kořen určit s libovolnou přesností $\frac{b - a}{2^n}$.
+\end{itemize}
+\end{example}
+
+\newpage
+% ==========================================
+% OKRUH 9
+% ==========================================
+\okruh{9}
+
+\subsection{Podílové a odmocninové kritérium}
+
+\begin{zadani}
+Vysvětlete pojem nekonečné řady a její konvergence, uveďte konkrétní příklady. Představte geometrickou a harmonickou řadu a jejich důležité vlastnosti. Zformulujte podílové a odmocninové kritérium konvergence řad a jejich limitní verze. Ilustrujte na příkladech. Ukažte princip jejich důkazů pomocí srovnávacího kritéria a geometrické řady.
+\end{zadani}
+
+\begin{definition}[Nekonečná řada a její konvergence]
+Mějme posloupnost $(a_n)$ reálných čísel. Symbol $a_1 + a_2 + \dots = \sum_{n=1}^{\infty} a_n$ nazýváme \emph{nekonečnou (číselnou) řadou} a posloupnost $(s_n)$ definovanou vztahem $s_n := \sum_{k=1}^{n} a_k$ nazýváme \emph{posloupností částečných součtů}.
+Řada $\sum_{n=1}^{\infty} a_n$ je \emph{konvergentní} v $\R$ ($\Konv$), pokud existuje konečná limita $s := \lim_{n \to \infty} s_n \in \R$ (tzv. \emph{součet řady}); jinak je \emph{divergentní} ($\Div$).
+\end{definition}
+
+\begin{example}[Základní příklady řad]
+\leavevmode
+\begin{itemize}
+    \item \textbf{Konvergentní:} teleskopická řada $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n(n+1)} = 1 \Konv$ ($s_n = 1 - \frac{1}{n+1} \to 1$), $\displaystyle \sum_{n=1}^{\infty} \frac{1}{2^n} = 1 \Konv$.
+    \item \textbf{Divergentní:} $\displaystyle \sum_{n=1}^{\infty} (-1)^{n+1} \Div$ ($s_n$ osciluje mezi $1$ a $0$), $\displaystyle \sum_{n=1}^{\infty} \frac{n}{n+1} \Div$ (neplatí NPK).
+\end{itemize}
+\end{example}
+
+\subsubsection*{Geometrická a harmonická řada}
+
+\begin{remark}[Geometrická řada]
+Řada tvaru $\displaystyle \sum_{n=1}^{\infty} a_1 q^{n-1} = a_1 + a_1 q + a_1 q^2 + \dots$ ($a_1, q \in \R$, $a_1 \neq 0$).
+\begin{itemize}
+    \item \textbf{Částečný součet:} pro $q \neq 1$ platí $s_n = a_1 \dfrac{1 - q^n}{1 - q}$ (pro $q = 1$ je $s_n = n \cdot a_1$).
+    \item \textbf{Konvergence a součet:}
+    \[
+    \sum_{n=1}^{\infty} a_1 q^{n-1} \Konv \iff |q| < 1, \qquad \text{a v tom případě } \sum_{n=1}^{\infty} a_1 q^{n-1} = \frac{a_1}{1 - q}.
+    \]
+    Pro $|q| \ge 1$ řada diverguje (neplatí nutná podmínka konvergence $a_1 q^{n-1} \to 0$).
+    \item \textbf{Význam:} Slouží jako základní srovnávací řada pro důkazy podílového a odmocninového kritéria.
+\end{itemize}
+\end{remark}
+
+\begin{remark}[Harmonická řada]
+Řada tvaru $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n} = 1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \dots$
+\begin{itemize}
+    \item \textbf{Divergence:} $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n} = +\infty \Div$, ačkoli splňuje nutnou podmínku konvergence ($\lim_{n \to \infty} \frac{1}{n} = 0$) -- důležitý protipříklad k obrácení NPK.
+    \item \textbf{Zdůvodnění divergence:} Posloupnost částečných součtů $(s_n)$ je ostře rostoucí a není cauchyovská, neboť pro libovolné $n_0 \in \N$ a volbu $n := n_0 + 1$, $p := n_0 + 1$ platí:
+    \[
+    |s_n - s_{n+p}| = \frac{1}{n_0 + 2} + \dots + \frac{1}{2n_0 + 2} \ge \frac{n_0 + 1}{2(n_0 + 1)} = \frac{1}{2}.
+    \]
+    (Alternativně podle integrálního kritéria: $\int_1^{+\infty} \frac{1}{x}\dd x = +\infty \Div$.)
+    \item \textbf{Související řady:} Harmonická řada tvoří přesnou hranici konvergence $p$-řad $\sum_{n=1}^{\infty} \frac{1}{n^\alpha}$ ($\Konv$ pro $\alpha > 1$, $\Div$ pro $\alpha \le 1$). Její alternující verze $\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n} = \ln 2$ je relativně konvergentní ($\Konvrel$).
+\end{itemize}
+\end{remark}
+
+\subsubsection*{Podílové (d'Alembertovo) kritérium a jeho limitní verze}
+
+\begin{theorem}[Podílové -- d'Alembertovo kritérium]
+Nechť $(a_n)$ je posloupnost taková, že $a_n > 0$ pro skoro všechna $n \in \N$. Pak:
+\begin{enumerate}
+    \item $\exists q \in (0, 1) : \dfrac{a_{n+1}}{a_n} \le q < 1$ pro s.\,v. $n \implies \displaystyle \sum_{n=1}^{\infty} a_n \Konv$,
+    \item $1 \le \dfrac{a_{n+1}}{a_n}$ pro s.\,v. $n \implies \displaystyle \sum_{n=1}^{\infty} a_n \Div$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Princip důkazu (srovnávací kritérium a geometrická řada)]
+\leavevmode\\
+\textbf{1)} Konvergence řady nezávisí na konečném počtu prvních členů, proto BÚNO $\forall n \in \N : a_{n+1} \le q \cdot a_n$ ($0 < q < 1$). Postupně dostáváme $a_2 \le q a_1$, $a_3 \le q a_2 \le q^2 a_1$, \dots, obecně:
+\[
+\forall n \in \N : \quad 0 < a_n \le a_1 q^{n-1}.
+\]
+Protože geometrická řada $\sum_{n=1}^{\infty} a_1 q^{n-1} \Konv$ ($|q| < 1$), podle \textbf{srovnávacího kritéria} (konvergentní majoranta) platí $\sum_{n=1}^{\infty} a_n \Konv$.
+
+\textbf{2)} Sporem: BÚNO $\forall n \in \N : a_n \le a_{n+1}$. Posloupnost $(a_n)$ je tedy rostoucí s minimem $a_1 > 0$, odkud $\forall n \in \N : a_n \ge a_1 > 0$. Kdyby $\sum_{n=1}^{\infty} a_n \Konv$, muselo by podle NPK platit $\lim_{n \to \infty} a_n = 0$, což je spor~\lightning.
+\end{proof}
+
+\begin{theorem}[Limitní podílové kritérium]
+Nechť $(a_n)$ je posloupnost taková, že $\forall n \in \N : a_n > 0$ (resp. pro s.\,v. $n$). Pak:
+\begin{enumerate}
+    \item $\exists \lim_{n \to \infty} \dfrac{a_{n+1}}{a_n} < 1 \implies \displaystyle \sum_{n=1}^{\infty} a_n \Konv$,
+    \item $\exists \lim_{n \to \infty} \dfrac{a_{n+1}}{a_n} > 1 \implies \displaystyle \sum_{n=1}^{\infty} a_n \Div$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Princip důkazu (převedení na d'Alembertovo kritérium)]
+Označme $L := \lim_{n \to \infty} \frac{a_{n+1}}{a_n} \ge 0$.
+\begin{enumerate}
+    \item \textbf{$L < 1$:} Zvolíme $\varepsilon := \frac{1 - L}{2} > 0$:
+    \begin{center}
+    \begin{tikzpicture}[scale=0.92]
+        \draw[->] (0,0) -- (5.5,0);
+        \draw (0.5,-0.1) -- (0.5,0.1) node[below=4pt] {$0$};
+        \draw (2.2,-0.1) -- (2.2,0.1) node[below=4pt] {$L$};
+        \draw (3.2,-0.1) -- (3.2,0.1) node[above=4pt] {$L+\varepsilon = q$};
+        \draw (4.2,-0.1) -- (4.2,0.1) node[below=4pt] {$1$};
+        \draw[thick, blue] (1.2,0) -- (3.2,0);
+    \end{tikzpicture}
+    \end{center}
+    Pro s.\,v. $n$ platí $\frac{a_{n+1}}{a_n} < L + \varepsilon = \frac{L+1}{2} =: q < 1 \xrightarrow{\text{podíl. krit.}} \sum a_n \Konv$.
+
+    \item \textbf{$L > 1$:} Zvolíme $\varepsilon := L - 1 > 0$:
+    \begin{center}
+    \begin{tikzpicture}[scale=0.92]
+        \draw[->] (0,0) -- (5.5,0);
+        \draw (0.5,-0.1) -- (0.5,0.1) node[below=4pt] {$0$};
+        \draw (2.0,-0.1) -- (2.0,0.1) node[below=4pt] {$1 = L-\varepsilon$};
+        \draw (3.3,-0.1) -- (3.3,0.1) node[below=4pt] {$L$};
+        \draw (4.6,-0.1) -- (4.6,0.1) node[above=4pt] {$L+\varepsilon$};
+        \draw[thick, red] (2.0,0) -- (4.6,0);
+    \end{tikzpicture}
+    \end{center}
+    Pro s.\,v. $n$ platí $1 = L - \varepsilon < \frac{a_{n+1}}{a_n} \xrightarrow{\text{podíl. krit.}} \sum a_n \Div$.
+\end{enumerate}
+\end{proof}
+
+\subsubsection*{Odmocninové (Cauchyovo) kritérium a jeho limitní verze}
+
+\begin{theorem}[Odmocninové -- Cauchyovo kritérium]
+Nechť $(a_n)$ je posloupnost taková, že $\forall n \in \N : a_n \ge 0$ (resp. pro s.\,v. $n$). Pak:
+\begin{enumerate}
+    \item $\exists q \in (0, 1) : \sqrt[n]{a_n} \le q < 1$ pro s.\,v. $n \implies \displaystyle \sum_{n=1}^{\infty} a_n \Konv$,
+    \item $1 \le \sqrt[n]{a_n}$ pro s.\,v. $n \implies \displaystyle \sum_{n=1}^{\infty} a_n \Div$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Princip důkazu (pomocí srovnávacího kritéria a geometrické řady)]
+\textbf{1)} Umocněním na $n$-tou dostáváme $0 \le a_n \le q^n$ pro s.\,v. $n$. Protože geometrická řada $\sum_{n=1}^{\infty} q^n \Konv$ ($|q| < 1$), ze \textbf{srovnávacího kritéria} plyne $\sum_{n=1}^{\infty} a_n \Konv$.
+
+\textbf{2)} Sporem: z $1 \le \sqrt[n]{a_n}$ plyne $1 \le a_n$ pro s.\,v. $n$. Kdyby $\sum_{n=1}^{\infty} a_n \Konv$, muselo by podle NPK platit $\lim_{n \to \infty} a_n = 0$, což je spor~\lightning.
+\end{proof}
+
+\begin{theorem}[Limitní verze odmocninového kritéria]
+Nechť $(a_n)$ je posloupnost taková, že $\forall n \in \N : a_n \ge 0$ (resp. pro s.\,v. $n$). Pak:
+\begin{enumerate}
+    \item $\exists \lim_{n \to \infty} \sqrt[n]{a_n} < 1 \implies \displaystyle \sum_{n=1}^{\infty} a_n \Konv$,
+    \item $\exists \lim_{n \to \infty} \sqrt[n]{a_n} > 1 \implies \displaystyle \sum_{n=1}^{\infty} a_n \Div$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Princip důkazu]
+Postupujeme stejně jako u limitního podílového kritéria; označme $L := \lim_{n \to \infty} \sqrt[n]{a_n}$:
+\begin{itemize}
+    \item pro $L < 1$ volíme $\varepsilon := \frac{1-L}{2} > 0$, pak $\sqrt[n]{a_n} < L + \varepsilon = \frac{L+1}{2} =: q < 1$ pro s.\,v. $n \implies \sum a_n \Konv$,
+    \item pro $L > 1$ volíme $\varepsilon := L - 1 > 0$, pak $1 = L - \varepsilon < \sqrt[n]{a_n}$ pro s.\,v. $n \implies \sum a_n \Div$.
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Porovnání kritérií a případ $L = 1$]
+\leavevmode
+\begin{itemize}
+    \item \textbf{Případ $L = 1$ nerozhoduje:} Pokud $\lim \frac{a_{n+1}}{a_n} = 1$ nebo $\lim \sqrt[n]{a_n} = 1$, kritéria selhávají -- např. pro $\sum \frac{1}{n} \Div$ i $\sum \frac{1}{n^2} \Konv$ vychází v obou limitních kritériích $L = 1$.
+    \item \textbf{Vztah obou kritérií:} Platí $\exists \lim_{n \to \infty} \frac{a_{n+1}}{a_n} = L \implies \exists \lim_{n \to \infty} \sqrt[n]{a_n} = L$. Odmocninové kritérium je tedy obecnější (silnější), podílové bývá pohodlnější pro faktoriály.
+\end{itemize}
+\end{remark}
+
+\begin{example}[Ilustrace podílového a odmocninového kritéria]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Podílové kritérium (faktoriál):} $\displaystyle \sum_{n=1}^{\infty} \frac{5^n}{n!}$ ($a_n > 0$):
+    \[
+    \frac{a_{n+1}}{a_n} = \frac{5^{n+1}}{(n+1)!} \cdot \frac{n!}{5^n} = \frac{5}{n+1} \le \frac{5}{6} < 1 \quad \text{pro } n \ge 5 \implies \sum_{n=1}^{\infty} \frac{5^n}{n!} \Konv
+    \]
+    (stejně limitně: $\lim_{n \to \infty} \frac{5}{n+1} = 0 < 1$).
+    \item \textbf{Limitní podílové i odmocninové kritérium:} $\displaystyle \sum_{n=1}^{\infty} \left(\frac{10}{11}\right)^n n^5$ ($a_n > 0$):
+    \begin{itemize}
+        \item podílově: $\dfrac{a_{n+1}}{a_n} = \dfrac{10}{11}\left(1 + \dfrac{1}{n}\right)^5 \to \dfrac{10}{11} < 1 \implies \Konv$,
+        \item odmocninově: $\sqrt[n]{a_n} = \dfrac{10}{11}\bigl(\underbrace{\sqrt[n]{n}}_{\to 1}\bigr)^5 \to \dfrac{10}{11} < 1 \implies \Konv$.
+    \end{itemize}
+    \item \textbf{Odmocninové kritérium zabere, podílové selže:} $\displaystyle \sum_{n=1}^{\infty} \frac{2^{(-1)^n}}{2^n}$ ($a_n > 0$):
+    \begin{itemize}
+        \item podíly oscilují: $\frac{a_{n+1}}{a_n} = 2$ pro $n$ liché a $\frac{a_{n+1}}{a_n} = \frac{1}{8}$ pro $n$ sudé $\implies$ podílové kritérium nelze použít;
+        \item odmocninově: $\sqrt[n]{a_n} = \frac{1}{2} \cdot 2^{\frac{(-1)^n}{n}} \le \frac{\sqrt{2}}{2} =: q < 1$ pro $n \ge 2$ (navíc $\lim \sqrt[n]{a_n} = \frac{1}{2} < 1$) $\implies \sum a_n \Konv$.
+    \end{itemize}
+\end{enumerate}
+\end{example}
+
+% ------------------------------------------
+
+\subsection{l'Hôpitalovo pravidlo}
+
+\begin{zadani}
+Zformulujte l'Hôpitalovo pravidlo pro výpočet limit funkcí. Na příkladech ukažte jeho využití, diskutujte jeho sílu a naopak slabé stránky.
+\end{zadani}
+
+\begin{theorem}[l'Hôpitalovo pravidlo]
+Nechť $f, g : D \subset \R \to \R$, $x_0 \in \R$. Pokud platí:
+\begin{enumerate}
+    \item $\bigl(\lim_{x \to x_0} f(x) = 0 \land \lim_{x \to x_0} g(x) = 0\bigr) \;\lor\; \bigl(\lim_{x \to x_0} |f(x)| = +\infty \land \lim_{x \to x_0} |g(x)| = +\infty\bigr)$ \quad (neurčitý výraz typu \uv{$\frac{0}{0}$} nebo \uv{$\frac{\infty}{\infty}$}),
+    \item $\exists \delta > 0, \forall x \in (x_0 - \delta, x_0) \cup (x_0, x_0 + \delta) : \exists f'(x) \land \exists g'(x) \neq 0$,
+    \item $\exists \lim_{x \to x_0} \dfrac{f'(x)}{g'(x)}$,
+\end{enumerate}
+potom
+\[
+\exists \lim_{x \to x_0} \frac{f(x)}{g(x)} = \lim_{x \to x_0} \frac{f'(x)}{g'(x)}.
+\]
+\end{theorem}
+
+\begin{remark}[Rozšíření platnosti l'Hôpitalova pravidla]
+l'Hôpitalovo pravidlo zůstává v platnosti i v případech:
+\begin{enumerate}
+    \item jednostranných limit pro $x \to x_0^+$ nebo $x \to x_0^-$ (s příslušným jednostranným okolím),
+    \item nevlastní výsledné limity $\lim_{x \to x_0} \dfrac{f'(x)}{g'(x)} = +\infty$ nebo $-\infty$,
+    \item nevlastního bodu $x \to +\infty$ ($\exists D > 0, \forall x > D : \exists f'(x) \land \exists g'(x) \neq 0$) nebo $x \to -\infty$ ($\exists H < 0, \forall x < H$).
+\end{enumerate}
+\end{remark}
+
+\begin{example}[Využití l'Hôpitalova pravidla pro různé neurčité výrazy]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Typ \uv{$\frac{0}{0}$} (opakované použití):}
+    \[
+    \lim_{x \to 0} \frac{e^x - 1 - x}{x^2}
+    \stackrel{\text{\uv{$\frac{0}{0}$}} \ \text{L'H}}{=} \lim_{x \to 0} \frac{e^x - 1}{2x}
+    \stackrel{\text{\uv{$\frac{0}{0}$}} \ \text{L'H}}{=} \lim_{x \to 0} \frac{e^x}{2} = \frac{1}{2}.
+    \]
+    \item \textbf{Typ \uv{$\frac{\infty}{\infty}$} (srovnání růstu funkcí):}
+    \[
+    \lim_{x \to +\infty} \frac{\ln(x)}{x}
+    \stackrel{\text{\uv{$\frac{\infty}{\infty}$}} \ \text{L'H}}{=} \lim_{x \to +\infty} \frac{\frac{1}{x}}{1} = 0,
+    \qquad
+    \lim_{x \to +\infty} \frac{x^2}{e^x}
+    \stackrel{\text{L'H}}{=} \lim_{x \to +\infty} \frac{2x}{e^x}
+    \stackrel{\text{L'H}}{=} \lim_{x \to +\infty} \frac{2}{e^x} = 0.
+    \]
+    \item \textbf{Typ \uv{$0 \cdot \infty$} (přepis na zlomek):}
+    \[
+    \lim_{x \to 0^+} x \ln(x)
+    = \lim_{x \to 0^+} \frac{\ln(x)}{\frac{1}{x}}
+    \stackrel{\text{\uv{$\frac{-\infty}{+\infty}$}} \ \text{L'H}}{=} \lim_{x \to 0^+} \frac{\frac{1}{x}}{-\frac{1}{x^2}}
+    = \lim_{x \to 0^+} (-x) = 0.
+    \]
+    \item \textbf{Typ \uv{$\infty - \infty$} (převedení na společného jmenovatele):}
+    \begin{align*}
+    \lim_{x \to 0^+} \left(\frac{1}{x} - \frac{1}{\sin(x)}\right)
+    &= \lim_{x \to 0^+} \frac{\sin(x) - x}{x\sin(x)}
+    \stackrel{\text{L'H}}{=} \lim_{x \to 0^+} \frac{\cos(x) - 1}{\sin(x) + x\cos(x)} \\
+    &\stackrel{\text{L'H}}{=} \lim_{x \to 0^+} \frac{-\sin(x)}{2\cos(x) - x\sin(x)} = \frac{0}{2} = 0.
+    \end{align*}
+    \item \textbf{Typ \uv{$0^0$} / \uv{$1^\infty$} (přepis přes $e^{v \ln u}$ a spojitost exponenciály):}
+    \[
+    \lim_{x \to 0^+} x^x = \lim_{x \to 0^+} e^{x \ln(x)} = \exp\!\left(\lim_{x \to 0^+} x \ln(x)\right) = e^0 = 1.
+    \]
+\end{enumerate}
+\end{example}
+
+\subsubsection*{Síla a slabé stránky l'Hôpitalova pravidla}
+
+\begin{remark}[Síla l'Hôpitalova pravidla]
+\leavevmode
+\begin{itemize}
+    \item \textbf{Univerzálnost a jednoduchost:} Převádí komplikovaný výpočet limity na mechanické derivování čitatele a jmenovatele.
+    \item \textbf{Možnost opakované aplikace:} Pokud po derivování vznikne opět neurčitý výraz typu \uv{$\frac{0}{0}$} nebo \uv{$\frac{\infty}{\infty}$}, lze pravidlo aplikovat znovu (např. snižování stupně polynomu v $\frac{x^k}{e^x}$).
+    \item \textbf{Pokrytí všech 7 neurčitých výrazů:} V kombinaci s jednoduchou algebraickou úpravou ($f \cdot g = \frac{f}{1/g}$, společný jmenovatel) a exponenciálou ($u^v = e^{v \ln u}$) umožňuje řešit i zbylé neurčité typy.
+\end{itemize}
+\end{remark}
+
+\begin{remark}[Slabé stránky a častá úskalí (s protipříklady)]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Neexistence $\lim \frac{f'}{g'}$ neznamená neexistenci $\lim \frac{f}{g}$ (pouze postačující podmínka):}
+    Pro $\displaystyle \lim_{x \to +\infty} \frac{x + \sin(x)}{x}$ (typ \uv{$\frac{\infty}{\infty}$}) dostaneme derivováním $\dfrac{1 + \cos(x)}{1}$, což pro $x \to +\infty$ \emph{nemá limitu}. Přitom původní limita existuje:
+    \[
+    \lim_{x \to +\infty} \frac{x + \sin(x)}{x} = \lim_{x \to +\infty} \left(1 + \frac{\sin(x)}{x}\right) = 1.
+    \]
+    \item \textbf{Zacyklení nebo zkomplikování výrazu:}
+    Pro $\displaystyle \lim_{x \to +\infty} \frac{\sqrt{x^2 + 1}}{x}$ dává první derivace $\dfrac{x}{\sqrt{x^2 + 1}}$ a druhá vrací původní $\dfrac{\sqrt{x^2 + 1}}{x}$ (nekonečná smyčka; jednoduše se řeší vytknutím $x \implies 1$). Podobně se zacyklí $\lim_{x \to +\infty} \frac{e^x + e^{-x}}{e^x - e^{-x}}$.
+    \item \textbf{Nebezpečí neověření předpokladů (chybný výsledek u určitého výrazu):}
+    Např. $\displaystyle \lim_{x \to 1} \frac{x^2 - 1}{x + 1} = \frac{0}{2} = 0$ není neurčitý výraz; slepé použití pravidla by dalo nesprávný výsledek $\lim_{x \to 1} \frac{2x}{1} = 2$. Předpoklad \uv{$\frac{0}{0}$} nebo \uv{$\frac{\infty}{\infty}$} je nutné ověřit před \emph{každým} krokem.
+    \item \textbf{Logický kruh (kruhový důkaz):}
+    Pravidlo nesmíme použít k výpočtu základních limit, ze kterých se samotné vzorce derivací odvozují -- typicky $\lim_{x \to 0} \frac{\sin(x)}{x} = 1$ (výpočet $(\sin x)' = \cos x$ z definice tuto limitu vyžaduje).
+    \item \textbf{Nutnost diferencovatelnosti a spojité proměnné:}
+    Nelze aplikovat na nediferencovatelné funkce ani přímo na diskrétní posloupnosti (pro posloupnosti je nutné přejít k funkci spojité proměnné $x \in \R$ a použít Heineho definici).
+\end{enumerate}
+\end{remark}
+
+\newpage
+% ==========================================
+% OKRUH 10
+% ==========================================
+\okruh{10}
+
+\subsection{Alternující řady}
+
+\begin{zadani}
+Vysvětlete pojem nekonečné řady a její konvergence, uveďte konkrétní příklady. Definujte absolutně a relativně konvergentní řady a alternující řady. Ilustrujte tyto pojmy na konkrétních příkladech. Zformulujte Leibnizovo kritérium konvergence alternujících řad, ukažte jeho možné využití. Ukažte princip jeho důkazu.
+\end{zadani}
+
+\begin{definition}[Nekonečná řada a její konvergence]
+Mějme posloupnost $(a_n)$ reálných čísel. Symbol $a_1 + a_2 + \dots = \sum_{n=1}^{\infty} a_n$ nazýváme \emph{nekonečnou (číselnou) řadou} a posloupnost $(s_n)$ definovanou vztahem $s_n := \sum_{k=1}^{n} a_k$ nazýváme \emph{posloupností částečných součtů}.
+Řada $\sum_{n=1}^{\infty} a_n$ je \emph{konvergentní} v $\R$ ($\Konv$), pokud existuje konečná limita $s := \lim_{n \to \infty} s_n \in \R$ (číslo $s$ je \emph{součet řady}); jinak je \emph{divergentní} ($\Div$).
+\end{definition}
+
+\begin{example}[Základní příklady řad]
+\leavevmode
+\begin{itemize}
+    \item \textbf{Konvergentní:} geometrická řada $\displaystyle \sum_{n=1}^{\infty} \frac{1}{2^n} = 1 \Konv$, teleskopická řada $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n(n+1)} = 1 \Konv$.
+    \item \textbf{Divergentní:} harmonická řada $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n} = +\infty \Div$, oscilující řada $\displaystyle \sum_{n=1}^{\infty} (-1)^{n+1} \Div$.
+\end{itemize}
+\end{example}
+
+\subsubsection*{Absolutní, relativní konvergence a alternující řady}
+
+\begin{definition}[Absolutně a relativně konvergentní řada]
+\leavevmode
+\begin{enumerate}
+    \item Řadu $\sum_{n=1}^{\infty} a_n$ nazveme \emph{absolutně konvergentní} v $\R$ ($\Konva$), pokud $\sum_{n=1}^{\infty} |a_n|$ je konvergentní v $\R$.
+    \item Řadu $\sum_{n=1}^{\infty} a_n$ nazveme \emph{relativně konvergentní} v $\R$ ($\Konvrel$), pokud $\sum_{n=1}^{\infty} |a_n|$ je divergentní v $\R$ a zároveň $\sum_{n=1}^{\infty} a_n$ je konvergentní v $\R$.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}
+Platí postačující podmínka konvergence: $\sum_{n=1}^{\infty} |a_n| \Konv \implies \sum_{n=1}^{\infty} a_n \Konv$ (každá absolutně konvergentní řada je konvergentní, obráceně však neplatí -- existují relativně konvergentní řady).
+\end{remark}
+
+\begin{definition}[Alternující řada]
+Nechť $(a_n)$ je posloupnost taková, že $\forall n \in \N : a_n > 0$. Řada
+\[
+\sum_{n=1}^{\infty} (-1)^{n+1} a_n = a_1 - a_2 + a_3 - a_4 + \dots
+\]
+(případně s opačným počátečním znaménkem $\sum_{n=1}^{\infty} (-1)^n a_n$) se nazývá \emph{alternující řada}.
+\end{definition}
+
+\begin{example}[Příklady absolutně konvergentních, relativně konvergentních a alternujících řad]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Absolutně konvergentní alternující řada ($\Konva$):}
+    \[
+    \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^2} = 1 - \frac{1}{4} + \frac{1}{9} - \frac{1}{16} + \dots \qquad \left(= \frac{\pi^2}{12}\right).
+    \]
+    Protože $\sum_{n=1}^{\infty} \left|\frac{(-1)^{n+1}}{n^2}\right| = \sum_{n=1}^{\infty} \frac{1}{n^2} \Konv$, je řada absolutně konvergentní ($\Konva$). (Podobně $\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n(n+1)} \Konva$.)
+    \item \textbf{Relativně konvergentní alternující řada ($\Konvrel$):}
+    \emph{Alternující harmonická řada:}
+    \[
+    \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n} = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \dots \qquad (= \ln 2).
+    \]
+    Řada v absolutních hodnotách $\sum_{n=1}^{\infty} \frac{1}{n} \Div$, ale původní řada konverguje podle Leibnizova kritéria $\implies \Konvrel$.
+    \item \textbf{Relativně konvergentní řada (přímo z částečných součtů):}
+    $\displaystyle 1 - 1 + \frac{1}{2} - \frac{1}{2} + \frac{1}{3} - \frac{1}{3} + \dots$: platí $s_{2n} = 0$, $s_{2n-1} = \frac{1}{n} \implies s_n \to 0$ ($\Konv$), ale $\sum |a_n| \Div \implies \Konvrel$.
+    \item \textbf{Divergentní alternující řada ($\Div$):}
+    $\displaystyle \sum_{n=1}^{\infty} (-1)^{n+1} \frac{n}{n+1}$: $\lim_{n \to \infty} \frac{n}{n+1} = 1 \neq 0 \implies$ porušena NPK $\implies \Div$.
+\end{enumerate}
+\end{example}
+
+\subsubsection*{Leibnizovo kritérium}
+
+\begin{theorem}[Leibnizovo kritérium konvergence alternujících řad]
+Nechť $(a_n)$ je posloupnost taková, že $\forall n \in \N : a_n > 0$. Pak:
+\[
+\left.
+\begin{array}{l}
+a_n \ge a_{n+1} \text{ pro skoro všechna } n \in \N \\
+\lim_{n \to \infty} a_n = 0
+\end{array}
+\right\} \implies \sum_{n=1}^{\infty} (-1)^{n+1} a_n \Konv.
+\]
+\end{theorem}
+
+\begin{proof}[Princip důkazu Leibnizova kritéria]
+\leavevmode\\
+Protože konvergence řady nezávisí na konečném počtu počátečních členů, předpokládejme BÚNO $\forall n \in \N : 0 < a_{n+1} \le a_n$, tedy $a_n - a_{n+1} \ge 0$. Uvažujme odděleně sudou a lichou podposloupnost částečných součtů $(s_{2k})_{k=1}^{\infty}$ a $(s_{2k-1})_{k=1}^{\infty}$:
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+    \draw[->] (0,0) -- (6.5,0);
+    \draw (0.8,-0.1) -- (0.8,0.1) node[below=4pt] {$s_2$};
+    \draw (2.0,-0.1) -- (2.0,0.1) node[below=4pt] {$s_4$};
+    \draw[thick, red] (3.2,-0.15) -- (3.2,0.15) node[below=4pt] {$S$};
+    \draw (4.2,-0.1) -- (4.2,0.1) node[below=4pt] {$s_3$};
+    \draw (5.6,-0.1) -- (5.6,0.1) node[below=4pt] {$s_1 = a_1$};
+    \draw[->, bend right=40, blue] (5.6,0.15) to node[above, font=\small] {$-a_2$} (0.8,0.15);
+    \draw[->, bend right=40, teal] (0.8,-0.2) to node[below, font=\small] {$+a_3$} (4.2,-0.2);
+    \draw[->, bend right=40, blue] (4.2,0.15) to node[above, font=\small] {$-a_4$} (2.0,0.15);
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+    \item \textbf{Posloupnost $(s_{2k})$ je rostoucí:}
+    \[
+    s_{2(k+1)} = s_{2k+2} = s_{2k} + \underbrace{(a_{2k+1} - a_{2k+2})}_{\ge 0} \ge s_{2k}.
+    \]
+    \item \textbf{Posloupnost $(s_{2k})$ je omezená shora ($H = a_1$):}
+    \[
+    \forall k \in \N : \quad s_{2k} = a_1 - \underbrace{(a_2 - a_3)}_{\ge 0} - \underbrace{(a_4 - a_5)}_{\ge 0} - \dots - \underbrace{(a_{2k-2} - a_{2k-1})}_{\ge 0} - \underbrace{a_{2k}}_{> 0} < a_1.
+    \]
+\end{itemize}
+Podle věty o konvergenci monotónní posloupnosti tedy existuje konečná limita $\lim_{k \to \infty} s_{2k} = \sup(s_{2k}) =: S \in \R$.
+Pro liché částečné součty pak platí:
+\[
+\lim_{k \to \infty} s_{2k-1} = \lim_{k \to \infty} s_{2k+1} = \lim_{k \to \infty} \bigl(\overbrace{s_{2k}}^{\to S} + \overbrace{a_{2k+1}}^{\to 0}\bigr) = S.
+\]
+Nakonec ukážeme, že celá posloupnost $(s_n)$ konverguje k $S$. Zvolme libovolné $\varepsilon > 0$:
+\begin{align*}
+s_{2k} \to S &\implies \exists k_1 \in \N, \forall k > k_1 : S - \varepsilon < s_{2k} < S + \varepsilon, \\
+s_{2k-1} \to S &\implies \exists k_2 \in \N, \forall k > k_2 : S - \varepsilon < s_{2k-1} < S + \varepsilon.
+\end{align*}
+Položíme $n_0 := \max\{2k_1 + 1, 2k_2\}$. Pak pro všechna $n > n_0$ platí $|s_n - S| < \varepsilon$, tedy $s_n \to S$, tj. řada konverguje.
+\end{proof}
+
+\begin{remark}[Možné využití Leibnizova kritéria a odhad zbytku řady]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Vyšetřování konvergence alternujících řad (hlavně relativně konvergentních):} Kritéria pro nezáporné řady zde po přechodu k $|a_n|$ nepomohou (řada $\sum |a_n|$ diverguje); Leibnizovo kritérium umožňuje snadno prokázat konvergenci samotné řady.
+    \item \textbf{Odhad chyby aproximace součtu:} Pro alternující řadu splňující Leibnizovo kritérium (od $n = 1$) platí:
+    \[
+    \forall k \in \N : \quad s_{2k} \le s \le s_{2k-1}, \qquad \forall n \in \N : \quad |s - s_n| \le a_{n+1}.
+    \]
+    Chyba při nahrazení součtu $s$ částečným součtem $s_n$ tedy \emph{nepřekročí první vynechaný člen} $a_{n+1}$ (a má jeho znaménko).
+\end{enumerate}
+\end{remark}
+
+\begin{example}[Využití Leibnizova kritéria -- konvergence a numerický odhad]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Důkaz relativní konvergence:} $\displaystyle \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{\sqrt{n}}$: řada v absolutních hodnotách $\sum \frac{1}{n^{1/2}} \Div$. Protože $a_n = \frac{1}{\sqrt{n}} > 0$ je ostře klesající a $\lim_{n \to \infty} \frac{1}{\sqrt{n}} = 0$, podle Leibnizova kritéria řada konverguje ($\Konvrel$).
+    \item \textbf{Odhad přesnosti aproximace:} Kolik členů řady $\displaystyle \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^2}$ stačí sečíst, abychom určili součet $s$ s chybou menší než $0{,}01$?
+    Hledáme $n \in \N$ tak, aby $|s - s_n| \le a_{n+1} = \frac{1}{(n+1)^2} < 0{,}01 = \frac{1}{100}$, tj. $(n+1)^2 > 100 \implies n + 1 \ge 11 \implies$ stačí sečíst $n = 10$ členů.
+\end{enumerate}
+\end{example}
+
+% ------------------------------------------
+
+\subsection{Neurčitý integrál}
+
+\begin{zadani}
+Definujte primitivní funkci, diskutujte její vztah k derivaci a její jednoznačnost. Ilustrujte na konkrétních příkladech. Definujte neurčitý integrál a představte jeho základní vlastnosti. Komentujte úskalí při výpočtu neurčitých integrálů ve srovnání s výpočtem derivací.
+\end{zadani}
+
+\begin{definition}[Primitivní funkce]
+Mějme funkci $f$ a otevřený interval $(a, b) \subset D_f$, $a < b$. Funkce $F$ je \emph{primitivní funkcí} k funkci $f$ na $(a, b)$, pokud
+\[
+\forall x \in (a, b) : \quad F'(x) = f(x).
+\]
+\end{definition}
+
+\subsubsection*{Vztah k derivaci a jednoznačnost primitivní funkce}
+
+Hledání primitivní funkce představuje \emph{inverzní operaci k derivování}: k zadané funkci $f$ hledáme funkci $F$, jejíž derivací je $f$. Na rozdíl od derivace není primitivní funkce jednoznačná -- na každém intervalu však existuje buď žádná, nebo nekonečně mnoho primitivních funkcí, které se od sebe liší pouze o aditivní konstantu:
+
+\begin{theorem}[Vlastnosti a jednoznačnost primitivní funkce až na konstantu]
+Je-li $F$ primitivní funkce k $f$ na intervalu $(a, b)$, potom platí:
+\begin{enumerate}
+    \item $F$ je spojitá na $(a, b)$,
+    \item pro každé $C \in \R$ je funkce $G(x) := F(x) + C$ také primitivní funkcí k $f$ na $(a, b)$,
+    \item je-li $G$ libovolná primitivní funkce k $f$ na $(a, b)$, potom $\exists! C \in \R, \forall x \in (a, b) : G(x) = F(x) + C$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+1) Protože $\forall x \in (a, b) : F'(x) = f(x) \in \R$, je $F$ diferencovatelná, a tedy spojitá na $(a, b)$. \\
+2) Pro $\forall x \in (a, b)$ platí $G'(x) = (F(x) + C)' = F'(x) + 0 = f(x)$. \\
+3) Definujeme $H(x) := G(x) - F(x)$ pro $x \in (a, b)$. Pak $H'(x) = G'(x) - F'(x) = f(x) - f(x) = 0$ na celém intervalu $(a, b)$. Podle důsledku Lagrangeovy věty o střední hodnotě je $H$ na intervalu $(a, b)$ konstantní, tedy $\exists! C \in \R, \forall x \in (a, b) : G(x) - F(x) = C$.
+\end{proof}
+
+\begin{example}[Ilustrace primitivní funkce a role intervalu]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Geometrický význam konstanty $C$:} Pro $f(x) = 2x$ na $\R$ jsou primitivní funkce $F(x) = x^2 + C$ ($C \in \R$). Grafy tvoří svisle posunuté paraboly, které mají v každém bodě $x_0$ rovnoběžné tečny se směrnicí $f(x_0) = 2x_0$:
+    \begin{center}
+    \begin{tikzpicture}[scale=0.72]
+        \draw[->] (-2.2,0) -- (2.4,0) node[right] {$x$};
+        \draw[->] (0,-1.2) -- (0,3.6) node[above] {$y$};
+        \draw[thick, blue, domain=-1.55:1.55, samples=40] plot (\x, {\x*\x + 1.0}) node[right, font=\scriptsize] {$x^2 + 1$};
+        \draw[thick, teal, domain=-1.65:1.65, samples=40] plot (\x, {\x*\x}) node[right, font=\scriptsize] {$x^2$};
+        \draw[thick, red, domain=-1.75:1.75, samples=40] plot (\x, {\x*\x - 0.8}) node[right, font=\scriptsize] {$x^2 - 0{,}8$};
+        % Rovnoběžné tečny v x0 = 0.8 (sklon 1.6)
+        \draw[dotted, gray] (0.8,-1.1) -- (0.8,3.2);
+        \node[below, font=\scriptsize] at (0.8,0) {$x_0$};
+        \foreach \c in {1.0, 0.0, -0.8} {
+            \draw[thick, black!75] (0.35,{0.64+\c - 1.6*0.45}) -- (1.25,{0.64+\c + 1.6*0.45});
+            \fill (0.8,{0.64+\c}) circle (1.6pt);
+        }
+    \end{tikzpicture}
+    \end{center}
+    \item \textbf{Význam předpokladu, že pracujeme na intervalu:} Pro $f(x) = \dfrac{1}{x}$ ($D_f = \R \setminus \{0\}$):
+    \begin{itemize}
+        \item na $(0, +\infty)$: $F_1(x) = \ln(x)$ ($F_1'(x) = \frac{1}{x}$), všechny primitivní funkce mají tvar $\ln(x) + C_1$,
+        \item na $(-\infty, 0)$: $F_2(x) = \ln(-x)$ ($F_2'(x) = \frac{1}{-x}(-1) = \frac{1}{x}$), všechny primitivní funkce mají tvar $\ln(-x) + C_2$.
+    \end{itemize}
+    Souhrnně zapisujeme na každém z obou intervalů $\ln|x| + C$, ale na nesouvislé množině $\R \setminus \{0\}$ se dvě primitivní funkce nemusí lišit jen o jednu společnou konstantu ($C_1$ může být jiné než $C_2$).
+\end{enumerate}
+\end{example}
+
+\subsubsection*{Neurčitý integrál a jeho základní vlastnosti}
+
+\begin{definition}[Neurčitý integrál]
+Mějme funkci $f$ a interval $(a, b) \subset D_f$, $a < b$. Funkce $f$ je \emph{integrovatelná} na $(a, b)$, pokud existuje primitivní funkce k $f$ na $(a, b)$. \emph{Neurčitým integrálem} funkce $f$ na $(a, b)$ nazýváme množinu všech primitivních funkcí k $f$ na $(a, b)$:
+\[
+\int f(x)\dd x := \{ F(x) + C \mid C \in \R \}, \qquad \text{zkráceně píšeme } \int f(x)\dd x = F(x) + C,\ C \in \R.
+\]
+\end{definition}
+
+\begin{theorem}[Postačující podmínka integrovatelnosti]
+$f$ je spojitá na $(a, b) \implies f$ je integrovatelná na $(a, b)$.
+\end{theorem}
+
+\begin{remark}
+Implikaci nelze obrátit: existují nespojité funkce, které mají primitivní funkci (např. derivace funkce $F(x) = x^2\sin(\frac{1}{x})$ pro $x \neq 0$, $F(0) = 0$ není spojitá v $0$, ale má primitivní funkci $F$ na $\R$).
+\end{remark}
+
+\begin{theorem}[Linearita neurčitého integrálu]
+Mějme funkce $f$ a $g$, které jsou spojité na intervalu $(a, b)$. Potom platí:
+\begin{enumerate}
+    \item $\displaystyle \int \bigl(f(x) + g(x)\bigr)\dd x = \int f(x)\dd x + \int g(x)\dd x$,
+    \item $\displaystyle \int \alpha f(x)\dd x = \alpha \int f(x)\dd x$ pro $\alpha \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+1) $(F(x) + G(x))' = f(x) + g(x)$ a jako množiny funkcí platí $\{F(x) + G(x) + C \mid C \in \R\} = \{F(x) + C_1 \mid C_1 \in \R\} + \{G(x) + C_2 \mid C_2 \in \R\}$. \\
+2) Pro $\alpha \neq 0$ platí $(\alpha F(x))' = \alpha f(x)$ a $\{\alpha F(x) + C \mid C \in \R\} = \{\alpha(F(x) + C_1) \mid C_1 \in \R\}$. (Pro $\alpha = 0$ rovnost množin neplatí, neboť $\int 0\dd x = \{C \mid C \in \R\}$, zatímco $0 \cdot \int f(x)\dd x = \{0\}$.)
+\end{proof}
+
+\begin{remark}[Další základní vlastnosti a metody výpočtu]
+\leavevmode
+\begin{itemize}
+    \item \textbf{Vztah k derivaci:} $\displaystyle \left(\int f(x)\dd x\right)' = f(x)$ a $\displaystyle \int F'(x)\dd x = F(x) + C$.
+    \item \textbf{Integrace per partes:} pro spojitě diferencovatelné $u, v$ platí $\displaystyle \int u(x)v'(x)\dd x = u(x)v(x) - \int u'(x)v(x)\dd x$.
+    \item \textbf{Substituční metody:}
+    \begin{itemize}
+        \item 1. substituční metoda: $\displaystyle \int g\bigl(f(x)\bigr) f'(x)\dd x = \left.\int g(y)\dd y\,\right|_{y=f(x)}$,
+        \item 2. substituční metoda: $\displaystyle \int g(y)\dd y = \left.\int g\bigl(f(x)\bigr) f'(x)\dd x\,\right|_{x=f^{-1}(y)}$ (pro $f'(x) \neq 0$).
+    \end{itemize}
+\end{itemize}
+\end{remark}
+
+\subsubsection*{Úskalí při výpočtu neurčitých integrálů ve srovnání s výpočtem derivací}
+
+\begin{enumerate}
+    \item \textbf{Neexistence univerzálních pravidel pro součin, podíl a složenou funkci:}
+    Zatímco derivaci libovolného součinu, podílu či složení elementárních funkcí lze vždy mechanicky a algoritmicky spočítat pomocí pevných pravidel, pro neurčitý integrál \emph{neexistují} obecné vzorce pro $\int f(x)g(x)\dd x$, $\int \frac{f(x)}{g(x)}\dd x$ ani $\int g(f(x))\dd x$. Výpočet vyžaduje vhodnou volbu metody (substituce, per partes, rozklad na parciální zlomky, algebraické úpravy).
+    \item \textbf{Neuzavřenost třídy elementárních funkcí:}
+    Derivace každé elementární funkce je vždy opět elementární funkcí. Naproti tomu primitivní funkce ke spojité elementární funkci sice vždy \emph{existuje}, ale nemusí být vyjádřitelná pomocí konečného počtu elementárních funkcí. Typické příklady tzv. \emph{neelementárních integrálů}:
+    \[
+    \int e^{-x^2}\dd x, \qquad \int \frac{\sin(x)}{x}\dd x, \qquad \int \frac{e^x}{x}\dd x, \qquad \int \frac{1}{\ln(x)}\dd x, \qquad \int \sin(x^2)\dd x.
+    \]
+    \item \textbf{Velká citlivost na drobnou změnu zadání:}
+    Malá změna ve výrazu může zásadně změnit řešitelnost -- např. $\int x e^{-x^2}\dd x = -\frac{1}{2}e^{-x^2} + C$ vyřešíme ihned 1. substitucí, zatímco $\int e^{-x^2}\dd x$ elementární primitivní funkci nemá.
+    \item \textbf{Nejednoznačnost výsledku a hlídání intervalu:}
+    Výsledkem není jedna funkce, ale celá množina funkcí lišících se na každém intervalu o konstantu $C$. Navíc dvě různé metody mohou vést k formálně odlišným zápisům, které se liší pouze o konstantu (např. $\int \frac{\dd x}{\sqrt{1-x^2}} = \arcsin(x) + C_1 = -\arccos(x) + C_2$, neboť $\arcsin(x) + \arccos(x) = \frac{\pi}{2}$). Výhodou ale zůstává, že správnost nalezené primitivní funkce lze vždy snadno zkontrolovat derivováním ($F'(x) \stackrel{?}{=} f(x)$).
+\end{enumerate}
+
+\newpage
+% ==========================================
+% OKRUH 11
+% ==========================================
+\okruh{11}
+
+\subsection{Limita funkce}
+
+\begin{zadani}
+Vysvětlete pojem konvergence a divergence funkce, limita funkce (Heineho definice). Ilustrujte na obrázcích a uveďte konkrétní příklady. Zformulujte algebru limit, neurčité výrazy, větu o nerovnostech. Ilustrujte na příkladech. Vysvětlete limity zleva a zprava.
+\end{zadani}
+
+\begin{definition}[Hromadný bod množiny]
+Řekneme, že $x_0 \in \R$ je \emph{hromadný bod} množiny $M \subset \R$, pokud
+\[
+\exists (x_n), \forall n \in \N : \quad x_0 \neq x_n \in M \;\land\; \lim_{n \to \infty} x_n = x_0.
+\]
+\end{definition}
+
+\begin{remark}
+Např. množina $M = \{1, 2, 3\}$ nemá hromadné body, $M = \left\{\frac{1}{n} : n \in \N\right\}$ má jediný hromadný bod $x_0 = 0$ a pro $M = (0, 1)$ je hromadným bodem každý bod $x_0 \in \langle 0, 1 \rangle$.
+\end{remark}
+
+\begin{definition}[Konvergence a limita funkce -- Heineho definice]
+Nechť $f : D \subset \R \to \R$.
+\begin{enumerate}
+    \item Řekneme, že funkce $f$ \emph{konverguje pro $x \to x_0 \in \R$}, pokud:
+    \begin{enumerate}[label=\alph*)]
+        \item $x_0$ je hromadný bod $D_f$,
+        \item $\exists a \in \R, \forall (x_n) : \bigl(\forall n \in \N : x_0 \neq x_n \in D_f\bigr) \land \lim_{n \to \infty} x_n = x_0 \implies \lim_{n \to \infty} f(x_n) = a$.
+    \end{enumerate}
+    Číslu $a$ říkáme \emph{limita funkce $f$ v bodě $x_0$} a píšeme $\lim_{x \to x_0} f(x) = a$ nebo $f(x) \xrightarrow{x \to x_0} a$.
+    \item Řekneme, že funkce $f$ \emph{konverguje pro $x \to +\infty$} (resp. $x \to -\infty$), pokud:
+    \begin{enumerate}[label=\alph*)]
+        \item $D_f$ není omezená shora (resp. zdola),
+        \item $\exists a \in \R, \forall (x_n) : \bigl(\forall n \in \N : x_n \in D_f\bigr) \land \lim_{n \to \infty} x_n = +\infty \text{ (resp. } -\infty\text{)} \implies \lim_{n \to \infty} f(x_n) = a$.
+    \end{enumerate}
+    Zápis: $\lim_{x \to \pm\infty} f(x) = a$.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Ilustrace Heineho definice a jednoznačnost limity]
+Heineho definice převádí limitu funkce na limitu posloupností: pro \emph{každou} posloupnost $x_n \to x_0$ ($x_n \neq x_0$) musí obrazy $f(x_n)$ konvergovat k témuž číslu $a$ (hodnota $f(x_0)$ přitom nehraje roli, bod $x_0$ ani nemusí ležet v $D_f$). Z jednoznačnosti limity posloupnosti plyne jednoznačnost limity funkce ($\exists \lim_{x \to x_0} f(x) \implies \exists! \lim_{x \to x_0} f(x)$).
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+    \draw[->] (-0.2,0) -- (5.2,0) node[right] {$x$};
+    \draw[->] (0,-0.2) -- (0,3.2) node[above] {$y$};
+    % Křivka s dírou v x0 = 2.6, a = 1.9
+    \draw[thick, blue, domain=0.4:4.6, samples=60] plot (\x, {0.25*(\x-1.2)^2 + 1.41});
+    \draw[blue, fill=white] (2.6,1.9) circle (2.4pt);
+    \draw[dotted, gray] (2.6,1.9) -- (2.6,0) node[below, black] {$x_0$};
+    \draw[dotted, gray] (2.6,1.9) -- (0,1.9) node[left, black] {$a$};
+    % Posloupnost x_n -> x_0 a její obrazy f(x_n) -> a
+    \foreach \x in {1.1, 3.8, 1.7, 3.3, 2.2} {
+        \pgfmathsetmacro{\y}{0.25*(\x-1.2)^2 + 1.41}
+        \fill[red!80!black] (\x,0) circle (1.5pt);
+        \fill[red!80!black] (\x,\y) circle (1.5pt);
+        \fill[teal!80!black] (0,\y) circle (1.5pt);
+        \draw[densely dotted, red!50] (\x,0) -- (\x,\y) -- (0,\y);
+    }
+    \node[below, red!80!black, font=\scriptsize] at (3.8,0) {$x_n \to x_0$};
+    \node[left, teal!80!black, font=\scriptsize] at (0,2.85) {$f(x_n) \to a$};
+\end{tikzpicture}
+\end{center}
+\end{remark}
+
+\begin{definition}[Divergence funkce]
+Funkce $f$ \emph{diverguje} pro $x \to x_0$ (resp. $x \to \pm\infty$), pokud není pro $x \to x_0$ (resp. $x \to \pm\infty$) konvergentní v $\R$ (zápis $\nexists \lim_{x \to x_0} f(x)$).
+Speciálně řekneme, že $f$ \emph{diverguje do $+\infty$} (resp. $-\infty$) pro $x \to x_0 \in \R$ (příp. $x \to \pm\infty$), pokud je $x_0$ hromadný bod $D_f$ (resp. $D_f$ neomezená) a pro každou posloupnost $(x_n)$ z $D_f$ ($x_n \neq x_0$) takovou, že $x_n \to x_0$ (resp. $\pm\infty$), platí $\lim_{n \to \infty} f(x_n) = +\infty$ (resp. $-\infty$). Zápis: $\lim_{x \to x_0} f(x) = \pm\infty$.
+\end{definition}
+
+\begin{example}[Příklady konvergence a divergence funkce]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Konvergence:} Pro $f(x) = \dfrac{2x + 1}{x + 1}$ ($D_f = \R \setminus \{-1\}$) platí pro libovolnou $x_n \to +\infty$:
+    \[
+    \lim_{n \to \infty} f(x_n) = \lim_{n \to \infty} \frac{2 + \frac{1}{x_n}}{1 + \frac{1}{x_n}} = 2 \implies \lim_{x \to +\infty} f(x) = 2, \qquad \text{a také } \lim_{x \to 0} f(x) = 1.
+    \]
+    \item \textbf{Divergence k $+\infty$:} $f(x) = \dfrac{1}{x^2}$ ($D_f = \R \setminus \{0\}$). Pro každou $x_n \to 0, x_n \neq 0$ platí $\frac{1}{x_n^2} \to +\infty$, tedy $\lim_{x \to 0} \frac{1}{x^2} = +\infty$.
+    \item \textbf{Divergence bez nevlastní limity (oscilace):} $f(x) = \sin\!\left(\dfrac{1}{x}\right)$ ($D_f = \R \setminus \{0\}$). Pro $x_n = \frac{1}{2n\pi} \to 0$ je $f(x_n) = \sin(2n\pi) = 0 \to 0$, zatímco pro $x_n' = \frac{1}{\frac{\pi}{2} + 2n\pi} \to 0$ je $f(x_n') = 1 \to 1 \implies \nexists \lim_{x \to 0} \sin\!\left(\frac{1}{x}\right)$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+    % 1/x^2
+    \begin{scope}[xshift=0cm]
+        \draw[->] (-2.2,0) -- (2.2,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,2.8) node[above] {$y$};
+        \draw[thick, blue, domain=0.65:2.0, samples=30] plot (\x, {1/(\x*\x)});
+        \draw[thick, blue, domain=-2.0:-0.65, samples=30] plot (\x, {1/(\x*\x)});
+        \node[below, font=\small] at (0,-0.4) {$\lim_{x \to 0} \frac{1}{x^2} = +\infty$};
+    \end{scope}
+    % sin(1/x)
+    \begin{scope}[xshift=6.6cm]
+        \draw[->] (-2.5,0) -- (2.5,0) node[right] {$x$};
+        \draw[->] (0,-1.4) -- (0,1.6) node[above] {$y$};
+        \draw[thick, red, domain=0.08:2.2, samples=200] plot (\x, {sin(deg(1/\x))});
+        \draw[thick, red, domain=-2.2:-0.08, samples=200] plot (\x, {sin(deg(1/\x))});
+        \node[below, font=\small] at (0,-1.5) {$\nexists \lim_{x \to 0} \sin\!\left(\frac{1}{x}\right)$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\subsubsection*{Algebra limit, neurčité výrazy a věta o nerovnostech}
+
+\begin{theorem}[Algebra limit funkcí]
+Nechť $f, g : D \subset \R \to \R$, $\exists \lim_{x \to x_0} f(x) = a \in \R$ a $\exists \lim_{x \to x_0} g(x) = b \in \R$ (včetně $x_0 = \pm\infty$). Pak:
+\begin{enumerate}
+    \item $\forall \alpha \in \R : \exists \lim_{x \to x_0} \alpha f(x) = \alpha \cdot a$,
+    \item $\exists \lim_{x \to x_0} \bigl(f(x) \pm g(x)\bigr) = a \pm b$,
+    \item $\exists \lim_{x \to x_0} \bigl(f(x) \cdot g(x)\bigr) = a \cdot b$,
+    \item $\exists \lim_{x \to x_0} \dfrac{f(x)}{g(x)} = \dfrac{a}{b}$, pokud $b \neq 0 \land \forall x \in D : g(x) \neq 0$.
+\end{enumerate}
+(Důkaz plyne bezprostředně z Heineho definice a algebry limit posloupností.)
+\end{theorem}
+
+\begin{remark}[Neurčité výrazy u funkcí]
+Stejně jako u posloupností nastávají u funkcí neurčité výrazy, kdy z limit dílčích funkcí nelze výsledek přímo určit:
+\[
+\text{\uv{$\frac{0}{0}$}}, \qquad
+\text{\uv{$\frac{\infty}{\infty}$}}, \qquad
+\text{\uv{$0 \cdot \infty$}}, \qquad
+\text{\uv{$\infty - \infty$}}, \qquad
+\text{\uv{$1^\infty$}}, \qquad
+\text{\uv{$0^0$}}, \qquad
+\text{\uv{$\infty^0$}}.
+\]
+\end{remark}
+
+\begin{example}[Použití algebry limit a příklady neurčitých výrazů]
+\leavevmode
+\begin{itemize}
+    \item \uv{$\frac{0}{0}$}: $\displaystyle \lim_{x \to 1} \frac{x - 1}{x^2 - 1} = \lim_{x \to 1} \frac{x - 1}{(x - 1)(x + 1)} = \lim_{x \to 1} \frac{1}{x + 1} = \frac{1}{2}$ (a slavný případ $\lim_{x \to 0} \frac{\sin x}{x} = 1$).
+    \item \uv{$\frac{\infty}{\infty}$}: $\displaystyle \lim_{x \to +\infty} \frac{2x + 1}{x + 1} = 2$, zatímco $\displaystyle \lim_{x \to +\infty} \frac{x}{e^x} = 0$.
+    \item \uv{$0 \cdot \infty$} a \uv{$\infty - \infty$}: $\displaystyle \lim_{x \to 0^+} x\ln(x) = 0$, $\displaystyle \lim_{x \to 0^+} \left(\frac{1}{x} - \frac{1}{\sin x}\right) = 0$.
+    \item \uv{$1^\infty$} a \uv{$0^0$}: $\displaystyle \lim_{x \to 0} (1 + x)^{\frac{1}{x}} = e$, $\displaystyle \lim_{x \to 0^+} x^x = 1$.
+\end{itemize}
+\end{example}
+
+\begin{theorem}[O nerovnostech pro limity funkcí]
+Nechť $f, g : D \subset \R \to \R$, $\exists \lim_{x \to x_0} f(x) = a \in \R$ a $\exists \lim_{x \to x_0} g(x) = b \in \R$ (analogicky pro $x \to +\infty$, kde prstencové okolí $0 < |x - x_0| < \delta$ nahradíme podmínkou $x > d$). Pak platí:
+\begin{enumerate}
+    \item $\bigl(\exists \delta > 0, \forall x \in D : 0 < |x - x_0| < \delta \implies f(x) \le g(x)\bigr) \implies a \le b$,
+    \item $a < b \implies \bigl(\exists \delta > 0, \forall x \in D : 0 < |x - x_0| < \delta \implies f(x) < g(x)\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[K větě o nerovnostech]
+\leavevmode
+\begin{itemize}
+    \item \textbf{Ostrá nerovnost se v limitě nemusí zachovat:} Pro $x \in (0, 1)$ platí $0 < x^2 < x$, avšak $\lim_{x \to 0^+} x^2 = 0 = \lim_{x \to 0^+} x$.
+    \item \textbf{Lokální zachování znaménka (důsledek bodu 2):} Pokud $\lim_{x \to x_0} f(x) = a > 0$ (volíme $g(x) \equiv 0$), pak $f(x) > 0$ na nějakém prstencovém okolí bodu $x_0$. Bod 1) se dále přímo využívá v důkazu Fermatovy věty.
+\end{itemize}
+\end{example}
+
+\subsubsection*{Jednostranné limity (zleva a zprava)}
+
+\begin{definition}[Limita zprava a zleva]
+Funkce $f : D \subset \R \to \R$ má v bodě $x_0 \in \R$ \emph{limitu $a \in \R$ zprava} (resp. \emph{zleva}), pokud:
+\begin{enumerate}[label=\alph*)]
+    \item $\exists (x_n), \forall n \in \N : x_0 < x_n \in D_f$ (resp. $x_0 > x_n \in D_f$) $\land \lim_{n \to \infty} x_n = x_0$,
+    \item $\forall (x_n) : \bigl(\forall n \in \N : x_0 < x_n \in D_f \text{ (resp. } x_0 > x_n \in D_f\text{)} \land \lim_{n \to \infty} x_n = x_0\bigr) \implies \lim_{n \to \infty} f(x_n) = a$.
+\end{enumerate}
+Zápis: $\lim_{x \to x_0^+} f(x) = a$ (zprava), $\lim_{x \to x_0^-} f(x) = a$ (zleva). Analogicky definujeme nevlastní jednostranné limity $\lim_{x \to x_0^\pm} f(x) = \pm\infty$.
+\end{definition}
+
+\begin{theorem}[Vztah oboustranné a jednostranných limit]
+Nechť $x_0$ je oboustranný hromadný bod $D_f$. Pak:
+\[
+\exists \lim_{x \to x_0} f(x) \iff \exists \lim_{x \to x_0^+} f(x) \;\land\; \exists \lim_{x \to x_0^-} f(x) \;\land\; \lim_{x \to x_0^+} f(x) = \lim_{x \to x_0^-} f(x).
+\]
+\end{theorem}
+
+\begin{example}[Jednostranné limity]
+\leavevmode
+\begin{enumerate}
+    \item Funkce signum:
+    \[
+    f(x) = \operatorname{sgn}(x) = \begin{cases} 1, & x > 0, \\ 0, & x = 0, \\ -1, & x < 0. \end{cases}
+    \]
+    Platí $\lim_{x \to 0^+} \operatorname{sgn}(x) = 1 \neq -1 = \lim_{x \to 0^-} \operatorname{sgn}(x) \implies \nexists \lim_{x \to 0} \operatorname{sgn}(x)$.
+    \item $f(x) = e^{\frac{1}{x}}$ ($D_f = \R \setminus \{0\}$):
+    $\lim_{x \to 0^+} e^{\frac{1}{x}} = +\infty$, $\lim_{x \to 0^-} e^{\frac{1}{x}} = 0 \implies \nexists \lim_{x \to 0} e^{\frac{1}{x}}$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+    % sgn(x)
+    \begin{scope}[xshift=0cm]
+        \draw[->] (-2.2,0) -- (2.2,0) node[right] {$x$};
+        \draw[->] (0,-1.6) -- (0,1.6) node[above] {$y$};
+        \draw[thick, blue] (0.08,1) -- (2.0,1);
+        \draw[thick, blue] (-2.0,-1) -- (-0.08,-1);
+        \draw[blue, fill=white] (0,1) circle (2.5pt);
+        \draw[blue, fill=white] (0,-1) circle (2.5pt);
+        \fill[blue] (0,0) circle (2.5pt);
+        \node[below, font=\small] at (0,-1.8) {$f(x) = \operatorname{sgn}(x)$};
+    \end{scope}
+    % e^(1/x)
+    \begin{scope}[xshift=6.6cm]
+        \draw[->] (-2.5,0) -- (2.5,0) node[right] {$x$};
+        \draw[->] (0,-0.4) -- (0,2.8) node[above] {$y$};
+        \draw[dashed, gray] (-2.3,1) -- (2.3,1) node[right, black, font=\small] {$1$};
+        \draw[thick, red, domain=1.0:2.3, samples=30] plot (\x, {exp(1/\x)});
+        \draw[thick, red, domain=-2.3:-0.1, samples=40] plot (\x, {exp(1/\x)});
+        \draw[red, fill=white] (0,0) circle (2.5pt);
+        \node[below, font=\small] at (0,-0.6) {$f(x) = e^{\frac{1}{x}}$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+% ------------------------------------------
+
+\subsection{Fermatova nutná podmínka extrému}
+
+\begin{zadani}
+Definujte derivaci funkce v bodě a na obrázku vysvětlete její geometrický význam. Vysvětlete vztah první derivace a monotonie funkce, definujte lokální extrémy funkce. Zformulujte Fermatovu nutnou podmínku extrému funkce. Pomocí příkladů resp. protipříkladů vysvětlete důležitost jednotlivých předpokladů. Ukažte princip jejího důkazu.
+\end{zadani}
+
+\begin{definition}[Derivace funkce v bodě]
+Nechť $f : D \subset \R \to \R$, $\mathcal{U}(x_0, \delta) = (x_0 - \delta, x_0 + \delta) \subset D_f, \delta > 0$. Funkce $f$ má \emph{derivaci} v bodě $x_0$, pokud
+\[
+\exists \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} = f'(x_0) \qquad \left(\text{ekvivalentně } \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = f'(x_0)\right).
+\]
+Analogicky definujeme jednostranné derivace zprava $f'_+(x_0)$ (pro $h \to 0^+$) a zleva $f'_-(x_0)$ (pro $h \to 0^-$); platí $\exists f'(x_0) \iff \exists f'_+(x_0) \land \exists f'_-(x_0) \land f'_+(x_0) = f'_-(x_0)$.
+\end{definition}
+
+\begin{remark}[Geometrický význam derivace]
+Podíl $\frac{f(x_0+h) - f(x_0)}{h}$ je směrnice sečny $s$ procházející body $[x_0, f(x_0)]$ a $[x_0+h, f(x_0+h)]$. Pro $h \to 0$ přechází sečna $s$ v tečnu $t : y = f'(x_0)(x - x_0) + f(x_0)$, jejíž směrnicí je právě derivace $f'(x_0)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+    \draw[->] (0,0) -- (5.0,0) node[right] {$x$};
+    \draw[->] (0,0) -- (0,3.5) node[above] {$y$};
+    \draw[thick, blue, domain=0.5:4.2, samples=40] plot (\x, {0.15*\x*\x + 0.6});
+    \draw[thick, red] (0.4,{1.086 + 0.54*(0.4-1.8)}) -- (4.4,{1.086 + 0.54*(4.4-1.8)}) node[right] {$t$};
+    \draw[dashed, teal] (0.8,{1.086 + 0.81*(0.8-1.8)}) -- (4.2,{1.086 + 0.81*(4.2-1.8)}) node[above left] {$s$};
+    \fill (1.8,1.086) circle (1.8pt); \draw[dotted] (1.8,1.086) -- (1.8,0) node[below] {$x_0$};
+    \fill (3.6,2.544) circle (1.8pt); \draw[dotted] (3.6,2.544) -- (3.6,0) node[below] {$x_0+h$};
+    \draw[dotted] (1.8,1.086) -- (0,1.086) node[left, font=\small] {$f(x_0)$};
+    \draw[dotted] (3.6,2.544) -- (0,2.544) node[left, font=\small] {$f(x_0+h)$};
+\end{tikzpicture}
+\end{center}
+\end{remark}
+
+\subsubsection*{Vztah první derivace a monotonie funkce}
+
+\begin{theorem}[O monotonii funkce]
+Nechť $\mathcal{I} = (a, b) \subset D_f, a < b$, a $f$ je diferencovatelná na $\mathcal{I}$. Pak:
+\begin{enumerate}
+    \item $\forall x \in \mathcal{I} : f'(x) > 0 \implies f$ je ostře rostoucí na $\mathcal{I}$,
+    \item $\forall x \in \mathcal{I} : f'(x) < 0 \implies f$ je ostře klesající na $\mathcal{I}$,
+    \item $\forall x \in \mathcal{I} : f'(x) = 0 \implies f$ je konstantní na $\mathcal{I}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+Geometricky kladná derivace znamená rostoucí tečny, záporná klesající tečny. Obráceně platí pouze slabší nerovnost: je-li diferencovatelná funkce $f$ rostoucí (i ostře) na $(a, b)$, pak $\forall x \in (a, b) : f'(x) \ge 0$ (nemusí být ostře kladná -- např. $f(x) = x^3$ je ostře rostoucí na $\R$, a přesto $f'(0) = 0$). Přechází-li v bodě $x_0$ první derivace z kladné v zápornou (resp. ze záporné v kladnou), má funkce v $x_0$ lokální maximum (resp. minimum).
+\end{remark}
+
+\subsubsection*{Lokální extrémy a Fermatova nutná podmínka extrému}
+
+\begin{definition}[Lokální extrémy funkce]
+Nechť $f : D \subset \R \to \R$, $x_0 \in D_f$. Řekneme, že funkce $f$ má v bodě $x_0$:
+\begin{enumerate}[label=\alph*)]
+    \item \emph{lokální minimum}, pokud $\exists \delta > 0, \forall x \in D_f : |x - x_0| < \delta \implies f(x) \ge f(x_0)$,
+    \item \emph{lokální maximum}, pokud $\exists \delta > 0, \forall x \in D_f : |x - x_0| < \delta \implies f(x) \le f(x_0)$,
+    \item \emph{ostré lokální minimum}, pokud $\exists \delta > 0, \forall x \in D_f : 0 < |x - x_0| < \delta \implies f(x) > f(x_0)$,
+    \item \emph{ostré lokální maximum}, pokud $\exists \delta > 0, \forall x \in D_f : 0 < |x - x_0| < \delta \implies f(x) < f(x_0)$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Fermatova věta -- nutná podmínka extrému]
+Nechť $\exists \mathcal{U}(x_0) \subset D_f$ ($x_0$ je vnitřní bod $D_f$). Pokud má funkce $f$ v bodě $x_0$ lokální extrém a $\exists f'(x_0)$, pak
+\[
+f'(x_0) = 0.
+\]
+\end{theorem}
+
+\begin{proof}[Princip důkazu Fermatovy věty]
+\leavevmode\\
+Předpokládejme, že funkce $f$ má v bodě $x_0$ lokální minimum (pro lokální maximum je důkaz analogický s opačnými nerovnostmi). Pak existuje $\delta > 0$ takové, že $(x_0 - \delta, x_0 + \delta) \subset D_f$ a:
+\[
+\forall x \in (x_0 - \delta, x_0 + \delta) : \quad f(x) - f(x_0) \ge 0.
+\]
+Vyšetříme znaménko podílu $\dfrac{f(x) - f(x_0)}{x - x_0}$ zprava a zleva od bodu $x_0$:
+\begin{itemize}
+    \item \textbf{Zprava ($x \in (x_0, x_0 + \delta)$, tj. $x - x_0 > 0$):}
+    \[
+    \frac{f(x) - f(x_0)}{x - x_0} \ge 0 \xrightarrow[x \to x_0^+]{\text{věta o nerovnostech}} f'_+(x_0) \ge 0.
+    \]
+    \item \textbf{Zleva ($x \in (x_0 - \delta, x_0)$, tj. $x - x_0 < 0$):}
+    \[
+    \frac{f(x) - f(x_0)}{x - x_0} \le 0 \xrightarrow[x \to x_0^-]{\text{věta o nerovnostech}} f'_-(x_0) \le 0.
+    \]
+\end{itemize}
+Protože existuje oboustranná derivace $f'(x_0)$, musí se obě jednostranné derivace rovnat $f'(x_0)$:
+\[
+0 \le f'_+(x_0) = f'(x_0) = f'_-(x_0) \le 0 \implies f'(x_0) = 0.
+\]
+\end{proof}
+
+\begin{remark}[Význam a praktické využití Fermatovy věty]
+\begin{itemize}
+    \item Geometricky znamená $f'(x_0) = 0$, že v bodě lokálního extrému hladké funkce je tečna \textbf{vodorovná}.
+    \item Z obměněné implikace plyne: $\exists f'(x_0) \neq 0 \implies f$ nemá ve vnitřním bodě $x_0$ lokální extrém.
+    \item Body $x_0 \in D_f$ podezřelé z lokálního extrému jsou proto pouze: \textbf{stacionární body} ($f'(x_0) = 0$), body, kde \textbf{neexistuje derivace} ($\nexists f'(x_0)$), a případně \textbf{krajní body} definičního oboru.
+\end{itemize}
+\end{remark}
+
+\begin{example}[Důležitost předpokladů a nevratnost implikace -- příklady a protipříklady]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Splněné předpoklady:} $f(x) = x^2$ na $\R$ má ve vnitřním bodě $x_0 = 0$ ostré lokální minimum a platí $f'(0) = 0$ (vodorovná tečna).
+    \item \textbf{Chybí vnitřní bod ($\mathcal{U}(x_0) \not\subset D_f$):} $f(x) = x$ na $\langle 0, 1 \rangle$ má lokální (i globální) minimum v $x_0 = 0$ a maximum v $x_0 = 1$, ale $f'_+(0) = 1 \neq 0$ a $f'_-(1) = 1 \neq 0$.
+    \item \textbf{Chybí existence derivace ($\nexists f'(x_0)$):} $f(x) = |x|$ na $\R$ má v $x_0 = 0$ ostré lokální minimum, ale $\nexists f'(0)$ ($f'_+(0) = 1 \neq -1 = f'_-(0)$, \uv{ostrý roh}).
+    \item \textbf{Implikaci nelze obrátit ($f'(x_0) = 0 \not\implies$ lokální extrém):} $f(x) = x^3$ na $\R$ má stacionární bod $x_0 = 0$ ($f'(0) = 0$), ale lokální extrém v něm nemá (na $\R$ je ostře rostoucí).
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+    % 1) Krajní bod: f(x) = x na [0,1]
+    \begin{scope}[xshift=0cm]
+        \draw[->] (-0.3,0) -- (2.1,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,2.1) node[above] {$y$};
+        \draw[thick, teal] (0,0) -- (1.5,1.5);
+        \fill[teal] (0,0) circle (2.2pt);
+        \fill[teal] (1.5,1.5) circle (2.2pt);
+        \node[below, font=\scriptsize] at (0,0) {$0$};
+        \node[below, font=\scriptsize] at (1.5,0) {$1$};
+        \node[below, font=\small] at (0.8,-0.55) {krajní body ($f'=1$)};
+    \end{scope}
+    % 2) |x|: chybí derivace
+    \begin{scope}[xshift=4.8cm]
+        \draw[->] (-1.6,0) -- (1.8,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,2.1) node[above] {$y$};
+        \draw[thick, red] (-1.3,1.3) -- (0,0) -- (1.3,1.3);
+        \fill[red] (0,0) circle (2.2pt);
+        \node[below, font=\small] at (0,-0.55) {$|x|$: $\nexists f'(0)$};
+    \end{scope}
+    % 3) x^3: f'(0) = 0, bez extrému
+    \begin{scope}[xshift=9.6cm]
+        \draw[->] (-1.6,0) -- (1.8,0) node[right] {$x$};
+        \draw[->] (0,-1.4) -- (0,1.8) node[above] {$y$};
+        \draw[thick, blue, domain=-1.08:1.08, samples=50] plot (\x, {\x*\x*\x});
+        \draw[dashed, red] (-0.8,0) -- (0.8,0);
+        \fill[blue] (0,0) circle (2.2pt);
+        \node[below, font=\small] at (0,-1.45) {$x^3$: $f'(0)=0$, bez extr.};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\newpage
+% ==========================================
+% OKRUH 12
+% ==========================================
+\okruh{12}
+
+\subsection{Asymptotické rovnosti funkcí}
+
+\begin{zadani}
+Vysvětlete pojem konvergence a divergence funkce, limita funkce (Heineho definice). Ilustrujte na obrázcích a uveďte konkrétní příklady. Zformulujte větu o sevření, ilustrujte na obrázku. Odvoďte pomocí ní některé významné limity a komentujte její další využití. Vysvětlete větu o limitě složené funkce a další významné limity. Vysvětlete asymptotickou rovnost dvou funkcí.
+\end{zadani}
+
+\begin{definition}[Konvergence, limita a divergence funkce -- Heineho definice]
+Nechť $f : D \subset \R \to \R$.
+\begin{enumerate}
+    \item Funkce $f$ \emph{konverguje pro $x \to x_0 \in \R$} k číslu $a \in \R$ (zápis $\lim_{x \to x_0} f(x) = a$), pokud:
+    \begin{enumerate}[label=\alph*)]
+        \item $x_0$ je hromadný bod $D_f$, tj. $\exists (x_n), \forall n \in \N : x_0 \neq x_n \in D_f \land x_n \to x_0$,
+        \item $\forall (x_n) : \bigl(\forall n \in \N : x_0 \neq x_n \in D_f\bigr) \land \lim_{n \to \infty} x_n = x_0 \implies \lim_{n \to \infty} f(x_n) = a$.
+    \end{enumerate}
+    \item Funkce $f$ \emph{konverguje pro $x \to +\infty$} (resp. $-\infty$) k číslu $a \in \R$, pokud $D_f$ není omezená shora (resp. zdola) a pro každou posloupnost $(x_n)$ z $D_f$ s $x_n \to +\infty$ (resp. $-\infty$) platí $f(x_n) \to a$.
+    \item Funkce $f$ \emph{diverguje} pro $x \to x_0$ (resp. $x \to \pm\infty$), pokud v $\R$ nekonverguje ($\nexists \lim_{x \to x_0} f(x)$). Speciálně \emph{diverguje do $\pm\infty$}, pokud pro každou přípustnou posloupnost $x_n \to x_0$ (resp. $\pm\infty$) platí $f(x_n) \to \pm\infty$.
+\end{enumerate}
+\end{definition}
+
+\begin{example}[Ilustrace konvergence a divergence funkce]
+\leavevmode
+\begin{itemize}
+    \item \textbf{Konvergence:} $f(x) = \dfrac{2x+1}{x+1}$ ($D_f = \R \setminus \{-1\}$): $\lim_{x \to +\infty} f(x) = 2$, $\lim_{x \to 0} f(x) = 1$.
+    \item \textbf{Divergence k $+\infty$:} $f(x) = \dfrac{1}{x^2}$ ($x \neq 0$): $\lim_{x \to 0} \frac{1}{x^2} = +\infty$.
+    \item \textbf{Divergence (oscilace):} $f(x) = \sin\!\left(\dfrac{1}{x}\right)$ ($x \neq 0$): pro $x_n = \frac{1}{2n\pi} \to 0$ je $f(x_n) = 0 \to 0$, zatímco pro $x_n' = \frac{1}{\frac{\pi}{2}+2n\pi} \to 0$ je $f(x_n') = 1 \to 1 \implies \nexists \lim_{x \to 0} \sin\!\left(\frac{1}{x}\right)$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=0.66]
+    % 1) Heineho představa
+    \begin{scope}[xshift=0cm]
+        \draw[->] (-0.2,0) -- (3.6,0) node[right] {$x$};
+        \draw[->] (0,-0.2) -- (0,2.5) node[above] {$y$};
+        \draw[thick, blue, domain=0.3:3.2, samples=50] plot (\x, {0.22*(\x-0.6)^2 + 1.0});
+        \draw[blue, fill=white] (1.9,1.37) circle (2.3pt);
+        \draw[dotted, gray] (1.9,1.37) -- (1.9,0) node[below, black, font=\scriptsize] {$x_0$};
+        \draw[dotted, gray] (1.9,1.37) -- (0,1.37) node[left, black, font=\scriptsize] {$a$};
+        \foreach \x in {0.8, 2.9, 1.3, 2.4} {
+            \pgfmathsetmacro{\y}{0.22*(\x-0.6)^2 + 1.0}
+            \fill[red!80!black] (\x,0) circle (1.4pt);
+            \fill[red!80!black] (\x,\y) circle (1.4pt);
+            \draw[densely dotted, red!55] (\x,0) -- (\x,\y) -- (0,\y);
+        }
+        \node[below, font=\small] at (1.8,-0.65) {$\lim_{x \to x_0} f(x) = a$};
+    \end{scope}
+    % 2) 1/x^2
+    \begin{scope}[xshift=6.0cm]
+        \draw[->] (-1.8,0) -- (1.9,0) node[right] {$x$};
+        \draw[->] (0,-0.2) -- (0,2.5) node[above] {$y$};
+        \draw[thick, blue, domain=0.68:1.7, samples=30] plot (\x, {1/(\x*\x)});
+        \draw[thick, blue, domain=-1.7:-0.68, samples=30] plot (\x, {1/(\x*\x)});
+        \node[below, font=\small] at (0,-0.65) {$\lim_{x \to 0} \frac{1}{x^2} = +\infty$};
+    \end{scope}
+    % 3) sin(1/x)
+    \begin{scope}[xshift=11.0cm]
+        \draw[->] (-2.0,0) -- (2.1,0) node[right] {$x$};
+        \draw[->] (0,-1.2) -- (0,1.6) node[above] {$y$};
+        \draw[thick, red, domain=0.09:1.8, samples=180] plot (\x, {sin(deg(1/\x))});
+        \draw[thick, red, domain=-1.8:-0.09, samples=180] plot (\x, {sin(deg(1/\x))});
+        \node[below, font=\small] at (0,-1.35) {$\nexists \lim_{x \to 0} \sin\!\left(\frac{1}{x}\right)$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\subsubsection*{Věta o sevření a významné limity}
+
+\begin{theorem}[Věta o sevření pro funkce]
+Nechť $f, g, h : D \subset \R \to \R$, $\forall x \in D : f(x) \le g(x) \le h(x)$ (resp. na nějakém prstencovém okolí bodu $x_0$), $\exists \lim_{x \to x_0} f(x) = a \in \R$ a $\exists \lim_{x \to x_0} h(x) = a \in \R$ (včetně $x_0 = \pm\infty$). Pak:
+\[
+\exists \lim_{x \to x_0} g(x) = a.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+    \draw[->] (-2.8,0) -- (3.0,0) node[right] {$x$};
+    \draw[->] (0,-0.3) -- (0,3.1) node[above] {$y$};
+    % h(x) horní
+    \draw[thick, red!80!black, domain=-2.3:2.3, samples=60] plot (\x, {1.4 + 0.28*\x*\x});
+    \node[red!80!black, above left, font=\small] at (2.25,2.75) {$h(x)$};
+    % f(x) dolní
+    \draw[thick, teal!80!black, domain=-2.3:2.3, samples=60] plot (\x, {1.4 - 0.22*\x*\x});
+    \node[teal!80!black, below left, font=\small] at (2.25,0.25) {$f(x)$};
+    % g(x) sevřená uprostřed
+    \draw[thick, blue!85!black, domain=-2.2:2.2, samples=120] plot (\x, {1.4 + 0.18*\x*\x*sin(deg(4.5*\x))});
+    \node[blue!85!black, right, font=\small] at (2.2,1.65) {$g(x)$};
+    % Bod (0, a)
+    \fill[black] (0,1.4) circle (1.8pt);
+    \node[above left, font=\small] at (0,1.4) {$a$};
+    \node[below right, font=\small] at (0,0) {$x_0$};
+\end{tikzpicture}
+\end{center}
+\end{theorem}
+
+\begin{proof}[Princip důkazu]
+Plyne bezprostředně z Heineho definice limity funkce a věty o sevření pro posloupnosti: pro libovolnou přípustnou posloupnost $x_n \to x_0$ platí $f(x_n) \le g(x_n) \le h(x_n)$ a $f(x_n) \to a$, $h(x_n) \to a \implies g(x_n) \to a$.
+\end{proof}
+
+\begin{example}[Odvození významné limity $\lim_{x \to 0} \frac{\sin(x)}{x} = 1$ pomocí věty o sevření]
+Na jednotkové kružnici pro každé $x \in \left(0, \frac{\pi}{2}\right)$ porovnáme délku úsečky $\sin(x)$, délku oblouku $x$ a délku tečny $\operatorname{tg}(x)$ (případně obsahy odpovídajících trojúhelníků a kruhové výseče):
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+    \draw[->] (-0.2,0) -- (1.45,0) node[right] {$x$};
+    \draw[->] (0,-0.2) -- (0,1.4) node[above] {$y$};
+    \draw[thick] (1,0) arc (0:90:1);
+    \draw (0,0) -- (40:1.305);
+    \draw[thick, blue] ({cos(40)},0) -- ({cos(40)},{sin(40)}) node[midway, left, font=\small] {$\sin x$};
+    \draw[thick, red] (1,0) -- (1,{tan(40)}) node[midway, right, font=\small] {$\operatorname{tg} x$};
+    \draw[thick, teal] (1,0) arc (0:40:1);
+    \node[teal, font=\small] at (22:0.82) {$x$};
+    \node[below] at (1,0) {$1$};
+\end{tikzpicture}
+\end{center}
+Platí $0 < \sin(x) < x < \operatorname{tg}(x) = \dfrac{\sin(x)}{\cos(x)}$. Převrácením nerovností a vynásobením $\sin(x) > 0$ dostáváme:
+\[
+\frac{\cos(x)}{\sin(x)} < \frac{1}{x} < \frac{1}{\sin(x)} \implies \cos(x) < \frac{\sin(x)}{x} < 1.
+\]
+Protože $\cos(x)$ i $\frac{\sin(x)}{x}$ jsou sudé funkce, platí tatáž nerovnost pro všechna $x \in \left(-\frac{\pi}{2}, 0\right) \cup \left(0, \frac{\pi}{2}\right)$. Nejprve ověříme $\lim_{x \to 0} \cos(x) = 1$:
+\begin{itemize}
+    \item $0 < |\sin(x)| < |x| \xrightarrow{\text{hotdog}} \lim_{x \to 0} \sin(x) = 0 \implies \lim_{x \to 0} \cos^2(x) = \lim_{x \to 0} \bigl(1 - \sin^2(x)\bigr) = 1$,
+    \item $\cos^2(x) \le |\cos(x)| \le 1 \xrightarrow{\text{hotdog}} \lim_{x \to 0} |\cos(x)| = 1 \implies \lim_{x \to 0} \cos(x) = 1$ (protože $\cos(x) > 0$ u nuly).
+\end{itemize}
+Aplikací věty o sevření na nerovnost $\underbrace{\cos(x)}_{\to 1} < \dfrac{\sin(x)}{x} < \underbrace{1}_{\to 1}$ pak dostáváme:
+\[
+\lim_{x \to 0} \frac{\sin(x)}{x} = 1.
+\]
+\end{example}
+
+\begin{example}[Další využití věty o sevření]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Součin omezené funkce s funkcí jdoucí k $0$:}
+    \[
+    \forall x \neq 0 : \quad \underbrace{-x^2}_{\to 0} \le x^2 \sin\!\left(\frac{1}{x}\right) \le \underbrace{x^2}_{\to 0} \implies \lim_{x \to 0} x^2 \sin\!\left(\frac{1}{x}\right) = 0.
+    \]
+    \item \textbf{Důkaz spojitosti / limity odmocniny:} Pro $x > 0$ platí $0 \le |\sqrt{x} - 1| \le |x - 1| \implies \lim_{x \to 1} \sqrt{x} = 1$.
+    \item \textbf{Přenos srovnání růstu z posloupností na funkce ($\log_a x \ll x^k \ll a^x$):} Pro $x \ge 0$ a $m := \lfloor x \rfloor$ ($m \le x < m + 1$) platí:
+    \[
+    \underbrace{\frac{m + 1}{e^{m+1}} - \frac{1}{e^{m+1}}}_{\to 0} \le \frac{x}{e^x} \le \underbrace{\frac{m}{e^m} + \frac{1}{e^m}}_{\to 0} \xrightarrow{\text{hotdog}} \lim_{x \to +\infty} \frac{x}{e^x} = 0.
+    \]
+\end{enumerate}
+\end{example}
+
+\subsubsection*{Věta o limitě složené funkce (VOLSF) a další významné limity}
+
+\begin{theorem}[Věta o limitě složené funkce -- VOLSF]
+Mějme funkce $f : D \to H$ a $g : \mathcal{H} \to M$, kde $H \subset \mathcal{H}$. Pokud platí:
+\begin{enumerate}
+    \item $\exists \lim_{x \to x_0} f(x) = y_0$ \quad (včetně případu $x_0 = \pm\infty$ nebo $y_0 = \pm\infty$),
+    \item $\exists \lim_{y \to y_0} g(y) = a$ \quad (včetně $a = \pm\infty$),
+    \item $g(y_0) = a$ (spojitost $g$ v $y_0$) \textbf{nebo} $\exists \delta > 0, \forall x \in D : 0 < |x - x_0| < \delta \implies f(x) \neq y_0$ (pro $x \to +\infty$ podmínka $x > d$),
+\end{enumerate}
+potom $\exists \lim_{x \to x_0} g\bigl(f(x)\bigr) = a$.
+\end{theorem}
+
+\begin{remark}[Proč je nutný 3. předpoklad VOLSF -- protipříklad]
+Pro $f(x) \equiv 1$ ($\lim_{x \to 0} f(x) = 1$) a $g(y) = \begin{cases} 2, & y \neq 1, \\ 3, & y = 1 \end{cases}$ ($\lim_{y \to 1} g(y) = 2$) platí $\lim_{x \to 0} g(f(x)) = 3 \neq 2 = \lim_{y \to 1} g(y)$. Funkce $g$ není v $y_0 = 1$ spojitá a $f(x)$ nabývá hodnoty $1$ v každém okolí nuly.
+\end{remark}
+
+\begin{example}[Další významné limity (pomocí VOLSF a spojitosti)]
+\leavevmode\\
+Z limit $\lim_{x \to +\infty} \left(1 + \frac{1}{x}\right)^x = e$ a $\lim_{x \to +\infty} \left(1 - \frac{1}{x}\right)^x = e^{-1}$ dostáváme substitucemi podle VOLSF:
+\begin{itemize}
+    \item $\displaystyle \lim_{x \to -\infty} \left(1 + \frac{1}{x}\right)^x = \lim_{x \to -\infty} \frac{1}{\left(1 - \frac{1}{-x}\right)^{-x}} = \frac{1}{e^{-1}} = e$,
+    \item $\displaystyle \lim_{x \to 0} (1 + x)^{\frac{1}{x}} = e$ \quad (substituce $y = \frac{1}{x} \to \pm\infty$),
+    \item $\displaystyle \lim_{x \to 0} \frac{\ln(1 + x)}{x} = \lim_{x \to 0} \ln\!\left((1 + x)^{\frac{1}{x}}\right) = \ln(e) = 1$,
+    \item $\displaystyle \lim_{x \to 0} \frac{e^x - 1}{x} = \lim_{x \to 0} \frac{1}{\dfrac{\ln\bigl((e^x - 1) + 1\bigr)}{e^x - 1}} = 1$ \quad (substituce $y = e^x - 1 \to 0$, $y \neq 0$),
+    \item $\displaystyle \lim_{x \to 0} \frac{\sinh(x)}{x} = \lim_{x \to 0} \frac{1}{2}\left(\frac{e^x - 1}{x} + \frac{e^{-x} - 1}{-x}\right) = 1$, \qquad $\displaystyle \lim_{x \to 0} \frac{\operatorname{argsinh}(x)}{x} = 1$,
+    \item $\displaystyle \lim_{x \to 0} \frac{\operatorname{tg}(x)}{x} = \lim_{x \to 0} \frac{\sin(x)}{x} \cdot \frac{1}{\cos(x)} = 1$, \qquad $\displaystyle \lim_{x \to 0} \frac{\arcsin(x)}{x} = 1$, \qquad $\displaystyle \lim_{x \to 0} \frac{\operatorname{arctg}(x)}{x} = 1$.
+\end{itemize}
+\end{example}
+
+\subsubsection*{Asymptotická rovnost dvou funkcí}
+
+\begin{definition}[Asymptotická rovnost funkcí]
+Funkce $f$ a $g$ jsou si \emph{asymptoticky rovny pro $x \to x_0$} (včetně $x_0 = \pm\infty$), pokud platí:
+\[
+\exists \lim_{x \to x_0} \frac{f(x)}{g(x)} = 1.
+\]
+Zápis: $f(x) \sim g(x)$ pro $x \to x_0$.
+\end{definition}
+
+\begin{remark}[Přehled asymptotických rovností pro $x \to 0$ a pravidla použití]
+Z výše odvozených významných limit ihned plyne pro $x \to 0$:
+\begin{align*}
+x &\sim \sin(x) \sim \sinh(x) \sim \operatorname{tg}(x) \sim \operatorname{tgh}(x) \\
+  &\sim \arcsin(x) \sim \operatorname{argsinh}(x) \sim \operatorname{arctg}(x) \sim \operatorname{argtgh}(x) \sim \ln(1 + x) \sim e^x - 1.
+\end{align*}
+\begin{itemize}
+    \item \textbf{Využití v součinech a podílech:} Pokud $f_1 \sim g_1$ a $f_2 \sim g_2$ pro $x \to x_0$, lze funkce v limitech součinů a podílů vzájemně nahrazovat:
+    \[
+    \lim_{x \to x_0} \frac{f_1(x)}{f_2(x)} = \lim_{x \to x_0} \left(\underbrace{\frac{f_1(x)}{g_1(x)}}_{\to 1} \cdot \frac{g_1(x)}{g_2(x)} \cdot \underbrace{\frac{g_2(x)}{f_2(x)}}_{\to 1}\right) = \lim_{x \to x_0} \frac{g_1(x)}{g_2(x)}.
+    \]
+    \item \textbf{Pozor na součty a rozdíly:} Asymptoticky rovné funkce \textbf{nelze} slepě nahrazovat v rozdílech (či součtech), kde se hlavní členy vyruší!
+\end{itemize}
+\end{remark}
+
+\begin{example}[Použití asymptotických rovností a varovný protipříklad]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Správné použití v podílu:} Pro $x \to 0$ je $\sin(3x) \sim 3x$ a $\ln(1 + 2x) \sim 2x$, tedy:
+    \[
+    \lim_{x \to 0} \frac{\sin(3x)}{\ln(1 + 2x)} = \lim_{x \to 0} \frac{3x}{2x} = \frac{3}{2}.
+    \]
+    \item \textbf{Chybné nahrazení v rozdílu:} Pro $\displaystyle \lim_{x \to 0} \frac{\operatorname{tg}(x) - \sin(x)}{x^3}$ by slepé nahrazení $\operatorname{tg}(x) \sim x$ a $\sin(x) \sim x$ dalo nesprávnou nulu $\frac{x - x}{x^3}$. Správně upravíme čitatel na součin:
+    \[
+    \lim_{x \to 0} \frac{\operatorname{tg}(x) - \sin(x)}{x^3}
+    = \lim_{x \to 0} \frac{\sin(x)\bigl(1 - \cos(x)\bigr)}{x^3 \cos(x)}
+    = \lim_{x \to 0} \underbrace{\frac{\sin(x)}{x}}_{\to 1} \cdot \underbrace{\frac{1 - \cos(x)}{x^2}}_{\to \frac{1}{2}} \cdot \underbrace{\frac{1}{\cos(x)}}_{\to 1} = \frac{1}{2}.
+    \]
+\end{enumerate}
+\end{example}
+
+% ------------------------------------------
+
+\subsection{Newtonova--Leibnizova formule}
+
+\begin{zadani}
+Vysvětlete pojem Riemannova určitého integrálu, ilustrujte na obrázku. Zformulujte Newtonovu-Leibnizovu formuli pro jeho výpočet pomocí primitivní funkce. Ukažte na příkladech její přímé využití. Ukažte princip jejího důkazu.
+\end{zadani}
+
+\begin{definition}[Riemannův určitý integrál]
+Mějme funkci $f$, která je omezená na $\langle a, b \rangle \subset D_f$, $a < b$. Pro libovolné dělení $\mathcal{D} : a = x_0 < x_1 < \dots < x_n = b$ s délkami podintervalů $\Delta x_i := x_i - x_{i-1}$ zavádíme dolní a horní Darbouxův součet:
+\[
+s^d(\mathcal{D}) := \sum_{i=1}^n \left(\inf_{x \in \langle x_{i-1}, x_i \rangle} f(x)\right) \Delta x_i, \qquad
+s^h(\mathcal{D}) := \sum_{i=1}^n \left(\sup_{x \in \langle x_{i-1}, x_i \rangle} f(x)\right) \Delta x_i.
+\]
+Funkce $f$ je \emph{Riemannovsky integrovatelná} na $\langle a, b \rangle$, pokud $I_* := \sup_{\mathcal{D}} s^d(\mathcal{D}) = \inf_{\mathcal{D}} s^h(\mathcal{D}) =: I^*$. Toto společné číslo nazýváme \emph{Riemannovým určitým integrálem}:
+\[
+\int_a^b f(x)\dd x := \sup_{\mathcal{D}} s^d(\mathcal{D}) = \inf_{\mathcal{D}} s^h(\mathcal{D}).
+\]
+\end{definition}
+
+\begin{remark}[Ilustrace Riemannova integrálu]
+Dolní a horní obdélníkové součty uzavírají plochu pod grafem funkce $f$ mezi $s^d(\mathcal{D})$ a $s^h(\mathcal{D})$; každá spojitá funkce na $\langle a, b \rangle$ je Riemannovsky integrovatelná (stejně tak funkce s konečným počtem bodů ON a NN 1. druhu).
+\begin{center}
+\begin{tikzpicture}[scale=1.02]
+    \foreach \xa/\xb/\yinf/\ysup in {
+        0.6/1.4/1.27/1.62,
+        1.4/2.2/1.59/1.66,
+        2.2/3.0/1.53/1.59,
+        3.0/3.8/1.55/1.84,
+        3.8/4.6/1.84/2.46
+    } {
+        \draw[fill=blue!10, draw=blue!60] (\xa,0) rectangle (\xb,\ysup);
+        \draw[fill=teal!24, draw=teal!75!black] (\xa,0) rectangle (\xb,\yinf);
+    }
+    \draw[->] (0,0) -- (5.4,0) node[right] {$x$};
+    \draw[->] (0.2,-0.15) -- (0.2,2.9) node[above] {$y$};
+    \draw[very thick, red!85!black, domain=0.6:4.6, samples=80]
+        plot (\x, {0.8 + 0.35*\x + 0.35*sin(deg(1.4*\x))});
+    \node[red!85!black, above right, font=\small] at (4.55,2.45) {$y = f(x)$};
+    \foreach \x/\lbl in {0.6/{a=x_0}, 1.4/{x_1}, 2.2/{x_2}, 3.0/{\dots}, 3.8/{x_{n-1}}, 4.6/{x_n=b}} {
+        \draw (\x,0.06) -- (\x,-0.06) node[below, font=\scriptsize] {$\lbl$};
+    }
+    \begin{scope}[shift={(5.5,1.8)}]
+        \draw[fill=blue!10, draw=blue!60] (0,0.22) rectangle (0.32,0.44);
+        \node[right, font=\scriptsize] at (0.36,0.33) {horní součet $s^h(\mathcal{D})$};
+        \draw[fill=teal!24, draw=teal!75!black] (0,-0.18) rectangle (0.32,0.04);
+        \node[right, font=\scriptsize] at (0.36,-0.07) {dolní součet $s^d(\mathcal{D})$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{remark}
+
+\subsubsection*{Newtonova--Leibnizova formule}
+
+Newtonova--Leibnizova formule propojuje diferenciální počet (primitivní funkci) s integrálním počtem (Riemannův určitý integrál) a umožňuje nahradit pracný výpočet přes integrální součty jednoduchým dosazením mezí do primitivní funkce:
+
+\begin{theorem}[Newtonova--Leibnizova formule]
+Mějme funkci $f$, která je Riemannovsky integrovatelná na $\langle a, b \rangle, a < b$. Dále mějme funkci $F$, pro kterou platí:
+\begin{enumerate}
+    \item $F$ je spojitá na $\langle a, b \rangle$,
+    \item $F$ je primitivní funkce k $f$ na $(a, b)$, tj. $\forall x \in (a, b) : F'(x) = f(x)$ (tedy $\int f(x)\dd x = F(x) + C$).
+\end{enumerate}
+Potom platí:
+\[
+\int_a^b f(x)\dd x = F(b) - F(a) = \bigl[F(x)\bigr]_{x=a}^{x=b}.
+\]
+\end{theorem}
+
+\begin{remark}
+Výsledek nezávisí na volbě aditivní konstanty $C$ v primitivní funkci, protože $(F(b) + C) - (F(a) + C) = F(b) - F(a)$.
+\end{remark}
+
+\begin{proof}[Princip důkazu Newtonovy--Leibnizovy formule]
+\leavevmode\\
+Zvolme libovolné dělení $\mathcal{D}$ intervalu $\langle a, b \rangle$ s body $a = x_0 < x_1 < \dots < x_n = b$. Rozdíl $F(b) - F(a)$ zapíšeme jako teleskopický součet přes jednotlivé podintervaly $\langle x_{i-1}, x_i \rangle$:
+\[
+F(b) - F(a) = F(x_n) - F(x_0) = \sum_{i=1}^n \bigl(F(x_i) - F(x_{i-1})\bigr).
+\]
+Na každém podintervalu $\langle x_{i-1}, x_i \rangle$ je funkce $F$ spojitá a na $(x_{i-1}, x_i)$ diferencovatelná (s derivací $F'(x) = f(x)$). Podle \textbf{Lagrangeovy věty o střední hodnotě} proto existuje bod $\xi_i \in (x_{i-1}, x_i)$ takový, že
+\[
+F(x_i) - F(x_{i-1}) = F'(\xi_i)(x_i - x_{i-1}) = f(\xi_i)\,\Delta x_i.
+\]
+Sečtením přes všechny podintervaly dostáváme $F(b) - F(a) = \sum_{i=1}^n f(\xi_i)\,\Delta x_i$. Protože $\xi_i \in \langle x_{i-1}, x_i \rangle$, platí $\inf_{x \in \langle x_{i-1}, x_i \rangle} f(x) \le f(\xi_i) \le \sup_{x \in \langle x_{i-1}, x_i \rangle} f(x)$, a po vynásobení $\Delta x_i > 0$ a sečtení získáme:
+\[
+\underbrace{\sum_{i=1}^n \left(\inf_{x \in \langle x_{i-1}, x_i \rangle} f(x)\right)\Delta x_i}_{= \, s^d(\mathcal{D})}
+\le \underbrace{\sum_{i=1}^n f(\xi_i)\,\Delta x_i}_{= \, F(b) - F(a)}
+\le \underbrace{\sum_{i=1}^n \left(\sup_{x \in \langle x_{i-1}, x_i \rangle} f(x)\right)\Delta x_i}_{= \, s^h(\mathcal{D})}.
+\]
+Protože tato nerovnost platí pro \emph{každé} dělení $\mathcal{D}$, přechodem k supremu vlevo a infimu vpravo dostáváme:
+\[
+I_* = \sup_{\mathcal{D}} s^d(\mathcal{D}) \le F(b) - F(a) \le \inf_{\mathcal{D}} s^h(\mathcal{D}) = I^*.
+\]
+Z předpokladu Riemannovské integrovatelnosti funkce $f$ je $I_* = I^* = \int_a^b f(x)\dd x$, odkud plyne:
+\[
+\int_a^b f(x)\dd x = F(b) - F(a).
+\]
+\end{proof}
+
+\begin{example}[Příklady přímého využití Newtonovy--Leibnizovy formule]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Srovnání s definicí:} $\displaystyle \int_0^1 x\dd x = \left[\frac{x^2}{2}\right]_0^1 = \frac{1^2}{2} - \frac{0^2}{2} = \frac{1}{2}$ (okamžitý výsledek oproti výpočtu přes Darbouxovy součty).
+    \item \textbf{Goniometrická funkce:} $\displaystyle \int_0^\pi \sin(x)\dd x = \bigl[-\cos(x)\bigr]_0^\pi = -\cos(\pi) - \bigl(-\cos(0)\bigr) = 1 + 1 = 2$.
+    \item \textbf{Racionální a exponenciální funkce:}
+    \[
+    \int_1^e \frac{1}{x}\dd x = \bigl[\ln(x)\bigr]_1^e = \ln(e) - \ln(1) = 1 - 0 = 1, \qquad
+    \int_0^1 e^x\dd x = \bigl[e^x\bigr]_0^1 = e - 1.
+    \]
+    \item \textbf{Obsah plochy mezi křivkami $\sin(x)$ a $\cos(x)$ na $\langle 0, 2\pi \rangle$:}
+    \begin{align*}
+    S &= \int_0^{2\pi} |\sin(x) - \cos(x)|\dd x \\
+      &= \int_0^{\frac{\pi}{4}} \bigl(\cos(x) - \sin(x)\bigr)\dd x
+       + \int_{\frac{\pi}{4}}^{\frac{5\pi}{4}} \bigl(\sin(x) - \cos(x)\bigr)\dd x
+       + \int_{\frac{5\pi}{4}}^{2\pi} \bigl(\cos(x) - \sin(x)\bigr)\dd x \\
+      &= \bigl[\sin(x) + \cos(x)\bigr]_0^{\frac{\pi}{4}}
+       + \bigl[-\cos(x) - \sin(x)\bigr]_{\frac{\pi}{4}}^{\frac{5\pi}{4}}
+       + \bigl[\sin(x) + \cos(x)\bigr]_{\frac{5\pi}{4}}^{2\pi} \\
+      &= (\sqrt{2} - 1) + 2\sqrt{2} + (\sqrt{2} + 1) = 4\sqrt{2}.
+    \end{align*}
+\end{enumerate}
+\end{example}
+
+\newpage
+% ==========================================
+% OKRUH 13
+% ==========================================
+\okruh{13}
+
+\subsection{Derivace funkce}
+
+\begin{zadani}
+Definujte derivaci funkce v daném bodě, ilustrujte tuto definici na obrázku. Vysvětlete geometrické a fyzikální motivace. Odvoďte z definice libovolný Vámi zvolený vzorec pro výpočet derivace funkce. Zformulujte vztah derivovatelnosti a spojitosti funkce, ilustrujte ho na příkladech resp. protipříkladech.
+\end{zadani}
+
+\begin{definition}[Derivace funkce v bodě]
+Nechť $f : D \subset \R \to \R$ a $\mathcal{U}(x_0, \delta) = (x_0 - \delta, x_0 + \delta) \subset D_f$ pro nějaké $\delta > 0$. Funkce $f$ má \emph{derivaci} v bodě $x_0$ (je v bodě $x_0$ \emph{derivovatelná}), pokud existuje konečná limita:
+\[
+\exists \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} = f'(x_0).
+\]
+\end{definition}
+
+\begin{remark}[Ekvivalentní zápis a jednostranné derivace]
+Substitucí $x = x_0 + h$ dostáváme ekvivalentní zápis:
+\[
+f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}.
+\]
+Analogicky definujeme \emph{derivaci zprava} $f'_+(x_0) := \lim_{h \to 0^+} \frac{f(x_0+h) - f(x_0)}{h}$ a \emph{derivaci zleva} $f'_-(x_0) := \lim_{h \to 0^-} \frac{f(x_0+h) - f(x_0)}{h}$. Pro $\mathcal{U}(x_0) \subset D_f$ platí:
+\[
+\exists f'(x_0) \iff \exists f'_+(x_0) \;\land\; \exists f'_-(x_0) \;\land\; f'_+(x_0) = f'_-(x_0).
+\]
+\end{remark}
+
+\subsubsection*{Geometrická a fyzikální motivace}
+
+\begin{itemize}
+    \item \textbf{Geometrická motivace (problém tečny):} Podíl $\dfrac{f(x_0 + h) - f(x_0)}{h}$ je směrnice \emph{sečny} $s$ procházející body $[x_0, f(x_0)]$ a $[x_0 + h, f(x_0 + h)]$:
+    \[
+    s : y = \frac{f(x_0 + h) - f(x_0)}{h}(x - x_0) + f(x_0).
+    \]
+    Při limitním přechodu $h \to 0$ se druhý bod přibližuje k prvnímu a sečna $s$ přechází v \emph{tečnu} $t : y = f'(x_0)(x - x_0) + f(x_0)$. Derivace $f'(x_0)$ je tedy \textbf{směrnice tečny} ke grafu funkce $f$ v bodě $[x_0, f(x_0)]$ (tj. $f'(x_0) = \operatorname{tg}\varphi$, kde $\varphi$ je úhel sklonu tečny od kladné poloosy $x$).
+    \begin{center}
+    \begin{tikzpicture}[scale=0.9]
+        \draw[->] (0,0) -- (5.0,0) node[right] {$x$};
+        \draw[->] (0,0) -- (0,3.5) node[above] {$y$};
+        \draw[thick, blue, domain=0.5:4.2, samples=40] plot (\x, {0.15*\x*\x + 0.6});
+        \draw[thick, red] (0.4,{1.086 + 0.54*(0.4-1.8)}) -- (4.4,{1.086 + 0.54*(4.4-1.8)}) node[right] {$t$};
+        \draw[dashed, teal] (0.8,{1.086 + 0.81*(0.8-1.8)}) -- (4.2,{1.086 + 0.81*(4.2-1.8)}) node[above left] {$s$};
+        \fill (1.8,1.086) circle (1.8pt); \draw[dotted] (1.8,1.086) -- (1.8,0) node[below] {$x_0$};
+        \fill (3.6,2.544) circle (1.8pt); \draw[dotted] (3.6,2.544) -- (3.6,0) node[below] {$x_0+h$};
+        \draw[dotted] (1.8,1.086) -- (0,1.086) node[left, font=\small] {$f(x_0)$};
+        \draw[dotted] (3.6,2.544) -- (0,2.544) node[left, font=\small] {$f(x_0+h)$};
+    \end{tikzpicture}
+    \end{center}
+    \item \textbf{Fyzikální motivace (okamžitá rychlost změny):} Popisuje-li funkce $s(t)$ dráhu hmotného bodu v čase $t$, pak podíl
+    \[
+    v_{\text{prům}} = \frac{s(t_0 + h) - s(t_0)}{h}
+    \]
+    udává \emph{průměrnou rychlost} v časovém intervalu $\langle t_0, t_0 + h \rangle$. Limitním zkracováním intervalu $h \to 0$ dostáváme \textbf{okamžitou rychlost} v čase $t_0$:
+    \[
+    v(t_0) = \lim_{h \to 0} \frac{s(t_0 + h) - s(t_0)}{h} = s'(t_0).
+    \]
+    Analogicky je okamžité zrychlení derivací rychlosti $a(t_0) = v'(t_0)$, elektrický proud derivací náboje $I(t) = Q'(t)$ či obecně derivace udává okamžitou rychlost změny sledované veličiny.
+\end{itemize}
+
+\subsubsection*{Odvození vzorců pro výpočet derivace z definice}
+
+\begin{example}[Odvození derivace z definice -- dvě varianty]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Funkce $f(x) = x^2$ ($D_f = \R$):} Pro libovolné $x_0 \in \R$ platí:
+    \[
+    f'(x_0) = \lim_{h \to 0} \frac{(x_0 + h)^2 - x_0^2}{h}
+    = \lim_{h \to 0} \frac{x_0^2 + 2x_0 h + h^2 - x_0^2}{h}
+    = \lim_{h \to 0} (2x_0 + h) = 2x_0.
+    \]
+    \item \textbf{Funkce $f(x) = \sin(x)$ ($D_f = \R$):} Použijeme součtový vzorec $\sin(x_0 + h) = \sin(x_0)\cos(h) + \cos(x_0)\sin(h)$:
+    \begin{align*}
+    f'(x_0) &= \lim_{h \to 0} \frac{\sin(x_0 + h) - \sin(x_0)}{h}
+    = \lim_{h \to 0} \frac{\sin(x_0)\cos(h) + \cos(x_0)\sin(h) - \sin(x_0)}{h} \\
+    &= \lim_{h \to 0} \left(\sin(x_0)\underbrace{\frac{\cos(h) - 1}{h}}_{\to 0} + \cos(x_0)\underbrace{\frac{\sin(h)}{h}}_{\to 1}\right)
+    = \cos(x_0).
+    \end{align*}
+    Pomocný výpočet pro první limitu:
+    \[
+    \lim_{h \to 0} \frac{\cos(h) - 1}{h} \cdot \frac{\cos(h) + 1}{\cos(h) + 1}
+    = \lim_{h \to 0} \frac{\cos^2(h) - 1}{h(\cos(h) + 1)}
+    = \lim_{h \to 0} -\underbrace{\left(\frac{\sin(h)}{h}\right)^2}_{\to 1} \cdot \underbrace{\frac{h}{\cos(h) + 1}}_{\to 0/2 = 0} = 0.
+    \]
+\end{enumerate}
+\end{example}
+
+\subsubsection*{Vztah derivovatelnosti a spojitosti funkce}
+
+\begin{theorem}[Derivovatelnost implikuje spojitost]
+Má-li funkce $f$ derivaci v bodě $x_0$ (ekvivalentně je v $x_0$ diferencovatelná), pak je funkce $f$ v bodě $x_0$ spojitá:
+\[
+\exists f'(x_0) \implies f \text{ je spojitá v } x_0.
+\]
+\end{theorem}
+
+\begin{proof}[Princip důkazu]
+Ukážeme, že $\lim_{x \to x_0} f(x) = f(x_0)$, tj. $\lim_{x \to x_0} \bigl(f(x) - f(x_0)\bigr) = 0$. Pro $x \neq x_0$ v okolí bodu $x_0$ platí:
+\[
+\lim_{x \to x_0} \bigl(f(x) - f(x_0)\bigr)
+= \lim_{x \to x_0} \left(\underbrace{\frac{f(x) - f(x_0)}{x - x_0}}_{\to f'(x_0) \in \R} \cdot \underbrace{(x - x_0)}_{\to 0}\right)
+= f'(x_0) \cdot 0 = 0.
+\]
+Odtud $\lim_{x \to x_0} f(x) = f(x_0)$, tedy funkce $f$ je spojitá v $x_0$.
+\emph{(Ekvivalentně přes diferenciál: $f(x_0 + h) - f(x_0) = A h + \omega(h)$, kde $\frac{\omega(h)}{h} \to 0 \implies \omega(h) \to 0 \implies f(x_0 + h) \to f(x_0)$.)}
+\end{proof}
+
+\begin{remark}[Struktura vztahu]
+\leavevmode
+\begin{itemize}
+    \item \textbf{Derivovatelnost je silnější (postačující) podmínka pro spojitost}, spojitost je \textbf{nutná} podmínka pro existenci derivace.
+    \item \textbf{Obměněná implikace:} $f$ není spojitá v $x_0 \implies \nexists f'(x_0)$.
+    \item \textbf{Implikaci nelze obrátit:} Existují spojité funkce, které v daném bodě derivaci nemají.
+\end{itemize}
+\end{remark}
+
+\begin{example}[Příklady a protipříklady ke vztahu derivovatelnosti a spojitosti]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Derivovatelná $\implies$ spojitá:} $f(x) = x^2$ má v každém $x_0 \in \R$ derivaci $f'(x_0) = 2x_0$, a je tedy na $\R$ spojitá.
+    \item \textbf{Protipříklad k obrácené implikaci (spojitá, ale nediferencovatelná -- ostrý roh):}
+    $f(x) = |x|$ v bodě $x_0 = 0$. Funkce je spojitá v $0$ ($\lim_{x \to 0} |x| = 0 = |0|$), ale jednostranné derivace se liší:
+    \[
+    f'_+(0) = \lim_{h \to 0^+} \frac{|h|}{h} = 1 \neq -1 = \lim_{h \to 0^-} \frac{|h|}{h} = f'_-(0) \implies \nexists f'(0).
+    \]
+    \item \textbf{Další protipříklad (spojitá, ale svislá tečna):}
+    $f(x) = \sqrt[3]{x}$ je spojitá v $0$, avšak
+    \[
+    \lim_{h \to 0} \frac{\sqrt[3]{h} - 0}{h} = \lim_{h \to 0} \frac{1}{\sqrt[3]{h^2}} = +\infty \implies \nexists f'(0) \text{ v } \R.
+    \]
+    \item \textbf{Nespojitá $\implies$ nemá derivaci:} $f(x) = \operatorname{sgn}(x)$ není spojitá v $0$, proto $\nexists f'(0)$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+    % 1) |x|
+    \begin{scope}[xshift=0cm]
+        \draw[->] (-1.6,0) -- (1.8,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,1.9) node[above] {$y$};
+        \draw[thick, red] (-1.3,1.3) -- (0,0) -- (1.3,1.3);
+        \fill[red] (0,0) circle (2pt);
+        \node[below, font=\small] at (0,-0.45) {$|x|$: spojitá, $\nexists f'(0)$};
+    \end{scope}
+    % 2) cbrt(x)
+    \begin{scope}[xshift=5.2cm]
+        \draw[->] (-1.6,0) -- (1.8,0) node[right] {$x$};
+        \draw[->] (0,-1.4) -- (0,1.6) node[above] {$y$};
+        \draw[thick, blue, domain=0:1.4, samples=40] plot (\x, {(\x)^(1/3)});
+        \draw[thick, blue, domain=0:1.4, samples=40] plot ({-\x}, {-(\x)^(1/3)});
+        \fill[blue] (0,0) circle (2pt);
+        \node[below, font=\small] at (0,-1.55) {$\sqrt[3]{x}$: svislá tečna v $0$};
+    \end{scope}
+    % 3) sgn(x)
+    \begin{scope}[xshift=10.4cm]
+        \draw[->] (-1.6,0) -- (1.8,0) node[right] {$x$};
+        \draw[->] (0,-1.4) -- (0,1.6) node[above] {$y$};
+        \draw[thick, teal] (0.07,0.9) -- (1.4,0.9);
+        \draw[thick, teal] (-1.4,-0.9) -- (-0.07,-0.9);
+        \draw[teal, fill=white] (0,0.9) circle (2.2pt);
+        \draw[teal, fill=white] (0,-0.9) circle (2.2pt);
+        \fill[teal] (0,0) circle (2pt);
+        \node[below, font=\small] at (0,-1.55) {$\operatorname{sgn}(x)$: nespojitá v $0$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+% ------------------------------------------
+
+\subsection{Substituční metoda výpočtu integrálů}
+
+\begin{zadani}
+Vysvětlete pojem primitivní funkce a neurčitého integrálu, ilustrujte na příkladech. Vysvětlete, na čem je založena metoda substituce při výpočtu neurčitého integrálu. Na příkladech ilustrujte, kdy je resp. není vhodné tuto metodu použít. Komentujte úskalí při výpočtu neurčitých integrálů ve srovnání s výpočtem derivací.
+\end{zadani}
+
+\begin{definition}[Primitivní funkce a neurčitý integrál]
+Mějme funkci $f$ a otevřený interval $(a, b) \subset D_f$, $a < b$.
+\begin{enumerate}
+    \item Funkce $F$ je \emph{primitivní funkcí} k funkci $f$ na $(a, b)$, pokud $\forall x \in (a, b) : F'(x) = f(x)$.
+    \item Funkce $f$ je \emph{integrovatelná} na $(a, b)$, pokud k ní na $(a, b)$ existuje primitivní funkce (postačující podmínkou je spojitost $f$ na $(a, b)$).
+    \item \emph{Neurčitý integrál} funkce $f$ na $(a, b)$ je množina všech primitivních funkcí k $f$ na $(a, b)$ (na intervalu se libovolné dvě primitivní funkce liší právě o aditivní konstantu):
+    \[
+    \int f(x)\dd x := \{ F(x) + C \mid C \in \R \}, \qquad \text{píšeme } \int f(x)\dd x = F(x) + C,\ C \in \R.
+    \]
+\end{enumerate}
+\end{definition}
+
+\begin{example}[Základní příklady primitivní funkce a neurčitého integrálu]
+\leavevmode
+\begin{itemize}
+    \item $\displaystyle \int x^2\dd x = \frac{x^3}{3} + C$ na $\R$, neboť $\left(\frac{x^3}{3} + C\right)' = x^2$.
+    \item Pro $f(x) = \dfrac{1}{x}$: na $(0, +\infty)$ platí $\int \frac{1}{x}\dd x = \ln(x) + C$, na $(-\infty, 0)$ platí $\int \frac{1}{x}\dd x = \ln(-x) + C$ (na každém intervalu lze souhrnně psát $\ln|x| + C$).
+\end{itemize}
+\end{example}
+
+\subsubsection*{Princip substituční metody}
+
+Metoda substituce je založena na \textbf{pravidle pro derivování složené funkce} čteném v opačném směru. Je-li $G$ primitivní funkce k $g$ ($G' = g$), pak pro složenou funkci $G(f(x))$ platí:
+\[
+\bigl(G(f(x))\bigr)' = G'\bigl(f(x)\bigr) \cdot f'(x) = g\bigl(f(x)\bigr) \cdot f'(x).
+\]
+Substitucí zavádíme novou proměnnou $y = f(x)$ (s formálním vztahem diferenciálů $\dd y = f'(x)\dd x$) tak, aby se původní integrál převedl na jednodušší (tabulkový) integrál. Rozlišujeme dvě vzájemně opačné formy:
+
+\begin{theorem}[1. substituční metoda]
+Mějme funkce $f : y = f(x)$ a $g : z = g(y)$ takové, že:
+\begin{enumerate}
+    \item $f$ je spojitě diferencovatelná na intervalu $(a, b)$,
+    \item $g$ je spojitá na intervalu $(c, d) \supset H_f$.
+\end{enumerate}
+Potom na $(a, b)$ platí:
+\[
+\int g\bigl(\underbrace{f(x)}_{y}\bigr) \cdot \underbrace{f'(x)\dd x}_{\dd y} = \left.\int g(y)\dd y\,\right|_{y = f(x)}.
+\]
+\end{theorem}
+
+\begin{proof}[Princip důkazu]
+Nechť $\int g(y)\dd y = G(y) + C$ na $(c, d)$, tj. $G'(y) = g(y)$. Podle věty o derivaci složené funkce platí pro $x \in (a, b)$:
+\[
+\bigl(G(f(x))\bigr)' = G'\bigl(f(x)\bigr) \cdot f'(x) = g\bigl(f(x)\bigr) \cdot f'(x).
+\]
+Funkce $G(f(x))$ je tedy primitivní funkcí k $g(f(x)) f'(x)$ na $(a, b)$, odkud $\int g(f(x))f'(x)\dd x = G(f(x)) + C = \left.\int g(y)\dd y\,\right|_{y = f(x)}$.
+\end{proof}
+
+\begin{theorem}[2. substituční metoda]
+Mějme funkce $f : y = f(x)$ a $g : z = g(y)$ takové, že:
+\begin{enumerate}
+    \item $f$ je spojitě diferencovatelná na $D_f = (a, b)$,
+    \item $\forall x \in D_f : f'(x) \neq 0$,
+    \item $g$ je spojitá na intervalu $(c, d) = H_f$.
+\end{enumerate}
+Potom na $(c, d)$ platí:
+\[
+\int g(y)\dd y = \left.\int g\bigl(\underbrace{f(x)}_{y}\bigr) \cdot \underbrace{f'(x)\dd x}_{\dd y}\,\right|_{x = f^{-1}(y)}.
+\]
+\end{theorem}
+
+\begin{remark}[Smysl předpokladu $f'(x) \neq 0$ ve 2. substituci]
+Protože $f'$ je spojitá a nikde nulová na $(a, b)$, nemění znaménko (Cauchyova věta), tedy $f$ je na $(a, b)$ ostře monotónní $\implies f$ je prostá a existuje inverzní funkce $x = f^{-1}(y)$, nutná pro zpětné dosazení proměnné.
+\end{remark}
+
+\subsubsection*{Kdy je a kdy není vhodné substituci použít}
+
+\begin{example}[Kdy JE vhodné substituci použít]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{1. substituce -- v integrandu je složená funkce a derivace vnitřní složky (až na konstantu):}
+    \begin{itemize}
+        \item $\displaystyle \int x e^{x^2}\dd x$: volíme $y = x^2 \implies \dd y = 2x\dd x \implies x\dd x = \frac{1}{2}\dd y$:
+        \[
+        \int x e^{x^2}\dd x = \frac{1}{2}\int e^y\dd y = \frac{1}{2}e^y + C = \frac{1}{2}e^{x^2} + C.
+        \]
+        \item $\displaystyle \int \operatorname{tg}(x)\dd x = \int \frac{\sin(x)}{\cos(x)}\dd x$: volíme $y = \cos(x) \implies \dd y = -\sin(x)\dd x$:
+        \[
+        \int \frac{\sin(x)}{\cos(x)}\dd x = -\int \frac{1}{y}\dd y = -\ln|y| + C = -\ln|\cos(x)| + C.
+        \]
+    \end{itemize}
+    \item \textbf{2. substituce -- odstranění odmocniny vhodným přepisem proměnné:}
+    \begin{itemize}
+        \item $\displaystyle \int \frac{1}{1 + \sqrt{y}}\dd y$ ($y > 0$): volíme $y = x^2$ ($x > 0$, $x = \sqrt{y}$), $\dd y = 2x\dd x$:
+        \begin{align*}
+        \int \frac{1}{1 + \sqrt{y}}\dd y
+        &= \int \frac{2x}{1 + x}\dd x
+        = 2\int \left(1 - \frac{1}{1 + x}\right)\dd x \\
+        &= 2x - 2\ln(1 + x) + C
+        = 2\sqrt{y} - 2\ln(1 + \sqrt{y}) + C.
+        \end{align*}
+        \item Analogicky goniometrická substituce $y = \sin(x)$, $x \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ pro $\int \sqrt{1 - y^2}\dd y$.
+    \end{itemize}
+\end{enumerate}
+\end{example}
+
+\begin{example}[Kdy NENÍ vhodné substituci použít]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Chybí derivace vnitřní funkce (neelementární integrál):}
+    $\displaystyle \int e^{-x^2}\dd x$: na rozdíl od $\int x e^{-x^2}\dd x$ zde chybí faktor $x$. Substituce $y = x^2$ ($\dd x = \frac{\dd y}{2\sqrt{y}}$) vede k $\frac{1}{2}\int \frac{e^{-y}}{\sqrt{y}}\dd y$, což integrál nezjednoduší -- primitivní funkce není elementární.
+    \item \textbf{Součin různorodých funkcí bez složení (vhodná metoda per partes):}
+    $\displaystyle \int x e^x\dd x$ nebo $\displaystyle \int x \sin(x)\dd x$: není zde složená funkce, substituce situaci jen přepíše na ekvivalentní tvar, zatímco metoda per partes integrál ihned zjednoduší.
+    \item \textbf{Racionální funkce řešitelné parciálními zlomky:}
+    $\displaystyle \int \frac{1}{x^2 - 1}\dd x$: v čitateli není derivace jmenovatele ($2x$); místo substituce je přirozený rozklad $\frac{1}{x^2 - 1} = \frac{1}{2}\left(\frac{1}{x-1} - \frac{1}{x+1}\right)$.
+\end{enumerate}
+\end{example}
+
+\subsubsection*{Úskalí při výpočtu neurčitých integrálů ve srovnání s výpočtem derivací}
+
+\begin{enumerate}
+    \item \textbf{Neexistence univerzálních algoritmických pravidel:} Zatímco derivaci součinu, podílu či složené funkce vždy mechanicky spočítáme podle pevných vzorců, pro neurčité integrály žádný univerzální postup neexistuje -- je nutné vhodně volit a kombinovat metody (substituce, per partes, parciální zlomky, algebraické úpravy).
+    \item \textbf{Neuzavřenost třídy elementárních funkcí:} Derivace každé elementární funkce je opět elementární, ale neurčitý integrál spojité elementární funkce nemusí být elementární funkcí (např. $\int e^{-x^2}\dd x$, $\int \frac{\sin x}{x}\dd x$, $\int \frac{e^x}{x}\dd x$, $\int \frac{1}{\ln x}\dd x$).
+    \item \textbf{Citlivost na drobné změny zadání:} Záměna či vynechání jediného činitele může převést snadno řešitelný integrál na neelementární (např. $\int x e^{-x^2}\dd x$ vs. $\int e^{-x^2}\dd x$).
+    \item \textbf{Nejednoznačnost výsledku a role intervalu:} Výsledkem je celá množina funkcí lišících se na každém intervalu o konstantu $C$ a různé postupy mohou dát zdánlivě odlišné vzorce lišící se jen o konstantu. Výhodou naopak je, že správnost výsledku lze vždy ověřit derivováním ($F'(x) = f(x)$).
+\end{enumerate}
+
+\newpage
+% ==========================================
+% OKRUH 14
+% ==========================================
+\okruh{14}
+
+\subsection{Weierstrassova věta}
+
+\begin{zadani}
+Definujte spojitost funkce v bodě a na intervalu, vysvětlete tyto pojmy na obrázku a příkladech. Zformulujte Weierstrassovu větu o nabývání maxima a minima funkce, ilustrujte ji na obrázku. Pomocí příkladů resp. protipříkladů vysvětlete důležitost jednotlivých předpokladů. Představte její možné využití. Ukažte princip jejího důkazu.
+\end{zadani}
+
+\begin{definition}[Spojitost funkce v bodě a na uzavřeném intervalu]
+Nechť $f : D \subset \R \to \R$.
+\begin{enumerate}
+    \item \textbf{Spojitost v bodě $x_0 \in D_f$:} Je-li $x_0$ hromadný bod $D_f$, funkce $f$ je \emph{spojitá v bodě $x_0$}, pokud $\exists \lim_{x \to x_0} f(x) = f(x_0)$ (analogicky \emph{zprava} $\lim_{x \to x_0^+} f(x) = f(x_0)$ a \emph{zleva} $\lim_{x \to x_0^-} f(x) = f(x_0)$). V izolovaném bodě $D_f$ je funkce spojitá automaticky.
+    Ekvivalentně (Cauchyova definice):
+    \[
+    f \text{ je spojitá v } x_0 \iff \forall \varepsilon > 0, \exists \delta > 0, \forall x \in D_f : |x - x_0| < \delta \implies |f(x) - f(x_0)| < \varepsilon.
+    \]
+    \item \textbf{Spojitost na uzavřeném intervalu $\langle a, b \rangle \subset D_f$ ($a < b$):} Funkce $f$ je \emph{spojitá na $\langle a, b \rangle$}, pokud je spojitá v každém vnitřním bodě $x_0 \in (a, b)$, spojitá v $x_0 = a$ zprava a spojitá v $x_0 = b$ zleva. (Na otevřeném intervalu $(a, b)$ požadujeme spojitost v každém bodě $x_0 \in (a, b)$.)
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    % Vlevo: Cauchyova spojitost v bodě
+    \begin{scope}[xshift=0cm]
+        \draw[->] (0,0) -- (4.8,0) node[right] {$x$};
+        \draw[->] (0,0) -- (0,3.2) node[above] {$f(x)$};
+        \fill[blue!10] (1.6,1.1) rectangle (3.2,2.3);
+        \draw[dashed] (0,2.3) node[left, font=\scriptsize] {$f(x_0)+\varepsilon$} -- (3.2,2.3);
+        \draw[dotted] (0,1.7) node[left, font=\scriptsize] {$f(x_0)$} -- (2.4,1.7);
+        \draw[dashed] (0,1.1) node[left, font=\scriptsize] {$f(x_0)-\varepsilon$} -- (3.2,1.1);
+        \draw[dashed] (1.6,0) node[below, font=\scriptsize] {$x_0-\delta$} -- (1.6,2.3);
+        \draw[dotted] (2.4,0) node[below, font=\scriptsize] {$x_0$} -- (2.4,1.7);
+        \draw[dashed] (3.2,0) node[below, font=\scriptsize] {$x_0+\delta$} -- (3.2,2.3);
+        \draw[thick, blue] (0.5,0.55) .. controls (1.4,0.95) and (1.9,1.5) .. (2.4,1.7) .. controls (2.9,1.9) and (3.7,2.4) .. (4.4,2.85);
+        \fill[blue] (2.4,1.7) circle (1.8pt);
+        \node[below, font=\small] at (2.4,-0.55) {spojitost v bodě $x_0$};
+    \end{scope}
+    % Vpravo: Spojitost na <a, b>
+    \begin{scope}[xshift=7.0cm]
+        \draw[->] (0,0) -- (4.8,0) node[right] {$x$};
+        \draw[->] (0.3,-0.2) -- (0.3,3.2) node[above] {$f(x)$};
+        \draw[thick, blue] (1.0,1.1) .. controls (1.8,2.6) and (2.6,0.5) .. (3.9,2.1);
+        \fill[blue] (1.0,1.1) circle (2pt);
+        \fill[blue] (3.9,2.1) circle (2pt);
+        \draw[dotted] (1.0,1.1) -- (1.0,0) node[below, font=\small] {$a$};
+        \draw[dotted] (3.9,2.1) -- (3.9,0) node[below, font=\small] {$b$};
+        \node[above, blue, font=\scriptsize] at (1.1,1.2) {zprava};
+        \node[above, blue, font=\scriptsize] at (3.8,2.2) {zleva};
+        \node[below, font=\small] at (2.5,-0.55) {spojitost na $\langle a, b \rangle$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{definition}
+
+\begin{example}[Spojitost v bodě a na intervalu]
+\leavevmode
+\begin{itemize}
+    \item Elementární funkce ($x^p$, $e^x$, $\ln x$, $\sin x$, \dots) jsou spojité v každém bodě svého definičního oboru, a tedy na každém uzavřeném intervalu $\langle a, b \rangle \subset D_f$.
+    \item Funkce $f(x) = \begin{cases} e^{\frac{1}{x}}, & x \neq 0, \\ 0, & x = 0 \end{cases}$ je spojitá na $\langle -1, 0 \rangle$ (v $0$ je spojitá zleva, neboť $\lim_{x \to 0^-} e^{\frac{1}{x}} = 0 = f(0)$), ale není spojitá v bodě $0$ ani na $\langle 0, 1 \rangle$ ($\lim_{x \to 0^+} e^{\frac{1}{x}} = +\infty$).
+\end{itemize}
+\end{example}
+
+\subsubsection*{Weierstrassova věta o nabývání minima a maxima}
+
+\begin{theorem}[Weierstrassova věta o nabývání minima a maxima]
+Nechť $a, b \in \R, a < b$, $\langle a, b \rangle \subset D_f$ a funkce $f$ je spojitá na $\langle a, b \rangle$. Pak:
+\begin{enumerate}
+    \item $f$ je \emph{omezená} na $\langle a, b \rangle$,
+    \item $\exists x_{\min} \in \langle a, b \rangle : f(x_{\min}) = \min_{x \in \langle a, b \rangle} f(x)$ \quad ($f$ nabývá na $\langle a, b \rangle$ svého minima),
+    \item $\exists x_{\max} \in \langle a, b \rangle : f(x_{\max}) = \max_{x \in \langle a, b \rangle} f(x)$ \quad ($f$ nabývá na $\langle a, b \rangle$ svého maxima).
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+    \draw[->] (0,0) -- (5.6,0) node[right] {$x$};
+    \draw[->] (0.4,-0.2) -- (0.4,3.3) node[above] {$f(x)$};
+    % Obor hodnot [m, M] na ose y
+    \draw[very thick, violet] (0.4,0.772) -- (0.4,2.514);
+    \draw[dashed, gray] (0.4,2.514) node[left, black, font=\small] {$M = f(x_{\max})$} -- (1.99,2.514);
+    \draw[dashed, gray] (0.4,0.772) node[left, black, font=\small] {$m = f(x_{\min})$} -- (3.644,0.772);
+    % Graf spojité funkce na [1.0, 4.8]
+    \draw[thick, blue] (1.0,1.4) .. controls (1.5,2.85) and (2.4,2.85) .. (2.9,1.6)
+                                 .. controls (3.3,0.45) and (4.0,0.45) .. (4.8,1.9);
+    \fill[blue] (1.0,1.4) circle (1.8pt); \draw[dotted] (1.0,1.4) -- (1.0,0) node[below] {$a$};
+    \fill[blue] (4.8,1.9) circle (1.8pt); \draw[dotted] (4.8,1.9) -- (4.8,0) node[below] {$b$};
+    \fill[red] (1.99,2.514) circle (2pt); \draw[dotted, red] (1.99,2.514) -- (1.99,0) node[below, red, font=\small] {$x_{\max}$};
+    \fill[teal] (3.644,0.772) circle (2pt); \draw[dotted, teal] (3.644,0.772) -- (3.644,0) node[below, teal, font=\small] {$x_{\min}$};
+\end{tikzpicture}
+\end{center}
+\end{theorem}
+
+\begin{remark}
+Spojením Weierstrassovy věty a Cauchyovy věty o mezihodnotě plyne: je-li $f$ spojitá na uzavřeném omezeném intervalu $\langle a, b \rangle$, pak jejím oborem hodnot je opět uzavřený omezený interval
+\[
+H_{f|_{\langle a, b \rangle}} = \left\langle \min_{x \in \langle a, b \rangle} f(x),\ \max_{x \in \langle a, b \rangle} f(x) \right\rangle.
+\]
+\end{remark}
+
+\begin{example}[Důležitost jednotlivých předpokladů -- protipříklady]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Chybí uzavřenost intervalu (otevřený interval):}
+    \begin{itemize}
+        \item $f(x) = \dfrac{1}{x}$ na $(0, 1\rangle$ je spojitá, ale \emph{není ani omezená} shora (a nemá maximum).
+        \item $f(x) = x$ na $(0, 1)$ je spojitá a omezená ($\inf = 0, \sup = 1$), ale \emph{nenabývá ani minima, ani maxima}.
+    \end{itemize}
+    \item \textbf{Chybí omezenost intervalu:}
+    \begin{itemize}
+        \item $f(x) = x$ na $\langle 0, +\infty)$ je spojitá, ale není omezená shora a nemá maximum.
+        \item $f(x) = e^{-x}$ na $\langle 0, +\infty)$ je spojitá a omezená ($H_f = (0, 1\rangle$), má maximum $1$, ale \emph{nemá minimum} ($\inf = 0$).
+    \end{itemize}
+    \item \textbf{Chybí spojitost na $\langle a, b \rangle$:}
+    $f(x) = \begin{cases} x, & x \in \langle 0, 1), \\ 0, & x = 1 \end{cases}$ na uzavřeném omezeném intervalu $\langle 0, 1 \rangle$. Funkce je omezená ($\sup = 1$), ale kvůli nespojitosti v bodě $1$ \emph{nenabývá maxima}.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+    % 1) Otevřený interval (0, 1)
+    \begin{scope}[xshift=0cm]
+        \draw[->] (-0.3,0) -- (2.2,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,2.1) node[above] {$y$};
+        \draw[thick, blue] (0.06,0.06) -- (1.54,1.54);
+        \draw[blue, fill=white] (0,0) circle (2.3pt);
+        \draw[blue, fill=white] (1.6,1.6) circle (2.3pt);
+        \node[below, font=\scriptsize] at (1.6,0) {$1$};
+        \node[below, font=\small] at (0.9,-0.55) {1) otevřený $(0, 1)$};
+    \end{scope}
+    % 2) Neomezený interval [0, +inf): e^{-x}
+    \begin{scope}[xshift=4.8cm]
+        \draw[->] (-0.3,0) -- (2.9,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,2.1) node[above] {$y$};
+        \draw[thick, teal, domain=0:2.6, samples=40] plot (\x, {1.6*exp(-0.9*\x)});
+        \fill[teal] (0,1.6) circle (2pt);
+        \node[left, font=\scriptsize] at (0,1.6) {$1$};
+        \node[below, font=\small] at (1.3,-0.55) {2) neomezený $\langle 0, +\infty)$};
+    \end{scope}
+    % 3) Nespojitá na [0, 1]
+    \begin{scope}[xshift=10.2cm]
+        \draw[->] (-0.3,0) -- (2.2,0) node[right] {$x$};
+        \draw[->] (0,-0.3) -- (0,2.1) node[above] {$y$};
+        \draw[thick, red] (0,0) -- (1.55,1.55);
+        \fill[red] (0,0) circle (2pt);
+        \draw[red, fill=white] (1.6,1.6) circle (2.3pt);
+        \fill[red] (1.6,0) circle (2pt);
+        \node[below, font=\scriptsize] at (1.6,-0.04) {$1$};
+        \node[below, font=\small] at (0.9,-0.55) {3) nespojitá v $1$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\subsubsection*{Možné využití Weierstrassovy věty}
+
+\begin{itemize}
+    \item \textbf{Důkaz Rolleovy věty} (a přes ni Lagrangeovy věty): zaručuje existenci bodů $x_{\min}, x_{\max} \in \langle a, b \rangle$; u nekonstantní funkce s $f(a) = f(b)$ leží alespoň jeden z nich uvnitř $(a, b)$, kde pak Fermatova věta dává $f'(\xi) = 0$.
+    \item \textbf{Integrální počet:} zaručuje omezenost spojité funkce na $\langle a, b \rangle$, což je nezbytný výchozí předpoklad pro definici a důkaz existence Riemannova určitého integrálu.
+    \item \textbf{Optimalizační úlohy (hledání globálních extrémů):} pro spojitou funkci na $\langle a, b \rangle$ máme jistotu, že globální minimum i maximum existují; stačí porovnat funkční hodnoty v bodech podezřelých z lokálního extrému ($f'(x) = 0$ nebo $\nexists f'(x)$) a v krajních bodech $a, b$.
+\end{itemize}
+
+\begin{proof}[Princip důkazu Weierstrassovy věty]
+\leavevmode\\
+\textbf{1) Omezenost na $\langle a, b \rangle$ (sporem):} Předpokládejme, že $f$ je spojitá na $\langle a, b \rangle$, ale není na $\langle a, b \rangle$ omezená, tj. $\forall c > 0, \exists x \in \langle a, b \rangle : |f(x)| > c$.
+Pro každé $n \in \N$ (volba $c := n$) tedy existuje bod $x_n \in \langle a, b \rangle$ takový, že $|f(x_n)| > n$.
+\begin{itemize}
+    \item Protože $\forall n \in \N : a \le x_n \le b$, je posloupnost $(x_n)$ \textbf{omezená}.
+    \item Podle \textbf{Bolzanovy--Weierstrassovy věty} existuje konvergentní podposloupnost $(x_{k_n})$ taková, že $x_{k_n} \to x_0 \in \R$.
+    \item Z věty o nerovnosti I plyne $a \le x_0 \le b$, tedy $x_0 \in \langle a, b \rangle$ (zde je nutná \emph{uzavřenost} intervalu).
+    \item Ze \textbf{spojitosti} funkce $f$ v bodě $x_0$ plyne $f(x_{k_n}) \to f(x_0) \in \R$, avšak zároveň podle konstrukce $|f(x_{k_n})| > k_n \to +\infty$, což je spor~\lightning.
+\end{itemize}
+
+\textbf{2) Nabývání minima (sporem):} Podle 1) je funkce $f$ omezená na $\langle a, b \rangle$, a tedy existuje konečné infimum $D := \inf_{x \in \langle a, b \rangle} f(x) \in \R$.
+Předpokládejme sporem, že $\forall x \in \langle a, b \rangle : f(x) \neq D$; z definice infima pak $\forall x \in \langle a, b \rangle : f(x) > D$, tedy $f(x) - D > 0$.
+Definujeme pomocnou funkci
+\[
+g(x) := \frac{1}{f(x) - D} > 0, \qquad x \in \langle a, b \rangle.
+\]
+Protože $f$ je spojitá na $\langle a, b \rangle$ a jmenovatel je všude kladný, je podle algebry spojitosti i funkce $g$ spojitá na $\langle a, b \rangle$. Podle části 1) je tedy $g$ na $\langle a, b \rangle$ \textbf{omezená shora}:
+\[
+\exists H > 0, \forall x \in \langle a, b \rangle : \quad 0 < \frac{1}{f(x) - D} < H \implies \forall x \in \langle a, b \rangle : \quad D + \frac{1}{H} < f(x),
+\]
+což je spor~\lightning\ s tím, že $D = \inf_{x \in \langle a, b \rangle} f(x)$ (našli jsme větší dolní mez $D + \frac{1}{H}$). Existuje tedy $x_{\min} \in \langle a, b \rangle$ s $f(x_{\min}) = D = \min_{x \in \langle a, b \rangle} f(x)$.
+
+\textbf{3) Nabývání maxima:} Plyne analogicky (nebo aplikací části 2) na spojitou funkci $-f$).
+\end{proof}
+
+% ------------------------------------------
+
+\subsection{Metoda per partes při výpočtu integrálů}
+
+\begin{zadani}
+Vysvětlete pojem primitivní funkce a neurčitého integrálu, ilustrujte na příkladech. Vysvětlete, na čem je založena metoda per partes při výpočtu neurčitého integrálu. Na příkladech ilustrujte, kdy je resp. není vhodné tuto metodu použít. Komentujte úskalí při výpočtu neurčitých integrálů ve srovnání s výpočtem derivací.
+\end{zadani}
+
+\begin{definition}[Primitivní funkce a neurčitý integrál]
+Mějme funkci $f$ a otevřený interval $(a, b) \subset D_f$, $a < b$.
+\begin{enumerate}
+    \item Funkce $F$ je \emph{primitivní funkcí} k funkci $f$ na $(a, b)$, pokud $\forall x \in (a, b) : F'(x) = f(x)$.
+    \item Funkce $f$ je \emph{integrovatelná} na $(a, b)$, pokud k ní na $(a, b)$ existuje primitivní funkce (postačující podmínkou je spojitost $f$ na $(a, b)$).
+    \item \emph{Neurčitý integrál} funkce $f$ na $(a, b)$ je množina všech primitivních funkcí k $f$ na $(a, b)$ (na intervalu se libovolné dvě primitivní funkce liší právě o aditivní konstantu $C \in \R$):
+    \[
+    \int f(x)\dd x := \{ F(x) + C \mid C \in \R \}, \qquad \text{píšeme } \int f(x)\dd x = F(x) + C,\ C \in \R.
+    \]
+\end{enumerate}
+\end{definition}
+
+\begin{example}[Základní příklady primitivní funkce a neurčitého integrálu]
+\leavevmode
+\begin{itemize}
+    \item $\displaystyle \int \cos(x)\dd x = \sin(x) + C$ na $\R$, protože $(\sin(x) + C)' = \cos(x)$.
+    \item Pro $f(x) = \dfrac{1}{x}$: na $(0, +\infty)$ je $\int \frac{1}{x}\dd x = \ln(x) + C$, na $(-\infty, 0)$ je $\int \frac{1}{x}\dd x = \ln(-x) + C$ (souhrnně na každém z obou intervalů $\ln|x| + C$).
+\end{itemize}
+\end{example}
+
+\subsubsection*{Princip metody per partes (integrace po částech)}
+
+Metoda per partes je založena na \textbf{pravidlu pro derivování součinu dvou funkcí}:
+\[
+\bigl(u(x) v(x)\bigr)' = u'(x) v(x) + u(x) v'(x).
+\]
+Integrováním obou stran této identity a vyjádřením jednoho z integrálů převádíme integrál součinu $u \cdot v'$ na jiný (ideálně jednodušší) integrál $u' \cdot v$:
+
+\begin{theorem}[Integrace per partes]
+Mějme funkce $u$ a $v$, které jsou spojitě diferencovatelné na intervalu $(a, b)$. Potom na $(a, b)$ platí:
+\[
+\int u(x) v'(x)\dd x = u(x) v(x) - \int u'(x) v(x)\dd x.
+\]
+\end{theorem}
+
+\begin{proof}[Princip důkazu]
+Protože $u, v$ jsou spojitě diferencovatelné na $(a, b)$, jsou funkce $u' v$, $u v'$ i $(u v)' = u' v + u v'$ spojité, a tedy integrovatelné na $(a, b)$. Integrováním obou stran pravidla o derivaci součinu dostáváme rovnost množin funkcí:
+\begin{align*}
+\int \bigl(u(x) v(x)\bigr)'\dd x &= \int u'(x) v(x)\dd x + \int u(x) v'(x)\dd x, \\
+u(x) v(x) + C_0 &= \bigl(F_1(x) + C_1\bigr) + \bigl(F_2(x) + C_2\bigr), \\
+u(x) v(x) - \bigl(F_1(x) + C_1 - C_0\bigr) &= F_2(x) + C_2,
+\end{align*}
+odkud $\displaystyle \int u(x) v'(x)\dd x = u(x) v(x) - \int u'(x) v(x)\dd x$.
+\end{proof}
+
+\subsubsection*{Kdy je a kdy není vhodné metodu per partes použít}
+
+Smyslem metody je zvolit činitele $u(x)$ (který derivujeme) a $v'(x)$ (který integrujeme) tak, aby výsledný integrál $\int u'(x)v(x)\dd x$ byl jednodušší než původní, případně aby se po opakovaném použití vrátil původní integrál s jiným koeficientem.
+
+\begin{example}[Kdy JE vhodné metodu per partes použít]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Součin polynomu s exponenciálou či goniometrickou funkcí (snižování stupně polynomu):}
+    Pro $\displaystyle \int x e^x\dd x$ volíme $u = x$ ($u' = 1$) a $v' = e^x$ ($v = e^x$):
+    \[
+    \int x e^x\dd x = x e^x - \int 1 \cdot e^x\dd x = x e^x - e^x + C = e^x(x - 1) + C.
+    \]
+    (Analogicky $\int x^2 \sin(x)\dd x$ -- dvojím použitím per partes se polynom zderivuje na konstantu.)
+    \item \textbf{Logaritmické a cyklometrické funkce (derivace zjednoduší integrand na racionální/algebraickou funkci):}
+    Pro $\displaystyle \int \ln(x)\dd x$ ($x > 0$) napíšeme integrand jako $1 \cdot \ln(x)$ a volíme $u = \ln(x)$ ($u' = \frac{1}{x}$), $v' = 1$ ($v = x$):
+    \[
+    \int 1 \cdot \ln(x)\dd x = x\ln(x) - \int \frac{1}{x} \cdot x\dd x = x\ln(x) - x + C.
+    \]
+    (Stejný postup funguje pro $\int x^k \ln(x)\dd x$, $\int \operatorname{arctg}(x)\dd x$ či $\int \arcsin(x)\dd x$.)
+    \item \textbf{Cyklický návrat k původnímu integrálu (sestavení lineární rovnice):}
+    Pro $I := \displaystyle \int e^x \sin(x)\dd x$ použijeme per partes dvakrát ($u = \sin x, v' = e^x$, poté $u = \cos x, v' = e^x$):
+    \begin{align*}
+    I &= e^x \sin(x) - \int e^x \cos(x)\dd x
+       = e^x \sin(x) - \left(e^x \cos(x) - \int e^x \bigl(-\sin(x)\bigr)\dd x\right) \\
+      &= e^x \sin(x) - e^x \cos(x) - I.
+    \end{align*}
+    Přičtením $I$ k oběma stranám ($2I = e^x(\sin x - \cos x)$) dostáváme:
+    \[
+    \int e^x \sin(x)\dd x = \frac{e^x}{2}\bigl(\sin(x) - \cos(x)\bigr) + C.
+    \]
+\end{enumerate}
+\end{example}
+
+\begin{example}[Kdy NENÍ vhodné metodu per partes použít]
+\leavevmode
+\begin{enumerate}
+    \item \textbf{Integrand je tvaru $g(f(x)) f'(x)$ (vhodná 1. substituce):}
+    $\displaystyle \int x e^{x^2}\dd x$ nebo $\displaystyle \int \frac{\ln(x)}{x}\dd x$. Substitucí ($y = x^2$, resp. $y = \ln x$) dostaneme výsledek okamžitě, zatímco per partes výraz buď nezjednoduší, nebo (při $\int \frac{\ln x}{x}\dd x$ s $u = \ln x, v' = \frac{1}{x}$) vede jen k tautologii $I = (\ln x)^2 - I$ (ač zde výjimečně dá $\frac{1}{2}(\ln x)^2$), jindy se ale rozbíhá.
+    \item \textbf{Nevhodná volba rolí $u$ a $v'$:}
+    Pokud bychom v $\int x e^x\dd x$ zvolili obráceně $u = e^x$ a $v' = x$ ($v = \frac{x^2}{2}$), dostaneme $\frac{x^2}{2}e^x - \frac{1}{2}\int x^2 e^x\dd x$ -- stupeň polynomu se \emph{zvýšil} místo snížil. Podobně při dvojím per partes s prohozením rolí dostaneme bezcennou identitu $I = I$.
+    \item \textbf{Racionální funkce (vhodný rozklad na parciální zlomky):}
+    $\displaystyle \int \frac{1}{x^2 - 1}\dd x$ -- metoda per partes výraz jen komplikuje, zatímco rozklad $\frac{1}{2}\left(\frac{1}{x-1} - \frac{1}{x+1}\right)$ vede ihned k logaritmům.
+    \item \textbf{Neelementární integrály:}
+    $\displaystyle \int e^{-x^2}\dd x$, $\displaystyle \int \frac{\sin(x)}{x}\dd x$, $\displaystyle \int \frac{e^x}{x}\dd x$ -- jejich primitivní funkce nejsou elementární, a tedy k jejich vyjádření nepomůže ani metoda per partes.
+\end{enumerate}
+\end{example}
+
+\subsubsection*{Úskalí při výpočtu neurčitých integrálů ve srovnání s výpočtem derivací}
+
+\begin{enumerate}
+    \item \textbf{Neexistence univerzálních algoritmických pravidel:} Derivování je mechanický proces s pevnými vzorci pro součet, součin, podíl i složenou funkci. Pro neurčité integrály žádné obecné vzorce pro součin, podíl či složení neexistují -- je nutné vybrat a často kombinovat vhodné metody (per partes, substituce, parciální zlomky, algebraické úpravy).
+    \item \textbf{Neuzavřenost třídy elementárních funkcí:} Derivace elementární funkce je vždy opět elementární, zatímco primitivní funkce ke spojité elementární funkci sice existuje, ale nemusí jít zapsat pomocí elementárních funkcí (např. $\int e^{-x^2}\dd x$, $\int \frac{\sin x}{x}\dd x$, $\int \frac{1}{\ln x}\dd x$).
+    \item \textbf{Citlivost na drobné změny zadání:} Malá změna integrandu může zcela změnit metodu řešení i samotnou elementární řešitelnost (např. $\int x e^{-x^2}\dd x$ řešíme substitucí, $\int x e^x\dd x$ metodou per partes, ale $\int e^{-x^2}\dd x$ elementární primitivní funkci nemá).
+    \item \textbf{Nejednoznačnost výsledku a hlídání intervalu:} Výsledkem je množina funkcí lišících se na každém intervalu o konstantu $C$ a různé postupy mohou vést k formálně odlišným zápisům lišícím se právě o konstantu. Naopak výhodou zůstává snadná zkouška derivováním výsledku ($F'(x) \stackrel{?}{=} f(x)$).
+\end{enumerate}
 
 \end{document}
